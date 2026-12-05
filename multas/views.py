@@ -243,10 +243,6 @@ def multa_lista(request):
     )
 
 
-# ============================================================
-# REGISTAR NOVA MULTA
-# ============================================================
-
 @login_required
 @funcionario_required
 def multa_criar(request):

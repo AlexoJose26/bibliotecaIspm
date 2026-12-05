@@ -10,8 +10,13 @@ staticfiles/
 private_pagamentos/
 backups/
 *.sql
-
+certs/
 media/
 *.log
 .pytest_cache/
 .mypy_cache/
+
+# Certificado CA público necessário para a ligação TLS ao TiDB
+!certs/
+certs/*
+!certs/tidb-ca.pem

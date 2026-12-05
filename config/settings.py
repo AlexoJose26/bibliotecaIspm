@@ -1,12 +1,13 @@
 
 import os
+import ssl
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 
 # ======================================================
-# CAMINHOS DO PROJECTO
+# CONFIGURAÇÕES GERAIS
 # ======================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -14,9 +15,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 
-# ======================================================
-# SEGURANÇA
-# ======================================================
+def env_bool(nome, valor_padrao=False):
+    return os.getenv(
+        nome,
+        str(valor_padrao),
+    ).strip().lower() in (
+        "true",
+        "1",
+        "yes",
+        "on",
+    )
+
 
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 
@@ -25,15 +34,24 @@ if not SECRET_KEY:
         "DJANGO_SECRET_KEY não foi definida no ficheiro .env."
     )
 
-DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() == "true"
+DEBUG = env_bool("DJANGO_DEBUG", True)
 
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv(
         "DJANGO_ALLOWED_HOSTS",
-        "127.0.0.1,localhost"
+        "127.0.0.1,localhost",
     ).split(",")
     if host.strip()
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "DJANGO_CSRF_TRUSTED_ORIGINS",
+        "",
+    ).split(",")
+    if origin.strip()
 ]
 
 
@@ -50,6 +68,12 @@ DJANGO_APPS = [
     "django.contrib.staticfiles",
 ]
 
+THIRD_PARTY_APPS = [
+    "django_filters",
+    "crispy_forms",
+    "crispy_bootstrap5",
+]
+
 LOCAL_APPS = [
     "core",
     "usuarios",
@@ -60,12 +84,6 @@ LOCAL_APPS = [
     "aquisicoes",
     "notificacoes",
     "relatorios",
-]
-
-THIRD_PARTY_APPS = [
-    "django_filters",
-    "crispy_forms",
-    "crispy_bootstrap5",
 ]
 
 INSTALLED_APPS = (
@@ -86,7 +104,6 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
 
-    # Protecção de acesso ao portal
     "core.middleware.AutenticacaoPortalMiddleware",
 
     "django.contrib.messages.middleware.MessageMiddleware",
@@ -95,7 +112,7 @@ MIDDLEWARE = [
 
 
 # ======================================================
-# CONFIGURAÇÕES PRINCIPAIS
+# URLS E SERVIDORES
 # ======================================================
 
 ROOT_URLCONF = "config.urls"
@@ -130,60 +147,40 @@ TEMPLATES = [
 
 
 # ======================================================
-# CONFIGURAÇÃO DE E-MAIL — GMAIL SMTP
+# BASE DE DADOS - MYSQL / TIDB CLOUD
 # ======================================================
 
-EMAIL_BACKEND = os.getenv(
-    "EMAIL_BACKEND",
-    "django.core.mail.backends.smtp.EmailBackend"
-)
+DB_SSL_ENABLED = env_bool("DB_SSL_ENABLED", False)
 
-EMAIL_HOST = os.getenv(
-    "EMAIL_HOST",
-    "smtp.gmail.com"
-)
+DB_OPTIONS = {
+    "charset": "utf8mb4",
+    "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
+}
 
-EMAIL_PORT = int(
-    os.getenv("EMAIL_PORT", "587")
-)
+if DB_SSL_ENABLED:
 
-EMAIL_USE_TLS = (
-    os.getenv("EMAIL_USE_TLS", "True").lower() == "true"
-)
-
-EMAIL_USE_SSL = (
-    os.getenv("EMAIL_USE_SSL", "False").lower() == "true"
-)
-
-EMAIL_HOST_USER = os.getenv(
-    "EMAIL_HOST_USER",
-    ""
-)
-
-EMAIL_HOST_PASSWORD = os.getenv(
-    "EMAIL_HOST_PASSWORD",
-    ""
-)
-
-DEFAULT_FROM_EMAIL = os.getenv(
-    "DEFAULT_FROM_EMAIL",
-    EMAIL_HOST_USER
-)
-
-SERVER_EMAIL = DEFAULT_FROM_EMAIL
-
-EMAIL_TIMEOUT = 20
-
-# Evita configurações incompatíveis de ligação SMTP.
-if EMAIL_USE_TLS and EMAIL_USE_SSL:
-    raise ValueError(
-        "EMAIL_USE_TLS e EMAIL_USE_SSL não podem estar activos simultaneamente."
+    DB_SSL_CA = Path(
+        os.getenv(
+            "DB_SSL_CA",
+            str(BASE_DIR / "certs" / "tidb-ca.pem"),
+        )
     )
 
+    if not DB_SSL_CA.is_absolute():
+        DB_SSL_CA = BASE_DIR / DB_SSL_CA
 
-# ======================================================
-# BASE DE DADOS - MYSQL 8.0
-# ======================================================
+    if not DB_SSL_CA.is_file():
+        raise FileNotFoundError(
+            f"Certificado CA não encontrado: {DB_SSL_CA}"
+        )
+
+    # TLS com validação do certificado e do hostname.
+    DB_SSL_CONTEXT = ssl.create_default_context(
+        cafile=str(DB_SSL_CA)
+    )
+
+    DB_OPTIONS["ssl"] = DB_SSL_CONTEXT
+
 
 DATABASES = {
     "default": {
@@ -191,39 +188,36 @@ DATABASES = {
 
         "NAME": os.getenv(
             "DB_NAME",
-            "biblioteca_ispm"
+            "biblioteca_ispm",
         ),
 
         "USER": os.getenv(
             "DB_USER",
-            "root"
+            "root",
         ),
 
         "PASSWORD": os.getenv(
             "DB_PASSWORD",
-            ""
+            "",
         ),
 
         "HOST": os.getenv(
             "DB_HOST",
-            "127.0.0.1"
+            "127.0.0.1",
         ),
 
-        # MySQL Server 8.0.46
-        # XAMPP MariaDB permanece na porta 3306.
         "PORT": os.getenv(
             "DB_PORT",
-            "3307"
+            "3307",
         ),
 
-        "OPTIONS": {
-            "charset": "utf8mb4",
-            "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
-        },
+        "OPTIONS": DB_OPTIONS,
 
-        "CONN_MAX_AGE": 60,
+        # No TiDB, manter ligações curtas.
+        # Localmente, permitir ligações persistentes.
+        "CONN_MAX_AGE": 0 if DB_SSL_ENABLED else 60,
 
-        "CONN_HEALTH_CHECKS": True,
+        "CONN_HEALTH_CHECKS": not DB_SSL_ENABLED,
     }
 }
 
@@ -329,43 +323,137 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 
 
 # ======================================================
-# SEGURANÇA ADICIONAL
+# SEGURANÇA
 # ======================================================
 
 X_FRAME_OPTIONS = "DENY"
 
 SECURE_CONTENT_TYPE_NOSNIFF = True
 
+if not DEBUG:
 
-DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+    SECURE_PROXY_SSL_HEADER = (
+        "HTTP_X_FORWARDED_PROTO",
+        "https",
+    )
+
+    SECURE_SSL_REDIRECT = env_bool(
+        "DJANGO_SECURE_SSL_REDIRECT",
+        True,
+    )
+
+    SESSION_COOKIE_SECURE = True
+
+    CSRF_COOKIE_SECURE = True
+
+    SECURE_HSTS_SECONDS = int(
+        os.getenv(
+            "DJANGO_SECURE_HSTS_SECONDS",
+            "31536000",
+        )
+    )
+
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool(
+        "DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS",
+        False,
+    )
+
+    SECURE_HSTS_PRELOAD = False
+
+
+# ======================================================
+# E-MAIL
+# ======================================================
+
+EMAIL_BACKEND = os.getenv(
+    "EMAIL_BACKEND",
+    "django.core.mail.backends.smtp.EmailBackend",
+)
+
+EMAIL_HOST = os.getenv(
+    "EMAIL_HOST",
+    "smtp.gmail.com",
+)
+
+EMAIL_PORT = int(
+    os.getenv("EMAIL_PORT", "587")
+)
+
+EMAIL_USE_TLS = env_bool(
+    "EMAIL_USE_TLS",
+    True,
+)
+
+EMAIL_USE_SSL = env_bool(
+    "EMAIL_USE_SSL",
+    False,
+)
+
+EMAIL_HOST_USER = os.getenv(
+    "EMAIL_HOST_USER",
+    "",
+)
+
+EMAIL_HOST_PASSWORD = os.getenv(
+    "EMAIL_HOST_PASSWORD",
+    "",
+)
+
+DEFAULT_FROM_EMAIL = os.getenv(
+    "DEFAULT_FROM_EMAIL",
+    EMAIL_HOST_USER,
+)
+
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+
+EMAIL_TIMEOUT = 20
+
+if EMAIL_USE_TLS and EMAIL_USE_SSL:
+    raise ValueError(
+        "EMAIL_USE_TLS e EMAIL_USE_SSL não podem "
+        "estar activos simultaneamente."
+    )
+
+
+# ======================================================
+# GOOGLE BOOKS
+# ======================================================
 
 GOOGLE_BOOKS_API_KEY = os.getenv(
     "GOOGLE_BOOKS_API_KEY",
     "",
 ).strip()
 
-# =========================================================
-# PAGAMENTOS DE MULTAS - BIBLIOTECA ISPM
-# =========================================================
+
+# ======================================================
+# PAGAMENTOS DE MULTAS
+# ======================================================
 
 BIBLIOTECA_PAGAMENTOS_BANCO = os.getenv(
     "BIBLIOTECA_PAGAMENTOS_BANCO",
-    ""
+    "",
 )
 
 BIBLIOTECA_PAGAMENTOS_TITULAR = os.getenv(
     "BIBLIOTECA_PAGAMENTOS_TITULAR",
-    ""
+    "",
 )
 
 BIBLIOTECA_PAGAMENTOS_IBAN = os.getenv(
     "BIBLIOTECA_PAGAMENTOS_IBAN",
-    ""
+    "",
 )
 
 BIBLIOTECA_PAGAMENTOS_INSTRUCOES = os.getenv(
     "BIBLIOTECA_PAGAMENTOS_INSTRUCOES",
-    "Indique o número da multa na descrição da transferência."
+    "Indique o número da multa na descrição da transferência.",
 )
 
 BIBLIOTECA_PAGAMENTOS_VALOR_MAX_MB = 5
+
+
+# ======================================================
+# CHAVE PRIMÁRIA PADRÃO
+# ======================================================
+
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

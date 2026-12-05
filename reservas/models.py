@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 from django.db.models import Case, When, Value, CharField
 from django.db.models.functions import Cast, Concat, Now
 
@@ -28,8 +29,8 @@ class Reserva(models.Model):
     )
 
     data_reserva = models.DateTimeField(
-    db_default=Now()
-)
+        default=timezone.now
+    )
 
     estado = models.CharField(
         max_length=9,
