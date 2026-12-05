@@ -1,0 +1,157 @@
+{% load static %}
+
+<div class="catalog-grid" id="catalogGrid">
+
+  {% for livro in lista_livros %}
+
+  <article class="catalog-book-card">
+
+    <!-- CAPA DO LIVRO -->
+    <div class="catalog-book-visual">
+
+      <div class="catalog-book-cover">
+
+        {% if livro.imagem_capa %}
+        <img src="{{ livro.imagem_capa.url }}" alt="Capa de {{ livro.titulo }}" class="catalog-book-logo"
+          loading="lazy">
+
+        {% elif livro.capa %}
+        <img src="{{ livro.capa.url }}" alt="Capa de {{ livro.titulo }}" class="catalog-book-logo" loading="lazy">
+
+        {% elif livro.imagem %}
+        <img src="{{ livro.imagem.url }}" alt="Capa de {{ livro.titulo }}" class="catalog-book-logo" loading="lazy">
+
+        {% else %}
+        <img src="{% static 'img/ispm-logo.png' %}" alt="Biblioteca ISPM" class="catalog-book-logo" loading="lazy">
+        {% endif %}
+
+      </div>
+
+      <!-- ESTADO DOS EXEMPLARES -->
+      <div class="catalog-book-status">
+
+        {% for exemplar in livro.exemplares.all %}
+
+        {% if exemplar.estado == "disponivel" %}
+        <span class="catalog-availability-badge">
+          Disponível
+        </span>
+        {% elif exemplar.estado == "reservado" %}
+        <span class="catalog-availability-badge catalog-category-badge">
+          Reservado
+        </span>
+        {% elif exemplar.estado == "emprestado" %}
+        <span class="catalog-availability-badge catalog-category-badge">
+          Emprestado
+        </span>
+        {% elif exemplar.estado == "danificado" %}
+        <span class="catalog-availability-badge catalog-category-badge">
+          Danificado
+        </span>
+        {% elif exemplar.estado == "extraviado" %}
+        <span class="catalog-availability-badge catalog-category-badge">
+          Extraviado
+        </span>
+        {% endif %}
+
+        {% empty %}
+        <span class="catalog-availability-badge catalog-category-badge">
+          Sem exemplares
+        </span>
+        {% endfor %}
+
+      </div>
+
+    </div>
+
+    <!-- INFORMAÇÕES BIBLIOGRÁFICAS -->
+    <div class="catalog-book-content">
+
+      <div class="catalog-book-category">
+        {% if livro.categoria %}
+        {{ livro.categoria.nome }}
+        {% else %}
+        Sem categoria
+        {% endif %}
+      </div>
+
+      <h3>
+        <a href="{% url 'livro_detalhe' livro.id_livro %}">
+          {{ livro.titulo }}
+        </a>
+      </h3>
+
+      <!-- AUTORES -->
+      <div class="catalog-book-author">
+
+        <span class="catalog-meta-label">AUTORES</span>
+
+        <p>
+          {% for autor in livro.autores.all %}
+          {{ autor.nome }}{% if not forloop.last %}, {% endif %}
+          {% empty %}
+          Autor não indicado
+          {% endfor %}
+        </p>
+
+      </div>
+
+      <!-- EDITORA -->
+      {% if livro.editora %}
+      <div class="catalog-book-information">
+        <div>
+          <span class="catalog-info-label">EDITORA</span>
+          <strong>{{ livro.editora.nome }}</strong>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- ANO DE PUBLICAÇÃO -->
+      {% if livro.ano_publicacao %}
+      <div class="catalog-book-information">
+        <div>
+          <span class="catalog-info-label">ANO DE PUBLICAÇÃO</span>
+          <strong>{{ livro.ano_publicacao }}</strong>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- ISBN -->
+      {% if livro.isbn %}
+      <div class="catalog-book-information">
+        <div>
+          <span class="catalog-info-label">ISBN</span>
+          <strong>{{ livro.isbn }}</strong>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- CONSULTAR LIVRO -->
+      <a href="{% url 'livro_detalhe' livro.id_livro %}" class="catalog-details-link">
+
+        Consultar ficha bibliográfica
+        <span aria-hidden="true">→</span>
+
+      </a>
+
+    </div>
+
+  </article>
+
+  {% empty %}
+
+  <div class="catalog-empty">
+
+    <div class="catalog-empty-symbol" aria-hidden="true">▤</div>
+
+    <h3>Nenhum livro encontrado</h3>
+
+    <p>
+      Não existem obras para apresentar neste momento.
+    </p>
+
+  </div>
+
+  {% endfor %}
+
+</div>

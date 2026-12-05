@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Registar reserva | Biblioteca ISPM{% endblock %}
+
+{% block content %}
+<section class="reservas-page reserva-form-page">
+
+  <div class="reservas-page-header">
+    <div class="reservas-page-heading">
+      <span class="reservas-eyebrow">GESTÃO BIBLIOTECÁRIA</span>
+      <h1><i class="bi bi-bookmark-plus" aria-hidden="true"></i> Registar reserva</h1>
+      <p>Preencha os dados necessários para efectuar uma reserva.</p>
+    </div>
+
+    <a href="{% url 'reserva_lista' %}" class="btn btn-light reserva-voltar-btn">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      Voltar às reservas
+    </a>
+  </div>
+
+  <div class="reserva-form-layout">
+
+    <div class="reserva-form-card">
+
+      <div class="reserva-form-card-header">
+        <div class="reserva-form-header-icon">
+          <i class="bi bi-journal-plus" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h2>Dados da reserva</h2>
+          <p>Introduza as informações solicitadas.</p>
+        </div>
+      </div>
+
+      {% if messages %}
+      <div class="reserva-form-messages">
+        {% for message in messages %}
+        <div class="reserva-message reserva-message-{{ message.tags }}">
+          {{ message }}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if erros %}
+      <div class="reserva-form-errors">
+        {% for erro in erros %}
+        <p><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ erro }}</p>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <form method="POST" class="reserva-form" id="reservaForm">
+        {% csrf_token %}
+
+        {% if pode_gerir_reservas %}
+
+        {% for field in form %}
+        <div class="reserva-form-field">
+          <label for="{{ field.id_for_label }}">
+            {{ field.label }}
+            {% if field.field.required %}
+            <span class="reserva-required">*</span>
+            {% endif %}
+          </label>
+
+          {{ field }}
+
+          {% if field.help_text %}
+          <small class="reserva-field-help">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            {{ field.help_text }}
+          </small>
+          {% endif %}
+
+          {% for error in field.errors %}
+          <small class="reserva-field-error">
+            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+            {{ error }}
+          </small>
+          {% endfor %}
+        </div>
+        {% endfor %}
+
+        {% if form.non_field_errors %}
+        <div class="reserva-form-errors">
+          {% for error in form.non_field_errors %}
+          <p><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ error }}</p>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% else %}
+
+        <div class="reserva-form-field">
+          <label for="livro_id">
+            <i class="bi bi-book" aria-hidden="true"></i>
+            Livro
+            <span class="reserva-required">*</span>
+          </label>
+
+          <select name="livro_id" id="livro_id" required>
+            <option value="">Seleccione um livro</option>
+
+            {% for livro in livros %}
+            <option value="{{ livro.id_livro }}" {% if livro_seleccionado == livro.id_livro|stringformat:"s" %}selected{% endif %}>
+  {{ livro.titulo }}
+</option>
+            {% endfor %}
+          </select>
+
+          <small class="reserva-field-help">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            Seleccione o livro que pretende reservar.
+          </small>
+        </div>
+
+        <div class="reserva-form-field">
+          <label for="observacoes">
+            {% if perfil_id == 3 %}
+            <i class="bi bi-journal-text" aria-hidden="true"></i>
+            Bibliografia necessária
+            <span class="reserva-required">*</span>
+            {% else %}
+            <i class="bi bi-chat-left-text" aria-hidden="true"></i>
+            Observações
+            {% endif %}
+          </label>
+
+          <textarea name="observacoes" id="observacoes" rows="5" maxlength="255" {% if perfil_id == 3 %}required{% endif %}
+            placeholder="{% if perfil_id == 3 %}Indique a bibliografia ou a finalidade académica da reserva...{% else %}Adicione alguma observação, se necessário...{% endif %}">{{ observacoes|default:'' }}</textarea>
+
+          <div class="reserva-textarea-footer">
+            <small class="reserva-field-help">
+              <i class="bi bi-info-circle" aria-hidden="true"></i>
+              Máximo de 255 caracteres.
+            </small>
+            <small id="reservaCaracteres">0/255</small>
+          </div>
+        </div>
+
+        {% endif %}
+
+        <div class="reserva-form-actions">
+          <a href="{% url 'reserva_lista' %}" class="btn btn-light">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+            Cancelar
+          </a>
+
+          <button type="submit" class="btn btn-primary" id="reservaSubmitBtn">
+            <i class="bi bi-check2-circle" aria-hidden="true"></i>
+            Confirmar reserva
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+    <aside class="reserva-form-info-card">
+      <div class="reserva-info-icon">
+        <i class="bi bi-info-circle" aria-hidden="true"></i>
+      </div>
+
+      <h3>Informações importantes</h3>
+
+      <ul>
+        <li>
+          <i class="bi bi-check-circle" aria-hidden="true"></i>
+          Seleccione cuidadosamente o livro pretendido.
+        </li>
+        <li>
+          <i class="bi bi-check-circle" aria-hidden="true"></i>
+          Cada leitor pode ter apenas uma reserva pendente por livro.
+        </li>
+        <li>
+          <i class="bi bi-check-circle" aria-hidden="true"></i>
+          A reserva fica sujeita à análise da biblioteca.
+        </li>
+        {% if perfil_id == 3 %}
+        <li>
+          <i class="bi bi-check-circle" aria-hidden="true"></i>
+          Os docentes devem indicar a bibliografia necessária.
+        </li>
+        {% endif %}
+      </ul>
+    </aside>
+
+  </div>
+
+</section>
+{% endblock %}

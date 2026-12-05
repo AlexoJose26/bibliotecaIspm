@@ -1,0 +1,288 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Detalhes da reserva | Biblioteca ISPM{% endblock %}
+
+{% block content %}
+<section class="reservas-page reserva-detalhe-page">
+
+  <div class="reservas-page-header">
+    <div class="reservas-page-heading">
+      <span class="reservas-eyebrow">GESTÃO BIBLIOTECÁRIA</span>
+      <h1>
+        <i class="bi bi-journal-bookmark" aria-hidden="true"></i>
+        Detalhes da reserva
+      </h1>
+      <p>Consulte as informações completas deste pedido.</p>
+    </div>
+
+    <a href="{% url 'reserva_lista' %}" class="btn btn-light reserva-voltar-btn">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      Voltar às reservas
+    </a>
+  </div>
+
+  <div class="reserva-detalhe-layout">
+
+    <div class="reserva-detalhe-main">
+
+      <article class="reserva-detalhe-card">
+
+        <div class="reserva-detalhe-card-header">
+          <div>
+            <span class="reserva-detalhe-referencia">
+              RESERVA {{ reserva.id_reserva }}
+            </span>
+            <h2>
+              <i class="bi bi-book" aria-hidden="true"></i>
+              Informações do livro
+            </h2>
+          </div>
+          <span class="reserva-estado-badge reserva-estado-{{ reserva.estado }}">
+            {{ reserva.get_estado_display }}
+          </span>
+        </div>
+
+        <div class="reserva-livro-detalhe">
+          <div class="reserva-livro-detalhe-icon">
+            <i class="bi bi-book-half" aria-hidden="true"></i>
+          </div>
+          <div class="reserva-livro-detalhe-info">
+            <h3>{{ reserva.livro.titulo }}</h3>
+            <p>
+              <i class="bi bi-upc-scan" aria-hidden="true"></i>
+              ISBN: {{ reserva.livro.isbn|default:"Não informado" }}
+            </p>
+          </div>
+        </div>
+        <div class="reserva-detalhe-grid">
+
+          <div class="reserva-detalhe-item">
+            <span>
+              <i class="bi bi-tags" aria-hidden="true"></i>
+              Categoria
+            </span>
+            <strong>{{ reserva.livro.categoria|default:"Não informada" }}</strong>
+          </div>
+          <div class="reserva-detalhe-item">
+            <span>
+              <i class="bi bi-building" aria-hidden="true"></i>
+              Editora
+            </span>
+            <strong>{{ reserva.livro.editora|default:"Não informada" }}</strong>
+          </div>
+
+          <div class="reserva-detalhe-item">
+            <span>
+              <i class="bi bi-calendar3" aria-hidden="true"></i>
+              Ano de publicação
+            </span>
+            <strong>{{ reserva.livro.ano_publicacao|default:"Não informado" }}</strong>
+          </div>
+          <div class="reserva-detalhe-item">
+            <span>
+              <i class="bi bi-calendar-check" aria-hidden="true"></i>
+              Data da reserva
+            </span>
+            <strong>{{ reserva.data_reserva|date:"d/m/Y H:i" }}</strong>
+          </div>
+
+        </div>
+
+      </article>
+
+      <article class="reserva-detalhe-card">
+
+        <div class="reserva-detalhe-card-header">
+          <div>
+            <h2>
+              <i class="bi bi-person-vcard" aria-hidden="true"></i>
+              Informações do leitor
+            </h2>
+            <p>Dados do utilizador que efectuou a reserva.</p>
+          </div>
+        </div>
+
+        <div class="reserva-leitor-detalhe">
+          <div class="reserva-leitor-avatar-grande">
+            <i class="bi bi-person" aria-hidden="true"></i>
+          </div>
+
+          <div>
+            <h3>{{ reserva.leitor.nome_completo }}</h3>
+            <p>@{{ reserva.leitor.nome_utilizador }}</p>
+          </div>
+        </div>
+
+        <div class="reserva-detalhe-grid">
+
+          <div class="reserva-detalhe-item">
+            <span>
+              <i class="bi bi-envelope" aria-hidden="true"></i>
+              E-mail
+            </span>
+            <strong>{{ reserva.leitor.email|default:"Não informado" }}</strong>
+          </div>
+
+          <div class="reserva-detalhe-item">
+            <span>
+              <i class="bi bi-telephone" aria-hidden="true"></i>
+              Telefone
+            </span>
+            <strong>{{ reserva.leitor.telefone|default:"Não informado" }}</strong>
+          </div>
+
+          {% if reserva.leitor.perfil_id == 4 %}
+          <div class="reserva-detalhe-item">
+            <span>
+              <i class="bi bi-person-badge" aria-hidden="true"></i>
+              Número de estudante
+            </span>
+            <strong>{{ reserva.leitor.numero_estudante|default:"Não informado" }}</strong>
+          </div>
+
+          <div class="reserva-detalhe-item">
+            <span>
+              <i class="bi bi-mortarboard" aria-hidden="true"></i>
+              Curso
+            </span>
+            <strong>{{ reserva.leitor.curso|default:"Não informado" }}</strong>
+          </div>
+          {% endif %}
+
+          {% if reserva.leitor.perfil_id == 3 %}
+          <div class="reserva-detalhe-item">
+            <span>
+              <i class="bi bi-person-workspace" aria-hidden="true"></i>
+              Número de funcionário
+            </span>
+            <strong>{{ reserva.leitor.numero_funcionario|default:"Não informado" }}</strong>
+          </div>
+          {% endif %}
+
+        </div>
+
+      </article>
+
+      {% if reserva.observacoes %}
+      <article class="reserva-detalhe-card">
+        <div class="reserva-detalhe-card-header">
+          <div>
+            <h2>
+              {% if reserva.leitor.perfil_id == 3 %}
+              <i class="bi bi-journal-text" aria-hidden="true"></i>
+              Bibliografia necessária
+              {% else %}
+              <i class="bi bi-chat-left-text" aria-hidden="true"></i>
+              Observações
+              {% endif %}
+            </h2>
+          </div>
+        </div>
+        <div class="reserva-observacoes">
+          {{ reserva.observacoes|linebreaks }}
+        </div>
+      </article>
+      {% endif %}
+    </div>
+    <aside class="reserva-detalhe-sidebar">
+
+      <div class="reserva-acoes-card">
+        <h3>
+          <i class="bi bi-sliders" aria-hidden="true"></i>
+          Acções da reserva
+        </h3>
+
+        {% if pode_gerir_reservas %}
+
+        {% if reserva.estado == "pendente" %}
+
+        <form method="POST" action="{% url 'reserva_atualizar_estado' reserva.id_reserva %}"
+          data-confirm-title="Atender reserva"
+          data-confirm="Tem a certeza de que pretende marcar esta reserva como atendida?"
+          data-confirm-button="Sim, atender">
+          {% csrf_token %}
+
+          <input type="hidden" name="estado" value="atendida">
+
+          <button type="submit" class="btn btn-primary reserva-estado-action">
+            <i class="bi bi-check-circle" aria-hidden="true"></i>
+            Marcar como atendida
+          </button>
+        </form>
+
+        <form method="POST" action="{% url 'reserva_atualizar_estado' reserva.id_reserva %}"
+          data-confirm-title="Expirar reserva"
+          data-confirm="Tem a certeza de que pretende marcar esta reserva como expirada?"
+          data-confirm-button="Sim, expirar">
+          {% csrf_token %}
+
+          <input type="hidden" name="estado" value="expirada">
+
+          <button type="submit" class="btn btn-light reserva-estado-action">
+            <i class="bi bi-hourglass-bottom" aria-hidden="true"></i>
+            Marcar como expirada
+          </button>
+        </form>
+
+        <form method="POST" action="{% url 'reserva_atualizar_estado' reserva.id_reserva %}"
+          data-confirm-title="Cancelar reserva"
+          data-confirm="Tem a certeza de que pretende cancelar esta reserva? Esta operação alterará o estado do pedido."
+          data-confirm-button="Sim, cancelar" data-confirm-variant="danger" class="reserva-form-cancelar">
+          {% csrf_token %}
+
+          <input type="hidden" name="estado" value="cancelada">
+
+          <button type="submit" class="btn btn-danger reserva-estado-action">
+            <i class="bi bi-x-circle" aria-hidden="true"></i>
+            Cancelar reserva
+          </button>
+        </form>
+
+        {% else %}
+
+        <p class="reserva-sem-acoes">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          Esta reserva já não está pendente.
+        </p>
+
+        {% endif %}
+
+        {% elif pode_cancelar_reserva %}
+
+        <form method="POST" action="{% url 'reserva_cancelar' reserva.id_reserva %}"
+          data-confirm-title="Cancelar a minha reserva"
+          data-confirm="Tem a certeza de que pretende cancelar a sua reserva?"
+          data-confirm-button="Sim, cancelar reserva" data-confirm-variant="danger" class="reserva-form-cancelar">
+          {% csrf_token %}
+
+          <button type="submit" class="btn btn-danger reserva-estado-action">
+            <i class="bi bi-x-circle" aria-hidden="true"></i>
+            Cancelar a minha reserva
+          </button>
+        </form>
+
+        {% else %}
+
+        <p class="reserva-sem-acoes">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          Não existem acções disponíveis para esta reserva.
+        </p>
+
+        {% endif %}
+
+      </div>
+
+      <div class="reserva-detalhe-nota">
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        <p>
+          As informações desta reserva são apresentadas de acordo
+          com as permissões da sua conta.
+        </p>
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+{% endblock %}

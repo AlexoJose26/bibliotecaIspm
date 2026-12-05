@@ -1,0 +1,60 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ titulo|default:"Formulário de utilizador" }} | Biblioteca ISPM{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/usuarios.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="usuarios-page" style="max-width:850px">
+    <a href="{% url 'lista_utilizadores' %}" class="usuarios-back">
+        <i class="bi bi-arrow-left"></i> Voltar à lista
+    </a>
+
+    <header class="usuarios-header">
+        <h1>{{ titulo|default:"Dados do utilizador" }}</h1>
+        <p>{{ descricao|default:"Preencha os campos para guardar as informações do utilizador." }}</p>
+    </header>
+
+    <div class="usuarios-card">
+        {% if form.non_field_errors %}
+        <div class="usuarios-alert">
+            {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" class="usuarios-form">
+            {% csrf_token %}
+
+            {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small class="helptext">{{ field.help_text }}</small>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <p class="usuarios-errors">{{ error }}</p>
+                {% endfor %}
+            </div>
+            {% endfor %}
+
+            <div class="usuarios-actions">
+                <button type="submit" class="usuarios-btn">
+                    <i class="bi bi-check-circle"></i>
+                    {{ texto_botao|default:"Guardar alterações" }}
+                </button>
+
+                <a href="{% url 'lista_utilizadores' %}"
+                   class="usuarios-btn usuarios-btn-secondary">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

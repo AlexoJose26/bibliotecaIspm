@@ -1,0 +1,496 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Pagamento -{{ pagamento.pk }} | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Consulte e valide o comprovativo de pagamento de uma multa da Biblioteca ISPM.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/portal.css' %}?v=20261124-6">
+{% endblock %}
+
+{% block content %}
+
+<main class="circ-page multa-page pagamento-detalhe-page">
+
+  <!-- CABEÇALHO -->
+  <header class="multa-heading">
+    <div>
+      <div class="multa-breadcrumb">
+        <i class="bi bi-house-door"></i>
+        CIRCULAÇÃO / PAGAMENTOS / VALIDAÇÃO
+      </div>
+
+      <h1>Pagamento {{ pagamento.pk }}</h1>
+
+      <p>
+        Verifique os dados da submissão e valide o comprovativo
+        enviado pelo leitor.
+      </p>
+    </div>
+
+    <a href="{% url 'pagamentos_lista' %}" class="multa-back">
+      <i class="bi bi-arrow-left"></i>
+      Voltar aos pagamentos
+    </a>
+  </header>
+
+  <!-- MENSAGENS -->
+  {% if messages %}
+  <div class="multa-messages">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+      <i class="bi bi-info-circle me-2"></i>
+      {{ message }}
+
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- ESTADO DO PAGAMENTO -->
+  <section class="multa-summary pagamento-summary">
+    <div class="multa-summary-icon">
+      <i class="bi bi-receipt-cutoff"></i>
+    </div>
+
+    <div>
+      <span class="multa-summary-label">Valor submetido</span>
+
+      <h2 class="multa-summary-value">
+        {{ pagamento.valor|floatformat:2 }}
+        <small>Kz</small>
+      </h2>
+
+      <div class="multa-summary-meta">
+        <span>
+          Pagamento {{ pagamento.pk }}
+        </span>
+
+        <span>
+          <i class="bi bi-calendar3"></i>
+          {{ pagamento.data_submissao|date:"d/m/Y H:i" }}
+        </span>
+      </div>
+    </div>
+
+    <div class="multa-summary-status">
+      <small>Estado da submissão</small>
+
+      {% if pagamento.estado == "em_analise" %}
+      <span class="multa-status multa-status-pendente">
+        <i class="bi bi-clock-history"></i>
+        Em análise
+      </span>
+
+      {% elif pagamento.estado == "confirmado" %}
+      <span class="multa-status multa-status-paga">
+        <i class="bi bi-check-circle"></i>
+        Confirmado
+      </span>
+
+      {% elif pagamento.estado == "rejeitado" %}
+      <span class="multa-status multa-status-anulada">
+        <i class="bi bi-x-circle"></i>
+        Rejeitado
+      </span>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- DADOS DO PAGAMENTO -->
+  <section class="multa-panel pagamento-panel">
+    <div class="multa-panel-header">
+      <div class="multa-section-icon">
+        <i class="bi bi-wallet2"></i>
+      </div>
+
+      <div>
+        <h2>Dados do pagamento</h2>
+        <p>Informações da submissão e identificação do leitor.</p>
+      </div>
+    </div>
+
+    <div class="multa-panel-body">
+      <div class="multa-information-grid pagamento-info-grid">
+
+        <div class="multa-info-item">
+          <span>
+            <i class="bi bi-receipt"></i>
+            Multa associada
+          </span>
+          <strong>{{ pagamento.multa_id }}</strong>
+        </div>
+
+        <div class="multa-info-item">
+          <span>
+            <i class="bi bi-person-vcard"></i>
+            Leitor
+          </span>
+          <strong>
+            {{ pagamento.multa.emprestimo.leitor.nome_completo }}
+          </strong>
+        </div>
+
+        <div class="multa-info-item">
+          <span>
+            <i class="bi bi-cash-coin"></i>
+            Valor declarado
+          </span>
+          <strong class="multa-info-highlight">
+            {{ pagamento.valor|floatformat:2 }} Kz
+          </strong>
+        </div>
+
+        <div class="multa-info-item">
+          <span>
+            <i class="bi bi-credit-card"></i>
+            Método de pagamento
+          </span>
+          <strong>{{ pagamento.get_metodo_display }}</strong>
+        </div>
+
+        <div class="multa-info-item">
+          <span>
+            <i class="bi bi-upc"></i>
+            Referência da transferência
+          </span>
+          <strong>
+            {{ pagamento.referencia_transferencia|default:"Não indicada" }}
+          </strong>
+        </div>
+
+        <div class="multa-info-item">
+          <span>
+            <i class="bi bi-calendar-plus"></i>
+            Data de submissão
+          </span>
+          <strong>
+            {{ pagamento.data_submissao|date:"d/m/Y H:i" }}
+          </strong>
+        </div>
+
+        <div class="multa-info-item">
+          <span>
+            <i class="bi bi-info-circle"></i>
+            Estado
+          </span>
+          <strong>{{ pagamento.get_estado_display }}</strong>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPROVATIVO -->
+  <section class="multa-panel pagamento-panel">
+    <div class="multa-panel-header">
+      <div class="multa-section-icon">
+        <i class="bi bi-file-earmark-check"></i>
+      </div>
+
+      <div>
+        <h2>Comprovativo enviado</h2>
+        <p>
+          Consulte o documento e verifique o recebimento
+          na conta bancária institucional.
+        </p>
+      </div>
+    </div>
+
+    <div class="multa-panel-body">
+      <div class="multa-payment-intro">
+        <div class="multa-payment-intro-icon">
+          <i class="bi bi-file-earmark-pdf"></i>
+        </div>
+
+        <div>
+          <strong>Documento de comprovação</strong>
+          <p>
+            O comprovativo deve ser analisado e comparado
+            com os movimentos da conta institucional antes
+            de qualquer confirmação.
+          </p>
+        </div>
+      </div>
+
+      <div class="multa-actions">
+        <a href="{% url 'pagamento_comprovativo' pagamento.pk %}" target="_blank" rel="noopener"
+          class="multa-btn multa-btn-primary">
+          <i class="bi bi-eye"></i>
+          Consultar comprovativo
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DECISÃO DO FUNCIONÁRIO -->
+  {% if pagamento.estado == "em_analise" %}
+  <section class="multa-panel pagamento-panel">
+
+    <div class="multa-panel-header">
+      <div class="multa-section-icon">
+        <i class="bi bi-shield-check"></i>
+      </div>
+
+      <div>
+        <h2>Decisão do funcionário</h2>
+        <p>
+          Analise o comprovativo e registe a decisão
+          sobre o pagamento.
+        </p>
+      </div>
+    </div>
+
+    <div class="multa-panel-body">
+
+      <div class="multa-notice multa-notice-warning">
+        <i class="bi bi-exclamation-triangle"></i>
+
+        <div>
+          <strong>Verificação obrigatória</strong>
+          <p>
+            Confirme o recebimento efectivo do dinheiro
+            na conta institucional antes de aprovar o pagamento.
+            A apresentação de um comprovativo, por si só,
+            não confirma a entrada dos fundos.
+          </p>
+        </div>
+      </div>
+
+      <!-- CONFIRMAR PAGAMENTO -->
+      <div class="pagamento-decision-block">
+        <div class="pagamento-decision-heading">
+          <i class="bi bi-check-circle"></i>
+
+          <div>
+            <strong>Confirmar recebimento</strong>
+            <p>
+              Utilize esta opção apenas depois da verificação bancária.
+            </p>
+          </div>
+        </div>
+
+        <form method="post" action="{% url 'pagamento_confirmar' pagamento.pk %}" class="pagamento-confirm-form"
+          id="pagamentoConfirmarForm">
+          {% csrf_token %}
+
+          <button type="button" class="multa-btn multa-btn-primary" id="abrirModalConfirmacao">
+            <i class="bi bi-check-circle"></i>
+            Confirmar recebimento e pagar multa
+          </button>
+        </form>
+      </div>
+
+      <div class="pagamento-decision-divider"></div>
+
+      <!-- REJEITAR COMPROVATIVO -->
+      <div class="pagamento-decision-block">
+        <div class="pagamento-decision-heading">
+          <i class="bi bi-x-circle"></i>
+
+          <div>
+            <strong>Rejeitar comprovativo</strong>
+            <p>
+              Indique o motivo para que o leitor possa compreender
+              a decisão.
+            </p>
+          </div>
+        </div>
+
+        <form method="post" action="{% url 'pagamento_rejeitar' pagamento.pk %}" class="pagamento-reject-form">
+          {% csrf_token %}
+
+          <div class="multa-form-group">
+            <label for="observacoes">
+              <i class="bi bi-chat-left-text"></i>
+              Motivo da rejeição
+            </label>
+
+            <textarea name="observacoes" id="observacoes" class="form-control multa-textarea" rows="4" maxlength="2000"
+              placeholder="Explique o motivo da rejeição..." required></textarea>
+
+            <small>
+              Indique claramente o motivo da rejeição.
+            </small>
+          </div>
+
+          <button type="submit" class="multa-btn multa-btn-danger">
+            <i class="bi bi-x-circle"></i>
+            Rejeitar comprovativo
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  {% else %}
+
+  <!-- DECISÃO JÁ REGISTADA -->
+  <section class="multa-panel pagamento-panel">
+    <div class="multa-panel-header">
+      <div class="multa-section-icon">
+        <i class="bi bi-clipboard-check"></i>
+      </div>
+
+      <div>
+        <h2>Decisão registada</h2>
+        <p>Informações da validação deste comprovativo.</p>
+      </div>
+    </div>
+
+    <div class="multa-panel-body">
+
+      {% if pagamento.estado == "confirmado" %}
+      <div class="multa-state multa-state-success">
+        <i class="bi bi-check-circle-fill"></i>
+
+        <div>
+          <strong>Pagamento confirmado</strong>
+          <p>
+            O recebimento foi validado e a multa foi regularizada.
+          </p>
+        </div>
+      </div>
+
+      {% elif pagamento.estado == "rejeitado" %}
+      <div class="multa-state multa-state-neutral">
+        <i class="bi bi-x-circle-fill"></i>
+
+        <div>
+          <strong>Comprovativo rejeitado</strong>
+          <p>
+            Esta submissão não foi aceite pela biblioteca.
+          </p>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="multa-info-list pagamento-validation-list">
+
+        <div class="multa-info-item">
+          <span>
+            <i class="bi bi-info-circle"></i>
+            Estado da decisão
+          </span>
+          <strong>{{ pagamento.get_estado_display }}</strong>
+        </div>
+
+        <div class="multa-info-item">
+          <span>
+            <i class="bi bi-calendar-check"></i>
+            Data da validação
+          </span>
+          <strong>
+            {{ pagamento.data_validacao|date:"d/m/Y H:i"|default:"Não registada" }}
+          </strong>
+        </div>
+
+        <div class="multa-info-item">
+          <span>
+            <i class="bi bi-person-badge"></i>
+            Funcionário responsável
+          </span>
+          <strong>
+            {{ pagamento.funcionario_validacao.nome_completo|default:"Não indicado" }}
+          </strong>
+        </div>
+
+        {% if pagamento.observacoes %}
+        <div class="multa-info-item">
+          <span>
+            <i class="bi bi-chat-left-text"></i>
+            Observações
+          </span>
+          <strong>{{ pagamento.observacoes }}</strong>
+        </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </section>
+
+  {% endif %}
+
+</main>
+
+{% if pagamento.estado == "em_analise" %}
+<div class="pagamento-modal-overlay" id="modalConfirmacaoPagamento" aria-hidden="true">
+
+  <div class="pagamento-modal" role="dialog" aria-modal="true" aria-labelledby="modalConfirmacaoTitulo"
+    aria-describedby="modalConfirmacaoDescricao" tabindex="-1">
+
+    <div class="pagamento-modal-icon">
+      <i class="bi bi-shield-check"></i>
+    </div>
+
+    <h2 id="modalConfirmacaoTitulo">
+      Confirmar pagamento?
+    </h2>
+
+    <p id="modalConfirmacaoDescricao">
+      Está prestes a confirmar o recebimento do pagamento
+      e a regularizar a multa associada.
+    </p>
+
+    <div class="pagamento-modal-details">
+
+      <div>
+        <span>
+          <i class="bi bi-receipt"></i>
+          Pagamento
+        </span>
+        <strong>{{ pagamento.pk }}</strong>
+      </div>
+
+      <div>
+        <span>
+          <i class="bi bi-cash-coin"></i>
+          Valor
+        </span>
+        <strong>{{ pagamento.valor|floatformat:2 }} Kz</strong>
+      </div>
+
+      <div>
+        <span>
+          <i class="bi bi-receipt-cutoff"></i>
+          Multa associada
+        </span>
+        <strong>{{ pagamento.multa_id }}</strong>
+      </div>
+
+    </div>
+
+    <div class="pagamento-modal-warning">
+      <i class="bi bi-exclamation-triangle"></i>
+
+      <p>
+        Confirme apenas se verificou efectivamente a entrada
+        do dinheiro na conta bancária institucional.
+        Esta operação actualizará o estado do pagamento e da multa.
+      </p>
+    </div>
+
+    <div class="pagamento-modal-actions">
+
+      <button type="button" class="pagamento-modal-cancel" id="cancelarConfirmacaoPagamento">
+        <i class="bi bi-arrow-left"></i>
+        Voltar
+      </button>
+
+      <button type="button" class="pagamento-modal-confirm" id="executarConfirmacaoPagamento">
+        <i class="bi bi-check-circle"></i>
+        Sim, confirmar pagamento
+      </button>
+
+    </div>
+
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

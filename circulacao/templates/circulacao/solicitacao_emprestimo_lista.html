@@ -1,0 +1,318 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Solicitações de empréstimo | Biblioteca ISPM{% endblock %}
+
+{% block content %}
+<section class="circ-page">
+
+  <!-- Cabeçalho -->
+  <header class="circ-heading">
+    <div>
+      <span class="circ-eyebrow">Biblioteca ISPM / Circulação</span>
+
+      <h1 class="circ-title">
+        {% if pode_gerir %}
+        Gestão de solicitações
+        {% else %}
+        As minhas solicitações
+        {% endif %}
+      </h1>
+
+      <p class="circ-description">
+        {% if pode_gerir %}
+        Consulta, analisa e acompanha os pedidos de empréstimo submetidos pelos leitores.
+        {% else %}
+        Acompanha as tuas solicitações de empréstimo e consulta as decisões da biblioteca.
+        {% endif %}
+      </p>
+    </div>
+
+    <a href="{% url 'emprestimo_lista' %}" class="circ-btn circ-btn-outline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z" />
+        <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20" />
+      </svg>
+      Consultar empréstimos
+    </a>
+  </header>
+
+  <!-- Estatísticas -->
+  <div class="circ-stats">
+
+    <article class="circ-stat">
+      <div class="circ-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z" />
+          <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20" />
+        </svg>
+      </div>
+
+      <div>
+        <div class="circ-stat-label">Total de solicitações</div>
+        <div class="circ-stat-value">{{ total_pedidos|default:0 }}</div>
+      </div>
+    </article>
+
+    <article class="circ-stat">
+      <div class="circ-stat-icon" style="background:#fff5e8;color:#b7791f">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+      </div>
+
+      <div>
+        <div class="circ-stat-label">Pendentes</div>
+        <div class="circ-stat-value">{{ total_pendentes|default:0 }}</div>
+      </div>
+    </article>
+
+    <article class="circ-stat">
+      <div class="circ-stat-icon" style="background:#eaf2ff;color:#3769a8">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </div>
+
+      <div>
+        <div class="circ-stat-label">Aprovadas</div>
+        <div class="circ-stat-value">{{ total_aprovados|default:0 }}</div>
+      </div>
+    </article>
+
+    <article class="circ-stat">
+      <div class="circ-stat-icon" style="background:#e9f7ef;color:#237747">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="m5 12 4 4L19 6" />
+        </svg>
+      </div>
+
+      <div>
+        <div class="circ-stat-label">Concluídas</div>
+        <div class="circ-stat-value">{{ total_concluidos|default:0 }}</div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- Pesquisa e filtros -->
+  <form method="get" class="circ-toolbar">
+
+    <div class="circ-search">
+      <input type="search" name="q" value="{{ pesquisa|default:'' }}" class="circ-control"
+        placeholder="{% if pode_gerir %}Pesquisar por leitor, livro ou exemplar...{% else %}Pesquisar por livro ou exemplar...{% endif %}"
+        aria-label="Pesquisar solicitações">
+
+      <button type="submit" class="circ-btn circ-btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m16 16 4 4" />
+        </svg>
+        Pesquisar
+      </button>
+    </div>
+
+    <div class="circ-filter">
+
+      <select name="estado" class="circ-control" aria-label="Filtrar solicitações por estado">
+        <option value="" {% if not estado_seleccionado %}selected{% endif %}>
+          Todos os estados
+        </option>
+
+        <option value="pendente" {% if estado_seleccionado == "pendente" %}selected{% endif %}>
+          Pendentes
+        </option>
+
+        <option value="aprovada" {% if estado_seleccionado == "aprovada" %}selected{% endif %}>
+          Aprovadas
+        </option>
+
+        <option value="rejeitada" {% if estado_seleccionado == "rejeitada" %}selected{% endif %}>
+          Rejeitadas
+        </option>
+
+        <option value="cancelada" {% if estado_seleccionado == "cancelada" %}selected{% endif %}>
+          Canceladas
+        </option>
+
+        <option value="concluida" {% if estado_seleccionado == "concluida" %}selected{% endif %}>
+          Concluídas
+        </option>
+      </select>
+
+      <button type="submit" class="circ-btn circ-btn-outline">
+        Filtrar
+      </button>
+
+      <a href="{% url 'solicitacao_emprestimo_lista' %}" class="circ-btn circ-btn-outline">
+        Limpar
+      </a>
+
+    </div>
+
+  </form>
+
+  <!-- Tabela de solicitações -->
+  <article class="circ-panel">
+
+    <header class="circ-panel-header">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z" />
+        <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20" />
+      </svg>
+
+      <div>
+        <h2>
+          {% if pode_gerir %}
+          Registos de solicitações
+          {% else %}
+          Histórico das minhas solicitações
+          {% endif %}
+        </h2>
+
+        <p>
+          {% if pode_gerir %}
+          Consulta os pedidos e acompanha o respectivo processo de atendimento.
+          {% else %}
+          Consulta os teus pedidos e verifica a situação de cada um.
+          {% endif %}
+        </p>
+      </div>
+    </header>
+
+    <div class="circ-table-wrap">
+
+      <table class="circ-table">
+
+        <thead>
+          <tr>
+            <th>Referência</th>
+
+            {% if pode_gerir %}
+            <th>Leitor</th>
+            {% endif %}
+
+            <th>Livro e exemplar</th>
+            <th>Data do pedido</th>
+            <th>Estado</th>
+            <th>Acção</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          {% for pedido in pedidos %}
+          <tr>
+
+            <td>
+              <strong>{{ pedido.pk }}</strong>
+            </td>
+
+            {% if pode_gerir %}
+            <td>
+              <span class="circ-primary-text">
+                {{ pedido.leitor.nome_completo }}
+              </span>
+
+              <span class="circ-secondary-text">
+                {{ pedido.leitor.nome_utilizador }}
+              </span>
+            </td>
+            {% endif %}
+
+            <td>
+              <span class="circ-primary-text">
+                {{ pedido.exemplar.livro.titulo }}
+              </span>
+
+              <span class="circ-secondary-text">
+                Exemplar: {{ pedido.exemplar.codigo }}
+              </span>
+            </td>
+
+            <td>
+              {{ pedido.data_solicitacao|date:"d/m/Y H:i" }}
+            </td>
+
+            <td>
+              {% if pedido.estado == "pendente" %}
+              <span class="circ-status circ-status-active">
+                Pendente
+              </span>
+
+              {% elif pedido.estado == "aprovada" %}
+              <span class="circ-status circ-status-active">
+                Aprovada
+              </span>
+
+              {% elif pedido.estado == "rejeitada" %}
+              <span class="circ-status circ-status-danger">
+                Rejeitada
+              </span>
+
+              {% elif pedido.estado == "cancelada" %}
+              <span class="circ-status circ-status-danger">
+                Cancelada
+              </span>
+
+              {% elif pedido.estado == "concluida" %}
+              <span class="circ-status circ-status-success">
+                Concluída
+              </span>
+
+              {% else %}
+              <span class="circ-status">
+                {{ pedido.get_estado_display|default:pedido.estado }}
+              </span>
+              {% endif %}
+            </td>
+
+            <td>
+              <a href="{% url 'solicitacao_emprestimo_detalhe' pedido.pk %}" class="circ-link">
+                Consultar
+
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </a>
+            </td>
+
+          </tr>
+
+          {% empty %}
+          <tr>
+            <td colspan="{% if pode_gerir %}6{% else %}5{% endif %}" class="circ-empty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z" />
+                <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20" />
+              </svg>
+
+              <strong>
+                {% if pode_gerir %}
+                Nenhuma solicitação encontrada
+                {% else %}
+                Ainda não tens solicitações de empréstimo
+                {% endif %}
+              </strong>
+
+              {% if pode_gerir %}
+              Não existem pedidos correspondentes à pesquisa ou ao filtro seleccionado.
+              {% else %}
+              Quando submeteres um pedido de empréstimo, poderás acompanhar aqui a sua situação.
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </article>
+
+</section>
+{% endblock %}

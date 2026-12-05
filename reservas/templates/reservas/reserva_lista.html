@@ -1,0 +1,334 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Reservas | Biblioteca ISPM{% endblock %}
+
+{% block content %}
+<section class="reservas-page reserva-lista-page">
+
+  <!-- CABEÇALHO -->
+  <div class="reservas-page-header">
+    <div class="reservas-page-heading">
+      <span class="reservas-eyebrow">GESTÃO BIBLIOTECÁRIA</span>
+
+      <h1>
+        <i class="bi bi-journal-bookmark" aria-hidden="true"></i>
+        Minhas Reservas
+      </h1>
+
+      <p>
+        Acompanhe, consulte e faça a gestão das reservas de livros da biblioteca.
+      </p>
+    </div>
+
+    {% if pode_criar_reservas %}
+    <a href="{% url 'reserva_criar' %}" class="btn btn-primary reserva-nova-btn">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i>
+      <span>Solicitar reserva</span>
+    </a>
+    {% endif %}
+  </div>
+
+
+  <!-- INDICADORES -->
+  <div class="reservas-stats-grid">
+
+    <article class="reserva-stat-card">
+      <div class="reserva-stat-icon reserva-stat-icon-total">
+        <i class="bi bi-bookmark-star" aria-hidden="true"></i>
+      </div>
+
+      <div class="reserva-stat-info">
+        <span>Total de reservas</span>
+        <strong>{{ reservas|length }}</strong>
+      </div>
+    </article>
+
+    <article class="reserva-stat-card">
+      <div class="reserva-stat-icon reserva-stat-icon-pendente">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+      </div>
+
+      <div class="reserva-stat-info">
+        <span>Pendentes</span>
+        <strong>{{ total_pendentes|default:0 }}</strong>
+      </div>
+    </article>
+
+    <article class="reserva-stat-card">
+      <div class="reserva-stat-icon reserva-stat-icon-atendida">
+        <i class="bi bi-check-circle" aria-hidden="true"></i>
+      </div>
+
+      <div class="reserva-stat-info">
+        <span>Atendidas</span>
+        <strong>{{ total_atendidas|default:0 }}</strong>
+      </div>
+    </article>
+
+    <article class="reserva-stat-card">
+      <div class="reserva-stat-icon reserva-stat-icon-cancelada">
+        <i class="bi bi-x-circle" aria-hidden="true"></i>
+      </div>
+
+      <div class="reserva-stat-info">
+        <span>Canceladas</span>
+        <strong>{{ total_canceladas|default:0 }}</strong>
+      </div>
+    </article>
+
+  </div>
+
+
+  <!-- LISTA DE RESERVAS -->
+  <div class="reserva-lista-card">
+
+    <!-- BARRA DE FERRAMENTAS -->
+    <div class="reserva-lista-toolbar">
+
+      <div class="reserva-lista-toolbar-info">
+        <h2>
+          <i class="bi bi-list-ul" aria-hidden="true"></i>
+          Registos de reservas
+        </h2>
+
+        <p>
+          {% if pode_gerir_reservas %}
+          Consulte e acompanhe todos os pedidos de reserva registados.
+          {% else %}
+          Consulte os seus pedidos de reserva e acompanhe o respectivo estado.
+          {% endif %}
+        </p>
+      </div>
+
+
+      <!-- PESQUISA E FILTROS -->
+      <form method="GET" class="reserva-filtros-form" id="reservaFiltrosForm">
+
+        <div class="reserva-search-box">
+          <i class="bi bi-search" aria-hidden="true"></i>
+
+          <input type="search" name="pesquisa" id="reservaPesquisa" placeholder="Pesquisar leitor ou livro..."
+            value="{{ request.GET.pesquisa|default:'' }}" aria-label="Pesquisar reservas">
+        </div>
+
+
+        <div class="reserva-filter-box">
+          <select name="estado" id="reservaFiltroEstado" aria-label="Filtrar reservas por estado">
+            <option value="" {% if not request.GET.estado %}selected{% endif %}>
+              Todos os estados
+            </option>
+
+            <option value="pendente" {% if request.GET.estado == 'pendente' %}selected{% endif %}>
+              Pendente
+            </option>
+
+            <option value="atendida" {% if request.GET.estado == 'atendida' %}selected{% endif %}>
+              Atendida
+            </option>
+
+            <option value="cancelada" {% if request.GET.estado == 'cancelada' %}selected{% endif %}>
+              Cancelada
+            </option>
+
+            <option value="expirada" {% if request.GET.estado == 'expirada' %}selected{% endif %}>
+              Expirada
+            </option>
+          </select>
+        </div>
+
+
+        <button type="submit" class="btn btn-primary reserva-filtrar-btn">
+          <i class="bi bi-funnel" aria-hidden="true"></i>
+          Filtrar
+        </button>
+
+        <a href="{% url 'reserva_lista' %}" class="btn btn-light reserva-limpar-btn">
+          <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+          Limpar
+        </a>
+
+      </form>
+    </div>
+
+
+    <!-- TABELA -->
+    <div class="reserva-tabela-container">
+
+      <table class="reserva-tabela">
+
+        <thead>
+          <tr>
+            <th>Referência</th>
+
+            {% if pode_gerir_reservas %}
+            <th>Leitor</th>
+            {% endif %}
+
+            <th>Livro</th>
+            <th>Data da reserva</th>
+            <th>Estado</th>
+            <th class="reserva-acoes-heading">Acções</th>
+          </tr>
+        </thead>
+
+
+        <tbody>
+
+          {% for reserva in reservas %}
+
+          <tr>
+
+            <!-- REFERÊNCIA -->
+            <td>
+              <span class="reserva-referencia">
+                {{ reserva.id_reserva }}
+              </span>
+            </td>
+
+
+            <!-- LEITOR -->
+            {% if pode_gerir_reservas %}
+            <td>
+              <div class="reserva-leitor-cell">
+
+                <div class="reserva-avatar">
+                  <i class="bi bi-person" aria-hidden="true"></i>
+                </div>
+
+                <div>
+                  <strong>
+                    {{ reserva.leitor.nome_completo }}
+                  </strong>
+
+                  <small>
+                    {{ reserva.leitor.nome_utilizador }}
+                  </small>
+                </div>
+
+              </div>
+            </td>
+            {% endif %}
+
+
+            <!-- LIVRO -->
+            <td>
+              <div class="reserva-livro-cell">
+
+                <strong>
+                  <i class="bi bi-book" aria-hidden="true"></i>
+                  {{ reserva.livro.titulo }}
+                </strong>
+
+                <small>
+                  ISBN: {{ reserva.livro.isbn|default:"Não informado" }}
+                </small>
+
+              </div>
+            </td>
+
+
+            <!-- DATA -->
+            <td>
+              <span class="reserva-data">
+                {{ reserva.data_reserva|date:"d/m/Y" }}
+              </span>
+
+              <small class="reserva-hora">
+                <i class="bi bi-clock" aria-hidden="true"></i>
+                {{ reserva.data_reserva|date:"H:i" }}
+              </small>
+            </td>
+
+
+            <!-- ESTADO -->
+            <td>
+              <span class="reserva-estado-badge reserva-estado-{{ reserva.estado }}">
+
+                {% if reserva.estado == "pendente" %}
+                <i class="bi bi-clock-history" aria-hidden="true"></i>
+
+                {% elif reserva.estado == "atendida" %}
+                <i class="bi bi-check-circle" aria-hidden="true"></i>
+
+                {% elif reserva.estado == "cancelada" %}
+                <i class="bi bi-x-circle" aria-hidden="true"></i>
+
+                {% else %}
+                <i class="bi bi-hourglass-bottom" aria-hidden="true"></i>
+                {% endif %}
+
+                {{ reserva.get_estado_display }}
+
+              </span>
+            </td>
+
+
+            <!-- ACÇÕES -->
+            <td>
+              <div class="reserva-tabela-acoes">
+
+                <a href="{% url 'reserva_detalhe' reserva.id_reserva %}" class="reserva-acao-btn reserva-acao-detalhe"
+                  title="Consultar detalhes" aria-label="Consultar detalhes da reserva {{ reserva.id_reserva }}">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </a>
+
+              </div>
+            </td>
+
+          </tr>
+
+          {% empty %}
+
+          <tr>
+            <td colspan="{% if pode_gerir_reservas %}6{% else %}5{% endif %}">
+
+              <div class="reserva-empty-state">
+
+                <div class="reserva-empty-icon">
+                  <i class="bi bi-journal-x" aria-hidden="true"></i>
+                </div>
+
+                <h3>Nenhuma reserva encontrada</h3>
+
+                <p>
+                  {% if request.GET.pesquisa or request.GET.estado %}
+                  Não existem reservas correspondentes aos critérios seleccionados.
+                  Experimente alterar a pesquisa ou limpar os filtros.
+                  {% else %}
+                  Ainda não existem reservas registadas para apresentar.
+                  {% endif %}
+                </p>
+
+                {% if pode_criar_reservas %}
+                <a href="{% url 'reserva_criar' %}" class="btn btn-primary">
+                  <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                  Registar uma reserva
+                </a>
+                {% endif %}
+
+              </div>
+
+            </td>
+          </tr>
+
+          {% endfor %}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+
+    <!-- RODAPÉ -->
+    <div class="reserva-lista-footer">
+      <span>
+        <i class="bi bi-journal-check" aria-hidden="true"></i>
+        A apresentar {{ reservas|length }} reserva(s).
+      </span>
+    </div>
+
+  </div>
+
+</section>
+{% endblock %}

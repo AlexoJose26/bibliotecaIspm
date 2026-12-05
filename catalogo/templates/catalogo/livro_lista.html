@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Catálogo de Livros | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Consulte o catálogo bibliográfico da Biblioteca do ISPM. Descubra livros por título, autor, categoria, editora ou ISBN.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/catalogo.css' %}?v=20261125-1">
+{% endblock %}
+
+{% block content %}
+<section class="catalog-page">
+  <div class="catalog-container">
+
+    {% if user.perfil_id == 3 or user.perfil_id == 4 %}
+
+    <header class="catalog-hero">
+      <div class="catalog-hero-content">
+
+        <div class="catalog-brand">
+          <img src="{% static 'img/ispm-logo.png' %}" alt="Logótipo do ISPM" class="catalog-brand-logo" width="38"
+            height="38">
+          <span>BIBLIOTECA ISPM</span>
+        </div>
+
+        {% if user.perfil_id == 4 %}
+        <h1>Conhecimento ao teu alcance.</h1>
+        <p>
+          Explora o acervo bibliográfico, encontra obras relevantes
+          para os teus estudos e consulta as informações de cada livro.
+        </p>
+        {% else %}
+        <h1>Explore o acervo bibliográfico.</h1>
+        <p>
+          Consulte as obras disponíveis na Biblioteca do ISPM e encontre
+          recursos para o ensino, a investigação e a actividade académica.
+        </p>
+        {% endif %}
+
+        <div class="catalog-hero-note">
+          <span class="catalog-note-icon" aria-hidden="true">⌕</span>
+          <span>
+            Pesquise por título, autor, ISBN, editora ou área científica.
+          </span>
+        </div>
+
+      </div>
+    </header>
+
+    {% else %}
+
+    <header class="catalog-hero catalog-hero-management">
+      <div class="catalog-hero-content">
+
+        <div class="catalog-brand">
+          <img src="{% static 'img/ispm-logo.png' %}" alt="Logótipo do ISPM" class="catalog-brand-logo" width="38"
+            height="38">
+          <span>BIBLIOTECA ISPM</span>
+        </div>
+
+        <h1>Acervo bibliográfico.</h1>
+
+        <p>
+          Consulte e acompanhe os registos das obras cadastradas
+          pela equipa da biblioteca.
+        </p>
+
+        {% if pode_gerir_livros %}
+        <a href="{% url 'livro_criar' %}" class="catalog-primary-action">
+          <span aria-hidden="true">＋</span>
+          Registar novo livro
+        </a>
+        {% endif %}
+
+      </div>
+    </header>
+
+    {% endif %}
+
+
+    <!-- PESQUISA DO CATÁLOGO -->
+
+    <section class="catalog-search-panel" aria-label="Pesquisa no catálogo">
+
+      <form method="get" action="{% url 'livro_lista' %}" class="catalog-search-form" id="catalogSearchForm">
+
+        <div class="catalog-search-field">
+
+          <label for="catalogSearch">Pesquisar no catálogo</label>
+
+          <div class="catalog-input-wrapper">
+
+            <span class="catalog-search-icon" aria-hidden="true">⌕</span>
+
+            <input type="search" id="catalogSearch" name="q" value="{{ pesquisa|default:'' }}"
+              placeholder="Título, autor, ISBN, editora ou categoria..." autocomplete="off">
+
+            <button
+    type="button"
+    id="catalogClearSearch"
+    class="catalog-clear-search"
+    aria-label="Limpar pesquisa"
+    {% if not pesquisa %}hidden{% endif %}
+>
+              ×
+            </button>
+
+          </div>
+
+        </div>
+
+        <button type="submit" class="catalog-search-button">
+          Pesquisar
+          <span aria-hidden="true">→</span>
+        </button>
+
+      </form>
+
+      <div class="catalog-search-hint">
+
+        <span>
+          Os resultados são apresentados a partir dos livros registados no sistema.
+        </span>
+
+        {% if pesquisa %}
+        <a href="{% url 'livro_lista' %}" class="catalog-reset-link">
+          Limpar pesquisa
+        </a>
+        {% endif %}
+
+      </div>
+
+    </section>
+
+
+    <!-- RESUMO DO CATÁLOGO -->
+
+    <section class="catalog-overview" aria-label="Resumo do catálogo">
+
+      <div class="catalog-overview-item">
+
+        <span class="catalog-overview-icon" aria-hidden="true">▤</span>
+
+        <div>
+          {% if user.perfil_id == 3 or user.perfil_id == 4 %}
+          <strong>{{ livros_disponiveis|length }}</strong>
+          <span>Obras disponíveis</span>
+          {% else %}
+          <strong>{{ livros|length }}</strong>
+          <span>Obras registadas</span>
+          {% endif %}
+        </div>
+
+      </div>
+
+      <div class="catalog-overview-item">
+
+        <span class="catalog-overview-icon" aria-hidden="true">⌕</span>
+
+        <div>
+          <strong>Pesquisa</strong>
+          <span>Localização de obras</span>
+        </div>
+
+      </div>
+
+      <div class="catalog-overview-item">
+
+        <span class="catalog-overview-icon" aria-hidden="true">↗</span>
+
+        <div>
+          <strong>Consulta</strong>
+          <span>Dados bibliográficos</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RESULTADOS DO CATÁLOGO -->
+
+    <section class="catalog-results-section">
+
+      <div class="catalog-section-heading">
+
+        <div>
+
+          <span class="catalog-section-kicker">
+            {% if user.perfil_id == 3 or user.perfil_id == 4 %}
+            ACERVO BIBLIOGRÁFICO
+            {% else %}
+            ACERVO INSTITUCIONAL
+            {% endif %}
+          </span>
+
+          {% if user.perfil_id == 3 or user.perfil_id == 4 %}
+          <h2>Livros disponíveis</h2>
+          <p>
+            Consulte a capa, os dados bibliográficos e os detalhes de cada obra.
+          </p>
+          {% else %}
+          <h2>Livros cadastrados</h2>
+          <p>
+            Lista das obras registadas pela biblioteca, com acesso
+            à respectiva ficha bibliográfica.
+          </p>
+          {% endif %}
+
+        </div>
+
+        <span class="catalog-result-total" id="catalogResultTotal">
+
+          {% if user.perfil_id == 3 or user.perfil_id == 4 %}
+          {{ livros_disponiveis|length }} livro(s)
+          {% else %}
+          {{ livros|length }} livro(s)
+          {% endif %}
+
+        </span>
+
+      </div>
+
+
+      {% if user.perfil_id == 3 or user.perfil_id == 4 %}
+
+      {% with lista_livros=livros_disponiveis %}
+
+      {% if lista_livros %}
+
+      {% include "catalogo/partials/livro_lista_resultados.html" %}
+
+      {% else %}
+
+      <div class="catalog-empty">
+
+        <div class="catalog-empty-symbol" aria-hidden="true">▤</div>
+
+        <h3>Nenhum livro disponível</h3>
+
+        {% if pesquisa %}
+
+        <p>
+          Não foram encontradas obras disponíveis para a pesquisa
+          “{{ pesquisa }}”. Experimente outros termos.
+        </p>
+
+        <a href="{% url 'livro_lista' %}">
+          Consultar todo o catálogo
+        </a>
+
+        {% else %}
+
+        <p>
+          Neste momento, não existem obras disponíveis para solicitação.
+          Volte a consultar o catálogo posteriormente.
+        </p>
+
+        {% endif %}
+
+      </div>
+
+      {% endif %}
+
+      {% endwith %}
+
+      {% else %}
+
+      {% with lista_livros=livros %}
+
+      {% if lista_livros %}
+
+      {% include "catalogo/partials/livro_lista_resultados.html" %}
+
+      {% else %}
+
+      <div class="catalog-empty">
+
+        <div class="catalog-empty-symbol" aria-hidden="true">▤</div>
+
+        <h3>O catálogo ainda não possui livros</h3>
+
+        {% if pesquisa %}
+
+        <p>
+          Não foram encontrados livros correspondentes
+          à pesquisa “{{ pesquisa }}”.
+        </p>
+
+        {% else %}
+
+        <p>
+          Ainda não existem registos bibliográficos
+          na base de dados da biblioteca.
+        </p>
+
+        {% endif %}
+
+        {% if pode_gerir_livros %}
+        <a href="{% url 'livro_criar' %}">
+          Registar primeiro livro
+        </a>
+        {% endif %}
+
+      </div>
+
+      {% endif %}
+
+      {% endwith %}
+
+      {% endif %}
+
+    </section>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="catalog-footer-note">
+
+      <img src="{% static 'img/ispm-logo.png' %}" alt="" class="catalog-footer-logo" width="34" height="34"
+        loading="lazy">
+
+      <p>
+        Biblioteca do Instituto Superior Politécnico do Moxico.
+        Conhecimento, investigação e desenvolvimento académico.
+      </p>
+
+    </footer>
+
+  </div>
+</section>
+
+<script src="{% static 'js/catalogo.js' %}" defer></script>
+
+{% endblock %}

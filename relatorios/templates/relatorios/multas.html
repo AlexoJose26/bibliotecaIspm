@@ -1,0 +1,123 @@
+﻿{% extends "relatorios/base_relatorio.html" %}
+
+{% block report_actions %}
+<a class="rp-btn"
+  href="{% url 'relatorios:exportar_pdf' 'multas' %}?inicio={{ inicio }}&fim={{ fim }}&estado={{ estado }}&pesquisa={{ pesquisa|urlencode }}">
+  Exportar PDF
+</a>
+<a class="rp-btn rp-btn-primary"
+  href="{% url 'relatorios:exportar_excel' 'multas' %}?inicio={{ inicio }}&fim={{ fim }}&estado={{ estado }}&pesquisa={{ pesquisa|urlencode }}">
+  Exportar Excel
+</a>
+{% endblock %}
+
+{% block report_content %}
+
+<section class="rp-stats">
+  <article class="rp-stat">
+    <span class="rp-stat-label">Total de multas</span>
+    <strong class="rp-stat-value">{{ total }}</strong>
+  </article>
+  <article class="rp-stat">
+    <span class="rp-stat-label">Valor acumulado</span>
+    <strong class="rp-stat-value">{{ valor_total|floatformat:2 }}</strong>
+  </article>
+  <article class="rp-stat">
+    <span class="rp-stat-label">Por pagar</span>
+    <strong class="rp-stat-value">{{ valor_pendente|floatformat:2 }}</strong>
+  </article>
+  <article class="rp-stat">
+    <span class="rp-stat-label">Valor pago</span>
+    <strong class="rp-stat-value">{{ valor_pago|floatformat:2 }}</strong>
+  </article>
+  <article class="rp-stat">
+    <span class="rp-stat-label">Pendentes</span>
+    <strong class="rp-stat-value">{{ pendentes }}</strong>
+  </article>
+  <article class="rp-stat">
+    <span class="rp-stat-label">Pagas</span>
+    <strong class="rp-stat-value">{{ pagas }}</strong>
+  </article>
+  <article class="rp-stat">
+    <span class="rp-stat-label">Anuladas</span>
+    <strong class="rp-stat-value">{{ anuladas }}</strong>
+  </article>
+</section>
+
+<form method="get" class="rp-panel">
+  <h2>Filtros</h2>
+
+  <div class="rp-filters">
+    <div class="rp-field">
+      <label for="inicio">Data inicial</label>
+      <input type="date" id="inicio" name="inicio" value="{{ inicio }}">
+    </div>
+
+    <div class="rp-field">
+      <label for="fim">Data final</label>
+      <input type="date" id="fim" name="fim" value="{{ fim }}">
+    </div>
+
+    <div class="rp-field">
+      <label for="estado">Estado</label>
+      <select id="estado" name="estado">
+        <option value="">Todos</option>
+        <option value="pendente" {% if estado == "pendente" %}selected{% endif %}>Pendente</option>
+        <option value="paga" {% if estado == "paga" %}selected{% endif %}>Paga</option>
+        <option value="anulada" {% if estado == "anulada" %}selected{% endif %}>Anulada</option>
+      </select>
+    </div>
+
+    <div class="rp-field">
+      <label for="pesquisa">Pesquisa</label>
+      <input type="search" id="pesquisa" name="pesquisa" value="{{ pesquisa }}" placeholder="Leitor, livro ou exemplar">
+    </div>
+
+    <button type="submit" class="rp-btn rp-btn-primary">Filtrar</button>
+    <a class="rp-btn" href="{% url 'relatorios:multas' %}">Limpar</a>
+  </div>
+</form>
+
+<section class="rp-panel">
+  <h2>Registos de multas</h2>
+
+  <div class="rp-table-wrap">
+    <table class="rp-table">
+      <thead>
+        <tr>
+          <th>N.º</th>
+          <th>Leitor</th>
+          <th>Livro</th>
+          <th>Valor</th>
+          <th>Estado</th>
+          <th>Criação</th>
+          <th>Pagamento</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for item in multas %}
+        <tr>
+          <td>{{ item.id_multa }}</td>
+          <td>{{ item.emprestimo.leitor.nome_completo }}</td>
+          <td>{{ item.emprestimo.exemplar.livro.titulo }}</td>
+          <td>{{ item.valor|floatformat:2 }}</td>
+          <td><span class="rp-status">{{ item.get_estado_display }}</span></td>
+          <td>{{ item.data_criacao|date:"d/m/Y H:i" }}</td>
+          <td>{{ item.data_pagamento|date:"d/m/Y H:i"|default:"â€”" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" class="rp-empty">
+            Nenhuma multa encontrada.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "relatorios/partials/paginacao.html" with pagina=multas %}
+</section>
+
+{% endblock %}

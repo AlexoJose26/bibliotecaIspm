@@ -1,0 +1,633 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ livro.titulo }} | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Informações bibliográficas de {{ livro.titulo }} no catálogo da Biblioteca ISPM.
+{% endblock %}
+
+{% block content %}
+
+<section class="catalog-page">
+  <div class="catalog-container">
+
+    <!-- NAVEGAÇÃO -->
+    <nav class="catalog-breadcrumb" aria-label="Navegação">
+      <a href="{% url 'livro_lista' %}">Catálogo</a>
+      <span aria-hidden="true">/</span>
+      <span>Detalhes do livro</span>
+    </nav>
+
+    <!-- CABEÇALHO DO LIVRO -->
+    <header class="catalog-detail-header">
+
+      <div class="catalog-detail-cover">
+
+        {% if livro.imagem_capa %}
+        <img src="{{ livro.imagem_capa.url }}" alt="Capa de {{ livro.titulo }}" class="catalog-detail-logo" width="180"
+          height="245">
+
+        {% elif livro.capa %}
+        <img src="{{ livro.capa.url }}" alt="Capa de {{ livro.titulo }}" class="catalog-detail-logo" width="180"
+          height="245">
+
+        {% elif livro.imagem %}
+        <img src="{{ livro.imagem.url }}" alt="Capa de {{ livro.titulo }}" class="catalog-detail-logo" width="180"
+          height="245">
+
+        {% else %}
+        <div class="catalog-detail-fallback">
+          <img src="{% static 'img/ispm-logo.png' %}" alt="Logótipo da Biblioteca ISPM">
+          <small>BIBLIOTECA ISPM</small>
+        </div>
+        {% endif %}
+
+      </div>
+
+      <div class="catalog-detail-intro">
+
+        <span class="eyebrow">Registo bibliográfico</span>
+
+        <h1>{{ livro.titulo }}</h1>
+
+        <p class="catalog-detail-authors">
+          {% for autor in livro.autores.all %}
+          {{ autor.nome }}{% if not forloop.last %}, {% endif %}
+          {% empty %}
+          Autor não indicado
+          {% endfor %}
+        </p>
+
+        {% if livro.categoria %}
+        <span class="catalog-book-category">
+          {{ livro.categoria.nome }}
+        </span>
+        {% endif %}
+
+        <div class="catalog-detail-actions">
+
+          {% if user.is_authenticated %}
+          {% if user.perfil_id == 1 or user.perfil_id == 2 %}
+
+          <a href="{% url 'livro_editar' livro.id_livro %}" class="button button-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
+            </svg>
+            Editar livro
+          </a>
+
+          {% endif %}
+          {% endif %}
+
+          <a href="{% url 'livro_lista' %}" class="button button-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+              <path d="M20 12H9" />
+            </svg>
+            Voltar ao catálogo
+          </a>
+
+        </div>
+
+        <!-- DISPONIBILIDADE -->
+        {% if user.is_authenticated %}
+        {% if user.perfil_id == 3 or user.perfil_id == 4 %}
+
+        <div class="catalog-availability">
+
+          {% if total_exemplares_disponiveis > 0 %}
+
+          <span class="catalog-copy-status status-available">
+            Disponível para solicitação
+          </span>
+
+          <p>
+            Existem {{ total_exemplares_disponiveis }}
+            exemplar(es) disponíveis para solicitação.
+          </p>
+
+          {% else %}
+
+          <span class="catalog-copy-status status-unavailable">
+            Indisponível
+          </span>
+
+          <p>
+            Actualmente não existem exemplares disponíveis
+            para este livro.
+          </p>
+
+          {% endif %}
+
+        </div>
+
+        {% endif %}
+        {% endif %}
+
+      </div>
+    </header>
+
+    <!-- INFORMAÇÕES PRINCIPAIS -->
+    <div class="catalog-detail-grid">
+
+      <!-- DADOS BIBLIOGRÁFICOS -->
+      <section class="catalog-info-card">
+
+        <h2>
+          <span class="catalog-section-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+            </svg>
+          </span>
+          Informações bibliográficas
+        </h2>
+
+        <dl class="catalog-info-list">
+
+          <div>
+            <dt>Título</dt>
+            <dd>{{ livro.titulo }}</dd>
+          </div>
+
+          <div>
+            <dt>ISBN</dt>
+            <dd>{{ livro.isbn|default:"Não informado" }}</dd>
+          </div>
+
+          <div>
+            <dt>Autores</dt>
+            <dd>
+              {% for autor in livro.autores.all %}
+              {{ autor.nome }}{% if not forloop.last %}, {% endif %}
+              {% empty %}
+              Não indicado
+              {% endfor %}
+            </dd>
+          </div>
+
+          <div>
+            <dt>Categoria</dt>
+            <dd>
+              {% if livro.categoria %}
+              {{ livro.categoria.nome }}
+              {% else %}
+              Não indicada
+              {% endif %}
+            </dd>
+          </div>
+
+          <div>
+            <dt>Editora</dt>
+            <dd>
+              {% if livro.editora %}
+              {{ livro.editora.nome }}
+              {% else %}
+              Não indicada
+              {% endif %}
+            </dd>
+          </div>
+
+          <div>
+            <dt>Ano de publicação</dt>
+            <dd>{{ livro.ano_publicacao|default:"Não informado" }}</dd>
+          </div>
+
+          <div>
+            <dt>Edição</dt>
+            <dd>{{ livro.edicao|default:"Não informada" }}</dd>
+          </div>
+
+          <div>
+            <dt>Data de registo</dt>
+            <dd>
+              {% if livro.data_registo %}
+              {{ livro.data_registo|date:"d/m/Y H:i" }}
+              {% else %}
+              Não informada
+              {% endif %}
+            </dd>
+          </div>
+
+          <div>
+            <dt>Cursos associados</dt>
+            <dd>
+              {% for curso in livro.cursos.all %}
+              {{ curso.nome }}{% if not forloop.last %}, {% endif %}
+              {% empty %}
+              Não existem cursos associados.
+              {% endfor %}
+            </dd>
+          </div>
+
+        </dl>
+
+      </section>
+
+      <!-- EXEMPLARES FÍSICOS -->
+      <section class="catalog-info-card">
+
+        <h2>
+          <span class="catalog-section-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5Z" />
+              <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" />
+              <path d="M8 7h7" />
+              <path d="M8 11h7" />
+            </svg>
+          </span>
+          Exemplares físicos
+        </h2>
+
+        {% if user.is_authenticated %}
+        {% if user.perfil_id == 1 or user.perfil_id == 2 %}
+
+        <div class="catalog-detail-actions">
+          <a href="{% url 'exemplar_criar' livro.id_livro %}" class="button button-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14" />
+              <path d="M5 12h14" />
+            </svg>
+            Registar exemplar
+          </a>
+        </div>
+
+        {% endif %}
+        {% endif %}
+
+        {% if user.is_authenticated %}
+
+        {% if user.perfil_id == 1 or user.perfil_id == 2 %}
+
+        {% with exemplares=livro.exemplares.all %}
+
+        {% if exemplares %}
+
+        <div class="catalog-copy-list">
+
+          {% for exemplar in exemplares %}
+
+          <article class="catalog-copy-item">
+
+            <div>
+              <strong>{{ exemplar.codigo }}</strong>
+
+              <span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                {{ exemplar.localizacao|default:"Localização não indicada" }}
+              </span>
+            </div>
+
+            {% if exemplar.estado == "disponivel" %}
+            <span class="catalog-copy-status status-available">
+              Disponível
+            </span>
+            {% elif exemplar.estado == "reservado" %}
+            <span class="catalog-copy-status status-reserved">
+              Reservado
+            </span>
+            {% elif exemplar.estado == "emprestado" %}
+            <span class="catalog-copy-status status-loaned">
+              Emprestado
+            </span>
+            {% elif exemplar.estado == "danificado" %}
+            <span class="catalog-copy-status status-unavailable">
+              Danificado
+            </span>
+            {% elif exemplar.estado == "extraviado" %}
+            <span class="catalog-copy-status status-unavailable">
+              Extraviado
+            </span>
+            {% else %}
+            <span class="catalog-copy-status">
+              {{ exemplar.estado|default:"Estado não indicado" }}
+            </span>
+            {% endif %}
+
+          </article>
+
+          {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="catalog-inline-empty">
+          <p>Não existem exemplares físicos registados para este livro.</p>
+        </div>
+
+        {% endif %}
+
+        {% endwith %}
+
+        {% elif user.perfil_id == 3 or user.perfil_id == 4 %}
+
+        <div class="catalog-inline-empty">
+          <p>
+            Existem {{ total_exemplares_disponiveis }}
+            exemplar(es) disponíveis.
+          </p>
+          <p>
+            Os dados internos dos exemplares são apresentados
+            apenas aos funcionários autorizados da biblioteca.
+          </p>
+        </div>
+
+        {% else %}
+
+        <div class="catalog-inline-empty">
+          <p>
+            Os dados internos dos exemplares são reservados
+            aos funcionários autorizados da biblioteca.
+          </p>
+        </div>
+
+        {% endif %}
+
+        {% else %}
+
+        <div class="catalog-inline-empty">
+          <p>
+            Inicie sessão para consultar as opções de disponibilidade
+            deste livro.
+          </p>
+        </div>
+
+        {% endif %}
+
+      </section>
+
+    </div>
+
+    <!-- DESCRIÇÃO -->
+    <section class="catalog-info-card catalog-description-card">
+
+      <h2>
+        <span class="catalog-section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+            <path d="M14 2v6h6" />
+            <path d="M8 13h8" />
+            <path d="M8 17h8" />
+          </svg>
+        </span>
+        Descrição do livro
+      </h2>
+
+      {% if livro.descricao %}
+      <p>{{ livro.descricao|linebreaksbr }}</p>
+      {% else %}
+      <p class="catalog-muted">
+        Não existe uma descrição disponível para este livro.
+      </p>
+      {% endif %}
+
+    </section>
+
+    <!-- SOLICITAÇÃO DE EMPRÉSTIMO -->
+    {% if user.is_authenticated %}
+    {% if user.perfil_id == 3 or user.perfil_id == 4 %}
+
+    <section class="catalog-info-card">
+
+      <h2>
+        <span class="catalog-section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+            <path d="m9 10 2 2 4-4" />
+          </svg>
+        </span>
+        Solicitar empréstimo
+      </h2>
+
+      {% if total_exemplares_disponiveis > 0 %}
+
+      <p>
+        Seleccione o exemplar físico que pretende requisitar.
+        A solicitação será analisada por um funcionário da biblioteca.
+      </p>
+
+      <div class="catalog-inline-empty">
+
+        {% if user.perfil_id == 4 %}
+
+        <p>
+          <strong>Tipo de utilizador:</strong> Estudante
+        </p>
+        <p>
+          <strong>Número de estudante:</strong>
+          {{ user.numero_estudante|default:"Não registado" }}
+        </p>
+        <p>
+          <strong>Curso:</strong>
+          {% if user.curso %}
+          {{ user.curso.nome }}
+          {% else %}
+          Não associado
+          {% endif %}
+        </p>
+
+        {% elif user.perfil_id == 3 %}
+
+        <p>
+          <strong>Tipo de utilizador:</strong> Docente
+        </p>
+        <p>
+          <strong>Número de funcionário:</strong>
+          {{ user.numero_funcionario|default:"Não registado" }}
+        </p>
+
+        {% endif %}
+
+      </div>
+
+      <form method="post" action="{% url 'solicitacao_emprestimo_criar' livro.id_livro %}">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+
+          <label for="id_exemplar">Exemplar pretendido</label>
+
+          <select name="exemplar" id="id_exemplar" class="form-control" required>
+
+            <option value="">Seleccione um exemplar</option>
+
+            {% for exemplar in exemplares_disponiveis %}
+            <option value="{{ exemplar.pk }}">
+              {{ exemplar.codigo }}
+              {% if exemplar.localizacao %}
+              — {{ exemplar.localizacao }}
+              {% endif %}
+            </option>
+            {% endfor %}
+
+          </select>
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="observacoes_emprestimo">
+            Observações (opcional)
+          </label>
+
+          <textarea id="observacoes_emprestimo" name="observacoes" maxlength="255" rows="4" class="form-control"
+            placeholder="Escreva alguma observação sobre o pedido, se necessário."></textarea>
+
+        </div>
+
+        <div class="catalog-detail-actions">
+
+          <button type="submit" class="button button-primary">
+            Solicitar empréstimo
+          </button>
+
+        </div>
+
+      </form>
+
+      {% else %}
+
+      <div class="catalog-inline-empty">
+        <p>
+          Não existem exemplares disponíveis para empréstimo
+          neste momento.
+        </p>
+        <p>
+          Pode consultar novamente o catálogo mais tarde.
+        </p>
+      </div>
+
+      {% endif %}
+
+    </section>
+
+    {% endif %}
+    {% endif %}
+
+    <!-- SOLICITAÇÃO DE RESERVA -->
+    {% if user.is_authenticated %}
+    {% if user.perfil_id == 3 or user.perfil_id == 4 %}
+
+    <section class="catalog-info-card catalog-reservation-card">
+
+      <h2>
+        <span class="catalog-section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h12v18l-6-4-6 4Z" />
+            <path d="M9 8h6" />
+            <path d="M9 12h6" />
+          </svg>
+        </span>
+        Solicitar reserva
+      </h2>
+
+      {% if total_exemplares_disponiveis > 0 %}
+
+      <p>
+        Utilize esta funcionalidade para solicitar a reserva
+        do livro à Biblioteca ISPM.
+      </p>
+
+      <div class="catalog-inline-empty">
+
+        {% if user.perfil_id == 4 %}
+
+        <p>
+          <strong>Tipo de utilizador:</strong> Estudante
+        </p>
+        <p>
+          <strong>Número de estudante:</strong>
+          {{ user.numero_estudante|default:"Não registado" }}
+        </p>
+        <p>
+          <strong>Curso:</strong>
+          {% if user.curso %}
+          {{ user.curso.nome }}
+          {% else %}
+          Não associado
+          {% endif %}
+        </p>
+
+        {% elif user.perfil_id == 3 %}
+
+        <p>
+          <strong>Tipo de utilizador:</strong> Docente
+        </p>
+        <p>
+          <strong>Número de funcionário:</strong>
+          {{ user.numero_funcionario|default:"Não registado" }}
+        </p>
+
+        {% endif %}
+
+      </div>
+
+      <form method="post" action="{% url 'reserva_solicitar' livro.id_livro %}">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+
+          <label for="observacoes">
+            {% if user.perfil_id == 3 %}
+            Bibliografia necessária / Observações
+            {% else %}
+            Observações (opcional)
+            {% endif %}
+          </label>
+
+          <textarea id="observacoes" name="observacoes" maxlength="255" rows="4" class="form-control"
+            placeholder="Escreva alguma observação sobre a sua solicitação, se necessário."></textarea>
+
+        </div>
+
+        <div class="catalog-detail-actions">
+
+          <button type="submit" class="button button-primary">
+            Solicitar reserva
+          </button>
+
+        </div>
+
+      </form>
+
+      {% else %}
+
+      <div class="catalog-inline-empty">
+        <p>
+          Este livro não possui exemplares disponíveis
+          para reserva neste momento.
+        </p>
+        <p>
+          Consulte novamente o catálogo mais tarde.
+        </p>
+      </div>
+
+      {% endif %}
+
+    </section>
+
+    {% endif %}
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

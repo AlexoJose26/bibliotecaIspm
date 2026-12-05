@@ -1,0 +1,747 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Detalhes da multa | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Consulte os detalhes da multa, do empréstimo associado e dos pagamentos.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/portal.css' %}?v=20261124-7">
+{% endblock %}
+
+{% block content %}
+
+<section class="circ-page multa-page">
+
+
+  <header class="multa-heading">
+    <div>
+      <div class="multa-breadcrumb">
+        <i class="bi bi-house-door"></i>
+        CIRCULAÇÃO / MULTAS / DETALHES
+      </div>
+
+      <h1>Detalhes da multa</h1>
+
+      <p>
+        Consulte as informações financeiras, o empréstimo
+        associado e o histórico de regularização.
+      </p>
+    </div>
+
+    {% if pode_gerir %}
+    <a href="{% url 'multa_lista' %}" class="multa-back">
+      <i class="bi bi-arrow-left"></i>
+      Voltar às multas
+    </a>
+    {% else %}
+    <a href="{% url 'emprestimo_lista' %}" class="multa-back">
+      <i class="bi bi-arrow-left"></i>
+      Voltar aos empréstimos
+    </a>
+    {% endif %}
+  </header>
+
+
+  {% if messages %}
+  <div class="multa-messages">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+      <i class="bi bi-info-circle me-2"></i>
+      {{ message }}
+
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+
+  <section class="multa-summary">
+
+    <div class="multa-summary-icon">
+      <i class="bi bi-receipt-cutoff"></i>
+    </div>
+
+    <div>
+      <span class="multa-summary-label">Valor total da multa</span>
+
+      <h2 class="multa-summary-value">
+        {{ multa.valor|floatformat:2 }}
+        <small>Kz</small>
+      </h2>
+
+      <div class="multa-summary-meta">
+        <span>
+          <i class="bi bi-calendar3"></i>
+          Registada em {{ multa.data_criacao|date:"d/m/Y H:i" }}
+        </span>
+      </div>
+    </div>
+
+    <div class="multa-summary-status">
+      <small>Estado actual</small>
+
+      {% if multa.estado == "pendente" %}
+      <span class="multa-status multa-status-pendente">
+        <i class="bi bi-clock-history"></i>
+        Pendente
+      </span>
+      {% elif multa.estado == "paga" %}
+      <span class="multa-status multa-status-paga">
+        <i class="bi bi-check-circle"></i>
+        Paga
+      </span>
+      {% elif multa.estado == "anulada" %}
+      <span class="multa-status multa-status-anulada">
+        <i class="bi bi-x-circle"></i>
+        Anulada
+      </span>
+      {% endif %}
+    </div>
+
+  </section>
+
+  <!-- ÁREA DE PAGAMENTO -->
+  {% if multa.estado == "pendente" %}
+
+  {% if pode_gerir %}
+
+  <!-- PAINEL DO FUNCIONÁRIO -->
+  <section class="multa-panel">
+
+    <div class="multa-panel-header">
+      <div class="multa-section-icon">
+        <i class="bi bi-wallet2"></i>
+      </div>
+
+      <div>
+        <h2>Gestão da regularização</h2>
+        <p>Acompanhamento e validação dos pagamentos.</p>
+      </div>
+    </div>
+
+    <div class="multa-panel-body">
+
+      <div class="multa-payment-intro">
+        <div class="multa-payment-intro-icon">
+          <i class="bi bi-shield-check"></i>
+        </div>
+
+        <div>
+          <strong>Esta multa aguarda regularização.</strong>
+
+          <p>
+            Consulte os comprovativos submetidos pelos leitores.
+            A confirmação só deve acontecer depois de verificar
+            a entrada efectiva do valor na conta institucional.
+          </p>
+        </div>
+      </div>
+
+      <div class="multa-actions">
+
+        <a href="{% url 'pagamentos_lista' %}" class="multa-btn multa-btn-primary">
+          <i class="bi bi-receipt"></i>
+          Consultar comprovativos
+        </a>
+
+        <form method="post" action="{% url 'multa_anular' multa.pk %}" data-confirm-title="Anular multa"
+          data-confirm="Tem a certeza de que pretende anular esta multa?" data-confirm-button="Sim, anular multa"
+          data-confirm-variant="danger">
+          {% csrf_token %}
+
+          <button type="submit" class="multa-btn multa-btn-danger">
+            <i class="bi bi-x-circle"></i>
+            Anular multa
+          </button>
+        </form>
+
+      </div>
+
+    </div>
+  </section>
+
+  {% else %}
+
+  <!-- PAINEL DO LEITOR -->
+  <section class="multa-panel">
+
+    <div class="multa-panel-header">
+      <div class="multa-section-icon">
+        <i class="bi bi-bank"></i>
+      </div>
+
+      <div>
+        <h2>Regularização da multa</h2>
+        <p>Dados bancários e instruções para pagamento.</p>
+      </div>
+    </div>
+
+    <div class="multa-panel-body">
+
+      <div class="multa-payment-intro">
+        <div class="multa-payment-intro-icon">
+          <i class="bi bi-credit-card-2-front"></i>
+        </div>
+
+        <div>
+          <strong>Pagamento por transferência bancária</strong>
+
+          <p>
+            Efectue a transferência utilizando os dados
+            institucionais abaixo. Depois, submeta o comprovativo
+            para análise e validação pelos serviços da biblioteca.
+          </p>
+        </div>
+      </div>
+
+      {% if pagamento_pendente %}
+
+      <div class="multa-notice multa-notice-warning">
+        <i class="bi bi-hourglass-split"></i>
+
+        <div>
+          <strong>Comprovativo em análise</strong>
+
+          <p>
+            Já submeteu um comprovativo para esta multa.
+            A biblioteca está a analisar o pagamento.
+            Aguarde a validação antes de efectuar outra submissão.
+          </p>
+        </div>
+      </div>
+
+      {% else %}
+
+      {% if dados_bancarios.iban and dados_bancarios.titular %}
+
+      <h3 class="multa-bank-heading">
+        Dados da conta bancária institucional
+      </h3>
+
+      <div class="multa-bank-grid">
+
+        <!-- BANCO -->
+        <div class="multa-bank-item">
+          <span>
+            <i class="bi bi-bank"></i>
+            Banco
+          </span>
+
+          <strong>
+            {{ dados_bancarios.banco|default:"Não informado" }}
+          </strong>
+        </div>
+
+        <!-- TITULAR -->
+        <div class="multa-bank-item">
+          <span>
+            <i class="bi bi-person-vcard"></i>
+            Titular da conta
+          </span>
+
+          <strong>
+            {{ dados_bancarios.titular }}
+          </strong>
+        </div>
+
+        <!-- IBAN -->
+        <div class="multa-bank-item multa-bank-item-full multa-bank-item-iban">
+
+          <span>
+            <i class="bi bi-credit-card"></i>
+            IBAN
+          </span>
+
+          <div class="multa-copy-row">
+
+            <strong id="multa-iban">
+              {{ dados_bancarios.iban }}
+            </strong>
+
+            <button type="button" class="multa-copy-btn" data-copy-value="{{ dados_bancarios.iban }}"
+              aria-label="Copiar IBAN" title="Copiar IBAN">
+              <i class="bi bi-copy"></i>
+              <span data-copy-label>Copiar</span>
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- VALOR E REFERÊNCIA -->
+      <div class="multa-transfer-summary">
+
+        <div>
+          <span>Referência da transferência</span>
+
+          <div class="multa-copy-row">
+
+            <strong id="multa-referencia">
+              MULTA-{{ multa.pk }}
+            </strong>
+
+            <button type="button" class="multa-copy-btn" data-copy-value="MULTA-{{ multa.pk }}"
+              aria-label="Copiar referência" title="Copiar referência">
+              <i class="bi bi-copy"></i>
+              <span data-copy-label>Copiar</span>
+            </button>
+
+          </div>
+        </div>
+
+        <div>
+          <span>Valor a transferir</span>
+
+          <strong class="multa-transfer-amount">
+            {{ multa.valor|floatformat:2 }} Kz
+          </strong>
+        </div>
+
+      </div>
+
+      <!-- INSTRUÇÕES -->
+      {% if dados_bancarios.instrucoes %}
+      <div class="multa-notice multa-notice-info">
+        <i class="bi bi-info-circle"></i>
+
+        <div>
+          <strong>Instruções de pagamento</strong>
+          <p>{{ dados_bancarios.instrucoes }}</p>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- SUBMETER COMPROVATIVO -->
+      <div class="multa-actions">
+
+        <a href="{% url 'multa_submeter_pagamento' multa.pk %}" class="multa-btn multa-btn-primary">
+          <i class="bi bi-cloud-arrow-up"></i>
+          Submeter comprovativo
+        </a>
+
+      </div>
+
+      <!-- AVISO DE SEGURANÇA -->
+      <div class="multa-notice multa-notice-warning">
+        <i class="bi bi-shield-check"></i>
+
+        <div>
+          <strong>Importante: validação obrigatória</strong>
+
+          <p>
+            O envio do comprovativo não significa que a multa
+            está paga. A situação só será actualizada depois
+            da confirmação do recebimento pela biblioteca.
+          </p>
+        </div>
+      </div>
+
+      {% else %}
+
+      <div class="multa-notice multa-notice-warning">
+        <i class="bi bi-exclamation-triangle"></i>
+
+        <div>
+          <strong>Dados bancários indisponíveis</strong>
+
+          <p>
+            Não foi possível obter os dados bancários
+            institucionais. Contacte os serviços da biblioteca.
+          </p>
+        </div>
+      </div>
+
+      {% endif %}
+
+      {% endif %}
+
+    </div>
+  </section>
+
+  {% endif %}
+
+  {% elif multa.estado == "paga" %}
+
+  <!-- MULTA PAGA -->
+  <div class="multa-state multa-state-success">
+
+    <i class="bi bi-check-circle-fill"></i>
+
+    <div>
+      <strong>Pagamento confirmado</strong>
+
+      <p>
+        Esta multa foi regularizada após a validação
+        do recebimento pela biblioteca.
+      </p>
+
+      {% if multa.data_pagamento %}
+      <p class="mt-2">
+        Data de confirmação:
+        {{ multa.data_pagamento|date:"d/m/Y H:i" }}
+      </p>
+      {% endif %}
+    </div>
+
+  </div>
+
+  {% elif multa.estado == "anulada" %}
+
+  <!-- MULTA ANULADA -->
+  <div class="multa-state multa-state-neutral">
+
+    <i class="bi bi-info-circle-fill"></i>
+
+    <div>
+      <strong>Multa anulada</strong>
+
+      <p>
+        Este registo foi anulado e já não se encontra
+        disponível para pagamento.
+      </p>
+    </div>
+
+  </div>
+
+  {% endif %}
+
+  <!-- INFORMAÇÕES COMPLEMENTARES -->
+  <div class="multa-information-grid">
+
+    <!-- DADOS DO LEITOR -->
+    <article class="multa-panel">
+
+      <div class="multa-panel-header">
+
+        <div class="multa-section-icon">
+          <i class="bi bi-person-vcard"></i>
+        </div>
+
+        <div>
+          <h2>Dados do leitor</h2>
+          <p>Identificação do utilizador associado.</p>
+        </div>
+
+      </div>
+
+      <div class="multa-panel-body">
+
+        <div class="multa-info-list">
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-person"></i> Nome completo</span>
+            <strong>{{ multa.emprestimo.leitor.nome_completo }}</strong>
+          </div>
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-at"></i> Nome de utilizador</span>
+            <strong>{{ multa.emprestimo.leitor.nome_utilizador|default:"Não informado" }}</strong>
+          </div>
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-envelope"></i> E-mail</span>
+            <strong>{{ multa.emprestimo.leitor.email|default:"Não informado" }}</strong>
+          </div>
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-telephone"></i> Telefone</span>
+            <strong>{{ multa.emprestimo.leitor.telefone|default:"Não informado" }}</strong>
+          </div>
+
+        </div>
+
+      </div>
+    </article>
+
+    <!-- LIVRO E EXEMPLAR -->
+    <article class="multa-panel">
+
+      <div class="multa-panel-header">
+
+        <div class="multa-section-icon">
+          <i class="bi bi-book-half"></i>
+        </div>
+
+        <div>
+          <h2>Livro e exemplar</h2>
+          <p>Identificação do material bibliográfico.</p>
+        </div>
+
+      </div>
+
+      <div class="multa-panel-body">
+
+        <div class="multa-info-list">
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-book"></i> Título do livro</span>
+            <strong>{{ multa.emprestimo.exemplar.livro.titulo }}</strong>
+          </div>
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-upc"></i> Código do exemplar</span>
+            <strong>{{ multa.emprestimo.exemplar.codigo }}</strong>
+          </div>
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-geo-alt"></i> Localização</span>
+            <strong>{{ multa.emprestimo.exemplar.localizacao|default:"Não indicada" }}</strong>
+          </div>
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-bookmark-check"></i> Estado do exemplar</span>
+            <strong>
+              {{ multa.emprestimo.exemplar.get_estado_display|default:multa.emprestimo.exemplar.estado }}
+            </strong>
+          </div>
+
+        </div>
+
+      </div>
+    </article>
+
+    <!-- EMPRÉSTIMO -->
+    <article class="multa-panel">
+
+      <div class="multa-panel-header">
+
+        <div class="multa-section-icon">
+          <i class="bi bi-arrow-left-right"></i>
+        </div>
+
+        <div>
+          <h2>Empréstimo associado</h2>
+          <p>Dados da operação de circulação.</p>
+        </div>
+
+      </div>
+
+      <div class="multa-panel-body">
+
+        <div class="multa-info-list">
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-calendar-plus"></i> Data do empréstimo</span>
+            <strong>{{ multa.emprestimo.data_emprestimo|date:"d/m/Y H:i" }}</strong>
+          </div>
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-calendar-event"></i> Devolução prevista</span>
+            <strong>{{ multa.emprestimo.data_prevista|date:"d/m/Y" }}</strong>
+          </div>
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-calendar-check"></i> Devolução efectiva</span>
+
+            <strong>
+              {% if multa.emprestimo.data_devolucao %}
+              {{ multa.emprestimo.data_devolucao|date:"d/m/Y H:i" }}
+              {% else %}
+              Ainda não devolvido
+              {% endif %}
+            </strong>
+          </div>
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-person-badge"></i> Funcionário responsável</span>
+            <strong>
+              {{ multa.emprestimo.funcionario.nome_completo|default:"Não informado" }}
+            </strong>
+          </div>
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-info-circle"></i> Estado do empréstimo</span>
+            <strong>
+              {{ multa.emprestimo.get_estado_display|default:multa.emprestimo.estado }}
+            </strong>
+          </div>
+
+        </div>
+
+      </div>
+    </article>
+
+    <!-- INFORMAÇÃO FINANCEIRA -->
+    <article class="multa-panel">
+
+      <div class="multa-panel-header">
+
+        <div class="multa-section-icon">
+          <i class="bi bi-wallet2"></i>
+        </div>
+
+        <div>
+          <h2>Informação financeira</h2>
+          <p>Registo e situação financeira da multa.</p>
+        </div>
+
+      </div>
+
+      <div class="multa-panel-body">
+
+        <div class="multa-info-list">
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-cash-coin"></i> Valor da multa</span>
+
+            <strong class="multa-info-highlight">
+              {{ multa.valor|floatformat:2 }} Kz
+            </strong>
+          </div>
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-receipt"></i> Estado da multa</span>
+            <strong>
+              {{ multa.get_estado_display|default:multa.estado }}
+            </strong>
+          </div>
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-calendar3"></i> Data de registo</span>
+            <strong>
+              {{ multa.data_criacao|date:"d/m/Y H:i" }}
+            </strong>
+          </div>
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-calendar-check"></i> Data do pagamento</span>
+
+            <strong>
+              {% if multa.data_pagamento %}
+              {{ multa.data_pagamento|date:"d/m/Y H:i" }}
+              {% else %}
+              Não registado
+              {% endif %}
+            </strong>
+          </div>
+
+        </div>
+
+      </div>
+    </article>
+
+  </div>
+
+  <!-- HISTÓRICO DE PAGAMENTOS -->
+  {% if pagamentos %}
+
+  <section class="multa-panel mt-4">
+
+    <div class="multa-panel-header">
+
+      <div class="multa-section-icon">
+        <i class="bi bi-receipt"></i>
+      </div>
+
+      <div>
+        <h2>Histórico de pagamentos</h2>
+        <p>Comprovativos submetidos e respectiva validação.</p>
+      </div>
+
+    </div>
+
+    <div class="multa-panel-body">
+
+      {% for pagamento in pagamentos %}
+
+      <article class="multa-history-card">
+
+        <div class="multa-history-top">
+
+          <strong>
+            <i class="bi bi-file-earmark-check me-1"></i>
+            Comprovativo {{ pagamento.pk }}
+          </strong>
+
+          {% if pagamento.estado == "em_analise" %}
+          <span class="multa-status multa-status-pendente">
+            <i class="bi bi-clock-history"></i>
+            Em análise
+          </span>
+
+          {% elif pagamento.estado == "confirmado" %}
+          <span class="multa-status multa-status-paga">
+            <i class="bi bi-check-circle"></i>
+            Confirmado
+          </span>
+
+          {% elif pagamento.estado == "rejeitado" %}
+          <span class="multa-status multa-status-anulada">
+            <i class="bi bi-x-circle"></i>
+            Rejeitado
+          </span>
+          {% endif %}
+
+        </div>
+
+        <div class="multa-history-grid">
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-calendar3"></i> Data de submissão</span>
+            <strong>
+              {{ pagamento.data_submissao|date:"d/m/Y H:i" }}
+            </strong>
+          </div>
+
+          <div class="multa-info-item">
+            <span><i class="bi bi-cash-coin"></i> Valor submetido</span>
+            <strong>
+              {{ pagamento.valor|floatformat:2 }} Kz
+            </strong>
+          </div>
+
+          {% if pagamento.data_validacao %}
+          <div class="multa-info-item">
+            <span><i class="bi bi-calendar-check"></i> Data de validação</span>
+            <strong>
+              {{ pagamento.data_validacao|date:"d/m/Y H:i" }}
+            </strong>
+          </div>
+          {% endif %}
+
+          {% if pagamento.funcionario_validacao %}
+          <div class="multa-info-item">
+            <span><i class="bi bi-person-badge"></i> Funcionário responsável</span>
+            <strong>
+              {{ pagamento.funcionario_validacao.nome_completo|default:pagamento.funcionario_validacao }}
+            </strong>
+          </div>
+          {% endif %}
+
+          {% if pagamento.observacoes %}
+          <div class="multa-info-item">
+            <span><i class="bi bi-chat-left-text"></i> Observações</span>
+            <strong>{{ pagamento.observacoes }}</strong>
+          </div>
+          {% endif %}
+
+        </div>
+
+        {% if pode_gerir %}
+        <div class="multa-history-actions">
+
+          <a href="{% url 'pagamento_detalhe' pagamento.pk %}" class="multa-btn multa-btn-outline">
+            <i class="bi bi-eye"></i>
+            Analisar comprovativo
+          </a>
+
+        </div>
+        {% endif %}
+
+      </article>
+
+      {% endfor %}
+
+    </div>
+  </section>
+
+  {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,148 @@
+<div class="notifications-popover" id="notificationsPopover" aria-hidden="true"
+    data-refresh-url="{% url 'notificacoes:actualizacoes' %}">
+
+    <!-- CABEÇALHO -->
+    <div class="notifications-popover-header">
+        <div>
+            <h3>Notificações</h3>
+            <p>As actualizações da tua biblioteca</p>
+        </div>
+
+        <button type="button" class="notifications-close" id="notificationsClose" aria-label="Fechar notificações">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+
+    <!-- FERRAMENTAS -->
+    <div class="notifications-toolbar">
+        <span class="notifications-toolbar-label">
+            Notificações recentes
+        </span>
+
+        {% if notificacoes_nao_lidas %}
+        <form method="post" action="{% url 'notificacoes:marcar_todas_lidas' %}" class="notifications-mark-all-form"
+            id="notificationsMarkAllForm">
+
+            {% csrf_token %}
+
+            <button type="submit" class="notifications-mark-all">
+                <i class="bi bi-check2-all"></i>
+                <span>Marcar todas como lidas</span>
+            </button>
+        </form>
+        {% endif %}
+    </div>
+
+    <!-- LISTA DE NOTIFICAÇÕES -->
+    <div class="notifications-list" id="notificationsList">
+
+        {% if notificacoes_recentes %}
+
+        {% for notificacao in notificacoes_recentes %}
+
+        <article class="notification-card {% if not notificacao.lida %}is-unread{% endif %}"
+            data-notification-id="{{ notificacao.pk }}">
+
+            <a class="notification-card-link"
+                href="{% if notificacao.complemento and notificacao.complemento.url_destino %}{{ notificacao.complemento.url_destino }}{% else %}{% url 'notificacoes:lista' %}{% endif %}"
+                {% if not notificacao.lida %}data-mark-read-url="{% url 'notificacoes:marcar_lida' notificacao.pk %}"{% endif %}>
+
+                <!-- ÍCONE -->
+                <span class="notification-card-icon notification-icon-{{ notificacao.tipo }}">
+
+                    {% if notificacao.tipo == "reserva" %}
+                    <i class="bi bi-bookmark-check"></i>
+                    {% elif notificacao.tipo == "prazo" %}
+                    <i class="bi bi-clock-history"></i>
+                    {% elif notificacao.tipo == "atraso" %}
+                    <i class="bi bi-exclamation-circle"></i>
+                    {% elif notificacao.tipo == "multa" %}
+                    <i class="bi bi-receipt"></i>
+                    {% else %}
+                    <i class="bi bi-bell"></i>
+                    {% endif %}
+
+                </span>
+
+                <!-- CONTEÚDO -->
+                <span class="notification-card-content">
+
+                    <strong class="notification-card-title">
+                        {% if notificacao.complemento and notificacao.complemento.titulo %}
+                        {{ notificacao.complemento.titulo }}
+                        {% else %}
+                        {{ notificacao.tipo_label }}
+                        {% endif %}
+                    </strong>
+
+                    <span class="notification-card-message">
+                        {% if notificacao.complemento and notificacao.complemento.descricao %}
+                        {{ notificacao.complemento.descricao|truncatechars:130 }}
+                        {% else %}
+                        {{ notificacao.mensagem|truncatechars:130 }}
+                        {% endif %}
+                    </span>
+
+                    <span class="notification-card-date">
+                        <i class="bi bi-clock"></i>
+                        <span>{{ notificacao.data_envio|date:"d/m/Y H:i" }}</span>
+                    </span>
+
+                </span>
+
+                <!-- INDICADOR DE NÃO LIDA -->
+                {% if not notificacao.lida %}
+                <span class="notification-unread-indicator" aria-label="Não lida"></span>
+                {% endif %}
+
+            </a>
+
+            <!-- ACÇÃO INDIVIDUAL -->
+            {% if not notificacao.lida %}
+            <form method="post" action="{% url 'notificacoes:marcar_lida' notificacao.pk %}"
+                class="notification-mark-form">
+
+                {% csrf_token %}
+
+                <button type="submit" class="notification-mark-button" aria-label="Marcar notificação como lida"
+                    title="Marcar como lida">
+                    <i class="bi bi-check2"></i>
+                </button>
+            </form>
+            {% endif %}
+
+        </article>
+
+        {% endfor %}
+
+        {% else %}
+
+        <!-- ESTADO VAZIO -->
+        <div class="notifications-empty">
+
+            <span class="notifications-empty-icon">
+                <i class="bi bi-bell-slash"></i>
+            </span>
+
+            <strong>Sem notificações</strong>
+
+            <p>
+                Ainda não tens notificações.
+                Quando houver novidades, serão apresentadas aqui.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- RODAPÉ -->
+    <div class="notifications-popover-footer">
+        <a href="{% url 'notificacoes:lista' %}">
+            <span>Ver todas as notificações</span>
+            <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+
+</div>

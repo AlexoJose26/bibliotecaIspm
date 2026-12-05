@@ -1,0 +1,601 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ titulo }} | Biblioteca ISPM{% endblock %}
+
+{% block extra_css %}
+<style>
+  .reports-page {
+    --rp-primary: #713653;
+    --rp-primary-dark: #4d263d;
+    --rp-primary-soft: #f7eff3;
+    --rp-accent: #a56b83;
+    --rp-text: #332832;
+    --rp-muted: #817580;
+    --rp-border: #eae1e7;
+    --rp-surface: #ffffff;
+    --rp-background: #faf8fa;
+    padding: 30px 0 48px;
+    color: var(--rp-text);
+  }
+
+  .reports-container {
+    width: min(1480px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .reports-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 26px;
+  }
+
+  .reports-heading-main {
+    min-width: 0;
+  }
+
+  .reports-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--rp-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.35px;
+    text-transform: uppercase;
+  }
+
+  .reports-eyebrow svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .reports-heading h1 {
+    margin: 9px 0 7px;
+    color: var(--rp-primary-dark);
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 850;
+    line-height: 1.2;
+    letter-spacing: -.7px;
+  }
+
+  .reports-heading p {
+    max-width: 700px;
+    margin: 0;
+    color: var(--rp-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .reports-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    flex-shrink: 0;
+  }
+
+  .rp-btn {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 15px;
+    color: var(--rp-primary);
+    background: #fff;
+    border: 1px solid var(--rp-border);
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+
+  .rp-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .rp-btn:hover {
+    color: var(--rp-primary-dark);
+    background: var(--rp-primary-soft);
+    border-color: #d7bdcb;
+    transform: translateY(-1px);
+  }
+
+  .rp-btn-primary {
+    color: #fff;
+    background: var(--rp-primary);
+    border-color: var(--rp-primary);
+  }
+
+  .rp-btn-primary:hover {
+    color: #fff;
+    background: var(--rp-primary-dark);
+    border-color: var(--rp-primary-dark);
+  }
+
+  .rp-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 23px;
+  }
+
+  .rp-stat {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 12px;
+    padding: 19px;
+    overflow: hidden;
+    background: var(--rp-surface);
+    border: 1px solid var(--rp-border);
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(48, 27, 42, .035);
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .rp-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(48, 27, 42, .07);
+  }
+
+  .rp-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .rp-stat-icon {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    color: var(--rp-primary);
+    background: var(--rp-primary-soft);
+    border-radius: 12px;
+  }
+
+  .rp-stat-icon svg {
+    width: 21px;
+    height: 21px;
+    stroke: currentColor;
+  }
+
+  .rp-stat-label {
+    display: block;
+    color: var(--rp-muted);
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.5;
+  }
+
+  .rp-stat-value {
+    display: block;
+    color: var(--rp-primary-dark);
+    font-size: clamp(23px, 2.2vw, 29px);
+    font-weight: 850;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rp-stat-description {
+    color: #9a8d97;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .rp-panel {
+    min-width: 0;
+    margin-bottom: 22px;
+    padding: 22px;
+    background: var(--rp-surface);
+    border: 1px solid var(--rp-border);
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(48, 27, 42, .03);
+  }
+
+  .rp-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 19px;
+  }
+
+  .rp-panel-heading-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .rp-panel-icon {
+    display: inline-flex;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--rp-primary);
+    background: var(--rp-primary-soft);
+    border-radius: 11px;
+  }
+
+  .rp-panel-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .rp-panel h2,
+  .rp-panel-title {
+    margin: 0;
+    color: var(--rp-primary-dark);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  .rp-panel-description {
+    margin: 5px 0 0;
+    color: var(--rp-muted);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .rp-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 13px;
+  }
+
+  .rp-field {
+    display: flex;
+    min-width: 150px;
+    flex: 1 1 160px;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .rp-field label {
+    color: #625460;
+    font-size: 11px;
+    font-weight: 750;
+  }
+
+  .rp-field input,
+  .rp-field select {
+    width: 100%;
+    min-height: 41px;
+    padding: 9px 11px;
+    color: var(--rp-text);
+    background: #fff;
+    border: 1px solid var(--rp-border);
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+    font-size: 12px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+
+  .rp-field input:focus,
+  .rp-field select:focus {
+    border-color: var(--rp-accent);
+    box-shadow: 0 0 0 3px rgba(113, 54, 83, .09);
+  }
+
+  .rp-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--rp-border);
+    border-radius: 10px;
+  }
+
+  .rp-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .rp-table th {
+    padding: 13px 14px;
+    color: #64475a;
+    background: #f7f1f5;
+    border-bottom: 1px solid var(--rp-border);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .rp-table td {
+    padding: 13px 14px;
+    color: #594d57;
+    border-bottom: 1px solid #f0eaf0;
+    line-height: 1.6;
+    vertical-align: middle;
+  }
+
+  .rp-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .rp-table tbody tr:hover {
+    background: #fcf9fb;
+  }
+
+  .rp-muted {
+    color: var(--rp-muted);
+  }
+
+  .rp-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    color: var(--rp-primary);
+    background: var(--rp-primary-soft);
+    border: 1px solid #eadce4;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .rp-empty {
+    padding: 34px 16px !important;
+    color: var(--rp-muted) !important;
+    text-align: center;
+  }
+
+  .rp-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .rp-link-card {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px;
+    background: #fff;
+    border: 1px solid var(--rp-border);
+    border-radius: 12px;
+    color: var(--rp-text);
+    text-decoration: none;
+    transition: border-color .2s, background .2s, transform .2s, box-shadow .2s;
+  }
+
+  .rp-link-card:hover {
+    background: #fdfafd;
+    border-color: #cbaebe;
+    box-shadow: 0 7px 18px rgba(48, 27, 42, .055);
+    transform: translateY(-2px);
+  }
+
+  .rp-link-icon {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--rp-primary);
+    background: var(--rp-primary-soft);
+    border-radius: 11px;
+  }
+
+  .rp-link-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .rp-link-content {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .rp-link-card strong {
+    display: block;
+    margin: 1px 0 5px;
+    color: var(--rp-primary-dark);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+  }
+
+  .rp-link-card span {
+    display: block;
+    color: var(--rp-muted);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .rp-link-arrow {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: #a28b99;
+  }
+
+  .rp-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .rp-pagination a {
+    color: var(--rp-primary);
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .rp-pagination a:hover {
+    text-decoration: underline;
+  }
+
+  .rp-pagination .reports-actions {
+    justify-content: flex-end;
+  }
+
+  @media (max-width: 1050px) {
+    .rp-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .rp-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .reports-heading {
+      flex-direction: column;
+    }
+
+    .reports-actions {
+      justify-content: flex-start;
+    }
+
+    .rp-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .reports-container {
+      width: calc(100% - 28px);
+    }
+
+    .reports-page {
+      padding-top: 20px;
+    }
+
+    .reports-heading h1 {
+      font-size: 25px;
+    }
+
+    .rp-stats {
+      gap: 9px;
+    }
+
+    .rp-stat {
+      gap: 9px;
+      padding: 13px;
+    }
+
+    .rp-stat-icon {
+      width: 35px;
+      height: 35px;
+    }
+
+    .rp-stat-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .rp-stat-value {
+      font-size: 22px;
+    }
+
+    .rp-panel {
+      padding: 15px;
+    }
+
+    .rp-links {
+      grid-template-columns: 1fr;
+    }
+
+    .rp-filters {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .rp-field {
+      width: 100%;
+      flex-basis: auto;
+    }
+
+    .rp-filters>.rp-btn {
+      width: 100%;
+    }
+
+    .rp-pagination {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .rp-pagination .reports-actions {
+      justify-content: flex-start;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="reports-page">
+  <div class="reports-container">
+
+    <header class="reports-heading">
+      <div class="reports-heading-main">
+        <span class="reports-eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+            <path d="M8 7h8M8 11h8" />
+          </svg>
+          Biblioteca ISPM / Administração
+        </span>
+
+        <h1>{{ titulo }}</h1>
+
+        <p>
+          Indicadores, consultas e informação estatística
+          para acompanhamento e gestão da biblioteca.
+        </p>
+      </div>
+
+      <div class="reports-actions">
+        <a class="rp-btn" href="{% url 'relatorios:dashboard' %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="1.5" />
+            <rect x="13" y="3" width="8" height="5" rx="1.5" />
+            <rect x="13" y="10" width="8" height="11" rx="1.5" />
+            <rect x="3" y="13" width="8" height="8" rx="1.5" />
+          </svg>
+          Central de relatórios
+        </a>
+
+        {% block report_actions %}{% endblock %}
+      </div>
+    </header>
+
+    {% block report_content %}{% endblock %}
+
+  </div>
+</main>
+{% endblock %}

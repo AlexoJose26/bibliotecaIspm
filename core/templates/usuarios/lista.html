@@ -1,0 +1,191 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Utilizadores | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Consulte, pesquise e acompanhe os utilizadores registados na Biblioteca ISPM.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/usuarios.css' %}?v=20261124-1">
+{% endblock %}
+
+{% block content %}
+
+<section class="usuarios-page">
+
+    <!-- Cabeçalho -->
+    <header class="usuarios-header">
+        <div class="usuarios-header-content">
+            <div class="usuarios-header-icon">
+                <i class="bi bi-people"></i>
+            </div>
+
+            <div>
+                <h1>Gestão de utilizadores</h1>
+                <p>
+                    Consulte e acompanhe os utilizadores registados
+                    no sistema da Biblioteca ISPM.
+                </p>
+            </div>
+        </div>
+
+        <div class="usuarios-header-badge">
+            <i class="bi bi-person-check"></i>
+            Gestão de utilizadores
+        </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <div class="usuarios-card">
+
+        <div class="usuarios-card-header">
+            <div>
+                <h2>Lista de utilizadores</h2>
+                <p>Consulte os dados e o estado de cada utilizador.</p>
+            </div>
+
+            <span class="usuarios-total">
+                <i class="bi bi-people"></i>
+                {{ utilizadores|length }} registo(s)
+            </span>
+        </div>
+
+        <!-- Pesquisa -->
+        <form method="get" class="usuarios-search">
+
+            <div class="usuarios-search-input">
+                <i class="bi bi-search"></i>
+
+                <input type="search" name="q" value="{{ request.GET.q|default:'' }}"
+                    placeholder="Pesquisar por nome, utilizador ou correio electrónico..."
+                    aria-label="Pesquisar utilizadores">
+            </div>
+
+            <button type="submit" class="usuarios-btn">
+                <i class="bi bi-search"></i>
+                Pesquisar
+            </button>
+
+            {% if request.GET.q %}
+            <a href="{% url 'lista_utilizadores' %}" class="usuarios-clear-btn">
+                <i class="bi bi-x-circle"></i>
+                Limpar
+            </a>
+            {% endif %}
+
+        </form>
+
+        <!-- Tabela -->
+        {% if utilizadores %}
+
+        <div class="usuarios-table-wrap">
+
+            <table class="usuarios-table">
+
+                <thead>
+                    <tr>
+                        <th>Nome do utilizador</th>
+                        <th>Perfil</th>
+                        <th>Curso</th>
+                        <th>Estado</th>
+                        <th class="usuarios-action-column">Acção</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for utilizador in utilizadores %}
+
+                    <tr>
+
+                        <!-- Apenas o nome, sem fotografia ou avatar -->
+                        <td class="usuarios-name-cell">
+                            <strong>
+                                {{ utilizador.nome_completo|default:"Nome não disponível" }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            <span class="usuarios-profile">
+                                {{ utilizador.perfil|default:"Não definido" }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="usuarios-course">
+                                {{ utilizador.curso|default:"Não definido" }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="usuarios-status {% if not utilizador.activo %}inactivo{% endif %}">
+                                <span class="usuarios-status-dot"></span>
+
+                                {% if utilizador.activo %}
+                                Activo
+                                {% else %}
+                                Inactivo
+                                {% endif %}
+                            </span>
+                        </td>
+
+                        <td class="usuarios-action-column">
+                            <a class="usuarios-btn usuarios-btn-secondary"
+                                href="{% url 'detalhe_utilizador' utilizador.pk %}"
+                                aria-label="Ver detalhes de {{ utilizador.nome_completo }}">
+                                <i class="bi bi-eye"></i>
+                                Ver detalhes
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <!-- Estado vazio -->
+        <div class="usuarios-empty">
+
+            <div class="usuarios-empty-icon">
+                <i class="bi bi-people"></i>
+            </div>
+
+            <h3>Nenhum utilizador encontrado</h3>
+
+            {% if request.GET.q %}
+            <p>
+                Não foram encontrados utilizadores correspondentes
+                à pesquisa "{{ request.GET.q }}".
+            </p>
+            {% else %}
+            <p>
+                Quando existirem utilizadores registados,
+                serão apresentados aqui.
+            </p>
+            {% endif %}
+
+            {% if request.GET.q %}
+            <a href="{% url 'lista_utilizadores' %}" class="usuarios-btn">
+                <i class="bi bi-arrow-counterclockwise"></i>
+                Ver todos os utilizadores
+            </a>
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,356 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Ficha do Empréstimo #{{ emprestimo.id_emprestimo }} | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Ficha de registo de empréstimo da Biblioteca do Instituto Superior Politécnico do Moxico.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/portal.css' %}?v=20261123-10">
+{% endblock %}
+
+{% block content %}
+<main class="circ-print-page circ-modern">
+
+  <div class="circ-print-toolbar" id="receipt-toolbar">
+    <a href="{% url 'emprestimo_detalhe' emprestimo.pk %}" class="circ-back-link">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m15 18-6-6 6-6"></path>
+        <path d="M9 12h12"></path>
+      </svg>
+      Voltar aos detalhes
+    </a>
+
+    <a href="{% url 'emprestimo_ficha' emprestimo.pk %}?formato=pdf" class="circ-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v12"></path>
+        <path d="m7 10 5 5 5-5"></path>
+        <path d="M5 17v4h14v-4"></path>
+      </svg>
+      <span>Baixar PDF</span>
+    </a>
+  </div>
+
+  <article class="circ-receipt" id="emprestimo-pdf">
+
+    <!-- CABEÇALHO INSTITUCIONAL -->
+    <header class="circ-receipt-header">
+
+      <div class="circ-receipt-brand">
+        <div class="circ-receipt-emblem">
+          <span>ISPM</span>
+        </div>
+
+        <div class="circ-receipt-brand-text">
+          <span class="circ-receipt-overline">
+            INSTITUTO SUPERIOR POLITÉCNICO DO MOXICO
+          </span>
+
+          <h1>BIBLIOTECA ISPM</h1>
+
+          <p>Serviços de Biblioteca e Documentação</p>
+        </div>
+      </div>
+
+      <div class="circ-receipt-type">
+        <span class="circ-receipt-type-label">
+          DOCUMENTO DE CIRCULAÇÃO
+        </span>
+
+        <strong>FICHA DE EMPRÉSTIMO</strong>
+
+        <small>Registo n.º {{ emprestimo.id_emprestimo }}</small>
+      </div>
+
+    </header>
+
+    <div class="circ-receipt-rule"></div>
+
+    <!-- RESUMO -->
+    <section class="circ-receipt-intro">
+
+      <div class="circ-summary-item">
+        <span>REFERÊNCIA</span>
+        <strong>EMP-{{ emprestimo.id_emprestimo }}</strong>
+      </div>
+
+      <div class="circ-summary-item">
+        <span>ESTADO DO EMPRÉSTIMO</span>
+
+        {% if emprestimo.data_devolucao %}
+        <strong class="circ-receipt-state receipt-state-done">
+          Devolvido
+        </strong>
+        {% elif atrasado %}
+        <strong class="circ-receipt-state receipt-state-late">
+          Em atraso
+        </strong>
+        {% else %}
+        <strong class="circ-receipt-state receipt-state-active">
+          Em curso
+        </strong>
+        {% endif %}
+      </div>
+
+      <div class="circ-summary-item">
+        <span>DATA DE EMISSÃO</span>
+        <strong>{{ data_emissao|date:"d/m/Y" }}</strong>
+      </div>
+
+    </section>
+
+    <!-- 01 - LEITOR -->
+    <section class="circ-receipt-section">
+
+      <h2>
+        <span class="circ-section-number">01</span>
+        Identificação do leitor
+      </h2>
+
+      <div class="circ-reader-panel">
+
+        <div class="circ-reader-photo">
+          {% if emprestimo.leitor.foto_url %}
+          <img src="{{ emprestimo.leitor.foto_url }}" alt="Fotografia do leitor">
+          {% else %}
+          <span>
+            {{ emprestimo.leitor.nome_completo|default:emprestimo.leitor.nome_utilizador|first|upper }}
+          </span>
+          {% endif %}
+        </div>
+
+        <div class="circ-reader-information">
+
+          <div class="circ-receipt-field circ-field-primary">
+            <span>Nome completo</span>
+            <strong>
+              {{ emprestimo.leitor.nome_completo|default:emprestimo.leitor.nome_utilizador }}
+            </strong>
+          </div>
+
+          <div class="circ-receipt-field">
+            <span>Nome de utilizador</span>
+            <strong>@{{ emprestimo.leitor.nome_utilizador }}</strong>
+          </div>
+
+          <div class="circ-receipt-field">
+            <span>Número de identificação interna</span>
+            <strong>{{ emprestimo.leitor.pk }}</strong>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 02 - MATERIAL BIBLIOGRÁFICO -->
+    <section class="circ-receipt-section">
+
+      <h2>
+        <span class="circ-section-number">02</span>
+        Material bibliográfico
+      </h2>
+
+      <div class="circ-receipt-grid">
+
+        <div class="circ-receipt-field circ-grid-full">
+          <span>Título do livro</span>
+          <strong>{{ emprestimo.exemplar.livro.titulo }}</strong>
+        </div>
+
+        <div class="circ-receipt-field">
+          <span>Código do exemplar</span>
+          <strong>{{ emprestimo.exemplar.codigo }}</strong>
+        </div>
+
+        <div class="circ-receipt-field">
+          <span>Identificação do empréstimo</span>
+          <strong>{{ emprestimo.id_emprestimo }}</strong>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 03 - CIRCULAÇÃO -->
+    <section class="circ-receipt-section">
+
+      <h2>
+        <span class="circ-section-number">03</span>
+        Registo de circulação
+      </h2>
+
+      <div class="circ-receipt-grid">
+
+        <div class="circ-receipt-field">
+          <span>Data do empréstimo</span>
+          <strong>{{ emprestimo.data_emprestimo|date:"d/m/Y H:i" }}</strong>
+        </div>
+
+        <div class="circ-receipt-field">
+          <span>Devolução prevista</span>
+          <strong>{{ emprestimo.data_prevista|date:"d/m/Y" }}</strong>
+        </div>
+
+        <div class="circ-receipt-field">
+          <span>Devolução efectiva</span>
+          <strong>
+            {% if emprestimo.data_devolucao %}
+            {{ emprestimo.data_devolucao|date:"d/m/Y H:i" }}
+            {% else %}
+            Não registada
+            {% endif %}
+          </strong>
+        </div>
+
+        <div class="circ-receipt-field">
+          <span>Funcionário responsável</span>
+          <strong>
+            {% if emprestimo.funcionario %}
+            {{ emprestimo.funcionario.nome_completo|default:emprestimo.funcionario.nome_utilizador }}
+            {% else %}
+            Não identificado
+            {% endif %}
+          </strong>
+        </div>
+
+      </div>
+
+      {% if emprestimo.observacoes %}
+      <div class="circ-receipt-observations">
+        <span>Observações</span>
+        <p>{{ emprestimo.observacoes|linebreaksbr }}</p>
+      </div>
+      {% endif %}
+
+    </section>
+
+    <!-- 04 - MULTA -->
+    <section class="circ-receipt-section">
+
+      <h2>
+        <span class="circ-section-number">04</span>
+        Situação financeira
+      </h2>
+
+      {% if multa %}
+
+      <div class="circ-receipt-fine">
+
+        <div class="circ-receipt-field">
+          <span>Número da multa</span>
+          <strong>{{ multa.id_multa }}</strong>
+        </div>
+
+        <div class="circ-receipt-field">
+          <span>Valor da multa</span>
+          <strong>{{ multa.valor|floatformat:2 }} Kz</strong>
+        </div>
+
+        <div class="circ-receipt-field">
+          <span>Estado</span>
+          <strong>
+            {% if multa.estado == "pendente" %}
+            Pendente
+            {% elif multa.estado == "paga" %}
+            Paga
+            {% elif multa.estado == "anulada" %}
+            Anulada
+            {% else %}
+            {{ multa.get_estado_display }}
+            {% endif %}
+          </strong>
+        </div>
+
+        <div class="circ-receipt-field">
+          <span>Data de registo</span>
+          <strong>{{ multa.data_criacao|date:"d/m/Y H:i" }}</strong>
+        </div>
+
+        <div class="circ-receipt-field">
+          <span>Data de pagamento</span>
+          <strong>
+            {% if multa.data_pagamento %}
+            {{ multa.data_pagamento|date:"d/m/Y H:i" }}
+            {% else %}
+            Não registada
+            {% endif %}
+          </strong>
+        </div>
+
+      </div>
+
+      {% else %}
+
+      <div class="circ-receipt-no-fine">
+        <span class="circ-no-fine-icon">✓</span>
+        <span>Não existe multa registada para este empréstimo.</span>
+      </div>
+
+      {% endif %}
+
+    </section>
+
+    <!-- DECLARAÇÃO -->
+    <section class="circ-receipt-declaration">
+      <p>
+        O presente documento comprova o registo de circulação do material
+        bibliográfico identificado, de acordo com as informações disponíveis
+        no sistema de gestão da Biblioteca do ISPM.
+      </p>
+    </section>
+
+    <!-- ASSINATURAS -->
+    <section class="circ-receipt-signatures">
+
+      <div class="circ-signature">
+        <span class="circ-signature-role">O leitor</span>
+
+        <div class="circ-signature-line"></div>
+
+        <strong>
+          {{ emprestimo.leitor.nome_completo|default:emprestimo.leitor.nome_utilizador }}
+        </strong>
+      </div>
+
+      <div class="circ-signature">
+        <span class="circ-signature-role">O funcionário responsável</span>
+
+        <div class="circ-signature-line"></div>
+
+        <strong>
+          {% if emprestimo.funcionario %}
+          {{ emprestimo.funcionario.nome_completo|default:emprestimo.funcionario.nome_utilizador }}
+          {% else %}
+          Não identificado
+          {% endif %}
+        </strong>
+      </div>
+
+    </section>
+
+    <!-- RODAPÉ INSTITUCIONAL -->
+    <footer class="circ-receipt-footer">
+
+      <strong class="circ-footer-brand">
+        BIBLIOTECA ISPM
+      </strong>
+
+      <span class="circ-footer-description">
+        Documento gerado pelo sistema de gestão bibliotecária.
+      </span>
+
+      <strong class="circ-footer-reference">
+        Empréstimo n.º {{ emprestimo.id_emprestimo }}
+      </strong>
+
+    </footer>
+
+  </article>
+
+</main>
+{% endblock %}
+
+

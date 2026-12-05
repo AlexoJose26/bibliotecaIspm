@@ -1,0 +1,24 @@
+{% if pagina and pagina.paginator.num_pages > 1 %}
+<nav class="rp-pagination" aria-label="Paginação dos resultados">
+  <span class="rp-muted">
+    Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}
+    — {{ pagina.paginator.count }} registos
+  </span>
+
+  <div class="reports-actions">
+    {% if pagina.has_previous %}
+    <a class="rp-btn"
+      href="?page={{ pagina.previous_page_number }}&inicio={{ inicio }}&fim={{ fim }}&estado={{ estado|default:'' }}&pesquisa={{ pesquisa|urlencode }}&categoria={{ categoria_seleccionada|default:'' }}&disponibilidade={{ disponibilidade|default:'' }}&perfil={{ perfil_seleccionado|default:'' }}&curso={{ curso_seleccionado|default:'' }}">
+      Anterior
+    </a>
+    {% endif %}
+
+    {% if pagina.has_next %}
+    <a class="rp-btn rp-btn-primary"
+      href="?page={{ pagina.next_page_number }}&inicio={{ inicio }}&fim={{ fim }}&estado={{ estado|default:'' }}&pesquisa={{ pesquisa|urlencode }}&categoria={{ categoria_seleccionada|default:'' }}&disponibilidade={{ disponibilidade|default:'' }}&perfil={{ perfil_seleccionado|default:'' }}&curso={{ curso_seleccionado|default:'' }}">
+      Seguinte
+    </a>
+    {% endif %}
+  </div>
+</nav>
+{% endif %}

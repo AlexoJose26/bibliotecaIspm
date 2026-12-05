@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}Detalhes do Pedido | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Consulte os detalhes e o estado de um pedido de aquisição de livro.
+{% endblock %}
+
+{% block content %}
+<section class="circ-page aquisicao-page aquisicao-ui">
+
+  <header class="circ-heading aquisicao-heading">
+    <div>
+      <span class="circ-eyebrow">
+        <i class="bi bi-house-door"></i>
+        ACERVO / AQUISIÇÕES / DETALHES
+      </span>
+
+      <h1 class="circ-title">Detalhes do pedido</h1>
+
+      <p class="circ-description">
+        Consulte as informações e acompanhe a situação deste pedido de aquisição.
+      </p>
+    </div>
+
+    <a href="{% url 'pedido_lista' %}" class="circ-btn aquisicao-btn-light">
+      <i class="bi bi-arrow-left"></i>
+      Voltar à listagem
+    </a>
+  </header>
+
+  <!-- DESTAQUE -->
+  <section class="aquisicao-detail-hero">
+    <div class="aquisicao-detail-book-icon">
+      <i class="bi bi-book-half"></i>
+    </div>
+
+    <div class="aquisicao-detail-main">
+      <span>Pedido {{ pedido.id_pedido }}</span>
+      <h2>{{ pedido.titulo }}</h2>
+      <p>
+        {% if pedido.autor %}
+        {{ pedido.autor }}
+        {% else %}
+        Autor não indicado
+        {% endif %}
+      </p>
+    </div>
+
+    <div class="aquisicao-detail-status">
+      <span>Estado actual</span>
+      <strong class="aquisicao-status status-{{ pedido.estado }}">
+        {{ pedido.get_estado_display }}
+      </strong>
+    </div>
+  </section>
+
+  <!-- INFORMAÇÕES -->
+  <section class="circ-panel aquisicao-panel aquisicao-detail-panel">
+
+    <div class="aquisicao-section-heading">
+      <div>
+        <span class="aquisicao-section-icon">
+          <i class="bi bi-card-text"></i>
+        </span>
+        <div>
+          <h2>Informações do pedido</h2>
+          <p>Dados submetidos à biblioteca.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="aquisicao-detail-grid">
+
+      <div class="aquisicao-detail-item">
+        <span>Identificação</span>
+        <strong>{{ pedido.id_pedido }}</strong>
+      </div>
+
+      <div class="aquisicao-detail-item">
+        <span>Título do livro</span>
+        <strong>{{ pedido.titulo }}</strong>
+      </div>
+
+      <div class="aquisicao-detail-item">
+        <span>Autor</span>
+        <strong>{{ pedido.autor|default:"Não indicado" }}</strong>
+      </div>
+
+      <div class="aquisicao-detail-item">
+        <span>Curso relacionado</span>
+        <strong>
+          {% if pedido.curso %}
+          {{ pedido.curso.nome }}
+          {% else %}
+          Não indicado
+          {% endif %}
+        </strong>
+      </div>
+
+      <div class="aquisicao-detail-item">
+        <span>Data de submissão</span>
+        <strong>{{ pedido.data_pedido|date:"d/m/Y H:i" }}</strong>
+      </div>
+
+      <div class="aquisicao-detail-item">
+        <span>Estado</span>
+        <strong>{{ pedido.get_estado_display }}</strong>
+      </div>
+
+      {% if pode_gerir %}
+      <div class="aquisicao-detail-item aquisicao-detail-full">
+        <span>Utilizador solicitante</span>
+        <strong>{{ pedido.utilizador.nome_completo }}</strong>
+        <small>@{{ pedido.utilizador.nome_utilizador }}</small>
+      </div>
+      {% endif %}
+
+      <div class="aquisicao-detail-item aquisicao-detail-full">
+        <span>Justificação</span>
+        <p>
+          {% if pedido.justificacao %}
+          {{ pedido.justificacao|linebreaksbr }}
+          {% else %}
+          Não foi apresentada justificação.
+          {% endif %}
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GESTÃO -->
+  {% if pode_gerir %}
+  <section class="circ-panel aquisicao-panel aquisicao-management-panel">
+
+    <div class="aquisicao-section-heading">
+      <div>
+        <span class="aquisicao-section-icon">
+          <i class="bi bi-sliders"></i>
+        </span>
+        <div>
+          <h2>Gestão do pedido</h2>
+          <p>Acções administrativas disponíveis para este registo.</p>
+        </div>
+      </div>
+    </div>
+
+    {% if pedido.estado == "pendente" %}
+
+    <div class="aquisicao-action-notice">
+      <i class="bi bi-hourglass-split"></i>
+      <p>Este pedido aguarda análise. Pode aprová-lo ou recusá-lo.</p>
+    </div>
+
+    <div class="aquisicao-management-actions">
+
+      <form method="post" action="{% url 'pedido_aprovar' pedido.pk %}" data-confirm-title="Aprovar pedido"
+        data-confirm="Confirma a aprovação deste pedido?" data-confirm-button="Sim, aprovar pedido">
+
+        {% csrf_token %}
+
+        <button type="submit" class="aquisicao-action-btn action-approve">
+          <i class="bi bi-check-circle"></i>
+          Aprovar pedido
+        </button>
+      </form>
+
+      <form method="post" action="{% url 'pedido_recusar' pedido.pk %}" data-confirm-title="Recusar pedido"
+        data-confirm="Confirma a recusa deste pedido? Esta decisão será registada no sistema."
+        data-confirm-button="Sim, recusar pedido" data-confirm-variant="danger">
+
+        {% csrf_token %}
+
+        <button type="submit" class="aquisicao-action-btn action-reject">
+          <i class="bi bi-x-circle"></i>
+          Recusar pedido
+        </button>
+      </form>
+
+    </div>
+
+    {% elif pedido.estado == "aprovado" %}
+
+    <div class="aquisicao-action-notice">
+      <i class="bi bi-check-circle"></i>
+      <p>O pedido foi aprovado. Quando o livro for adquirido, actualize o estado.</p>
+    </div>
+
+    <div class="aquisicao-management-actions">
+
+      <form method="post" action="{% url 'pedido_marcar_adquirido' pedido.pk %}"
+        data-confirm-title="Marcar como adquirido" data-confirm="Confirma que o livro já foi adquirido?"
+        data-confirm-button="Sim, marcar como adquirido">
+
+        {% csrf_token %}
+
+        <button type="submit" class="aquisicao-action-btn action-purchased">
+          <i class="bi bi-book-half"></i>
+          Marcar como adquirido
+        </button>
+      </form>
+
+    </div>
+
+    {% elif pedido.estado == "adquirido" %}
+
+    <div class="aquisicao-final-state">
+      <i class="bi bi-check-circle-fill"></i>
+      <p>Este pedido já foi concluído: o livro foi marcado como adquirido.</p>
+    </div>
+
+    {% else %}
+
+    <div class="aquisicao-final-state aquisicao-rejected-state">
+      <i class="bi bi-info-circle"></i>
+      <p>Este pedido foi recusado e não possui acções de gestão disponíveis.</p>
+    </div>
+
+    {% endif %}
+
+  </section>
+  {% endif %}
+
+</section>
+{% endblock %}

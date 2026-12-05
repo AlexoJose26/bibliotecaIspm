@@ -1,0 +1,456 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Pagamentos de multas | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Consulte, acompanhe e valide os pagamentos de multas submetidos pelos leitores da Biblioteca ISPM.
+{% endblock %}
+
+{% block content %}
+
+<main class="circ-page multa-page pagamentos-page">
+
+  <!-- Cabeçalho -->
+  <header class="multa-heading">
+
+    <div class="pagamentos-heading-content">
+
+      <nav class="multa-breadcrumb" aria-label="Navegação">
+        <span>Biblioteca ISPM</span>
+        <i class="bi bi-chevron-right"></i>
+        <span>Circulação</span>
+        <i class="bi bi-chevron-right"></i>
+        <span>Pagamentos</span>
+      </nav>
+
+      <h1 class="pagamentos-main-title">
+        <span class="pagamentos-title-icon">
+          <i class="bi bi-credit-card-2-front"></i>
+        </span>
+        <span>Pagamentos de multas</span>
+      </h1>
+
+      <p class="pagamentos-main-description">
+        Consulte os pagamentos submetidos pelos leitores, verifique
+        os comprovativos e acompanhe o processo de validação.
+      </p>
+
+    </div>
+
+    <a href="{% url 'multa_lista' %}" class="multa-back">
+      <i class="bi bi-arrow-left"></i>
+      <span>Voltar às multas</span>
+    </a>
+
+  </header>
+
+
+  <!-- Painel principal -->
+  <section class="multa-panel pagamentos-panel">
+
+    <!-- Cabeçalho do painel -->
+    <div class="multa-panel-header pagamentos-panel-header">
+
+      <div class="multa-section-icon">
+        <i class="bi bi-receipt"></i>
+      </div>
+
+      <div class="pagamentos-panel-heading-text">
+        <h2>Gestão de pagamentos</h2>
+
+        <p>
+          Acompanhe os comprovativos submetidos e a situação
+          de cada processo de pagamento.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="multa-panel-body">
+
+      <!-- Filtros -->
+      <section class="pagamentos-filter">
+
+        <div class="pagamentos-section-heading">
+
+          <div>
+            <h3>
+              <i class="bi bi-funnel"></i>
+              Filtrar pagamentos
+            </h3>
+
+            <p>
+              Seleccione o estado que pretende consultar.
+            </p>
+          </div>
+
+        </div>
+
+
+        <form method="get" class="pagamentos-filter-form">
+
+          <div class="pagamentos-filter-field">
+
+            <label for="estado">
+              <i class="bi bi-clipboard-check"></i>
+              Estado do pagamento
+            </label>
+
+            <select name="estado" id="estado" class="form-control">
+
+              <option value="" {% if not estado %}selected{% endif %}>
+                Todos os pagamentos
+              </option>
+
+              <option value="em_analise" {% if estado == "em_analise" %}selected{% endif %}>
+                Em análise
+              </option>
+
+              <option value="confirmado" {% if estado == "confirmado" %}selected{% endif %}>
+                Confirmados
+              </option>
+
+              <option value="rejeitado" {% if estado == "rejeitado" %}selected{% endif %}>
+                Rejeitados
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <div class="pagamentos-filter-actions">
+
+            <button type="submit" class="multa-btn multa-btn-primary">
+
+              <i class="bi bi-search"></i>
+              <span>Aplicar filtro</span>
+
+            </button>
+
+            {% if estado %}
+
+            <a href="{% url 'pagamentos_lista' %}" class="multa-btn multa-btn-outline">
+
+              <i class="bi bi-x-circle"></i>
+              <span>Limpar filtro</span>
+
+            </a>
+
+            {% endif %}
+
+          </div>
+
+        </form>
+
+      </section>
+
+
+      <!-- Separador -->
+      <div class="pagamentos-divider"></div>
+
+
+      <!-- Lista de pagamentos -->
+      <section class="pagamentos-records">
+
+        <div class="pagamentos-records-heading">
+
+          <div class="pagamentos-records-title">
+
+            <h3>
+              <i class="bi bi-list-ul"></i>
+              Registos de pagamentos
+            </h3>
+
+            <p>
+              Consulte os comprovativos submetidos pelos leitores
+              e acompanhe o estado de cada pagamento.
+            </p>
+
+          </div>
+
+
+          <div class="pagamentos-total">
+
+            <i class="bi bi-files"></i>
+
+            <strong>
+              {{ pagamentos.paginator.count }}
+            </strong>
+
+            <span>
+              registo(s)
+            </span>
+
+          </div>
+
+        </div>
+
+
+        {% if pagamentos %}
+
+        <!-- Tabela -->
+        <div class="pagamentos-table-wrapper">
+
+          <table class="pagamentos-table">
+
+            <thead>
+              <tr>
+                <th scope="col">Pagamento</th>
+                <th scope="col">Multa</th>
+                <th scope="col">Leitor</th>
+                <th scope="col">Valor</th>
+                <th scope="col">Data de submissão</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acção</th>
+              </tr>
+            </thead>
+
+
+            <tbody>
+
+              {% for pagamento in pagamentos %}
+
+              <tr>
+
+                <!-- Referência do pagamento -->
+                <td>
+
+                  <div class="pagamentos-reference">
+
+                    <span class="pagamentos-cell-icon">
+                      <i class="bi bi-receipt-cutoff"></i>
+                    </span>
+
+                    <strong>
+                      {{ pagamento.pk }}
+                    </strong>
+
+                  </div>
+
+                </td>
+
+
+                <!-- Referência da multa -->
+                <td>
+
+                  <span class="pagamentos-multa-reference">
+                    {{ pagamento.multa_id }}
+                  </span>
+
+                </td>
+
+
+                <!-- Leitor -->
+                <td>
+
+                  <div class="pagamentos-reader">
+
+                    <span class="pagamentos-reader-icon">
+                      <i class="bi bi-person"></i>
+                    </span>
+
+                    <span class="pagamentos-reader-name">
+                      {{ pagamento.multa.emprestimo.leitor.nome_completo }}
+                    </span>
+
+                  </div>
+
+                </td>
+
+
+                <!-- Valor -->
+                <td>
+
+                  <strong class="pagamentos-amount">
+                    {{ pagamento.valor|floatformat:2 }}
+                    <small>Kz</small>
+                  </strong>
+
+                </td>
+
+
+                <!-- Data -->
+                <td>
+
+                  <div class="pagamentos-date">
+
+                    <strong>
+                      {{ pagamento.data_submissao|date:"d/m/Y" }}
+                    </strong>
+
+                    <small>
+                      <i class="bi bi-clock"></i>
+                      {{ pagamento.data_submissao|date:"H:i" }}
+                    </small>
+
+                  </div>
+
+                </td>
+
+
+                <!-- Estado -->
+                <td>
+
+                  {% if pagamento.estado == "em_analise" %}
+
+                  <span class="pagamentos-status status-analysis">
+
+                    <i class="bi bi-hourglass-split"></i>
+                    Em análise
+
+                  </span>
+
+                  {% elif pagamento.estado == "confirmado" %}
+
+                  <span class="pagamentos-status status-confirmed">
+
+                    <i class="bi bi-check-circle"></i>
+                    Confirmado
+
+                  </span>
+
+                  {% elif pagamento.estado == "rejeitado" %}
+
+                  <span class="pagamentos-status status-rejected">
+
+                    <i class="bi bi-x-circle"></i>
+                    Rejeitado
+
+                  </span>
+
+                  {% else %}
+
+                  <span class="pagamentos-status status-other">
+
+                    <i class="bi bi-info-circle"></i>
+                    {{ pagamento.get_estado_display }}
+
+                  </span>
+
+                  {% endif %}
+
+                </td>
+
+
+                <!-- Acção -->
+                <td>
+
+                  <a href="{% url 'pagamento_detalhe' pagamento.pk %}" class="pagamentos-view-btn"
+                    aria-label="Consultar pagamento {{ pagamento.pk }}">
+
+                    <i class="bi bi-eye"></i>
+                    <span>Consultar</span>
+
+                  </a>
+
+                </td>
+
+              </tr>
+
+              {% endfor %}
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+        <!-- Paginação -->
+        {% if pagamentos.has_other_pages %}
+
+        <nav class="pagamentos-pagination" aria-label="Paginação dos pagamentos">
+
+          <div class="pagamentos-pagination-info">
+
+            <i class="bi bi-file-earmark-text"></i>
+
+            <span>
+              Página
+              <strong>{{ pagamentos.number }}</strong>
+              de
+              <strong>{{ pagamentos.paginator.num_pages }}</strong>
+            </span>
+
+          </div>
+
+
+          <div class="pagamentos-pagination-actions">
+
+            {% if pagamentos.has_previous %}
+
+            <a class="multa-btn multa-btn-outline"
+              href="?estado={{ estado|urlencode }}&page={{ pagamentos.previous_page_number }}">
+
+              <i class="bi bi-chevron-left"></i>
+              <span>Anterior</span>
+
+            </a>
+
+            {% endif %}
+
+
+            {% if pagamentos.has_next %}
+
+            <a class="multa-btn multa-btn-primary"
+              href="?estado={{ estado|urlencode }}&page={{ pagamentos.next_page_number }}">
+
+              <span>Seguinte</span>
+              <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+            {% endif %}
+
+          </div>
+
+        </nav>
+
+        {% endif %}
+
+
+        {% else %}
+
+        <!-- Estado vazio -->
+        <div class="pagamentos-empty">
+
+          <div class="pagamentos-empty-icon">
+            <i class="bi bi-receipt"></i>
+          </div>
+
+          <h3>
+            Não existem pagamentos para apresentar
+          </h3>
+
+          <p>
+            Não foram encontrados pagamentos para o filtro
+            seleccionado. Altere o estado ou limpe o filtro
+            para consultar outros registos.
+          </p>
+
+          {% if estado %}
+
+          <a href="{% url 'pagamentos_lista' %}" class="multa-btn multa-btn-outline">
+
+            <i class="bi bi-arrow-counterclockwise"></i>
+            <span>Limpar filtro</span>
+
+          </a>
+
+          {% endif %}
+
+        </div>
+
+        {% endif %}
+
+      </section>
+
+    </div>
+
+  </section>
+
+</main>
+
+{% endblock %}

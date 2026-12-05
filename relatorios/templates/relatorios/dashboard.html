@@ -1,0 +1,535 @@
+{% extends "relatorios/base_relatorio.html" %}
+
+{% block report_content %}
+
+<section class="rp-stats" aria-label="Indicadores gerais da biblioteca">
+
+  <article class="rp-stat">
+    <div class="rp-stat-top">
+      <span class="rp-stat-label">Livros no catálogo</span>
+      <span class="rp-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+          <path d="M8 7h8M8 11h6" />
+        </svg>
+      </span>
+    </div>
+    <strong class="rp-stat-value">{{ livros_total|default:0 }}</strong>
+    <span class="rp-stat-description">Obras registadas no catálogo</span>
+  </article>
+
+  <article class="rp-stat">
+    <div class="rp-stat-top">
+      <span class="rp-stat-label">Exemplares</span>
+      <span class="rp-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5Z" />
+          <path d="M4 5.5v12M8 7h8M8 11h8" />
+        </svg>
+      </span>
+    </div>
+    <strong class="rp-stat-value">{{ exemplares_total|default:0 }}</strong>
+    <span class="rp-stat-description">Unidades físicas registadas</span>
+  </article>
+
+  <article class="rp-stat">
+    <div class="rp-stat-top">
+      <span class="rp-stat-label">Empréstimos</span>
+      <span class="rp-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M4 4h16v16H4z" />
+          <path d="M8 8h8M8 12h5" />
+          <path d="m14 16 2 2 4-4" />
+        </svg>
+      </span>
+    </div>
+    <strong class="rp-stat-value">{{ emprestimos_total|default:0 }}</strong>
+    <span class="rp-stat-description">Movimentos de empréstimo</span>
+  </article>
+
+  <article class="rp-stat">
+    <div class="rp-stat-top">
+      <span class="rp-stat-label">Empréstimos activos</span>
+      <span class="rp-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+      </span>
+    </div>
+    <strong class="rp-stat-value">{{ emprestimos_activos|default:0 }}</strong>
+    <span class="rp-stat-description">Empréstimos em andamento</span>
+  </article>
+
+  <article class="rp-stat">
+    <div class="rp-stat-top">
+      <span class="rp-stat-label">Reservas</span>
+      <span class="rp-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="17" rx="2" />
+          <path d="M16 2v4M8 2v4M3 10h18M8 14h3" />
+        </svg>
+      </span>
+    </div>
+    <strong class="rp-stat-value">{{ reservas_total|default:0 }}</strong>
+    <span class="rp-stat-description">Reservas registadas</span>
+  </article>
+
+  <article class="rp-stat">
+    <div class="rp-stat-top">
+      <span class="rp-stat-label">Multas registadas</span>
+      <span class="rp-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M3 10h18M7 15h3M15 15h2" />
+        </svg>
+      </span>
+    </div>
+    <strong class="rp-stat-value">{{ multas_total|default:0 }}</strong>
+    <span class="rp-stat-description">Registos de multas</span>
+  </article>
+
+  <article class="rp-stat">
+    <div class="rp-stat-top">
+      <span class="rp-stat-label">Utilizadores</span>
+      <span class="rp-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      </span>
+    </div>
+    <strong class="rp-stat-value">{{ utilizadores_total|default:0 }}</strong>
+    <span class="rp-stat-description">Contas registadas no sistema</span>
+  </article>
+
+  <article class="rp-stat">
+    <div class="rp-stat-top">
+      <span class="rp-stat-label">Leituras presenciais</span>
+      <span class="rp-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M3 19V5a2 2 0 0 1 2-2h5a4 4 0 0 1 4 4v14a4 4 0 0 0-4-4H5a2 2 0 0 0-2 2Z" />
+          <path d="M21 19V5a2 2 0 0 0-2-2h-5a4 4 0 0 0-4 4v14a4 4 0 0 1 4-4h5a2 2 0 0 1 2 2Z" />
+        </svg>
+      </span>
+    </div>
+    <strong class="rp-stat-value">{{ leituras_presenciais|default:0 }}</strong>
+    <span class="rp-stat-description">Registos de leitura na biblioteca</span>
+  </article>
+
+  <article class="rp-stat">
+    <div class="rp-stat-top">
+      <span class="rp-stat-label">Solicitações pendentes</span>
+      <span class="rp-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+          <path d="M14 2v6h6M8 13h8M8 17h5" />
+        </svg>
+      </span>
+    </div>
+    <strong class="rp-stat-value">{{ solicitacoes_pendentes|default:0 }}</strong>
+    <span class="rp-stat-description">Aguardam decisão do funcionário</span>
+  </article>
+
+  <article class="rp-stat">
+    <div class="rp-stat-top">
+      <span class="rp-stat-label">Aquisições pendentes</span>
+      <span class="rp-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M4 4h16v16H4z" />
+          <path d="M8 8h8M8 12h5" />
+          <path d="M12 16h4" />
+        </svg>
+      </span>
+    </div>
+    <strong class="rp-stat-value">{{ aquisicoes_pendentes|default:0 }}</strong>
+    <span class="rp-stat-description">Pedidos por analisar</span>
+  </article>
+
+  <article class="rp-stat">
+    <div class="rp-stat-top">
+      <span class="rp-stat-label">Empréstimos atrasados</span>
+      <span class="rp-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2M17 3l3 3" />
+        </svg>
+      </span>
+    </div>
+    <strong class="rp-stat-value">{{ emprestimos_atrasados|default:0 }}</strong>
+    <span class="rp-stat-description">Devoluções fora do prazo</span>
+  </article>
+
+  <article class="rp-stat">
+    <div class="rp-stat-top">
+      <span class="rp-stat-label">Multas por pagar</span>
+      <span class="rp-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path
+            d="M16 8.5c-.7-.7-1.7-1-3-1-1.6 0-2.7.8-2.7 2s1 1.8 2.7 2.2 2.7 1 2.7 2.3-1.2 2.2-3 2.2c-1.2 0-2.3-.4-3.1-1.1M12 5.5v13" />
+        </svg>
+      </span>
+    </div>
+    <strong class="rp-stat-value">{{ multas_pendentes|floatformat:2|default:"0,00" }}</strong>
+    <span class="rp-stat-description">Valor total ainda por liquidar</span>
+  </article>
+
+</section>
+
+<!-- Consulta por período -->
+<section class="rp-panel">
+
+  <div class="rp-panel-heading">
+    <div class="rp-panel-heading-main">
+      <span class="rp-panel-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="17" rx="2" />
+          <path d="M16 2v4M8 2v4M3 10h18M8 14h3" />
+        </svg>
+      </span>
+      <div>
+        <h2>Consultar indicadores por período</h2>
+        <p class="rp-panel-description">
+          Seleccione um intervalo de datas para consultar os indicadores da biblioteca.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <form method="get" class="rp-filters">
+
+    <div class="rp-field">
+      <label for="inicio">Data inicial</label>
+      <input type="date" id="inicio" name="inicio" value="{{ inicio|default:'' }}">
+    </div>
+
+    <div class="rp-field">
+      <label for="fim">Data final</label>
+      <input type="date" id="fim" name="fim" value="{{ fim|default:'' }}">
+    </div>
+
+    <button class="rp-btn rp-btn-primary" type="submit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+        stroke-linejoin="round">
+        <path d="M3 4h18l-7 8v6l-4 2v-8Z" />
+      </svg>
+      Actualizar indicadores
+    </button>
+
+    <a class="rp-btn" href="{% url 'relatorios:dashboard' %}">
+      Limpar período
+    </a>
+
+  </form>
+</section>
+
+<!-- Navegação para os relatórios -->
+<section class="rp-panel">
+
+  <div class="rp-panel-heading">
+    <div class="rp-panel-heading-main">
+      <span class="rp-panel-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="3" y="3" width="8" height="8" rx="1.5" />
+          <rect x="13" y="3" width="8" height="5" rx="1.5" />
+          <rect x="13" y="10" width="8" height="11" rx="1.5" />
+          <rect x="3" y="13" width="8" height="8" rx="1.5" />
+        </svg>
+      </span>
+      <div>
+        <h2>Central de relatórios</h2>
+        <p class="rp-panel-description">
+          Aceda às diferentes áreas de consulta e acompanhamento da biblioteca.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rp-links">
+
+    <a class="rp-link-card" href="{% url 'relatorios:catalogo' %}">
+      <span class="rp-link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+          <path d="M8 7h8M8 11h8" />
+        </svg>
+      </span>
+      <span class="rp-link-content">
+        <strong>Catálogo e exemplares</strong>
+        <span>Livros, categorias, editoras e disponibilidade do acervo.</span>
+      </span>
+      <svg class="rp-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </a>
+
+    <a class="rp-link-card" href="{% url 'relatorios:emprestimos' %}">
+      <span class="rp-link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M4 4h16v16H4z" />
+          <path d="M8 8h8M8 12h5" />
+          <path d="m14 16 2 2 4-4" />
+        </svg>
+      </span>
+      <span class="rp-link-content">
+        <strong>Empréstimos</strong>
+        <span>Movimentos, devoluções, empréstimos activos e atrasos.</span>
+      </span>
+      <svg class="rp-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </a>
+
+    <a class="rp-link-card" href="{% url 'relatorios:reservas' %}">
+      <span class="rp-link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="17" rx="2" />
+          <path d="M16 2v4M8 2v4M3 10h18M8 14h3" />
+        </svg>
+      </span>
+      <span class="rp-link-content">
+        <strong>Reservas</strong>
+        <span>Reservas pendentes, atendidas e expiradas.</span>
+      </span>
+      <svg class="rp-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </a>
+
+    <a class="rp-link-card" href="{% url 'relatorios:utilizadores' %}">
+      <span class="rp-link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      </span>
+      <span class="rp-link-content">
+        <strong>Utilizadores</strong>
+        <span>Leitores, funcionários, perfis e cursos.</span>
+      </span>
+      <svg class="rp-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </a>
+
+    <a class="rp-link-card" href="{% url 'relatorios:multas' %}">
+      <span class="rp-link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M3 10h18M7 15h3M15 15h2" />
+        </svg>
+      </span>
+      <span class="rp-link-content">
+        <strong>Multas</strong>
+        <span>Valores pendentes, pagos e anulados.</span>
+      </span>
+      <svg class="rp-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </a>
+
+    <a class="rp-link-card" href="{% url 'relatorios:aquisicoes' %}">
+      <span class="rp-link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M4 4h16v16H4z" />
+          <path d="M8 8h8M8 12h5M8 16h8" />
+        </svg>
+      </span>
+      <span class="rp-link-content">
+        <strong>Aquisições</strong>
+        <span>Pedidos de aquisição e respectivo estado.</span>
+      </span>
+      <svg class="rp-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </a>
+
+    <a class="rp-link-card" href="{% url 'relatorios:leituras' %}">
+      <span class="rp-link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M3 19V5a2 2 0 0 1 2-2h5a4 4 0 0 1 4 4v14a4 4 0 0 0-4-4H5a2 2 0 0 0-2 2Z" />
+          <path d="M21 19V5a2 2 0 0 0-2-2h-5a4 4 0 0 0-4 4v14a4 4 0 0 1 4-4h5a2 2 0 0 1 2 2Z" />
+        </svg>
+      </span>
+      <span class="rp-link-content">
+        <strong>Leituras presenciais</strong>
+        <span>Registos de utilização presencial da biblioteca.</span>
+      </span>
+      <svg class="rp-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </a>
+
+    <a class="rp-link-card" href="{% url 'relatorios:solicitacoes' %}">
+      <span class="rp-link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+          <path d="M14 2v6h6M8 13h8M8 17h5" />
+        </svg>
+      </span>
+      <span class="rp-link-content">
+        <strong>Solicitações de empréstimo</strong>
+        <span>Pedidos submetidos pelos leitores e decisões dos funcionários.</span>
+      </span>
+      <svg class="rp-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </a>
+
+  </div>
+</section>
+
+<!-- Empréstimos recentes -->
+<section class="rp-panel">
+
+  <div class="rp-panel-heading">
+    <div class="rp-panel-heading-main">
+      <span class="rp-panel-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+      </span>
+      <div>
+        <h2>Empréstimos recentes</h2>
+        <p class="rp-panel-description">
+          Últimos movimentos de empréstimo registados no sistema.
+        </p>
+      </div>
+    </div>
+
+    <a class="rp-btn" href="{% url 'relatorios:emprestimos' %}">
+      Ver relatório
+    </a>
+  </div>
+
+  <div class="rp-table-wrap">
+    <table class="rp-table">
+      <thead>
+        <tr>
+          <th>Leitor</th>
+          <th>Livro</th>
+          <th>Data do empréstimo</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for item in ultimos_emprestimos %}
+        <tr>
+          <td>{{ item.leitor.nome_completo }}</td>
+          <td>{{ item.exemplar.livro.titulo }}</td>
+          <td>{{ item.data_emprestimo|date:"d/m/Y H:i" }}</td>
+          <td>
+            <span class="rp-status">{{ item.estado }}</span>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="rp-empty">
+            Não existem empréstimos neste período.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<!-- Reservas recentes -->
+<section class="rp-panel">
+
+  <div class="rp-panel-heading">
+    <div class="rp-panel-heading-main">
+      <span class="rp-panel-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="17" rx="2" />
+          <path d="M16 2v4M8 2v4M3 10h18M8 14h3" />
+        </svg>
+      </span>
+      <div>
+        <h2>Reservas recentes</h2>
+        <p class="rp-panel-description">
+          Últimas reservas submetidas pelos leitores.
+        </p>
+      </div>
+    </div>
+
+    <a class="rp-btn" href="{% url 'relatorios:reservas' %}">
+      Ver relatório
+    </a>
+  </div>
+
+  <div class="rp-table-wrap">
+    <table class="rp-table">
+      <thead>
+        <tr>
+          <th>Leitor</th>
+          <th>Livro</th>
+          <th>Data da reserva</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for item in ultimas_reservas %}
+        <tr>
+          <td>{{ item.leitor.nome_completo }}</td>
+          <td>{{ item.livro.titulo }}</td>
+          <td>{{ item.data_reserva|date:"d/m/Y H:i" }}</td>
+          <td>
+            <span class="rp-status">{{ item.get_estado_display }}</span>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="rp-empty">
+            Não existem reservas neste período.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+{% endblock %}

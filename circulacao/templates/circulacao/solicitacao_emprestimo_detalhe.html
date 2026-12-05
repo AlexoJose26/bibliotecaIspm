@@ -1,0 +1,515 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Detalhes da Solicitação | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Consulte os detalhes, o estado e o histórico de uma solicitação de empréstimo da Biblioteca ISPM.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/portal.css' %}?v=20261122-4">
+{% endblock %}
+
+{% block content %}
+<div class="sol-detail-page">
+
+  <!-- CABEÇALHO -->
+  <header class="sol-detail-header">
+
+    <nav class="sol-breadcrumb" aria-label="Navegação">
+      <span>Biblioteca ISPM</span>
+      <span>/</span>
+      <span>Circulação</span>
+      <span>/</span>
+      <a href="{% url 'solicitacao_emprestimo_lista' %}">
+        Solicitações
+      </a>
+      <span>/</span>
+      <strong>Detalhes</strong>
+    </nav>
+    <div class="sol-detail-heading">
+
+      <div>
+        <span class="sol-eyebrow">CIRCULAÇÃO E EMPRÉSTIMOS</span>
+        <h1>Detalhes da solicitação</h1>
+        <p>
+          Consulte as informações do leitor, do exemplar e o
+          acompanhamento deste pedido.
+        </p>
+      </div>
+
+      <a href="{% url 'solicitacao_emprestimo_lista' %}" class="sol-btn sol-btn-secondary">
+        Voltar às solicitações
+      </a>
+
+    </div>
+
+  </header>
+
+  <!-- RESUMO -->
+  <section class="sol-overview">
+
+    <div class="sol-overview-reference">
+      <span>Referência do pedido</span>
+      <strong>{{ pedido.referencia }}</strong>
+    </div>
+
+    <div class="sol-overview-status">
+      <span>Estado actual</span>
+
+      <strong class="sol-status sol-status-{{ pedido.estado }}">
+        {{ pedido.get_estado_display|default:pedido.estado|capfirst }}
+      </strong>
+    </div>
+
+  </section>
+
+  <div class="sol-detail-layout">
+
+    <main class="sol-detail-main">
+
+      <!-- LEITOR -->
+      <section class="sol-card">
+
+        <div class="sol-card-heading">
+          <span class="sol-card-icon" aria-hidden="true">01</span>
+          <div>
+            <h2>Identificação do leitor</h2>
+            <p>Dados da pessoa que submeteu o pedido.</p>
+          </div>
+        </div>
+
+        <div class="sol-reader-profile">
+
+          {% if pedido.leitor.foto_url %}
+          <img src="{{ pedido.leitor.foto_url }}" alt="Fotografia de {{ pedido.leitor.nome_completo }}"
+            class="sol-reader-photo">
+          {% else %}
+          <div class="sol-reader-photo sol-reader-photo-placeholder">
+            Sem fotografia
+          </div>
+          {% endif %}
+
+          <div class="sol-reader-name">
+            <h3>{{ pedido.leitor.nome_completo }}</h3>
+            <span>
+              {{ pedido.leitor.perfil.nome|default:"Leitor" }}
+            </span>
+          </div>
+
+        </div>
+
+        <div class="sol-info-grid">
+
+          <div class="sol-info-item">
+            <span>Nome de utilizador</span>
+            <strong>{{ pedido.leitor.nome_utilizador }}</strong>
+          </div>
+
+          {% if pedido.leitor.perfil_id == 4 and pedido.leitor.numero_estudante %}
+          <div class="sol-info-item">
+            <span>Número de estudante</span>
+            <strong>{{ pedido.leitor.numero_estudante }}</strong>
+          </div>
+          {% elif pedido.leitor.perfil_id == 3 and pedido.leitor.numero_funcionario %}
+          <div class="sol-info-item">
+            <span>Número de funcionário</span>
+            <strong>{{ pedido.leitor.numero_funcionario }}</strong>
+          </div>
+          {% endif %}
+
+          <div class="sol-info-item">
+            <span>Curso</span>
+            <strong>
+              {% if pedido.leitor.curso %}
+              {{ pedido.leitor.curso.nome }}
+              {% else %}
+              Não indicado
+              {% endif %}
+            </strong>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- LIVRO -->
+      <section class="sol-card">
+
+        <div class="sol-card-heading">
+          <span class="sol-card-icon" aria-hidden="true">02</span>
+          <div>
+            <h2>Livro e exemplar solicitado</h2>
+            <p>Identificação do material bibliográfico.</p>
+          </div>
+        </div>
+
+        <div class="sol-book-title">
+          <span>Título do livro</span>
+          <h3>{{ pedido.exemplar.livro.titulo }}</h3>
+        </div>
+
+        <div class="sol-info-grid">
+
+          <div class="sol-info-item">
+            <span>Código do exemplar</span>
+            <strong>{{ pedido.exemplar.codigo }}</strong>
+          </div>
+
+          <div class="sol-info-item">
+            <span>Localização</span>
+            <strong>
+              {{ pedido.exemplar.localizacao|default:"Não indicada" }}
+            </strong>
+          </div>
+
+          <div class="sol-info-item">
+            <span>Estado do exemplar</span>
+            <strong>
+              {{ pedido.exemplar.get_estado_display|default:pedido.exemplar.estado }}
+            </strong>
+          </div>
+
+          <div class="sol-info-item">
+            <span>Número do pedido</span>
+            <strong>{{ pedido.pk }}</strong>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- HISTÓRICO -->
+      <section class="sol-card">
+
+        <div class="sol-card-heading">
+          <span class="sol-card-icon" aria-hidden="true">03</span>
+          <div>
+            <h2>Histórico da solicitação</h2>
+            <p>Datas e informações do acompanhamento do pedido.</p>
+          </div>
+        </div>
+
+        <div class="sol-timeline">
+
+          <div class="sol-timeline-item">
+            <span class="sol-timeline-dot"></span>
+            <div>
+              <strong>Pedido submetido</strong>
+              <p>
+                {{ pedido.data_solicitacao|date:"d/m/Y · H:i" }}
+              </p>
+            </div>
+          </div>
+
+          <div class="sol-timeline-item">
+            <span class="sol-timeline-dot"></span>
+            <div>
+              <strong>Decisão do funcionário</strong>
+              <p>
+                {% if pedido.data_decisao %}
+                {{ pedido.data_decisao|date:"d/m/Y · H:i" }}
+                {% else %}
+                Ainda não decidida
+                {% endif %}
+              </p>
+            </div>
+          </div>
+
+          <div class="sol-timeline-item">
+            <span class="sol-timeline-dot"></span>
+            <div>
+              <strong>Conclusão do pedido</strong>
+              <p>
+                {% if pedido.data_conclusao %}
+                {{ pedido.data_conclusao|date:"d/m/Y · H:i" }}
+                {% else %}
+                Ainda não concluída
+                {% endif %}
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="sol-info-grid sol-history-info">
+
+          <div class="sol-info-item">
+            <span>Funcionário responsável</span>
+            <strong>
+              {% if pedido.funcionario %}
+              {{ pedido.funcionario.nome_completo }}
+              {% else %}
+              Por atribuir
+              {% endif %}
+            </strong>
+          </div>
+
+          <div class="sol-info-item">
+            <span>Última decisão</span>
+            <strong>
+              {{ pedido.get_estado_display|default:pedido.estado|capfirst }}
+            </strong>
+          </div>
+
+        </div>
+
+        {% if pedido.observacoes %}
+        <div class="sol-text-note">
+          <strong>Observações do pedido</strong>
+          <p>{{ pedido.observacoes|linebreaksbr }}</p>
+        </div>
+        {% endif %}
+
+        {% if pedido.parecer_funcionario %}
+        <div class="sol-text-note">
+          <strong>Parecer do funcionário</strong>
+          <p>{{ pedido.parecer_funcionario|linebreaksbr }}</p>
+        </div>
+        {% endif %}
+
+      </section>
+
+      <!-- EMPRÉSTIMO -->
+      {% if emprestimo %}
+      <section class="sol-card">
+
+        <div class="sol-card-heading">
+          <span class="sol-card-icon" aria-hidden="true">04</span>
+          <div>
+            <h2>Comprovativo de empréstimo</h2>
+            <p>Dados do empréstimo associado a esta solicitação.</p>
+          </div>
+        </div>
+
+        <div class="sol-info-grid">
+
+          <div class="sol-info-item">
+            <span>Data do empréstimo</span>
+            <strong>
+              {{ emprestimo.data_emprestimo|date:"d/m/Y · H:i" }}
+            </strong>
+          </div>
+
+          <div class="sol-info-item">
+            <span>Data prevista de devolução</span>
+            <strong>
+              {{ emprestimo.data_prevista|date:"d/m/Y" }}
+            </strong>
+          </div>
+
+          <div class="sol-info-item">
+            <span>Estado do empréstimo</span>
+            <strong>{{ emprestimo.estado|capfirst }}</strong>
+          </div>
+
+          <div class="sol-info-item">
+            <span>Número do empréstimo</span>
+            <strong>{{ emprestimo.pk }}</strong>
+          </div>
+
+        </div>
+
+      </section>
+      {% endif %}
+
+    </main>
+
+    <!-- GESTÃO DO PEDIDO -->
+    <aside class="sol-detail-sidebar">
+
+      <section class="sol-card sol-management-card">
+
+        <div class="sol-card-heading">
+          <span class="sol-card-icon" aria-hidden="true">05</span>
+          <div>
+            <h2>Gestão do pedido</h2>
+            <p>Acções disponíveis conforme o estado.</p>
+          </div>
+        </div>
+
+        <a href="{% url 'solicitacao_emprestimo_ficha' pedido.referencia %}" target="_blank" rel="noopener noreferrer"
+          class="sol-btn sol-btn-primary sol-btn-full">
+          Abrir ficha digital e QR Code
+        </a>
+
+        {% if pedido.estado == "pendente" %}
+
+        {% if pode_gerir %}
+
+        <div class="sol-management-divider"></div>
+
+        <h3>Aprovar solicitação</h3>
+
+        <form method="post" action="{% url 'solicitacao_emprestimo_aprovar' pedido.pk %}" class="sol-management-form">
+
+          {% csrf_token %}
+
+          <label for="parecer-aprovar">
+            Parecer ou observação (opcional)
+          </label>
+
+          <textarea id="parecer-aprovar" name="parecer_funcionario" rows="3"
+            placeholder="Escreva uma observação, se necessário..."></textarea>
+
+          <button type="submit" class="sol-btn sol-btn-success sol-btn-full">
+            Aprovar solicitação
+          </button>
+
+        </form>
+
+        <div class="sol-management-divider"></div>
+
+        <h3>Rejeitar solicitação</h3>
+
+        <form method="post" action="{% url 'solicitacao_emprestimo_rejeitar' pedido.pk %}" class="sol-management-form">
+
+          {% csrf_token %}
+
+          <label for="parecer-rejeitar">
+            Motivo da rejeição
+          </label>
+
+          <textarea id="parecer-rejeitar" name="parecer_funcionario" rows="3" required
+            placeholder="Indique o motivo da rejeição..."></textarea>
+
+          <button type="submit" class="sol-btn sol-btn-danger sol-btn-full">
+            Rejeitar solicitação
+          </button>
+
+        </form>
+
+        {% else %}
+
+        <div class="sol-alert sol-alert-warning">
+          Esta solicitação está pendente de análise
+          por um funcionário autorizado.
+        </div>
+
+        <form method="post" action="{% url 'solicitacao_emprestimo_cancelar' pedido.pk %}" class="sol-management-form">
+
+          {% csrf_token %}
+
+          <button type="submit" class="sol-btn sol-btn-secondary sol-btn-full">
+            Cancelar solicitação
+          </button>
+
+        </form>
+
+        {% endif %}
+
+        {% elif pedido.estado == "aprovada" %}
+
+        {% if pode_gerir %}
+
+        <div class="sol-alert sol-alert-success">
+          Pedido aprovado. Confirme a entrega física
+          do exemplar para criar o empréstimo.
+        </div>
+
+        <form method="post" action="{% url 'solicitacao_emprestimo_confirmar_entrega' pedido.pk %}"
+          class="sol-management-form">
+
+          {% csrf_token %}
+
+          {{ form_entrega.non_field_errors }}
+
+          <div class="sol-form-field">
+            <label for="{{ form_entrega.data_prevista.id_for_label }}">
+              {{ form_entrega.data_prevista.label }}
+            </label>
+            {{ form_entrega.data_prevista }}
+            {{ form_entrega.data_prevista.errors }}
+          </div>
+
+          <div class="sol-form-field">
+            <label for="{{ form_entrega.observacoes.id_for_label }}">
+              {{ form_entrega.observacoes.label }}
+            </label>
+            {{ form_entrega.observacoes }}
+            {{ form_entrega.observacoes.errors }}
+          </div>
+
+          <button type="submit" class="sol-btn sol-btn-success sol-btn-full">
+            Confirmar entrega e criar empréstimo
+          </button>
+
+        </form>
+
+        {% else %}
+
+        <div class="sol-alert sol-alert-success">
+          A solicitação foi aprovada.
+          Aguarde a confirmação da entrega do livro
+          pela Biblioteca.
+        </div>
+
+        {% endif %}
+
+        {% elif pedido.estado == "concluida" %}
+
+        <div class="sol-alert sol-alert-success">
+          Esta solicitação foi concluída e o empréstimo
+          encontra-se registado.
+        </div>
+
+        {% if emprestimo %}
+        <a href="{% url 'emprestimo_detalhe' emprestimo.pk %}" class="sol-btn sol-btn-primary sol-btn-full">
+          Consultar empréstimo
+        </a>
+        {% else %}
+        <div class="sol-alert sol-alert-warning">
+          Não foi encontrado um registo de empréstimo
+          associado.
+        </div>
+        {% endif %}
+
+        <a href="{% url 'emprestimo_lista' %}" class="sol-btn sol-btn-secondary sol-btn-full">
+          Ver todos os empréstimos
+        </a>
+
+        {% elif pedido.estado == "rejeitada" %}
+
+        <div class="sol-alert sol-alert-danger">
+          Esta solicitação foi rejeitada.
+        </div>
+
+        {% if pedido.parecer_funcionario %}
+        <div class="sol-text-note">
+          <strong>Motivo apresentado</strong>
+          <p>{{ pedido.parecer_funcionario|linebreaksbr }}</p>
+        </div>
+        {% endif %}
+
+        {% elif pedido.estado == "cancelada" %}
+
+        <div class="sol-alert sol-alert-muted">
+          Esta solicitação foi cancelada.
+          Não existem acções de gestão disponíveis.
+        </div>
+
+        {% endif %}
+
+        <div class="sol-management-footer">
+          <strong>Nota sobre a ficha digital</strong>
+          <p>
+            A ficha e o QR Code permitem consultar os dados
+            da solicitação. A entrega do livro só é registada
+            após validação por um funcionário autorizado.
+          </p>
+        </div>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+  <footer class="sol-detail-footer">
+    <strong>Biblioteca do Instituto Superior Politécnico do Moxico</strong>
+    <span>Sistema de Gestão Bibliotecária</span>
+  </footer>
+
+</div>
+{% endblock %}

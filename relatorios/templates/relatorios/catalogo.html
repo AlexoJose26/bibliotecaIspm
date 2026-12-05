@@ -1,0 +1,257 @@
+{% extends "relatorios/base_relatorio.html" %}
+
+{% block report_actions %}
+
+<a class="rp-btn"
+  href="{% url 'relatorios:exportar_pdf' 'catalogo' %}?pesquisa={{ pesquisa|urlencode }}&categoria={{ categoria_seleccionada|urlencode }}&disponibilidade={{ disponibilidade|urlencode }}">
+  Exportar PDF
+</a>
+
+<a class="rp-btn rp-btn-primary"
+  href="{% url 'relatorios:exportar_excel' 'catalogo' %}?pesquisa={{ pesquisa|urlencode }}&categoria={{ categoria_seleccionada|urlencode }}&disponibilidade={{ disponibilidade|urlencode }}">
+  Exportar Excel
+</a>
+
+{% endblock %}
+
+
+{% block report_content %}
+
+<!-- Indicadores gerais do catálogo -->
+<section class="rp-stats">
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Livros</span>
+    <strong class="rp-stat-value">
+      {{ total_livros|default:0 }}
+    </strong>
+  </article>
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Exemplares</span>
+    <strong class="rp-stat-value">
+      {{ total_exemplares|default:0 }}
+    </strong>
+  </article>
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Disponíveis</span>
+    <strong class="rp-stat-value">
+      {{ exemplares_disponiveis|default:0 }}
+    </strong>
+  </article>
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Emprestados</span>
+    <strong class="rp-stat-value">
+      {{ exemplares_emprestados|default:0 }}
+    </strong>
+  </article>
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Danificados</span>
+    <strong class="rp-stat-value">
+      {{ exemplares_danificados|default:0 }}
+    </strong>
+  </article>
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Livros digitais</span>
+    <strong class="rp-stat-value">
+      {{ livros_digitais|default:0 }}
+    </strong>
+  </article>
+
+</section>
+
+
+<!-- Filtros do relatório -->
+<form method="get" class="rp-panel">
+
+  <h2>Filtros do catálogo</h2>
+
+  <div class="rp-filters">
+
+    <!-- Pesquisa -->
+    <div class="rp-field">
+
+      <label for="pesquisa">Pesquisa</label>
+
+      <input type="search" id="pesquisa" name="pesquisa" value="{{ pesquisa|default:'' }}"
+        placeholder="Título, ISBN ou editora">
+
+    </div>
+
+
+    <!-- Categoria -->
+    <div class="rp-field">
+
+      <label for="categoria">Categoria</label>
+
+      <select name="categoria" id="categoria">
+
+        <option value="">Todas as categorias</option>
+
+        {% for item in categorias %}
+
+        {% if categoria_seleccionada|stringformat:"s" == item.id_categoria|stringformat:"s" %}
+
+        <option value="{{ item.id_categoria }}" selected>
+          {{ item.nome }}
+        </option>
+
+        {% else %}
+
+        <option value="{{ item.id_categoria }}">
+          {{ item.nome }}
+        </option>
+
+        {% endif %}
+
+        {% endfor %}
+
+      </select>
+
+    </div>
+
+
+    <!-- Disponibilidade -->
+    <div class="rp-field">
+
+      <label for="disponibilidade">Disponibilidade</label>
+
+      <select name="disponibilidade" id="disponibilidade">
+
+        <option value="">Todas</option>
+
+        {% if disponibilidade == "disponivel" %}
+
+        <option value="disponivel" selected>
+          Com exemplares disponíveis
+        </option>
+
+        {% else %}
+
+        <option value="disponivel">
+          Com exemplares disponíveis
+        </option>
+
+        {% endif %}
+
+
+        {% if disponibilidade == "indisponivel" %}
+
+        <option value="indisponivel" selected>
+          Sem exemplares disponíveis
+        </option>
+
+        {% else %}
+
+        <option value="indisponivel">
+          Sem exemplares disponíveis
+        </option>
+
+        {% endif %}
+
+      </select>
+
+    </div>
+
+
+    <!-- Acções -->
+    <button type="submit" class="rp-btn rp-btn-primary">
+      Filtrar
+    </button>
+
+    <a class="rp-btn" href="{% url 'relatorios:catalogo' %}">
+      Limpar filtros
+    </a>
+
+  </div>
+
+</form>
+
+
+<!-- Tabela de livros -->
+<section class="rp-panel">
+
+  <h2>Livros e exemplares</h2>
+
+  <div class="rp-table-wrap">
+
+    <table class="rp-table">
+
+      <thead>
+
+        <tr>
+          <th>Livro</th>
+          <th>ISBN</th>
+          <th>Categoria</th>
+          <th>Editora</th>
+          <th>Ano</th>
+          <th>Exemplares</th>
+          <th>Disponíveis</th>
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+        {% for item in livros %}
+
+        <tr>
+
+          <td>
+            {{ item.titulo|default:"—" }}
+          </td>
+
+          <td>
+            {{ item.isbn|default:"—" }}
+          </td>
+
+          <td>
+            {{ item.categoria.nome|default:"—" }}
+          </td>
+
+          <td>
+            {{ item.editora.nome|default:"—" }}
+          </td>
+
+          <td>
+            {{ item.ano_publicacao|default:"—" }}
+          </td>
+
+          <td>
+            {{ item.total_exemplares|default:0 }}
+          </td>
+
+          <td>
+            {{ item.disponiveis|default:0 }}
+          </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+          <td colspan="7" class="rp-empty">
+            Não foram encontrados livros para os filtros seleccionados.
+          </td>
+
+        </tr>
+
+        {% endfor %}
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  {% include "relatorios/partials/paginacao.html" with pagina=livros %}
+
+</section>
+
+{% endblock %}

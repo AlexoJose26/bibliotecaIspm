@@ -1,0 +1,71 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="pt-AO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#351333">
+
+    <title>{% block title %}Biblioteca ISPM{% endblock %}</title>
+
+    <meta name="description"
+        content="{% block description %}Portal da Biblioteca do Instituto Superior Politécnico do Moxico.{% endblock %}">
+
+    <link rel="icon" type="image/png" href="{% static 'imagens/logo-ispm.png' %}">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/portal.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/navbar-auth.css' %}?v=20261120-2">
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/usuarios.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="{% if user.is_authenticated %}portal-authenticated{% else %}portal-guest{% endif %}">
+
+    {% if user.is_authenticated %}
+
+    <!-- ACESSIBILIDADE -->
+    <a class="skip-link" href="#conteudo">
+        Saltar para o conteúdo
+    </a>
+
+    <!-- NAVEGAÇÃO PRINCIPAL -->
+    {% include "includes/navbar.html" %}
+
+    <!-- MENU LATERAL -->
+    {% include "includes/sidebar.html" %}
+
+    {% endif %}
+
+    <!-- CONTEÚDO DA PÁGINA -->
+    <main id="conteudo">
+
+        {% include "includes/mensagens.html" %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    {% if user.is_authenticated %}
+
+    <!-- RODAPÉ -->
+    {% include "includes/footer.html" %}
+
+    <!-- JAVASCRIPT PRINCIPAL DO PORTAL -->
+    <script src="{% static 'js/portal.js' %}" defer></script>
+
+    {% endif %}
+
+    <!-- JAVASCRIPT ADICIONAL DAS PÁGINAS -->
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

@@ -1,0 +1,1218 @@
+﻿/* ==========================================================
+   BIBLIOTECA ISPM — DASHBOARD ADMINISTRATIVO
+   Identidade visual: bordô, vinho, rosa suave e neutros
+   Versão consolidada e responsiva
+   ========================================================== */
+
+/* ==========================================================
+   1. VARIÁVEIS E ESTRUTURA GERAL
+   ========================================================== */
+
+.dashboard-page {
+    --dash-primary: #70243b;
+    --dash-primary-dark: #4d1729;
+    --dash-primary-light: #f8edf1;
+    --dash-accent: #a94d69;
+    --dash-text: #29232a;
+    --dash-muted: #77717a;
+    --dash-border: #eee7eb;
+    --dash-surface: #ffffff;
+    --dash-background: #f7f5f6;
+
+    width: 100%;
+    min-height: calc(100vh - 70px);
+    padding: 28px 0 42px;
+    background: var(--dash-background);
+    color: var(--dash-text);
+    font-family: inherit;
+}
+
+.dashboard-container {
+    width: min(1440px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.dashboard-page *,
+.dashboard-page *::before,
+.dashboard-page *::after {
+    box-sizing: border-box;
+}
+
+/* ==========================================================
+   2. CABEÇALHO DE BOAS-VINDAS
+   ========================================================== */
+
+.dashboard-welcome {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    min-height: 215px;
+    padding: 34px 40px;
+    overflow: hidden;
+
+    color: #ffffff;
+
+    background:
+        radial-gradient(circle at 85% 15%,
+            rgba(255, 255, 255, .12),
+            transparent 27%),
+        linear-gradient(115deg,
+            #4d1729 0%,
+            #70243b 58%,
+            #923d59 100%);
+
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 21px;
+
+    box-shadow: 0 14px 35px rgba(77, 23, 41, .14);
+}
+
+.dashboard-welcome::before,
+.dashboard-welcome::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.dashboard-welcome::before {
+    width: 320px;
+    height: 320px;
+    top: -215px;
+    right: 90px;
+}
+
+.dashboard-welcome::after {
+    width: 260px;
+    height: 260px;
+    right: -90px;
+    bottom: -185px;
+
+    box-shadow:
+        0 0 0 32px rgba(255, 255, 255, .035),
+        0 0 0 65px rgba(255, 255, 255, .025);
+}
+
+.dashboard-welcome-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    min-width: 0;
+}
+
+.dashboard-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+
+    color: rgba(255, 255, 255, .82);
+
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.dashboard-eyebrow i {
+    font-size: 1rem;
+}
+
+.dashboard-welcome h1 {
+    margin: 0 0 12px;
+
+    color: #ffffff;
+
+    font-size: clamp(1.8rem, 3.5vw, 2.55rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.8px;
+}
+
+.dashboard-welcome-content>p {
+    max-width: 650px;
+    margin: 0;
+
+    color: rgba(255, 255, 255, .84);
+
+    font-size: .95rem;
+    line-height: 1.75;
+}
+
+.dashboard-welcome-content>p strong {
+    color: #ffffff;
+    font-weight: 750;
+}
+
+.dashboard-welcome-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 22px;
+}
+
+.dashboard-welcome-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+
+    color: #ffffff;
+    background: rgba(255, 255, 255, .11);
+
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 30px;
+
+    font-size: .77rem;
+    font-weight: 600;
+}
+
+.dashboard-welcome-meta i {
+    font-size: .95rem;
+}
+
+.dashboard-welcome-icon {
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+    flex: 0 0 112px;
+    width: 112px;
+    height: 112px;
+    place-items: center;
+
+    color: #ffffff;
+    background: rgba(255, 255, 255, .11);
+
+    border: 1px solid rgba(255, 255, 255, .20);
+    border-radius: 27px;
+
+    font-size: 3.6rem;
+
+    backdrop-filter: blur(8px);
+}
+
+/* ==========================================================
+   3. TÍTULOS E SECÇÕES
+   ========================================================== */
+
+.dashboard-section-block {
+    margin-top: 36px;
+}
+
+.dashboard-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 19px;
+}
+
+.dashboard-section-kicker {
+    display: block;
+    margin-bottom: 7px;
+
+    color: var(--dash-accent);
+
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.dashboard-section-heading h2 {
+    margin: 0;
+
+    color: var(--dash-primary-dark);
+
+    font-size: 1.38rem;
+    font-weight: 800;
+    letter-spacing: -.35px;
+    line-height: 1.35;
+}
+
+.dashboard-section-heading p {
+    margin: 7px 0 0;
+
+    color: var(--dash-muted);
+
+    font-size: .85rem;
+    line-height: 1.6;
+}
+
+/* ==========================================================
+   4. INDICADORES ESTATÍSTICOS
+   ========================================================== */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dashboard-stat-card {
+    display: flex;
+    min-width: 0;
+    min-height: 150px;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 19px 20px;
+
+    background: var(--dash-surface);
+
+    border: 1px solid var(--dash-border);
+    border-radius: 16px;
+
+    box-shadow: 0 4px 16px rgba(40, 20, 30, .035);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        border-color .2s ease;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(112, 36, 59, .25);
+
+    box-shadow: 0 11px 25px rgba(77, 23, 41, .075);
+}
+
+.dashboard-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+}
+
+.dashboard-stat-icon {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    place-items: center;
+
+    color: var(--dash-primary);
+    background: var(--dash-primary-light);
+
+    border-radius: 12px;
+
+    font-size: 1.2rem;
+}
+
+.dashboard-stat-label {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 9px;
+
+    color: #786c73;
+    background: #f8f4f6;
+
+    border-radius: 20px;
+
+    font-size: .67rem;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.dashboard-stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 16px;
+}
+
+.dashboard-stat-content strong {
+    color: var(--dash-primary-dark);
+
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.1;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.dashboard-stat-content>span {
+    color: var(--dash-muted);
+
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+.dashboard-stat-content small {
+    margin-top: 4px;
+
+    color: var(--dash-accent);
+
+    font-size: .72rem;
+    font-weight: 750;
+}
+
+/* Variações dos indicadores */
+
+.stat-books .dashboard-stat-icon {
+    color: #75436f;
+    background: #f2eaf4;
+}
+
+.stat-copies .dashboard-stat-icon {
+    color: #4b6688;
+    background: #eaf0f8;
+}
+
+.stat-users .dashboard-stat-icon {
+    color: #477b70;
+    background: #e9f3ef;
+}
+
+.stat-loans .dashboard-stat-icon {
+    color: #99713e;
+    background: #f8f0e4;
+}
+
+.stat-reservations .dashboard-stat-icon {
+    color: #6475a4;
+    background: #edf0fa;
+}
+
+.stat-fines .dashboard-stat-icon {
+    color: #a65e65;
+    background: #f9eded;
+}
+
+.stat-purchases .dashboard-stat-icon {
+    color: #6d7890;
+    background: #eef0f5;
+}
+
+.stat-notifications .dashboard-stat-icon {
+    color: #8b6a9a;
+    background: #f2ebf6;
+}
+
+.stat-reading .dashboard-stat-icon {
+    color: #558078;
+    background: #eaf3f1;
+}
+
+.stat-alert .dashboard-stat-icon {
+    color: #a34b35;
+    background: #fff0e9;
+}
+
+.dashboard-stat-card.stat-alert {
+    border-color: rgba(169, 78, 53, .20);
+}
+
+.dashboard-stat-card.stat-alert:hover {
+    border-color: rgba(169, 78, 53, .45);
+}
+
+/* ==========================================================
+   5. ACESSOS RÁPIDOS
+   ========================================================== */
+
+.dashboard-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.dashboard-shortcut {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 14px;
+
+    padding: 17px;
+
+    color: inherit;
+    text-decoration: none;
+
+    background: var(--dash-surface);
+
+    border: 1px solid var(--dash-border);
+    border-radius: 15px;
+
+    transition:
+        transform .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+.dashboard-shortcut:hover {
+    color: inherit;
+    text-decoration: none;
+
+    transform: translateY(-2px);
+
+    border-color: rgba(112, 36, 59, .28);
+
+    background: #fffafb;
+
+    box-shadow: 0 9px 22px rgba(77, 23, 41, .07);
+}
+
+.dashboard-shortcut:focus-visible {
+    outline: 3px solid rgba(112, 36, 59, .25);
+    outline-offset: 3px;
+}
+
+.shortcut-icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    place-items: center;
+
+    color: var(--dash-primary);
+    background: var(--dash-primary-light);
+
+    border-radius: 13px;
+
+    font-size: 1.25rem;
+}
+
+.shortcut-text {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.shortcut-text strong {
+    overflow: hidden;
+
+    color: var(--dash-primary-dark);
+
+    font-size: .87rem;
+    font-weight: 800;
+
+    text-overflow: ellipsis;
+}
+
+.shortcut-text small {
+    color: var(--dash-muted);
+
+    font-size: .74rem;
+    line-height: 1.5;
+}
+
+.shortcut-arrow {
+    flex: 0 0 auto;
+
+    color: #a69aa0;
+
+    font-size: 1rem;
+
+    transition: transform .2s ease, color .2s ease;
+}
+
+.dashboard-shortcut:hover .shortcut-arrow {
+    transform: translate(3px, -2px);
+    color: var(--dash-primary);
+}
+
+/* ==========================================================
+   6. PAINÉIS DE ACTIVIDADE
+   ========================================================== */
+
+.dashboard-activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 19px;
+}
+
+.dashboard-panel {
+    min-width: 0;
+    overflow: hidden;
+
+    background: var(--dash-surface);
+
+    border: 1px solid var(--dash-border);
+    border-radius: 17px;
+
+    box-shadow: 0 5px 18px rgba(40, 20, 30, .035);
+}
+
+.dashboard-panel-wide {
+    grid-column: 1 / -1;
+}
+
+.dashboard-panel-header {
+    display: flex;
+    min-height: 78px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    padding: 18px 20px;
+
+    border-bottom: 1px solid var(--dash-border);
+}
+
+.dashboard-panel-title {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+}
+
+.panel-heading-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+
+    color: var(--dash-primary);
+    background: var(--dash-primary-light);
+
+    border-radius: 12px;
+
+    font-size: 1.15rem;
+}
+
+.dashboard-panel-title h3 {
+    margin: 0;
+
+    color: var(--dash-primary-dark);
+
+    font-size: .94rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.dashboard-panel-title p {
+    margin: 5px 0 0;
+
+    color: var(--dash-muted);
+
+    font-size: .73rem;
+    line-height: 1.5;
+}
+
+.dashboard-panel-count {
+    display: inline-flex;
+    min-width: 29px;
+    height: 29px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 8px;
+
+    color: var(--dash-primary);
+    background: var(--dash-primary-light);
+
+    border-radius: 10px;
+
+    font-size: .75rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.dashboard-view-all {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--dash-primary);
+
+    font-size: .75rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.dashboard-view-all:hover {
+    color: var(--dash-accent);
+    text-decoration: none;
+}
+
+.dashboard-view-all:focus-visible {
+    outline: 2px solid var(--dash-primary);
+    outline-offset: 4px;
+}
+
+/* ==========================================================
+   7. TABELAS
+   ========================================================== */
+
+.dashboard-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.dashboard-table {
+    width: 100%;
+    min-width: 540px;
+    margin: 0;
+
+    border-collapse: collapse;
+
+    text-align: left;
+}
+
+.dashboard-table thead {
+    background: #fbf8f9;
+}
+
+.dashboard-table thead th {
+    padding: 13px 16px;
+
+    color: #746a70;
+
+    border-bottom: 1px solid var(--dash-border);
+
+    font-size: .67rem;
+    font-weight: 800;
+    letter-spacing: .45px;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+.dashboard-table tbody td {
+    padding: 14px 16px;
+
+    color: #5d555b;
+
+    border-bottom: 1px solid #f1ebee;
+
+    font-size: .76rem;
+    line-height: 1.5;
+
+    vertical-align: middle;
+}
+
+.dashboard-table tbody tr {
+    transition: background .15s ease;
+}
+
+.dashboard-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #fdf9fb;
+}
+
+.dashboard-table td:first-child {
+    color: #3f3038;
+}
+
+.dashboard-table td:last-child {
+    white-space: nowrap;
+}
+
+.dashboard-book-cell {
+    display: flex;
+    min-width: 150px;
+    align-items: center;
+    gap: 9px;
+}
+
+.dashboard-book-cell strong {
+    display: -webkit-box;
+    overflow: hidden;
+
+    color: #3f3038;
+
+    font-size: .77rem;
+    font-weight: 750;
+    line-height: 1.45;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.table-item-icon {
+    display: grid;
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
+    place-items: center;
+
+    color: var(--dash-primary);
+    background: #f7eff2;
+
+    border-radius: 9px;
+
+    font-size: .9rem;
+}
+
+.dashboard-date-cell {
+    color: #81767d !important;
+
+    font-size: .73rem !important;
+
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================
+   8. ESTADOS E ETIQUETAS
+   ========================================================== */
+
+.dashboard-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 5px 10px;
+
+    border-radius: 30px;
+
+    font-size: .67rem;
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+.status-pendente {
+    color: #93631b;
+    background: #fff3df;
+}
+
+.status-atendida,
+.status-aprovada,
+.status-concluida,
+.status-adquirido,
+.status-paga,
+.status-resolvido,
+.status-devolvido {
+    color: #376c4b;
+    background: #edf5f0;
+}
+
+.status-cancelada,
+.status-rejeitada,
+.status-anulada {
+    color: #9b3852;
+    background: #f9e9ed;
+}
+
+.status-expirada {
+    color: #716873;
+    background: #f0edf0;
+}
+
+.status-atrasado {
+    color: #a13c2d;
+    background: #fff0e9;
+}
+
+.status-em-tratamento {
+    color: #8a641d;
+    background: #fff5df;
+}
+
+/* ==========================================================
+   9. EMPRÉSTIMOS ATRASADOS E MULTAS
+   ========================================================== */
+
+.dashboard-section:has(.status-atrasado) .dashboard-panel,
+.dashboard-panel:has(.status-atrasado) {
+    border-color: rgba(169, 78, 53, .20);
+}
+
+.dashboard-panel:has(.status-atrasado) .panel-heading-icon {
+    color: #a34b35;
+    background: #fff0e9;
+}
+
+.dashboard-action {
+    display: inline-flex;
+    min-height: 33px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 7px 11px;
+
+    color: var(--dash-primary);
+    background: var(--dash-primary-light);
+
+    border: 1px solid rgba(112, 36, 59, .12);
+    border-radius: 8px;
+
+    font-size: .7rem;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease;
+}
+
+.dashboard-action:hover {
+    color: #ffffff;
+    background: var(--dash-primary);
+    border-color: var(--dash-primary);
+    text-decoration: none;
+}
+
+.dashboard-action-warning {
+    color: #a34b35;
+    background: #fff0e9;
+    border-color: rgba(169, 78, 53, .20);
+    font-weight: 800;
+}
+
+.dashboard-action-warning:hover {
+    color: #ffffff;
+    background: #a34b35;
+    border-color: #a34b35;
+}
+
+.dashboard-action:focus-visible {
+    outline: 3px solid rgba(112, 36, 59, .25);
+    outline-offset: 3px;
+}
+
+/* ==========================================================
+   10. ESTADOS VAZIOS
+   ========================================================== */
+
+.dashboard-empty {
+    display: flex;
+    min-height: 155px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 22px;
+
+    text-align: center;
+}
+
+.dashboard-empty>i {
+    margin-bottom: 4px;
+
+    color: #b99aa6;
+
+    font-size: 1.9rem;
+}
+
+.dashboard-empty strong {
+    color: var(--dash-primary-dark);
+
+    font-size: .83rem;
+    font-weight: 800;
+}
+
+.dashboard-empty span {
+    max-width: 420px;
+
+    color: var(--dash-muted);
+
+    font-size: .74rem;
+    line-height: 1.6;
+}
+
+/* ==========================================================
+   11. RODAPÉ
+   ========================================================== */
+
+.dashboard-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 33px;
+    padding: 18px 3px 10px;
+
+    color: var(--dash-muted);
+
+    border-top: 1px solid var(--dash-border);
+
+    font-size: .74rem;
+}
+
+.dashboard-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dashboard-footer i {
+    color: var(--dash-primary);
+    font-size: .95rem;
+}
+
+/* ==========================================================
+   12. RESPONSIVIDADE — ECRÃS GRANDES
+   ========================================================== */
+
+@media (min-width: 1500px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================================
+   13. RESPONSIVIDADE — PORTÁTEIS E TABLETS
+   ========================================================== */
+
+@media (max-width: 1150px) {
+    .dashboard-container {
+        width: calc(100% - 40px);
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .dashboard-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-welcome {
+        padding: 32px;
+    }
+
+    .dashboard-activity-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================
+   14. RESPONSIVIDADE — TELEMÓVEIS
+   ========================================================== */
+
+@media (max-width: 760px) {
+    .dashboard-page {
+        padding: 19px 0 32px;
+    }
+
+    .dashboard-container {
+        width: calc(100% - 28px);
+    }
+
+    .dashboard-welcome {
+        min-height: auto;
+        padding: 27px 23px;
+        border-radius: 17px;
+    }
+
+    .dashboard-welcome-icon {
+        display: none;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 1.8rem;
+    }
+
+    .dashboard-welcome-content>p {
+        font-size: .86rem;
+    }
+
+    .dashboard-welcome-meta {
+        gap: 8px;
+        margin-top: 19px;
+    }
+
+    .dashboard-welcome-meta span {
+        padding: 7px 10px;
+        font-size: .7rem;
+    }
+
+    .dashboard-section-block {
+        margin-top: 29px;
+    }
+
+    .dashboard-section-heading {
+        margin-bottom: 15px;
+    }
+
+    .dashboard-section-heading h2 {
+        font-size: 1.2rem;
+    }
+
+    .dashboard-section-heading p {
+        font-size: .8rem;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .dashboard-stat-card {
+        min-height: 135px;
+        padding: 15px;
+    }
+
+    .dashboard-stat-content {
+        margin-top: 13px;
+    }
+
+    .dashboard-stat-content strong {
+        font-size: 1.6rem;
+    }
+
+    .dashboard-stat-label {
+        font-size: .63rem;
+    }
+
+    .dashboard-shortcuts {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .dashboard-activity-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .dashboard-panel-wide {
+        grid-column: auto;
+    }
+
+    .dashboard-panel-header {
+        min-height: 68px;
+        padding: 15px;
+    }
+
+    .dashboard-panel-title h3 {
+        font-size: .86rem;
+    }
+
+    .dashboard-panel-title p {
+        font-size: .7rem;
+    }
+
+    .dashboard-table {
+        min-width: 520px;
+    }
+
+    .dashboard-table thead th {
+        padding: 12px;
+        font-size: .64rem;
+    }
+
+    .dashboard-table tbody td {
+        padding: 12px;
+        font-size: .73rem;
+    }
+
+    .dashboard-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-top: 25px;
+    }
+}
+
+/* ==========================================================
+   15. RESPONSIVIDADE — TELEMÓVEIS PEQUENOS
+   ========================================================== */
+
+@media (max-width: 420px) {
+    .dashboard-container {
+        width: calc(100% - 22px);
+    }
+
+    .dashboard-welcome {
+        padding: 23px 18px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 1.55rem;
+    }
+
+    .dashboard-welcome-meta {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .dashboard-welcome-meta span {
+        font-size: .68rem;
+    }
+
+    .dashboard-stats {
+        gap: 9px;
+    }
+
+    .dashboard-stat-card {
+        min-height: 128px;
+        padding: 12px;
+    }
+
+    .dashboard-stat-icon {
+        width: 37px;
+        height: 37px;
+        flex-basis: 37px;
+        font-size: 1.05rem;
+    }
+
+    .dashboard-stat-content strong {
+        font-size: 1.45rem;
+    }
+
+    .dashboard-stat-content>span {
+        font-size: .69rem;
+    }
+
+    .dashboard-stat-label {
+        padding: 5px 7px;
+        font-size: .59rem;
+    }
+
+    .dashboard-section-heading h2 {
+        font-size: 1.12rem;
+    }
+
+    .dashboard-panel-title h3 {
+        font-size: .82rem;
+    }
+
+    .dashboard-view-all {
+        font-size: .68rem;
+    }
+
+    .dashboard-panel-count {
+        min-width: 25px;
+        height: 25px;
+        font-size: .68rem;
+    }
+
+    .dashboard-action {
+        padding: 6px 8px;
+        font-size: .66rem;
+    }
+}
+
+/* ==========================================================
+   16. ACESSIBILIDADE E MOVIMENTO REDUZIDO
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-page *,
+    .dashboard-page *::before,
+    .dashboard-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

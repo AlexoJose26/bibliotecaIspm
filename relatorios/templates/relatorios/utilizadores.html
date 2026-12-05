@@ -1,0 +1,250 @@
+﻿{% extends "relatorios/base_relatorio.html" %}
+
+{% block report_actions %}
+
+<a class="rp-btn"
+  href="{% url 'relatorios:exportar_pdf' 'utilizadores' %}?pesquisa={{ pesquisa|urlencode }}&perfil={{ perfil_seleccionado }}&curso={{ curso_seleccionado }}&estado={{ estado }}">
+  <i class="bi bi-file-pdf"></i>
+  Exportar PDF
+</a>
+
+<a class="rp-btn rp-btn-primary"
+  href="{% url 'relatorios:exportar_excel' 'utilizadores' %}?pesquisa={{ pesquisa|urlencode }}&perfil={{ perfil_seleccionado }}&curso={{ curso_seleccionado }}&estado={{ estado }}">
+  <i class="bi bi-file-earmark-excel"></i>
+  Exportar Excel
+</a>
+
+{% endblock %}
+
+
+{% block report_content %}
+
+<!-- Estatísticas -->
+<section class="rp-stats">
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Total filtrado</span>
+    <strong class="rp-stat-value">{{ total }}</strong>
+  </article>
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Activos</span>
+    <strong class="rp-stat-value">{{ activos }}</strong>
+  </article>
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Inactivos</span>
+    <strong class="rp-stat-value">{{ inactivos }}</strong>
+  </article>
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Estudantes</span>
+    <strong class="rp-stat-value">{{ estudantes }}</strong>
+  </article>
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Funcionários</span>
+    <strong class="rp-stat-value">{{ funcionarios }}</strong>
+  </article>
+
+</section>
+
+
+<!-- Filtros -->
+<form method="get" class="rp-panel">
+
+  <h2>Filtros de utilizadores</h2>
+
+  <div class="rp-filters">
+
+    <!-- Pesquisa -->
+    <div class="rp-field">
+
+      <label for="pesquisa">Pesquisa</label>
+
+      <input type="search" id="pesquisa" name="pesquisa" value="{{ pesquisa }}" placeholder="Nome, e-mail ou número">
+
+    </div>
+
+
+    <!-- Perfil -->
+    <div class="rp-field">
+
+      <label for="perfil">Perfil</label>
+
+      <select id="perfil" name="perfil">
+
+        <option value="">Todos</option>
+
+        {% for item in perfis %}
+
+        <option value="{{ item.id_perfil }}"{% if perfil_seleccionado == item.id_perfil|stringformat:"s" %} selected{% endif %}>
+          {{ item.nome }}
+        </option>
+
+        {% endfor %}
+
+      </select>
+
+    </div>
+
+
+    <!-- Curso -->
+    <div class="rp-field">
+
+      <label for="curso">Curso</label>
+
+      <select id="curso" name="curso">
+
+        <option value="">Todos</option>
+
+        {% for item in cursos %}
+
+        <option value="{{ item.id_curso }}"{% if curso_seleccionado == item.id_curso|stringformat:"s" %} selected{% endif %}>
+          {{ item.nome }}
+        </option>
+
+        {% endfor %}
+
+      </select>
+
+    </div>
+
+
+    <!-- Estado -->
+    <div class="rp-field">
+
+      <label for="estado">Estado</label>
+
+      <select id="estado" name="estado">
+
+        <option value="">Todos</option>
+
+        <option value="activo" {% if estado == "activo" %}selected{% endif %}>
+          Activo
+        </option>
+
+        <option value="inactivo" {% if estado == "inactivo" %}selected{% endif %}>
+          Inactivo
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <!-- Acções -->
+    <button type="submit" class="rp-btn rp-btn-primary">
+      <i class="bi bi-funnel"></i>
+      Filtrar
+    </button>
+
+    <a class="rp-btn" href="{% url 'relatorios:utilizadores' %}">
+      <i class="bi bi-arrow-counterclockwise"></i>
+      Limpar
+    </a>
+
+  </div>
+
+</form>
+
+
+<!-- Lista de utilizadores -->
+<section class="rp-panel">
+
+  <h2>Lista de utilizadores</h2>
+
+  <div class="rp-table-wrap">
+
+    <table class="rp-table">
+
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Utilizador</th>
+          <th>E-mail</th>
+          <th>Perfil</th>
+          <th>Curso</th>
+          <th>Estado</th>
+          <th>Registo</th>
+        </tr>
+      </thead>
+
+
+      <tbody>
+
+        {% for item in utilizadores %}
+
+        <tr>
+
+          <td>
+            {{ item.nome_completo }}
+          </td>
+
+          <td>
+            {{ item.nome_utilizador }}
+          </td>
+
+          <td>
+            {{ item.email|default:"Não definido" }}
+          </td>
+
+          <td>
+            {{ item.perfil.nome|default:"Não definido" }}
+          </td>
+
+          <td>
+            {{ item.curso.nome|default:"Não definido" }}
+          </td>
+
+          <td>
+
+            {% if item.activo %}
+
+            <span class="rp-status">
+              Activo
+            </span>
+
+            {% else %}
+
+            <span class="rp-status">
+              Inactivo
+            </span>
+
+            {% endif %}
+
+          </td>
+
+          <td>
+            {{ item.data_registo|date:"d/m/Y"|default:"Não definido" }}
+          </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+          <td colspan="7" class="rp-empty">
+            <i class="bi bi-people"></i>
+            Nenhum utilizador encontrado.
+          </td>
+
+        </tr>
+
+        {% endfor %}
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+
+  <!-- Paginação -->
+  {% include "relatorios/partials/paginacao.html" with pagina=utilizadores %}
+
+</section>
+
+{% endblock %}
+

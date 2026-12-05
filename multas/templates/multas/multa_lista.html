@@ -1,0 +1,429 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Multas | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Consulte as multas da Biblioteca ISPM, acompanhe os pagamentos e regularize valores pendentes.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/portal.css' %}?v=20261124-3">
+{% endblock %}
+
+{% block content %}
+<main class="circ-page multa-page">
+
+  <header class="multa-heading">
+    <div>
+      <span class="multa-eyebrow">
+        BIBLIOTECA ISPM / CIRCULAÇÃO
+      </span>
+
+      <h1>
+        {% if pode_gerir %}
+        Gestão de multas
+        {% else %}
+        As minhas multas
+        {% endif %}
+      </h1>
+
+      <p>
+        {% if pode_gerir %}
+        Acompanhe as multas registadas, consulte os pagamentos
+        e verifique os comprovativos enviados pelos leitores.
+        {% else %}
+        Consulte os valores pendentes, acompanhe os seus pagamentos
+        e regularize as multas associadas aos seus empréstimos.
+        {% endif %}
+      </p>
+    </div>
+
+    {% if pode_gerir %}
+    <div class="multa-actions">
+      <a href="{% url 'pagamentos_lista' %}" class="multa-btn multa-btn-outline">
+        <i class="bi bi-wallet2"></i>
+        Consultar pagamentos
+      </a>
+
+      <a href="{% url 'multa_criar' %}" class="multa-btn multa-btn-primary">
+        <i class="bi bi-plus-lg"></i>
+        Registar multa
+      </a>
+    </div>
+    {% endif %}
+  </header>
+
+  {% if messages %}
+  <div class="multa-messages">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+      <i class="bi bi-info-circle"></i>
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <section class="multa-stats">
+
+    <article class="multa-stat stat-total">
+      <div class="multa-stat-icon">
+        <i class="bi bi-receipt"></i>
+      </div>
+      <div>
+        <span>Total de multas</span>
+        <strong>{{ contadores.total }}</strong>
+        <small>Registos apresentados</small>
+      </div>
+    </article>
+
+    <article class="multa-stat stat-pending">
+      <div class="multa-stat-icon">
+        <i class="bi bi-clock-history"></i>
+      </div>
+      <div>
+        <span>Pendentes</span>
+        <strong>{{ contadores.pendentes }}</strong>
+        <small>Aguardam regularização</small>
+      </div>
+    </article>
+
+    <article class="multa-stat stat-paid">
+      <div class="multa-stat-icon">
+        <i class="bi bi-check-circle"></i>
+      </div>
+      <div>
+        <span>Pagas</span>
+        <strong>{{ contadores.pagas }}</strong>
+        <small>Pagamentos confirmados</small>
+      </div>
+    </article>
+
+    <article class="multa-stat stat-cancelled">
+      <div class="multa-stat-icon">
+        <i class="bi bi-x-circle"></i>
+      </div>
+      <div>
+        <span>Anuladas</span>
+        <strong>{{ contadores.anuladas }}</strong>
+        <small>Registos anulados</small>
+      </div>
+    </article>
+
+  </section>
+
+  {% if not pode_gerir %}
+  <section class="multa-panel">
+    <div class="multa-panel-body">
+      <div class="multa-payment-info">
+        <div class="multa-payment-info-content">
+          <span class="multa-payment-info-icon">
+            <i class="bi bi-shield-check"></i>
+          </span>
+
+          <div>
+            <strong>Pagamento seguro por transferência bancária</strong>
+            <p>
+              Para regularizar uma multa, consulte os dados
+              bancários institucionais na respectiva página
+              de detalhes. Depois da transferência, envie
+              o comprovativo para validação pela biblioteca.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% else %}
+  <section class="multa-panel">
+    <div class="multa-panel-header">
+      <div class="multa-panel-title">
+        <span class="multa-panel-icon">
+          <i class="bi bi-bank"></i>
+        </span>
+
+        <div>
+          <h2>Validação de pagamentos</h2>
+          <p>
+            Consulte os comprovativos enviados e confirme
+            os recebimentos após verificação bancária.
+          </p>
+        </div>
+      </div>
+
+      <a href="{% url 'pagamentos_lista' %}" class="multa-btn multa-btn-primary">
+        <i class="bi bi-file-earmark-check"></i>
+        Analisar comprovativos
+      </a>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="multa-panel">
+    <div class="multa-panel-header">
+      <div class="multa-panel-title">
+        <span class="multa-panel-icon">
+          <i class="bi bi-search"></i>
+        </span>
+
+        <div>
+          <h2>Pesquisar multas</h2>
+          <p>
+            Localize registos por leitor, livro, exemplar ou referência.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="multa-panel-body">
+      <form method="get" class="multa-search-form">
+
+        <div class="multa-input-wrap">
+          <i class="bi bi-search"></i>
+          <input type="search" name="q" value="{{ pesquisa }}"
+            placeholder="Pesquisar por leitor, livro ou referência..." aria-label="Pesquisar multas">
+        </div>
+
+        <div class="multa-input-wrap">
+          <i class="bi bi-funnel"></i>
+          <select name="estado" aria-label="Filtrar por estado">
+            <option value="" {% if not filtro %}selected{% endif %}>
+              Todos os estados
+            </option>
+            <option value="pendente" {% if filtro == "pendente" %}selected{% endif %}>
+              Pendentes
+            </option>
+            <option value="paga" {% if filtro == "paga" %}selected{% endif %}>
+              Pagas
+            </option>
+            <option value="anulada" {% if filtro == "anulada" %}selected{% endif %}>
+              Anuladas
+            </option>
+          </select>
+        </div>
+
+        <button type="submit" class="multa-btn multa-btn-primary">
+          <i class="bi bi-funnel"></i>
+          Filtrar
+        </button>
+
+        {% if pesquisa or filtro %}
+        <a href="{% url 'multa_lista' %}" class="multa-btn multa-btn-outline">
+          <i class="bi bi-arrow-counterclockwise"></i>
+          Limpar
+        </a>
+        {% endif %}
+
+      </form>
+    </div>
+  </section>
+
+  <section class="multa-panel">
+
+    <div class="multa-panel-header">
+      <div class="multa-panel-title">
+        <span class="multa-panel-icon">
+          <i class="bi bi-list-ul"></i>
+        </span>
+
+        <div>
+          <h2>
+            {% if pode_gerir %}
+            Registos de multas
+            {% else %}
+            Multas associadas aos meus empréstimos
+            {% endif %}
+          </h2>
+          <p>
+            Consulte os detalhes e acompanhe o estado de cada registo.
+          </p>
+        </div>
+      </div>
+
+      <span class="text-muted">
+        {{ pagina.paginator.count }} registo(s)
+      </span>
+    </div>
+
+    <div class="multa-table-wrap">
+      <table class="multa-table">
+        <thead>
+          <tr>
+            <th>Referência</th>
+            {% if pode_gerir %}
+            <th>Leitor</th>
+            {% endif %}
+            <th>Livro / Exemplar</th>
+            <th>Data de registo</th>
+            <th>Valor</th>
+            <th>Estado</th>
+            <th style="text-align: right;">Acções</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for multa in multas %}
+          <tr>
+
+            <td>
+              <span class="multa-reference">
+                <i class="bi bi-receipt"></i>
+                {{ multa.id_multa }}
+              </span>
+            </td>
+
+            {% if pode_gerir %}
+            <td>
+              <div class="multa-person">
+                <span class="multa-avatar">
+                  <i class="bi bi-person"></i>
+                </span>
+
+                <span>
+                  <strong>{{ multa.emprestimo.leitor.nome_completo }}</strong>
+                  <small>@{{ multa.emprestimo.leitor.nome_utilizador }}</small>
+                </span>
+              </div>
+            </td>
+            {% endif %}
+
+            <td>
+              <div class="multa-book">
+                <strong>{{ multa.emprestimo.exemplar.livro.titulo }}</strong>
+                <small>
+                  <i class="bi bi-upc"></i>
+                  {{ multa.emprestimo.exemplar.codigo }}
+                </small>
+              </div>
+            </td>
+
+            <td>
+              <span class="multa-date">
+                {{ multa.data_criacao|date:"d/m/Y" }}
+                <small>{{ multa.data_criacao|date:"H:i" }}</small>
+              </span>
+            </td>
+
+            <td>
+              <strong class="multa-amount">
+                {{ multa.valor|floatformat:2 }}
+                <small>Kz</small>
+              </strong>
+            </td>
+
+            <td>
+              {% if multa.estado == "pendente" %}
+              <span class="multa-status multa-status-pending">
+                <i class="bi bi-clock-history"></i>
+                Pendente
+              </span>
+              {% elif multa.estado == "paga" %}
+              <span class="multa-status multa-status-paid">
+                <i class="bi bi-check-circle"></i>
+                Paga
+              </span>
+              {% elif multa.estado == "anulada" %}
+              <span class="multa-status multa-status-cancelled">
+                <i class="bi bi-x-circle"></i>
+                Anulada
+              </span>
+              {% endif %}
+            </td>
+
+            <td>
+              <div class="multa-row-actions">
+
+                {% if multa.estado == "pendente" and not pode_gerir %}
+                <a href="{% url 'multa_detalhe' multa.pk %}" class="multa-btn multa-btn-payment multa-btn-small">
+                  <i class="bi bi-credit-card"></i>
+                  Efectuar pagamento
+                </a>
+
+                {% elif multa.estado == "pendente" and pode_gerir %}
+                <a href="{% url 'multa_detalhe' multa.pk %}" class="multa-btn multa-btn-primary multa-btn-small">
+                  <i class="bi bi-eye"></i>
+                  Consultar
+                </a>
+
+                {% elif multa.estado == "paga" %}
+                <a href="{% url 'multa_detalhe' multa.pk %}" class="multa-btn multa-btn-outline multa-btn-small">
+                  <i class="bi bi-receipt"></i>
+                  Ver pagamento
+                </a>
+
+                {% elif multa.estado == "anulada" %}
+                <a href="{% url 'multa_detalhe' multa.pk %}" class="multa-btn multa-btn-outline multa-btn-small">
+                  <i class="bi bi-eye"></i>
+                  Consultar
+                </a>
+                {% endif %}
+
+              </div>
+            </td>
+
+          </tr>
+
+          {% empty %}
+          <tr>
+            <td colspan="{% if pode_gerir %}7{% else %}6{% endif %}">
+              <div class="multa-empty">
+                <span class="multa-empty-icon">
+                  <i class="bi bi-receipt"></i>
+                </span>
+
+                <h3>Nenhuma multa encontrada</h3>
+                <p>
+                  Não existem multas correspondentes aos critérios seleccionados.
+                </p>
+
+                {% if pesquisa or filtro %}
+                <a href="{% url 'multa_lista' %}" class="multa-btn multa-btn-outline">
+                  <i class="bi bi-arrow-counterclockwise"></i>
+                  Limpar filtros
+                </a>
+                {% elif pode_gerir %}
+                <a href="{% url 'multa_criar' %}" class="multa-btn multa-btn-primary">
+                  <i class="bi bi-plus-lg"></i>
+                  Registar primeira multa
+                </a>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if pagina.has_other_pages %}
+    <footer class="multa-pagination">
+      <span>
+        Página <strong>{{ pagina.number }}</strong>
+        de <strong>{{ pagina.paginator.num_pages }}</strong>
+      </span>
+
+      <div class="multa-pagination-actions">
+        {% if pagina.has_previous %}
+        <a href="?q={{ pesquisa|urlencode }}&estado={{ filtro|urlencode }}&page={{ pagina.previous_page_number }}"
+          class="multa-btn multa-btn-outline multa-btn-small">
+          <i class="bi bi-chevron-left"></i>
+          Anterior
+        </a>
+        {% endif %}
+
+        {% if pagina.has_next %}
+        <a href="?q={{ pesquisa|urlencode }}&estado={{ filtro|urlencode }}&page={{ pagina.next_page_number }}"
+          class="multa-btn multa-btn-outline multa-btn-small">
+          Seguinte
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        {% endif %}
+      </div>
+    </footer>
+    {% endif %}
+
+  </section>
+</main>
+{% endblock %}

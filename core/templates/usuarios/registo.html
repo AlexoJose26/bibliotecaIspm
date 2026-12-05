@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Criar conta | Biblioteca ISPM{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/portal.css' %}?v=20261123-registo">
+{% endblock %}
+
+{% block content %}
+<section class="register-scene">
+    <div class="register-card">
+
+        <header class="register-header">
+            <img src="https://ispmoxico.co.ao/images/2022/08/08/ispm1.jpg" alt="Logótipo do ISPM" class="register-logo"
+                loading="eager" referrerpolicy="no-referrer">
+
+            <div class="register-brand">
+                <h1>Instituto Superior Politécnico do Moxico</h1>
+                <p>Portal da Biblioteca · Ciência · Trabalho · Esplendor</p>
+            </div>
+        </header>
+
+        <main class="register-content">
+
+            <div class="register-heading">
+                <div class="eyebrow">Acesso à comunidade académica</div>
+                <h2>Crie a sua conta</h2>
+                <p>
+                    Preencha os campos abaixo para solicitar o acesso
+                    aos serviços da Biblioteca do ISPM.
+                </p>
+            </div>
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="register-alert">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+
+            {% if form.non_field_errors %}
+            <div class="register-alert">
+                {% for error in form.non_field_errors %}
+                <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="post" class="register-form" id="registerForm" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {% for field in form %}
+                {% if field.is_hidden %}
+                {{ field }}
+                {% else %}
+                <div class="form-group" data-field-name="{{ field.name }}">
+
+                    <label for="{{ field.id_for_label }}">
+                        {% if field.name == "email" %}
+                        Email
+                        {% else %}
+                        {{ field.label }}
+                        {% endif %}
+
+                        {% if field.field.required %}
+                        <span class="required-indicator" aria-hidden="true">*</span>
+                        {% endif %}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                    <small class="help-text">
+                        {{ field.help_text }}
+                    </small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                    <div class="auth-error">{{ error }}</div>
+                    {% endfor %}
+
+                </div>
+                {% endif %}
+                {% endfor %}
+
+                <button type="submit" class="register-submit" id="registerSubmit">
+                    <span class="button-label">Criar a minha conta</span>
+                    <span aria-hidden="true">→</span>
+                </button>
+
+            </form>
+
+            <div class="register-footer">
+                Já possui uma conta?
+                <a href="{% url 'login' %}">Iniciar sessão</a>
+            </div>
+
+            <div class="register-note">
+                Os dados fornecidos serão utilizados para a gestão do acesso à biblioteca.
+            </div>
+
+        </main>
+    </div>
+</section>
+
+<div class="register-loading" id="registerLoading" aria-hidden="true">
+    <div class="register-loading-card" role="status" aria-live="polite">
+        <div class="register-spinner"></div>
+        <h3>A criar a sua conta</h3>
+        <p>
+            Estamos a processar os seus dados
+            <span class="register-loading-dots"></span>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/registo.js' %}?v=20261123-1" defer></script>
+{% endblock %}

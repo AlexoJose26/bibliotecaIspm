@@ -1,0 +1,611 @@
+﻿{% extends "relatorios/base_relatorio.html" %}
+
+{% block report_actions %}
+<a class="rp-btn"
+  href="{% url 'relatorios:exportar_pdf' 'solicitacoes' %}?inicio={{ inicio }}&fim={{ fim }}&estado={{ estado }}&pesquisa={{ pesquisa|urlencode }}">
+  Exportar PDF
+</a>
+
+<a class="rp-btn rp-btn-primary"
+  href="{% url 'relatorios:exportar_excel' 'solicitacoes' %}?inicio={{ inicio }}&fim={{ fim }}&estado={{ estado }}&pesquisa={{ pesquisa|urlencode }}">
+  Exportar Excel
+</a>
+{% endblock %}
+
+{% block report_content %}
+
+<style>
+  .sol-report {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: #30242d;
+  }
+
+  .sol-report-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 5px;
+  }
+
+  .sol-eyebrow {
+    color: #873b60;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  .sol-heading {
+    margin: 0;
+    color: #422337;
+    font-size: clamp(21px, 3vw, 27px);
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .sol-description {
+    max-width: 720px;
+    margin: 0;
+    color: #766b73;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .sol-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .sol-stat {
+    min-width: 0;
+    padding: 19px;
+    background: #fff;
+    border: 1px solid #eee5eb;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(54, 28, 43, .035);
+  }
+
+  .sol-stat-label {
+    display: block;
+    margin-bottom: 9px;
+    color: #776b74;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .sol-stat-value {
+    display: block;
+    color: #48283b;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .sol-stat-detail {
+    display: block;
+    margin-top: 7px;
+    color: #948791;
+    font-size: 11px;
+  }
+
+  .sol-panel {
+    min-width: 0;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #eee5eb;
+    border-radius: 14px;
+    box-shadow: 0 3px 14px rgba(54, 28, 43, .035);
+  }
+
+  .sol-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .sol-panel-title {
+    margin: 0;
+    color: #48283b;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  .sol-panel-description {
+    margin: 5px 0 0;
+    color: #897d86;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .sol-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: 15px;
+  }
+
+  .sol-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .sol-field label {
+    color: #51434d;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .sol-field input,
+  .sol-field select {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    color: #40333c;
+    background: #fff;
+    border: 1px solid #e6dce3;
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+    font-size: 12px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+
+  .sol-field input:focus,
+  .sol-field select:focus {
+    border-color: #873b60;
+    box-shadow: 0 0 0 3px rgba(135, 59, 96, .10);
+  }
+
+  .sol-filter-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    grid-column: 1 / -1;
+    padding-top: 3px;
+  }
+
+  .sol-filter-btn {
+    display: inline-flex;
+    min-height: 39px;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 17px;
+    color: #fff;
+    background: #743550;
+    border: 1px solid #743550;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s, transform .2s;
+  }
+
+  .sol-filter-btn:hover {
+    background: #59273e;
+    transform: translateY(-1px);
+  }
+
+  .sol-filter-reset {
+    color: #624b5a;
+    background: #fff;
+    border-color: #e5d9e1;
+  }
+
+  .sol-filter-reset:hover {
+    color: #743550;
+    background: #faf5f8;
+  }
+
+  .sol-table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #eee5eb;
+    border-radius: 10px;
+  }
+
+  .sol-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+  }
+
+  .sol-table thead th {
+    padding: 14px 13px;
+    color: #604052;
+    background: #f8f3f6;
+    border-bottom: 1px solid #eadfe6;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .45px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .sol-table tbody td {
+    padding: 14px 13px;
+    color: #594d56;
+    border-bottom: 1px solid #f0eaf0;
+    font-size: 12px;
+    line-height: 1.6;
+    vertical-align: middle;
+  }
+
+  .sol-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .sol-table tbody tr:hover {
+    background: #fcf9fb;
+  }
+
+  .sol-id {
+    color: #873b60 !important;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .sol-person,
+  .sol-book {
+    display: block;
+    max-width: 210px;
+    color: #44323e;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .sol-date {
+    display: block;
+    min-width: 105px;
+    color: #716570;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .sol-muted {
+    color: #aaa0a8;
+  }
+
+  .sol-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .sol-status-pendente {
+    color: #875d19;
+    background: #fff7e8;
+    border-color: #f3e3bd;
+  }
+
+  .sol-status-aprovada {
+    color: #365b78;
+    background: #edf5fb;
+    border-color: #d6e7f4;
+  }
+
+  .sol-status-rejeitada {
+    color: #98464d;
+    background: #fff0f0;
+    border-color: #f2d9dc;
+  }
+
+  .sol-status-cancelada {
+    color: #6f626b;
+    background: #f3eff2;
+    border-color: #e5dfe4;
+  }
+
+  .sol-status-concluida {
+    color: #526c5b;
+    background: #f0f5f1;
+    border-color: #dce8df;
+  }
+
+  .sol-empty {
+    padding: 42px 20px !important;
+    color: #817580 !important;
+    text-align: center;
+  }
+
+  .sol-empty strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #563b4c;
+    font-size: 14px;
+  }
+
+  .sol-empty span {
+    font-size: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .sol-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sol-filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .sol-panel {
+      padding: 16px;
+    }
+
+    .sol-stats {
+      gap: 9px;
+    }
+
+    .sol-stat {
+      padding: 14px;
+    }
+
+    .sol-stat-value {
+      font-size: 23px;
+    }
+
+    .sol-filters {
+      grid-template-columns: 1fr;
+    }
+
+    .sol-filter-actions {
+      grid-column: auto;
+    }
+
+    .sol-filter-btn {
+      flex: 1;
+    }
+
+    .sol-panel-heading {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<div class="sol-report">
+
+  <header class="sol-report-header">
+    <span class="sol-eyebrow">Biblioteca ISPM / Relatórios</span>
+    <h1 class="sol-heading">Solicitações de empréstimo</h1>
+    <p class="sol-description">
+      Consulte e acompanhe os pedidos de empréstimo submetidos pelos leitores.
+      Analise os estados, as decisões dos funcionários e a conclusão de cada solicitação.
+    </p>
+  </header>
+
+  <section class="sol-stats" aria-label="Resumo das solicitações">
+
+    <article class="sol-stat">
+      <span class="sol-stat-label">Total de solicitações</span>
+      <strong class="sol-stat-value">{{ total|default:0 }}</strong>
+      <span class="sol-stat-detail">Registos encontrados</span>
+    </article>
+
+    <article class="sol-stat">
+      <span class="sol-stat-label">Pendentes</span>
+      <strong class="sol-stat-value">{{ pendentes|default:0 }}</strong>
+      <span class="sol-stat-detail">Aguardam análise</span>
+    </article>
+
+    <article class="sol-stat">
+      <span class="sol-stat-label">Aprovadas</span>
+      <strong class="sol-stat-value">{{ aprovadas|default:0 }}</strong>
+      <span class="sol-stat-detail">Pedidos autorizados</span>
+    </article>
+
+    <article class="sol-stat">
+      <span class="sol-stat-label">Rejeitadas</span>
+      <strong class="sol-stat-value">{{ rejeitadas|default:0 }}</strong>
+      <span class="sol-stat-detail">Pedidos não autorizados</span>
+    </article>
+
+    <article class="sol-stat">
+      <span class="sol-stat-label">Canceladas</span>
+      <strong class="sol-stat-value">{{ canceladas|default:0 }}</strong>
+      <span class="sol-stat-detail">Pedidos cancelados</span>
+    </article>
+
+    <article class="sol-stat">
+      <span class="sol-stat-label">Concluídas</span>
+      <strong class="sol-stat-value">{{ concluidas|default:0 }}</strong>
+      <span class="sol-stat-detail">Processos finalizados</span>
+    </article>
+
+  </section>
+
+  <section class="sol-panel">
+
+    <div class="sol-panel-heading">
+      <div>
+        <h2 class="sol-panel-title">Filtrar solicitações</h2>
+        <p class="sol-panel-description">
+          Utilize os critérios abaixo para localizar pedidos específicos.
+        </p>
+      </div>
+    </div>
+
+    <form method="get" class="sol-filters">
+
+      <div class="sol-field">
+        <label for="inicio">Data inicial</label>
+        <input type="date" id="inicio" name="inicio" value="{{ inicio|default:'' }}">
+      </div>
+
+      <div class="sol-field">
+        <label for="fim">Data final</label>
+        <input type="date" id="fim" name="fim" value="{{ fim|default:'' }}">
+      </div>
+
+      <div class="sol-field">
+        <label for="estado">Estado da solicitação</label>
+        <select id="estado" name="estado">
+          <option value="">Todos os estados</option>
+          <option value="pendente" {% if estado == "pendente" %}selected{% endif %}>Pendente</option>
+          <option value="aprovada" {% if estado == "aprovada" %}selected{% endif %}>Aprovada</option>
+          <option value="rejeitada" {% if estado == "rejeitada" %}selected{% endif %}>Rejeitada</option>
+          <option value="cancelada" {% if estado == "cancelada" %}selected{% endif %}>Cancelada</option>
+          <option value="concluida" {% if estado == "concluida" %}selected{% endif %}>Concluída</option>
+        </select>
+      </div>
+
+      <div class="sol-field">
+        <label for="pesquisa">Pesquisa</label>
+        <input type="search" id="pesquisa" name="pesquisa" value="{{ pesquisa|default:'' }}"
+          placeholder="Nome do leitor, livro ou funcionário">
+      </div>
+
+      <div class="sol-filter-actions">
+        <button type="submit" class="sol-filter-btn">
+          Filtrar resultados
+        </button>
+
+        <a class="sol-filter-btn sol-filter-reset" href="{% url 'relatorios:solicitacoes' %}">
+          Limpar filtros
+        </a>
+      </div>
+
+    </form>
+  </section>
+
+  <section class="sol-panel">
+
+    <div class="sol-panel-heading">
+      <div>
+        <h2 class="sol-panel-title">Registo de solicitações</h2>
+        <p class="sol-panel-description">
+          Histórico dos pedidos de empréstimo e respectivo acompanhamento.
+        </p>
+      </div>
+    </div>
+
+    <div class="sol-table-container">
+      <table class="sol-table">
+
+        <thead>
+          <tr>
+            <th>N.º</th>
+            <th>Leitor</th>
+            <th>Livro solicitado</th>
+            <th>Funcionário</th>
+            <th>Data da solicitação</th>
+            <th>Data da decisão</th>
+            <th>Data da conclusão</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for item in solicitacoes %}
+          <tr>
+            <td class="sol-id">
+              {{ item.id_solicitacao }}
+            </td>
+
+            <td>
+              <span class="sol-person">
+                {{ item.leitor.nome_completo|default:"Não identificado" }}
+              </span>
+            </td>
+
+            <td>
+              <span class="sol-book">
+                {{ item.exemplar.livro.titulo|default:"Livro não identificado" }}
+              </span>
+            </td>
+
+            <td>
+              {% if item.funcionario %}
+              {{ item.funcionario.nome_completo }}
+              {% else %}
+              <span class="sol-muted">Por atribuir</span>
+              {% endif %}
+            </td>
+
+            <td>
+              <span class="sol-date">
+                {{ item.data_solicitacao|date:"d/m/Y H:i"|default:"Não definida" }}
+              </span>
+            </td>
+
+            <td>
+              <span class="sol-date">
+                {{ item.data_decisao|date:"d/m/Y H:i"|default:"Não definida" }}
+              </span>
+            </td>
+
+            <td>
+              <span class="sol-date">
+                {{ item.data_conclusao|date:"d/m/Y H:i"|default:"Não definida" }}
+              </span>
+            </td>
+
+            <td>
+              {% if item.estado == "pendente" %}
+              <span class="sol-status sol-status-pendente">
+                Pendente
+              </span>
+              {% elif item.estado == "aprovada" %}
+              <span class="sol-status sol-status-aprovada">
+                Aprovada
+              </span>
+              {% elif item.estado == "rejeitada" %}
+              <span class="sol-status sol-status-rejeitada">
+                Rejeitada
+              </span>
+              {% elif item.estado == "cancelada" %}
+              <span class="sol-status sol-status-cancelada">
+                Cancelada
+              </span>
+              {% elif item.estado == "concluida" %}
+              <span class="sol-status sol-status-concluida">
+                Concluída
+              </span>
+              {% else %}
+              <span class="sol-status">
+                {{ item.get_estado_display|default:"Não definido" }}
+              </span>
+              {% endif %}
+            </td>
+          </tr>
+
+          {% empty %}
+          <tr>
+            <td colspan="8" class="sol-empty">
+              <strong>Nenhuma solicitação encontrada</strong>
+              <span>
+                Não existem registos correspondentes aos filtros seleccionados.
+              </span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+
+      </table>
+    </div>
+
+    {% include "relatorios/partials/paginacao.html" with pagina=solicitacoes %}
+
+  </section>
+
+</div>
+
+{% endblock %}

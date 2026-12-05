@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+
+{% block title %}Pedidos de Aquisição | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Consulte e acompanhe os pedidos de aquisição de livros da Biblioteca ISPM.
+{% endblock %}
+
+{% block content %}
+<section class="circ-page aquisicao-page aquisicao-ui">
+
+  <header class="circ-heading aquisicao-heading">
+    <div>
+      <span class="circ-eyebrow">
+        <i class="bi bi-house-door"></i>
+        ADMINISTRAÇÃO / ACERVO / AQUISIÇÕES
+      </span>
+
+      <h1 class="circ-title">Pedidos de aquisição</h1>
+
+      <p class="circ-description">
+        {% if pode_gerir %}
+        Consulte, analise e acompanhe os pedidos de aquisição
+        de livros submetidos à biblioteca.
+        {% else %}
+        Registe sugestões de livros e acompanhe o estado
+        dos seus pedidos de aquisição.
+        {% endif %}
+      </p>
+    </div>
+
+    <a href="{% url 'pedido_criar' %}" class="circ-btn circ-btn-primary">
+      <i class="bi bi-plus-lg"></i>
+      <span>Novo pedido</span>
+    </a>
+  </header>
+
+  <!-- INDICADORES -->
+  <div class="circ-stats aquisicao-stats">
+
+    <article class="circ-stat aquisicao-stat">
+      <div class="aquisicao-stat-icon">
+        <i class="bi bi-journal-bookmark"></i>
+      </div>
+      <div>
+        <span class="circ-stat-label">Total de pedidos</span>
+        <strong class="circ-stat-value">{{ contadores.total }}</strong>
+        <small>Pedidos registados</small>
+      </div>
+    </article>
+
+    <article class="circ-stat aquisicao-stat">
+      <div class="aquisicao-stat-icon aquisicao-pendente">
+        <i class="bi bi-clock-history"></i>
+      </div>
+      <div>
+        <span class="circ-stat-label">Pendentes</span>
+        <strong class="circ-stat-value">{{ contadores.pendentes }}</strong>
+        <small>Aguardam análise</small>
+      </div>
+    </article>
+
+    <article class="circ-stat aquisicao-stat">
+      <div class="aquisicao-stat-icon aquisicao-aprovado">
+        <i class="bi bi-check-circle"></i>
+      </div>
+      <div>
+        <span class="circ-stat-label">Aprovados</span>
+        <strong class="circ-stat-value">{{ contadores.aprovados }}</strong>
+        <small>Autorizados</small>
+      </div>
+    </article>
+
+    <article class="circ-stat aquisicao-stat">
+      <div class="aquisicao-stat-icon aquisicao-adquirido">
+        <i class="bi bi-book-half"></i>
+      </div>
+      <div>
+        <span class="circ-stat-label">Adquiridos</span>
+        <strong class="circ-stat-value">{{ contadores.adquiridos }}</strong>
+        <small>Livros adquiridos</small>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- PESQUISA E FILTROS -->
+  <section class="circ-panel aquisicao-panel">
+    <div class="aquisicao-section-heading">
+      <div>
+        <span class="aquisicao-section-icon">
+          <i class="bi bi-search"></i>
+        </span>
+        <div>
+          <h2>Pesquisar pedidos</h2>
+          <p>Localize pedidos por título, autor, utilizador ou curso.</p>
+        </div>
+      </div>
+    </div>
+
+    <form method="get" class="aquisicao-filter-form">
+      <div class="aquisicao-search-field">
+        <label for="pedido-q">Pesquisa</label>
+        <div class="aquisicao-input-icon">
+          <i class="bi bi-search"></i>
+          <input type="search" id="pedido-q" name="q" value="{{ pesquisa }}" placeholder="Título, autor, utilizador...">
+        </div>
+      </div>
+
+      <div class="aquisicao-status-field">
+        <label for="pedido-estado">Estado</label>
+        <select id="pedido-estado" name="estado">
+          <option value="">Todos os estados</option>
+          <option value="pendente" {% if filtro == "pendente" %}selected{% endif %}>Pendente</option>
+          <option value="aprovado" {% if filtro == "aprovado" %}selected{% endif %}>Aprovado</option>
+          <option value="recusado" {% if filtro == "recusado" %}selected{% endif %}>Recusado</option>
+          <option value="adquirido" {% if filtro == "adquirido" %}selected{% endif %}>Adquirido</option>
+        </select>
+      </div>
+
+      <button type="submit" class="circ-btn circ-btn-primary">
+        <i class="bi bi-search"></i>
+        Pesquisar
+      </button>
+
+      {% if pesquisa or filtro %}
+      <a href="{% url 'pedido_lista' %}" class="circ-btn aquisicao-btn-light">
+        <i class="bi bi-arrow-counterclockwise"></i>
+        Limpar
+      </a>
+      {% endif %}
+    </form>
+  </section>
+
+  <!-- LISTAGEM -->
+  <section class="circ-panel aquisicao-panel">
+    <div class="aquisicao-list-heading">
+      <div>
+        <h2>Registos de aquisição</h2>
+        <p>
+          {{ pagina.paginator.count }}
+          {% if pagina.paginator.count == 1 %}pedido encontrado{% else %}pedidos encontrados{% endif %}
+        </p>
+      </div>
+
+      <span class="aquisicao-total-badge">
+        <i class="bi bi-list-ul"></i>
+        {{ pagina.number }} / {{ pagina.paginator.num_pages|default:1 }}
+      </span>
+    </div>
+
+    {% if pedidos %}
+    <div class="aquisicao-table-wrapper">
+      <table class="aquisicao-table">
+        <thead>
+          <tr>
+            <th>Livro</th>
+            {% if pode_gerir %}
+            <th>Solicitante</th>
+            {% endif %}
+            <th>Curso</th>
+            <th>Data do pedido</th>
+            <th>Estado</th>
+            <th class="aquisicao-actions-column">Acção</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for pedido in pedidos %}
+          <tr>
+            <td>
+              <div class="aquisicao-book-cell">
+                <span class="aquisicao-book-icon">
+                  <i class="bi bi-book"></i>
+                </span>
+                <div>
+                  <strong>{{ pedido.titulo }}</strong>
+                  <small>
+                    {% if pedido.autor %}
+                    {{ pedido.autor }}
+                    {% else %}
+                    Autor não indicado
+                    {% endif %}
+                  </small>
+                </div>
+              </div>
+            </td>
+
+            {% if pode_gerir %}
+            <td>
+              <div class="aquisicao-user-cell">
+                <strong>{{ pedido.utilizador.nome_completo }}</strong>
+                <small>@{{ pedido.utilizador.nome_utilizador }}</small>
+              </div>
+            </td>
+            {% endif %}
+
+            <td>
+              {% if pedido.curso %}
+              <span class="aquisicao-course">{{ pedido.curso.sigla|default:pedido.curso.nome }}</span>
+              {% else %}
+              <span class="aquisicao-muted">Não indicado</span>
+              {% endif %}
+            </td>
+
+            <td>
+              <span class="aquisicao-date">
+                {{ pedido.data_pedido|date:"d/m/Y" }}
+              </span>
+              <small class="aquisicao-muted">
+                {{ pedido.data_pedido|date:"H:i" }}
+              </small>
+            </td>
+
+            <td>
+              <span class="aquisicao-status status-{{ pedido.estado }}">
+                {% if pedido.estado == "pendente" %}
+                <i class="bi bi-clock"></i>
+                {% elif pedido.estado == "aprovado" %}
+                <i class="bi bi-check-circle"></i>
+                {% elif pedido.estado == "recusado" %}
+                <i class="bi bi-x-circle"></i>
+                {% else %}
+                <i class="bi bi-book-half"></i>
+                {% endif %}
+                {{ pedido.get_estado_display }}
+              </span>
+            </td>
+
+            <td>
+              <a href="{% url 'pedido_detalhe' pedido.pk %}" class="aquisicao-view-btn"
+                aria-label="Consultar pedido {{ pedido.titulo }}">
+                <i class="bi bi-eye"></i>
+                Consultar
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if pagina.has_other_pages %}
+    <nav class="aquisicao-pagination" aria-label="Paginação dos pedidos">
+
+      <span>
+        Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}
+      </span>
+
+      <div>
+        {% if pagina.has_previous %}
+        <a href="?q={{ pesquisa|urlencode }}&estado={{ filtro|urlencode }}&page={{ pagina.previous_page_number }}"
+          class="aquisicao-page-link">
+          <i class="bi bi-chevron-left"></i>
+          Anterior
+        </a>
+        {% endif %}
+
+        {% if pagina.has_next %}
+        <a href="?q={{ pesquisa|urlencode }}&estado={{ filtro|urlencode }}&page={{ pagina.next_page_number }}"
+          class="aquisicao-page-link">
+          Seguinte
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        {% endif %}
+      </div>
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <div class="aquisicao-empty">
+      <span><i class="bi bi-journal-x"></i></span>
+      <h3>Nenhum pedido encontrado</h3>
+      <p>
+        {% if pesquisa or filtro %}
+        Não existem pedidos correspondentes aos critérios seleccionados.
+        {% else %}
+        Ainda não existem pedidos de aquisição registados.
+        {% endif %}
+      </p>
+
+      {% if pesquisa or filtro %}
+      <a href="{% url 'pedido_lista' %}" class="circ-btn aquisicao-btn-light">
+        Limpar filtros
+      </a>
+      {% else %}
+      <a href="{% url 'pedido_criar' %}" class="circ-btn circ-btn-primary">
+        <i class="bi bi-plus-lg"></i>
+        Registar primeiro pedido
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </section>
+
+</section>
+{% endblock %}
+
+

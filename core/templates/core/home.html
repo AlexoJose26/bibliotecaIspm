@@ -1,0 +1,1367 @@
+{% extends "base.html" %}
+
+{% block title %}Biblioteca ISPM | Conhecimento, investigação e inovação{% endblock %}
+
+{% block description %}
+Biblioteca do Instituto Superior Politécnico do Moxico. Consulta o catálogo bibliográfico, reserva livros, acompanha os
+teus empréstimos e pesquisa publicações digitais.
+{% endblock %}
+
+{% block content %}
+
+<style>
+    /* ==========================================================
+       BIBLIOTECA ISPM — PÁGINA PRINCIPAL
+       Identidade visual institucional
+       ========================================================== */
+
+    :root {
+        --home-primary: #642d48;
+        --home-primary-dark: #452034;
+        --home-primary-light: #8c526d;
+        --home-accent: #bd8499;
+        --home-bg: #faf8fa;
+        --home-text: #302832;
+        --home-muted: #77717a;
+        --home-border: #eee7ec;
+        --home-white: #ffffff;
+        --home-shadow: 0 12px 35px rgba(65, 32, 49, .07);
+        --home-radius: 18px;
+    }
+
+    /* BASE */
+
+    .home-page {
+        overflow: hidden;
+        color: var(--home-text);
+    }
+
+    .home-page .container {
+        width: min(1160px, calc(100% - 40px));
+        margin-inline: auto;
+    }
+
+    .home-section {
+        padding: 90px 0;
+    }
+
+    .home-section-header {
+        max-width: 720px;
+        margin: 0 auto 48px;
+        text-align: center;
+    }
+
+    .home-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 15px;
+        color: var(--home-primary);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+    }
+
+    .home-eyebrow::before {
+        content: "";
+        width: 23px;
+        height: 2px;
+        background: var(--home-accent);
+    }
+
+    .home-section-header h2 {
+        margin: 0 0 16px;
+        color: var(--home-primary-dark);
+        font-size: clamp(27px, 4vw, 39px);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -.9px;
+    }
+
+    .home-section-header p {
+        margin: 0;
+        color: var(--home-muted);
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    /* ==========================================================
+       HERO
+       ========================================================== */
+
+    .hero-section {
+        position: relative;
+        min-height: 570px;
+        display: flex;
+        align-items: center;
+        isolation: isolate;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 3;
+        display: grid;
+        grid-template-columns: 1.15fr .85fr;
+        align-items: center;
+        gap: 55px;
+        padding-top: 75px;
+        padding-bottom: 85px;
+    }
+
+    .hero-copy {
+        max-width: 640px;
+        animation: homeFadeUp .8s ease both;
+    }
+
+    .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        padding: 9px 13px;
+        border: 1px solid rgba(255, 255, 255, .3);
+        border-radius: 50px;
+        background: rgba(255, 255, 255, .11);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        backdrop-filter: blur(8px);
+    }
+
+    .hero-copy h1 {
+        margin: 24px 0 20px;
+        color: #fff;
+        font-size: clamp(38px, 5vw, 61px);
+        font-weight: 850;
+        line-height: 1.09;
+        letter-spacing: -2px;
+    }
+
+    .hero-copy h1 span {
+        display: block;
+        color: #e9c8d5;
+    }
+
+    .hero-copy p {
+        max-width: 560px;
+        margin-bottom: 30px;
+        color: rgba(255, 255, 255, .88);
+        font-size: 16px;
+        line-height: 1.85;
+    }
+
+    .hero-buttons {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 13px;
+    }
+
+    .hero-buttons .btn {
+        min-height: 49px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 21px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 750;
+        text-decoration: none;
+        transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+    }
+
+    .hero-buttons .btn:hover {
+        transform: translateY(-3px);
+    }
+
+    .hero-buttons .btn-primary {
+        border: 1px solid #fff;
+        background: #fff;
+        color: var(--home-primary-dark);
+    }
+
+    .hero-buttons .btn-primary:hover {
+        background: #f5eaf0;
+        box-shadow: 0 9px 24px rgba(0, 0, 0, .15);
+    }
+
+    .hero-buttons .btn-outline {
+        border: 1px solid rgba(255, 255, 255, .65);
+        background: rgba(255, 255, 255, .08);
+        color: #fff;
+    }
+
+    .hero-buttons .btn-outline:hover {
+        background: rgba(255, 255, 255, .18);
+    }
+
+    .hero-buttons svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    /* Ilustração */
+
+    .hero-visual {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: homeFloat 6s ease-in-out infinite;
+    }
+
+    .book-illustration {
+        width: 245px;
+        height: 305px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, .25);
+        border-radius: 13px 23px 23px 13px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, .23), rgba(255, 255, 255, .06));
+        box-shadow: 22px 22px 55px rgba(0, 0, 0, .2);
+        backdrop-filter: blur(12px);
+        transform: rotate(-5deg);
+    }
+
+    .book-illustration::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 17px;
+        width: 2px;
+        background: rgba(255, 255, 255, .3);
+    }
+
+    .book-illustration-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 13px;
+        color: #fff;
+        text-align: center;
+    }
+
+    .book-illustration-content svg {
+        width: 65px;
+        height: 65px;
+        margin-bottom: 9px;
+    }
+
+    .book-illustration-content strong {
+        font-size: 21px;
+        letter-spacing: .5px;
+    }
+
+    .book-illustration-content span {
+        color: rgba(255, 255, 255, .75);
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .hero-slide-indicator {
+        z-index: 4;
+    }
+
+    /* ==========================================================
+       APRESENTAÇÃO
+       ========================================================== */
+
+    .home-intro {
+        background: var(--home-white);
+    }
+
+    .home-intro-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 65px;
+    }
+
+    .home-intro-copy h2 {
+        margin: 0 0 19px;
+        color: var(--home-primary-dark);
+        font-size: clamp(28px, 4vw, 39px);
+        font-weight: 800;
+        line-height: 1.22;
+    }
+
+    .home-intro-copy h2 span {
+        color: var(--home-primary-light);
+    }
+
+    .home-intro-copy p {
+        color: var(--home-muted);
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .home-intro-highlights {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+        margin-top: 28px;
+    }
+
+    .home-highlight {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 14px;
+        border: 1px solid var(--home-border);
+        border-radius: 12px;
+        background: #fff;
+        color: var(--home-primary-dark);
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .home-highlight i {
+        color: var(--home-primary-light);
+        font-size: 19px;
+    }
+
+    .home-intro-panel {
+        position: relative;
+        padding: 32px;
+        overflow: hidden;
+        border: 1px solid #eee3e9;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #fbf6f9, #f3eaf0);
+    }
+
+    .home-intro-panel::after {
+        content: "";
+        position: absolute;
+        width: 190px;
+        height: 190px;
+        right: -70px;
+        bottom: -85px;
+        border: 30px solid rgba(100, 45, 72, .05);
+        border-radius: 50%;
+    }
+
+    .home-intro-panel>i {
+        display: inline-flex;
+        width: 55px;
+        height: 55px;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        border-radius: 15px;
+        background: var(--home-primary);
+        color: #fff;
+        font-size: 25px;
+    }
+
+    .home-intro-panel h3 {
+        margin-bottom: 12px;
+        color: var(--home-primary-dark);
+        font-size: 21px;
+        font-weight: 800;
+    }
+
+    .home-intro-panel p {
+        margin: 0;
+        color: var(--home-muted);
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    /* ==========================================================
+       SERVIÇOS
+       ========================================================== */
+
+    .home-services {
+        background: var(--home-bg);
+    }
+
+    .home-services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .home-service-card {
+        position: relative;
+        display: flex;
+        min-height: 280px;
+        flex-direction: column;
+        padding: 25px;
+        overflow: hidden;
+        border: 1px solid var(--home-border);
+        border-radius: var(--home-radius);
+        background: #fff;
+        box-shadow: 0 5px 20px rgba(65, 32, 49, .025);
+        transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+
+    .home-service-card::after {
+        content: "";
+        position: absolute;
+        right: -30px;
+        bottom: -40px;
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: rgba(100, 45, 72, .035);
+        transition: transform .35s ease;
+    }
+
+    .home-service-card:hover {
+        transform: translateY(-7px);
+        border-color: #d9bdca;
+        box-shadow: var(--home-shadow);
+    }
+
+    .home-service-card:hover::after {
+        transform: scale(1.4);
+    }
+
+    .home-service-icon {
+        width: 51px;
+        height: 51px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 19px;
+        border-radius: 14px;
+        background: #f6edf2;
+        color: var(--home-primary);
+        transition: transform .3s ease, background .3s ease;
+    }
+
+    .home-service-card:hover .home-service-icon {
+        transform: scale(1.07);
+        background: var(--home-primary);
+        color: #fff;
+    }
+
+    .home-service-icon i {
+        font-size: 23px;
+    }
+
+    .home-service-card h3 {
+        margin: 0 0 10px;
+        color: var(--home-primary-dark);
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .home-service-card p {
+        margin: 0 0 20px;
+        color: var(--home-muted);
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .home-service-card a {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        margin-top: auto;
+        color: var(--home-primary);
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .home-service-card a i {
+        transition: transform .25s ease;
+    }
+
+    .home-service-card a:hover i {
+        transform: translateX(5px);
+    }
+
+    /* ==========================================================
+       COMO FUNCIONA
+       ========================================================== */
+
+    .home-process {
+        background: #fff;
+    }
+
+    .home-process-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+    }
+
+    .home-process-step {
+        position: relative;
+        padding: 23px 17px;
+        border: 1px solid var(--home-border);
+        border-radius: 15px;
+        background: #fff;
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .home-process-step:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--home-shadow);
+    }
+
+    .home-process-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+        background: var(--home-primary);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    .home-process-step>i {
+        display: block;
+        margin-bottom: 13px;
+        color: var(--home-primary-light);
+        font-size: 24px;
+    }
+
+    .home-process-step h3 {
+        margin-bottom: 9px;
+        color: var(--home-primary-dark);
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .home-process-step p {
+        margin: 0;
+        color: var(--home-muted);
+        font-size: 12px;
+        line-height: 1.75;
+    }
+
+    /* ==========================================================
+       ÁREA DE GESTÃO
+       ========================================================== */
+
+    .home-management {
+        background: #f8f4f6;
+    }
+
+    .home-management-panel {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        padding: 34px;
+        border: 1px solid #eadce4;
+        border-radius: 20px;
+        background: #fff;
+    }
+
+    .home-management-copy {
+        max-width: 690px;
+    }
+
+    .home-management-copy h2 {
+        margin-bottom: 12px;
+        color: var(--home-primary-dark);
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .home-management-copy p {
+        margin: 0;
+        color: var(--home-muted);
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .home-management-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        gap: 9px;
+        padding: 13px 19px;
+        border-radius: 9px;
+        background: var(--home-primary);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: background .25s ease, transform .25s ease;
+    }
+
+    .home-management-link:hover {
+        transform: translateY(-3px);
+        background: var(--home-primary-dark);
+        color: #fff;
+    }
+
+    /* ==========================================================
+       COMUNIDADE
+       ========================================================== */
+
+    .home-community {
+        position: relative;
+        padding: 75px 0;
+        overflow: hidden;
+        background: linear-gradient(120deg, #492239, #713a55);
+    }
+
+    .home-community::before,
+    .home-community::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(255, 255, 255, .09);
+        border-radius: 50%;
+    }
+
+    .home-community::before {
+        width: 330px;
+        height: 330px;
+        top: -180px;
+        right: 8%;
+    }
+
+    .home-community::after {
+        width: 230px;
+        height: 230px;
+        bottom: -160px;
+        left: 5%;
+    }
+
+    .home-community-content {
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .home-community-content h2 {
+        margin-bottom: 16px;
+        color: #fff;
+        font-size: clamp(27px, 4vw, 38px);
+        font-weight: 850;
+        line-height: 1.25;
+    }
+
+    .home-community-content p {
+        max-width: 650px;
+        margin: 0 auto 27px;
+        color: rgba(255, 255, 255, .8);
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .home-community-content .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 21px;
+        border-radius: 9px;
+        background: #fff;
+        color: var(--home-primary-dark);
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: transform .25s ease, background .25s ease;
+    }
+
+    .home-community-content .btn:hover {
+        transform: translateY(-3px);
+        background: #f4e9ef;
+    }
+
+    /* ==========================================================
+       ANIMAÇÕES
+       ========================================================== */
+
+    @keyframes homeFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes homeFloat {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-12px);
+        }
+    }
+
+    /* ==========================================================
+       RESPONSIVIDADE
+       ========================================================== */
+
+    @media (max-width: 1000px) {
+        .home-services-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .home-process-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .hero-content {
+            gap: 25px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .home-section {
+            padding: 65px 0;
+        }
+
+        .hero-section {
+            min-height: 590px;
+        }
+
+        .hero-content {
+            grid-template-columns: 1fr;
+            padding-top: 65px;
+            padding-bottom: 75px;
+        }
+
+        .hero-visual {
+            display: none;
+        }
+
+        .hero-copy h1 {
+            font-size: clamp(37px, 9vw, 50px);
+        }
+
+        .hero-copy p {
+            font-size: 14px;
+        }
+
+        .home-intro-grid {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .home-process-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .home-management-panel {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .home-page .container {
+            width: min(100% - 28px, 1160px);
+        }
+
+        .home-services-grid,
+        .home-process-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .home-service-card {
+            min-height: auto;
+        }
+
+        .home-intro-highlights {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-buttons {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .hero-buttons .btn {
+            width: 100%;
+        }
+
+        .home-community {
+            padding: 60px 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .home-page *,
+        .home-page *::before,
+        .home-page *::after {
+            scroll-behavior: auto !important;
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: .01ms !important;
+        }
+    }
+</style>
+
+<div class="home-page">
+
+    <!-- ==================================================
+         HERO
+         ================================================== -->
+
+    <section class="hero-section" id="inicio">
+
+        <div class="hero-background" aria-hidden="true">
+            <div class="hero-slide hero-slide-1"></div>
+            <div class="hero-slide hero-slide-2"></div>
+            <div class="hero-slide hero-slide-3"></div>
+            <div class="hero-slide hero-slide-4"></div>
+        </div>
+
+        <div class="hero-overlay" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+
+            <div class="hero-copy">
+
+                <span class="hero-eyebrow">
+                    INSTITUTO SUPERIOR POLITÉCNICO DO MOXICO
+                </span>
+
+                <h1>
+                    O conhecimento abre
+                    <span>novos caminhos.</span>
+                </h1>
+
+                <p>
+                    Descobre, consulta e utiliza os recursos bibliográficos
+                    da Biblioteca ISPM. Acede aos serviços académicos,
+                    pesquisa livros físicos e explora publicações digitais.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="{% url 'livro_lista' %}" class="btn btn-primary">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        Catálogo da biblioteca
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="{% url 'livros_digitais' %}" class="btn btn-outline">
+                        <i class="bi bi-tablet" aria-hidden="true"></i>
+                        Explorar livros digitais
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+
+                <div class="book-illustration">
+
+                    <div class="book-illustration-content">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+                            stroke-linecap="round" stroke-linejoin="round">
+
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                            <path d="M8 7h8M8 11h8" />
+
+                        </svg>
+
+                        <strong>Conhecimento</strong>
+                        <span>Biblioteca ISPM</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-slide-indicator" aria-hidden="true">
+            <span class="indicator-1"></span>
+            <span class="indicator-2"></span>
+            <span class="indicator-3"></span>
+            <span class="indicator-4"></span>
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         APRESENTAÇÃO
+         ================================================== -->
+
+    <section class="home-intro home-section" id="sobre">
+
+        <div class="container home-intro-grid">
+
+            <div class="home-intro-copy">
+
+                <span class="home-eyebrow">
+                    <i class="bi bi-building" aria-hidden="true"></i>
+                    Biblioteca ISPM
+                </span>
+
+                <h2>
+                    Informação e conhecimento ao serviço da
+                    <span>comunidade académica.</span>
+                </h2>
+
+                <p>
+                    A Biblioteca do Instituto Superior Politécnico do Moxico
+                    apoia o ensino, a aprendizagem e a investigação científica,
+                    disponibilizando recursos bibliográficos e serviços
+                    destinados a estudantes, docentes e investigadores.
+                </p>
+
+                <p>
+                    A plataforma permite acompanhar os serviços da biblioteca
+                    e consultar recursos digitais a partir de um único portal.
+                </p>
+
+                <div class="home-intro-highlights">
+
+                    <div class="home-highlight">
+                        <i class="bi bi-book" aria-hidden="true"></i>
+                        Catálogo bibliográfico
+                    </div>
+
+                    <div class="home-highlight">
+                        <i class="bi bi-globe" aria-hidden="true"></i>
+                        Pesquisa online
+                    </div>
+
+                    <div class="home-highlight">
+                        <i class="bi bi-journal-check" aria-hidden="true"></i>
+                        Serviços académicos
+                    </div>
+
+                    <div class="home-highlight">
+                        <i class="bi bi-bell" aria-hidden="true"></i>
+                        Notificações
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="home-intro-panel">
+
+                <i class="bi bi-mortarboard" aria-hidden="true"></i>
+
+                <h3>Uma biblioteca, diferentes possibilidades</h3>
+
+                <p>
+                    Consulta o acervo institucional, acompanha as tuas
+                    solicitações e descobre publicações disponíveis
+                    em plataformas digitais, sem confundir os livros
+                    físicos da biblioteca com os recursos encontrados online.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         SERVIÇOS
+         ================================================== -->
+
+    <section class="home-services home-section" id="servicos">
+
+        <div class="container">
+
+            <div class="home-section-header">
+
+                <span class="home-eyebrow">
+                    <i class="bi bi-grid" aria-hidden="true"></i>
+                    Serviços da biblioteca
+                </span>
+
+                <h2>O que podes fazer no portal?</h2>
+
+                <p>
+                    Acede aos principais serviços da Biblioteca ISPM
+                    e acompanha as tuas actividades académicas.
+                </p>
+
+            </div>
+
+            <div class="home-services-grid">
+
+                <!-- CATÁLOGO FÍSICO -->
+
+                <article class="home-service-card">
+
+                    <div class="home-service-icon">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Catálogo bibliográfico</h3>
+
+                    <p>
+                        Pesquisa livros pertencentes ao acervo da biblioteca
+                        por título, autor, ISBN, categoria ou curso.
+                        Consulta a disponibilidade dos exemplares.
+                    </p>
+
+                    <a href="{% url 'livro_lista' %}">
+                        Consultar catálogo
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                </article>
+
+
+                <!-- LIVROS DIGITAIS -->
+
+                <article class="home-service-card">
+
+                    <div class="home-service-icon">
+                        <i class="bi bi-tablet" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Explorar livros digitais</h3>
+
+                    <p>
+                        Pesquisa publicações na Internet, consulta
+                        informações bibliográficas e lê as pré-visualizações
+                        disponibilizadas pelas plataformas digitais.
+                    </p>
+
+                    <a href="{% url 'livros_digitais' %}">
+                        Pesquisar livros online
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                </article>
+
+
+                <!-- RESERVAS -->
+
+                <article class="home-service-card">
+
+                    <div class="home-service-icon">
+                        <i class="bi bi-bookmark-check" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Reservas de livros</h3>
+
+                    <p>
+                        Consulta e acompanha as reservas efectuadas.
+                        Verifica o estado das solicitações e as respectivas
+                        actualizações.
+                    </p>
+
+                    <a href="{% url 'reserva_lista' %}">
+                        As minhas reservas
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                </article>
+
+
+                <!-- EMPRÉSTIMOS -->
+
+                <article class="home-service-card">
+
+                    <div class="home-service-icon">
+                        <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Empréstimos e devoluções</h3>
+
+                    <p>
+                        Consulta os empréstimos associados à tua conta,
+                        os prazos de devolução e o histórico de utilização
+                        dos materiais bibliográficos.
+                    </p>
+
+                    <a href="{% url 'emprestimo_lista' %}">
+                        Consultar empréstimos
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                </article>
+
+
+                <!-- AQUISIÇÕES -->
+
+                <article class="home-service-card">
+
+                    <div class="home-service-icon">
+                        <i class="bi bi-journal-plus" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Pedidos de aquisição</h3>
+
+                    <p>
+                        Sugere obras que ainda não fazem parte do acervo
+                        e acompanha a análise dos teus pedidos de aquisição.
+                    </p>
+
+                    <a href="{% url 'pedido_lista' %}">
+                        Consultar pedidos
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                </article>
+
+
+                <!-- NOTIFICAÇÕES -->
+
+                <article class="home-service-card">
+
+                    <div class="home-service-icon">
+                        <i class="bi bi-bell" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Notificações e avisos</h3>
+
+                    <p>
+                        Acompanha avisos sobre reservas, empréstimos,
+                        prazos, atrasos, multas e actualizações
+                        dos serviços da biblioteca.
+                    </p>
+
+                    <a href="{% url 'notificacoes:lista' %}">
+                        Ver notificações
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                </article>
+
+
+                <!-- PERFIL -->
+
+                <article class="home-service-card">
+
+                    <div class="home-service-icon">
+                        <i class="bi bi-person-circle" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Área pessoal</h3>
+
+                    <p>
+                        Consulta os teus dados pessoais e académicos,
+                        acompanha as tuas actividades e mantém
+                        as informações da conta actualizadas.
+                    </p>
+
+                    <a href="{% url 'perfil' %}">
+                        Aceder ao perfil
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                </article>
+
+
+                <!-- APOIO À INVESTIGAÇÃO -->
+
+                <article class="home-service-card">
+
+                    <div class="home-service-icon">
+                        <i class="bi bi-mortarboard" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Apoio à investigação</h3>
+
+                    <p>
+                        Consulta recursos bibliográficos para apoiar
+                        os trabalhos académicos, a investigação
+                        e as actividades de ensino.
+                    </p>
+
+                    <a href="{% url 'livros_digitais' %}">
+                        Explorar publicações
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         UTILIZAÇÃO DO PORTAL
+         ================================================== -->
+
+    <section class="home-process home-section" id="como-funciona">
+
+        <div class="container">
+
+            <div class="home-section-header">
+
+                <span class="home-eyebrow">
+                    <i class="bi bi-diagram-3" aria-hidden="true"></i>
+                    Utilização do portal
+                </span>
+
+                <h2>Começa em poucos passos</h2>
+
+                <p>
+                    Utiliza a tua conta para aceder aos serviços
+                    e aos recursos disponibilizados pela biblioteca.
+                </p>
+
+            </div>
+
+            <div class="home-process-grid">
+
+                <article class="home-process-step">
+                    <span class="home-process-number">01</span>
+                    <i class="bi bi-person-lock" aria-hidden="true"></i>
+                    <h3>Acede à conta</h3>
+                    <p>
+                        Entra no portal com as credenciais
+                        da tua conta institucional.
+                    </p>
+                </article>
+
+                <article class="home-process-step">
+                    <span class="home-process-number">02</span>
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <h3>Pesquisa recursos</h3>
+                    <p>
+                        Escolhe entre o catálogo da biblioteca
+                        e a pesquisa de livros digitais online.
+                    </p>
+                </article>
+
+                <article class="home-process-step">
+                    <span class="home-process-number">03</span>
+                    <i class="bi bi-send-check" aria-hidden="true"></i>
+                    <h3>Utiliza os serviços</h3>
+                    <p>
+                        Efectua reservas, acompanha empréstimos
+                        ou apresenta pedidos de aquisição.
+                    </p>
+                </article>
+
+                <article class="home-process-step">
+                    <span class="home-process-number">04</span>
+                    <i class="bi bi-bell" aria-hidden="true"></i>
+                    <h3>Acompanha avisos</h3>
+                    <p>
+                        Consulta as notificações e acompanha
+                        as actualizações dos teus pedidos.
+                    </p>
+                </article>
+
+                <article class="home-process-step">
+                    <span class="home-process-number">05</span>
+                    <i class="bi bi-book-half" aria-hidden="true"></i>
+                    <h3>Consulta e aprende</h3>
+                    <p>
+                        Utiliza os recursos físicos e digitais
+                        disponíveis para os teus estudos.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         ÁREA DE GESTÃO
+         Apenas administrador e bibliotecário
+         ================================================== -->
+
+    {% if user.is_authenticated and user.perfil_id == 1 or user.is_authenticated and user.perfil_id == 2 %}
+
+    <section class="home-management home-section">
+
+        <div class="container">
+
+            <div class="home-management-panel">
+
+                <div class="home-management-copy">
+
+                    <span class="home-eyebrow">
+                        <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                        Área institucional
+                    </span>
+
+                    <h2>Gestão da Biblioteca ISPM</h2>
+
+                    <p>
+                        Os funcionários autorizados podem gerir o acervo,
+                        utilizadores, empréstimos, devoluções, reservas,
+                        solicitações, aquisições e actividades da biblioteca
+                        através do painel administrativo.
+                    </p>
+
+                </div>
+
+                <a href="{% url 'dashboard' %}" class="home-management-link">
+                    <i class="bi bi-speedometer2" aria-hidden="true"></i>
+                    Aceder ao painel
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- ==================================================
+         COMUNIDADE ACADÉMICA
+         ================================================== -->
+
+    <section class="home-community">
+
+        <div class="container">
+
+            <div class="home-community-content">
+
+                <h2>
+                    O conhecimento constrói-se em comunidade.
+                </h2>
+
+                <p>
+                    A Biblioteca ISPM apoia estudantes, docentes
+                    e investigadores no acesso à informação,
+                    na aprendizagem e na produção do conhecimento.
+                </p>
+
+                <a href="{% url 'livros_digitais' %}" class="btn">
+                    <i class="bi bi-globe" aria-hidden="true"></i>
+                    Descobrir livros digitais
+                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,408 @@
+{% extends "base.html" %}
+
+{% block title %}Enviar comprovativo | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Submeta o comprovativo de pagamento da sua multa e acompanhe a validação pela Biblioteca ISPM.
+{% endblock %}
+
+{% block content %}
+
+<main class="circ-page multa-page pagamento-envio-page">
+
+  <!-- Cabeçalho -->
+  <header class="multa-heading">
+
+    <div class="pagamento-envio-heading-content">
+
+      <nav class="multa-breadcrumb" aria-label="Navegação">
+        <span>Biblioteca ISPM</span>
+        <i class="bi bi-chevron-right"></i>
+        <span>Circulação</span>
+        <i class="bi bi-chevron-right"></i>
+        <span>Pagamentos</span>
+        <i class="bi bi-chevron-right"></i>
+        <span>Enviar comprovativo</span>
+      </nav>
+
+      <h1 class="pagamento-envio-title">
+        <span class="pagamento-envio-title-icon">
+          <i class="bi bi-cloud-arrow-up"></i>
+        </span>
+        <span>Enviar comprovativo</span>
+      </h1>
+
+      <p class="pagamento-envio-description">
+        Submeta o comprovativo da transferência bancária para que
+        a Biblioteca possa verificar e validar o pagamento da sua multa.
+      </p>
+
+    </div>
+
+    <a href="{% url 'multa_detalhe' multa.pk %}" class="multa-back">
+      <i class="bi bi-arrow-left"></i>
+      <span>Voltar à multa</span>
+    </a>
+
+  </header>
+
+
+  <!-- Mensagens do Django -->
+  {% if messages %}
+  <div class="pagamento-envio-messages" aria-live="polite">
+
+    {% for message in messages %}
+    <div class="pagamento-envio-message pagamento-message-{{ message.tags|default:'info' }}">
+
+      <i class="bi bi-info-circle"></i>
+
+      <div>
+        {{ message }}
+      </div>
+
+    </div>
+    {% endfor %}
+
+  </div>
+  {% endif %}
+
+
+  <!-- Resumo da multa -->
+  <section class="multa-panel pagamento-envio-panel">
+
+    <div class="multa-panel-header pagamento-envio-panel-header">
+
+      <div class="multa-section-icon">
+        <i class="bi bi-receipt-cutoff"></i>
+      </div>
+
+      <div>
+        <h2>Resumo da multa</h2>
+        <p>Confira os dados da multa antes de efectuar a submissão.</p>
+      </div>
+
+    </div>
+
+    <div class="multa-panel-body">
+
+      <div class="pagamento-envio-summary">
+
+        <div class="pagamento-envio-summary-item">
+
+          <span class="pagamento-envio-label">
+            <i class="bi bi-upc-scan"></i>
+            Referência da multa
+          </span>
+
+          <strong>{{ multa.id_multa }}</strong>
+
+        </div>
+
+        <div class="pagamento-envio-summary-item">
+
+          <span class="pagamento-envio-label">
+            <i class="bi bi-cash-stack"></i>
+            Valor a pagar
+          </span>
+
+          <strong class="pagamento-envio-amount">
+            {{ multa.valor|floatformat:2 }}
+            <small>Kz</small>
+          </strong>
+
+        </div>
+
+        <div class="pagamento-envio-summary-item">
+
+          <span class="pagamento-envio-label">
+            <i class="bi bi-clipboard-check"></i>
+            Estado actual
+          </span>
+
+          <strong class="pagamento-envio-current-status">
+            {{ multa.get_estado_display }}
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Dados bancários -->
+  <section class="multa-panel pagamento-envio-panel">
+
+    <div class="multa-panel-header pagamento-envio-panel-header">
+
+      <div class="multa-section-icon">
+        <i class="bi bi-bank"></i>
+      </div>
+
+      <div>
+        <h2>Dados bancários institucionais</h2>
+        <p>Utilize os dados abaixo para efectuar a transferência bancária.</p>
+      </div>
+
+    </div>
+
+    <div class="multa-panel-body">
+
+      <div class="pagamento-envio-bank-grid">
+
+        <div class="pagamento-envio-bank-item">
+
+          <span>
+            <i class="bi bi-bank"></i>
+            Banco
+          </span>
+
+          <strong>
+            {{ dados_bancarios.banco|default:"Não configurado" }}
+          </strong>
+
+        </div>
+
+        <div class="pagamento-envio-bank-item">
+
+          <span>
+            <i class="bi bi-person-vcard"></i>
+            Titular da conta
+          </span>
+
+          <strong>
+            {{ dados_bancarios.titular|default:"Não configurado" }}
+          </strong>
+
+        </div>
+
+        <div class="pagamento-envio-bank-item pagamento-envio-bank-full">
+
+          <span>
+            <i class="bi bi-credit-card"></i>
+            IBAN
+          </span>
+
+          <div class="pagamento-envio-iban-row">
+
+            <strong>
+              {{ dados_bancarios.iban|default:"Não configurado" }}
+            </strong>
+
+          </div>
+
+        </div>
+
+        <div class="pagamento-envio-bank-item">
+
+          <span>
+            <i class="bi bi-upc-scan"></i>
+            Referência da transferência
+          </span>
+
+          <strong>
+            MULTA-{{ multa.id_multa }}
+          </strong>
+
+        </div>
+
+      </div>
+
+      {% if dados_bancarios.instrucoes %}
+      <div class="pagamento-envio-instructions">
+
+        <i class="bi bi-info-circle"></i>
+
+        <div>
+          <strong>Instruções de pagamento</strong>
+          <p>{{ dados_bancarios.instrucoes }}</p>
+        </div>
+
+      </div>
+      {% endif %}
+
+      {% if not dados_bancarios.iban or not dados_bancarios.titular %}
+
+      <div class="pagamento-envio-warning">
+
+        <i class="bi bi-exclamation-triangle"></i>
+
+        <div>
+          <strong>Dados bancários incompletos</strong>
+
+          <p>
+            Os dados bancários institucionais ainda não estão
+            devidamente configurados. Contacte a biblioteca
+            antes de efectuar qualquer transferência.
+          </p>
+        </div>
+
+      </div>
+
+      {% endif %}
+
+    </div>
+
+  </section>
+
+
+  <!-- Formulário de comprovativo -->
+  <section class="multa-panel pagamento-envio-panel">
+
+    <div class="multa-panel-header pagamento-envio-panel-header">
+
+      <div class="multa-section-icon">
+        <i class="bi bi-file-earmark-arrow-up"></i>
+      </div>
+
+      <div>
+        <h2>Comprovativo da transferência</h2>
+        <p>Preencha os dados e anexe o documento correspondente ao pagamento.</p>
+      </div>
+
+    </div>
+
+    <div class="multa-panel-body">
+
+      <div class="pagamento-envio-upload-info">
+
+        <div class="pagamento-envio-upload-icon">
+          <i class="bi bi-file-earmark-check"></i>
+        </div>
+
+        <div>
+          <strong>Documentos aceites</strong>
+          <p>
+            Formatos PDF, JPG e PNG. Tamanho máximo permitido: 5 MB.
+          </p>
+        </div>
+
+      </div>
+
+
+      <form id="pagamentoComprovativoForm" method="post" enctype="multipart/form-data"
+        action="{% url 'multa_submeter_pagamento' multa.pk %}" class="pagamento-envio-form">
+
+        {% csrf_token %}
+
+
+        {% if form.non_field_errors %}
+
+        <div class="pagamento-envio-form-errors">
+
+          <i class="bi bi-exclamation-circle"></i>
+
+          <div>
+            {% for error in form.non_field_errors %}
+            <p>{{ error }}</p>
+            {% endfor %}
+          </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- Referência da transferência -->
+        <div class="pagamento-envio-form-group">
+
+          <label for="{{ form.referencia_transferencia.id_for_label }}">
+            <i class="bi bi-upc"></i>
+            Referência da transferência
+          </label>
+
+          <div class="pagamento-envio-input-wrapper">
+            {{ form.referencia_transferencia }}
+          </div>
+
+          <small class="pagamento-envio-field-help">
+            Introduza a referência apresentada no comprovativo bancário.
+          </small>
+
+          {% for error in form.referencia_transferencia.errors %}
+          <div class="pagamento-envio-field-error">
+            <i class="bi bi-exclamation-circle"></i>
+            {{ error }}
+          </div>
+          {% endfor %}
+
+        </div>
+
+
+        <!-- Ficheiro do comprovativo -->
+        <div class="pagamento-envio-form-group">
+
+          <label for="{{ form.comprovativo.id_for_label }}">
+            <i class="bi bi-paperclip"></i>
+            Comprovativo da transferência
+          </label>
+
+          <div class="pagamento-envio-input-wrapper pagamento-envio-file-wrapper">
+            {{ form.comprovativo }}
+          </div>
+
+          <small class="pagamento-envio-field-help">
+            Anexe o documento que comprova a realização da transferência.
+          </small>
+
+          {% for error in form.comprovativo.errors %}
+          <div class="pagamento-envio-field-error">
+            <i class="bi bi-exclamation-circle"></i>
+            {{ error }}
+          </div>
+          {% endfor %}
+
+        </div>
+
+
+        <!-- Aviso de validação -->
+        <div class="pagamento-envio-validation-notice">
+
+          <div class="pagamento-envio-notice-icon">
+            <i class="bi bi-shield-check"></i>
+          </div>
+
+          <div>
+            <strong>Validação pela Biblioteca</strong>
+
+            <p>
+              O envio do comprovativo não significa que a multa
+              já está paga. O pagamento ficará em análise até que
+              um funcionário autorizado confirme o recebimento
+              efectivo do dinheiro na conta institucional.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Acções -->
+        <div class="pagamento-envio-actions">
+
+          <button type="submit" class="pagamento-envio-submit-btn">
+
+            <i class="bi bi-cloud-arrow-up"></i>
+            <span>Enviar comprovativo</span>
+
+          </button>
+
+          <a href="{% url 'multa_detalhe' multa.pk %}" class="pagamento-envio-cancel-btn">
+
+            <i class="bi bi-x-circle"></i>
+            <span>Cancelar</span>
+
+          </a>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </section>
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,1339 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Painel de controlo | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Superior Politécnico do Moxico.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .dashboard-page {
+    --ispm-primary: #70263f;
+    --ispm-dark: #4e172c;
+    --ispm-accent: #a64d68;
+    --ispm-soft: #f7edf1;
+    --ispm-bg: #f7f5f6;
+    --ispm-text: #29232a;
+    --ispm-muted: #77717a;
+    --ispm-border: #ece7e9;
+    --ispm-white: #fff;
+
+    min-height: 100vh;
+    padding: 26px 0 42px;
+    background: var(--ispm-bg);
+    color: var(--ispm-text);
+  }
+
+  .dashboard-page * {
+    box-sizing: border-box;
+  }
+
+  .dashboard-container {
+    width: min(1440px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  /* HERO */
+
+  .dashboard-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    min-height: 230px;
+    overflow: hidden;
+    padding: 34px 40px;
+    border-radius: 20px;
+    background: linear-gradient(115deg, #421629 0%, #70263f 58%, #91465f 100%);
+    color: #fff;
+    box-shadow: 0 12px 30px rgba(78, 23, 44, .13);
+  }
+
+  .dashboard-hero::before,
+  .dashboard-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, .11);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .dashboard-hero::before {
+    width: 370px;
+    height: 370px;
+    right: 100px;
+    top: -245px;
+    box-shadow: 0 0 0 35px rgba(255, 255, 255, .025),
+      0 0 0 75px rgba(255, 255, 255, .025);
+  }
+
+  .dashboard-hero::after {
+    width: 230px;
+    height: 230px;
+    right: -90px;
+    bottom: -150px;
+  }
+
+  .dashboard-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+  }
+
+  .dashboard-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 16px;
+    color: rgba(255, 255, 255, .76);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .dashboard-hero h1 {
+    margin: 0 0 11px;
+    color: #fff;
+    font-size: clamp(1.8rem, 4vw, 2.55rem);
+    font-weight: 850;
+    letter-spacing: -.045em;
+  }
+
+  .dashboard-hero p {
+    max-width: 650px;
+    margin: 0;
+    color: rgba(255, 255, 255, .84);
+    font-size: .94rem;
+    line-height: 1.75;
+  }
+
+  .dashboard-hero p strong {
+    color: #fff;
+  }
+
+  .dashboard-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+    margin-top: 22px;
+  }
+
+  .dashboard-hero-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, .84);
+    font-size: .78rem;
+  }
+
+  .dashboard-hero-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex: 0 0 100px;
+    width: 100px;
+    height: 100px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+    font-size: 3rem;
+  }
+
+  /* SECÇÕES */
+
+  .dashboard-section {
+    margin-top: 34px;
+  }
+
+  .dashboard-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+  }
+
+  .dashboard-section-kicker {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--ispm-accent);
+    font-size: .66rem;
+    font-weight: 850;
+    letter-spacing: .14em;
+  }
+
+  .dashboard-section-heading h2 {
+    margin: 0;
+    color: var(--ispm-dark);
+    font-size: 1.32rem;
+    font-weight: 850;
+    letter-spacing: -.03em;
+  }
+
+  .dashboard-section-heading p {
+    margin: 6px 0 0;
+    color: var(--ispm-muted);
+    font-size: .83rem;
+  }
+
+  /* INDICADORES */
+
+  .dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .dashboard-stat-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    padding: 19px;
+    border: 1px solid var(--ispm-border);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(35, 20, 27, .035);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .dashboard-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 23px rgba(35, 20, 27, .07);
+  }
+
+  .dashboard-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .dashboard-stat-icon,
+  .shortcut-icon,
+  .panel-heading-icon {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--ispm-soft);
+    color: var(--ispm-primary);
+    font-size: 1.1rem;
+  }
+
+  .dashboard-stat-label {
+    color: var(--ispm-muted);
+    font-size: .7rem;
+    font-weight: 750;
+  }
+
+  .dashboard-stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 17px;
+  }
+
+  .dashboard-stat-content strong {
+    color: var(--ispm-dark);
+    font-size: 1.9rem;
+    font-weight: 850;
+    line-height: 1.1;
+  }
+
+  .dashboard-stat-content span {
+    color: var(--ispm-muted);
+    font-size: .77rem;
+  }
+
+  .dashboard-stat-content small {
+    margin-top: 3px;
+    color: var(--ispm-accent);
+    font-size: .72rem;
+    font-weight: 750;
+  }
+
+  .stat-alert .dashboard-stat-icon {
+    background: #fff0e8;
+    color: #b45c2b;
+  }
+
+  .stat-alert .dashboard-stat-content strong {
+    color: #a94e27;
+  }
+
+  .stat-fines .dashboard-stat-icon {
+    background: #fff3df;
+    color: #94631d;
+  }
+
+  /* ACESSOS */
+
+  .dashboard-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .dashboard-shortcut {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--ispm-border);
+    border-radius: 14px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+
+  .dashboard-shortcut:hover {
+    transform: translateY(-2px);
+    border-color: rgba(112, 38, 63, .35);
+    box-shadow: 0 8px 18px rgba(35, 20, 27, .055);
+    color: var(--ispm-primary);
+  }
+
+  .shortcut-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+  }
+
+  .shortcut-text strong {
+    color: var(--ispm-text);
+    font-size: .83rem;
+    font-weight: 800;
+  }
+
+  .shortcut-text small {
+    color: var(--ispm-muted);
+    font-size: .71rem;
+    line-height: 1.45;
+  }
+
+  .shortcut-arrow {
+    flex: 0 0 auto;
+    color: #a39ba0;
+    font-size: .85rem;
+  }
+
+  .dashboard-count {
+    display: inline-flex;
+    flex: 0 0 auto;
+    min-width: 26px;
+    height: 26px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 7px;
+    border-radius: 20px;
+    background: var(--ispm-soft);
+    color: var(--ispm-primary);
+    font-size: .72rem;
+    font-weight: 850;
+  }
+
+  /* PAINÉIS E TABELAS */
+
+  .dashboard-activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+
+  .dashboard-panel {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--ispm-border);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(35, 20, 27, .035);
+  }
+
+  .dashboard-panel-wide {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 19px;
+    border-bottom: 1px solid var(--ispm-border);
+  }
+
+  .dashboard-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .dashboard-panel-title h3 {
+    margin: 0;
+    color: var(--ispm-dark);
+    font-size: .9rem;
+    font-weight: 850;
+  }
+
+  .dashboard-panel-title p {
+    margin: 4px 0 0;
+    color: var(--ispm-muted);
+    font-size: .72rem;
+  }
+
+  .dashboard-view-all {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    color: var(--ispm-primary);
+    font-size: .73rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .dashboard-view-all:hover {
+    color: var(--ispm-dark);
+    text-decoration: underline;
+  }
+
+  .dashboard-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .dashboard-table th {
+    padding: 12px 15px;
+    background: #faf8f9;
+    color: #77717a;
+    font-size: .65rem;
+    font-weight: 850;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .dashboard-table td {
+    padding: 13px 15px;
+    border-top: 1px solid #f0edef;
+    color: #514a51;
+    font-size: .75rem;
+    vertical-align: middle;
+  }
+
+  .dashboard-table tbody tr:hover {
+    background: #fdfbfc;
+  }
+
+  .dashboard-book-cell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 150px;
+  }
+
+  .dashboard-book-cell strong {
+    color: #352c33;
+    font-size: .75rem;
+    font-weight: 750;
+  }
+
+  .table-item-icon {
+    display: grid;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--ispm-soft);
+    color: var(--ispm-primary);
+  }
+
+  .dashboard-date-cell {
+    white-space: nowrap;
+    color: var(--ispm-muted) !important;
+    font-size: .71rem !important;
+  }
+
+  .dashboard-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #f1edf0;
+    color: #67535e;
+    font-size: .66rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .status-pendente {
+    background: #fff3df;
+    color: #94631d;
+  }
+
+  .status-atendida,
+  .status-aprovada,
+  .status-concluida,
+  .status-paga {
+    background: #eaf4ee;
+    color: #32684a;
+  }
+
+  .status-cancelada,
+  .status-rejeitada,
+  .status-expirada,
+  .status-anulada {
+    background: #f8e9eb;
+    color: #963e4c;
+  }
+
+  .status-atrasado {
+    background: #fff0e8;
+    color: #a94e27;
+  }
+
+  .dashboard-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border: 1px solid rgba(112, 38, 63, .16);
+    border-radius: 8px;
+    background: var(--ispm-soft);
+    color: var(--ispm-primary);
+    font-size: .69rem;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease;
+  }
+
+  .dashboard-action:hover {
+    background: var(--ispm-primary);
+    color: #fff;
+  }
+
+  .dashboard-action-warning {
+    border-color: #f0dfc3;
+    background: #fff7e9;
+    color: #94631d;
+  }
+
+  .dashboard-action-warning:hover {
+    border-color: #94631d;
+    background: #94631d;
+    color: #fff;
+  }
+
+  .dashboard-empty {
+    display: flex;
+    min-height: 125px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .dashboard-empty i {
+    color: #b5aab0;
+    font-size: 1.7rem;
+  }
+
+  .dashboard-empty strong {
+    color: #554b52;
+    font-size: .79rem;
+  }
+
+  .dashboard-empty span {
+    color: #918890;
+    font-size: .71rem;
+  }
+
+  .dashboard-alert-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 15px 18px 17px;
+    padding: 12px 14px;
+    border: 1px solid #f0dfc3;
+    border-radius: 10px;
+    background: #fffaf1;
+    color: #795a2c;
+    font-size: .74rem;
+    line-height: 1.55;
+  }
+
+  .dashboard-alert-note i {
+    margin-top: 2px;
+    font-size: .95rem;
+  }
+
+  /* RODAPÉ */
+
+  .dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 34px;
+    padding: 18px 2px;
+    border-top: 1px solid var(--ispm-border);
+    color: var(--ispm-muted);
+    font-size: .72rem;
+  }
+
+  .dashboard-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dashboard-footer i {
+    color: var(--ispm-primary);
+  }
+
+  /* RESPONSIVIDADE */
+
+  @media (max-width: 1100px) {
+    .dashboard-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .dashboard-shortcuts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .dashboard-container {
+      width: calc(100% - 28px);
+    }
+
+    .dashboard-hero {
+      min-height: auto;
+      padding: 27px 24px;
+    }
+
+    .dashboard-hero-icon {
+      flex-basis: 76px;
+      width: 76px;
+      height: 76px;
+      border-radius: 19px;
+      font-size: 2.2rem;
+    }
+
+    .dashboard-activity-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .dashboard-panel-wide {
+      grid-column: auto;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .dashboard-page {
+      padding-top: 16px;
+    }
+
+    .dashboard-hero {
+      padding: 25px 20px;
+      border-radius: 15px;
+    }
+
+    .dashboard-hero-icon {
+      display: none;
+    }
+
+    .dashboard-hero-meta {
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .dashboard-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .dashboard-stat-card {
+      padding: 14px;
+    }
+
+    .dashboard-stat-icon {
+      width: 36px;
+      height: 36px;
+      flex-basis: 36px;
+      font-size: 1rem;
+    }
+
+    .dashboard-stat-content strong {
+      font-size: 1.55rem;
+    }
+
+    .dashboard-stat-label {
+      font-size: .63rem;
+    }
+
+    .dashboard-shortcuts {
+      grid-template-columns: 1fr;
+    }
+
+    .dashboard-section-heading h2 {
+      font-size: 1.13rem;
+    }
+
+    .dashboard-panel-header {
+      padding: 14px;
+    }
+
+    .dashboard-table th,
+    .dashboard-table td {
+      padding: 11px 12px;
+    }
+
+    .dashboard-footer {
+      flex-direction: column;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .dashboard-page *,
+    .dashboard-page *::before,
+    .dashboard-page *::after {
+      scroll-behavior: auto !important;
+      transition-duration: .01ms !important;
+      animation-duration: .01ms !important;
+    }
+  }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<section class="dashboard-page">
+  <div class="dashboard-container">
+
+    <!-- HERO INSTITUCIONAL -->
+    <header class="dashboard-hero">
+      <div class="dashboard-hero-content">
+        <span class="dashboard-eyebrow">
+          <i class="bi bi-building"></i>
+          INSTITUTO SUPERIOR POLITÉCNICO DO MOXICO
+        </span>
+
+        <h1>Painel de controlo</h1>
+
+        <p>
+          Bem-vindo,
+          <strong>{{ request.user.nome_completo|default:request.user.nome_utilizador|default:"Utilizador" }}</strong>.
+          Consulte os indicadores, acompanhe os serviços e gira as actividades da Biblioteca ISPM.
+        </p>
+
+        <div class="dashboard-hero-meta">
+          <span>
+            <i class="bi bi-person-badge"></i>
+            {{ request.user.perfil.nome|default:"Utilizador" }}
+          </span>
+          <span>
+            <i class="bi bi-shield-check"></i>
+            Sessão autenticada
+          </span>
+          <span>
+            <i class="bi bi-journal-bookmark"></i>
+            Gestão bibliotecária
+          </span>
+        </div>
+      </div>
+
+      <div class="dashboard-hero-icon" aria-hidden="true">
+        <i class="bi bi-book-half"></i>
+      </div>
+    </header>
+
+
+    <!-- INDICADORES -->
+    <section class="dashboard-section">
+      <div class="dashboard-section-heading">
+        <div>
+          <span class="dashboard-section-kicker">VISÃO GERAL</span>
+          <h2>Indicadores da biblioteca</h2>
+          <p>Resumo dos principais registos e serviços da instituição.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-stats">
+
+        <article class="dashboard-stat-card">
+          <div class="dashboard-stat-top">
+            <span class="dashboard-stat-icon"><i class="bi bi-book"></i></span>
+            <span class="dashboard-stat-label">ACERVO</span>
+          </div>
+          <div class="dashboard-stat-content">
+            <strong>{{ total_livros|default:0 }}</strong>
+            <span>Total de livros</span>
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card">
+          <div class="dashboard-stat-top">
+            <span class="dashboard-stat-icon"><i class="bi bi-journals"></i></span>
+            <span class="dashboard-stat-label">COLECÇÃO</span>
+          </div>
+          <div class="dashboard-stat-content">
+            <strong>{{ total_exemplares|default:0 }}</strong>
+            <span>Exemplares registados</span>
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card">
+          <div class="dashboard-stat-top">
+            <span class="dashboard-stat-icon"><i class="bi bi-people"></i></span>
+            <span class="dashboard-stat-label">COMUNIDADE</span>
+          </div>
+          <div class="dashboard-stat-content">
+            <strong>{{ total_leitores|default:0 }}</strong>
+            <span>Utilizadores registados</span>
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card">
+          <div class="dashboard-stat-top">
+            <span class="dashboard-stat-icon"><i class="bi bi-arrow-left-right"></i></span>
+            <span class="dashboard-stat-label">CIRCULAÇÃO</span>
+          </div>
+          <div class="dashboard-stat-content">
+            <strong>{{ emprestimos_ativos|default:0 }}</strong>
+            <span>Empréstimos activos</span>
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card stat-alert">
+          <div class="dashboard-stat-top">
+            <span class="dashboard-stat-icon"><i class="bi bi-exclamation-triangle"></i></span>
+            <span class="dashboard-stat-label">ATENÇÃO</span>
+          </div>
+          <div class="dashboard-stat-content">
+            <strong>{{ total_emprestimos_atrasados|default:0 }}</strong>
+            <span>Empréstimos em atraso</span>
+            <small>Requerem acompanhamento</small>
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card">
+          <div class="dashboard-stat-top">
+            <span class="dashboard-stat-icon"><i class="bi bi-calendar-check"></i></span>
+            <span class="dashboard-stat-label">RESERVAS</span>
+          </div>
+          <div class="dashboard-stat-content">
+            <strong>{{ total_reservas|default:0 }}</strong>
+            <span>Reservas registadas</span>
+            <small>{{ reservas_pendentes|default:0 }} pendentes</small>
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card stat-fines">
+          <div class="dashboard-stat-top">
+            <span class="dashboard-stat-icon"><i class="bi bi-receipt"></i></span>
+            <span class="dashboard-stat-label">FINANCEIRO</span>
+          </div>
+          <div class="dashboard-stat-content">
+            <strong>{{ total_multas|default:0 }}</strong>
+            <span>Multas registadas</span>
+            <small>{{ multas_pendentes|default:0 }} por regularizar</small>
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card">
+          <div class="dashboard-stat-top">
+            <span class="dashboard-stat-icon"><i class="bi bi-cart-check"></i></span>
+            <span class="dashboard-stat-label">AQUISIÇÕES</span>
+          </div>
+          <div class="dashboard-stat-content">
+            <strong>{{ total_pedidos|default:0 }}</strong>
+            <span>Pedidos de aquisição</span>
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card">
+          <div class="dashboard-stat-top">
+            <span class="dashboard-stat-icon"><i class="bi bi-bell"></i></span>
+            <span class="dashboard-stat-label">COMUNICAÇÃO</span>
+          </div>
+          <div class="dashboard-stat-content">
+            <strong>{{ notificacoes_nao_lidas|default:0 }}</strong>
+            <span>Notificações por ler</span>
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card">
+          <div class="dashboard-stat-top">
+            <span class="dashboard-stat-icon"><i class="bi bi-book-half"></i></span>
+            <span class="dashboard-stat-label">SALA DE LEITURA</span>
+          </div>
+          <div class="dashboard-stat-content">
+            <strong>{{ total_leituras|default:0 }}</strong>
+            <span>Leituras presenciais</span>
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card">
+          <div class="dashboard-stat-top">
+            <span class="dashboard-stat-icon"><i class="bi bi-clipboard-check"></i></span>
+            <span class="dashboard-stat-label">SOLICITAÇÕES</span>
+          </div>
+          <div class="dashboard-stat-content">
+            <strong>{{ solicitacoes_pendentes|default:0 }}</strong>
+            <span>Pedidos pendentes de análise</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ACESSOS RÁPIDOS -->
+    <section class="dashboard-section">
+      <div class="dashboard-section-heading">
+        <div>
+          <span class="dashboard-section-kicker">NAVEGAÇÃO</span>
+          <h2>Acessos rápidos</h2>
+          <p>Entre directamente nas principais áreas de gestão.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-shortcuts">
+
+        <a href="{% url 'perfil' %}" class="dashboard-shortcut">
+          <span class="shortcut-icon"><i class="bi bi-person-circle"></i></span>
+          <span class="shortcut-text">
+            <strong>Meu perfil</strong>
+            <small>Consultar os meus dados pessoais</small>
+          </span>
+          <i class="bi bi-arrow-up-right shortcut-arrow"></i>
+        </a>
+
+        <a href="{% url 'relatorios:dashboard' %}" class="dashboard-shortcut">
+          <span class="shortcut-icon"><i class="bi bi-bar-chart-line"></i></span>
+          <span class="shortcut-text">
+            <strong>Relatórios</strong>
+            <small>Consultar indicadores e estatísticas</small>
+          </span>
+          <i class="bi bi-arrow-up-right shortcut-arrow"></i>
+        </a>
+
+        <a href="{% url 'emprestimo_lista' %}" class="dashboard-shortcut">
+          <span class="shortcut-icon"><i class="bi bi-arrow-left-right"></i></span>
+          <span class="shortcut-text">
+            <strong>Empréstimos</strong>
+            <small>Consultar os movimentos de circulação</small>
+          </span>
+          <i class="bi bi-arrow-up-right shortcut-arrow"></i>
+        </a>
+
+        <a href="{% url 'reserva_lista' %}" class="dashboard-shortcut">
+          <span class="shortcut-icon"><i class="bi bi-calendar-check"></i></span>
+          <span class="shortcut-text">
+            <strong>Reservas</strong>
+            <small>Consultar e acompanhar reservas</small>
+          </span>
+          <i class="bi bi-arrow-up-right shortcut-arrow"></i>
+        </a>
+
+        <a href="{% url 'solicitacao_emprestimo_lista' %}" class="dashboard-shortcut">
+          <span class="shortcut-icon"><i class="bi bi-clipboard-check"></i></span>
+          <span class="shortcut-text">
+            <strong>Solicitações</strong>
+            <small>Gerir pedidos de empréstimo</small>
+          </span>
+          <span class="dashboard-count">{{ solicitacoes_pendentes|default:0 }}</span>
+          <i class="bi bi-arrow-up-right shortcut-arrow"></i>
+        </a>
+
+        <a href="{% url 'multa_lista' %}" class="dashboard-shortcut">
+          <span class="shortcut-icon"><i class="bi bi-receipt"></i></span>
+          <span class="shortcut-text">
+            <strong>Gestão de multas</strong>
+            <small>Consultar multas e pagamentos</small>
+          </span>
+          <span class="dashboard-count">{{ multas_pendentes|default:0 }}</span>
+          <i class="bi bi-arrow-up-right shortcut-arrow"></i>
+        </a>
+
+        {% if request.user.perfil_id == 1 %}
+        <a href="{% url 'lista_utilizadores' %}" class="dashboard-shortcut">
+          <span class="shortcut-icon"><i class="bi bi-people"></i></span>
+          <span class="shortcut-text">
+            <strong>Utilizadores</strong>
+            <small>Gerir contas e permissões</small>
+          </span>
+          <i class="bi bi-arrow-up-right shortcut-arrow"></i>
+        </a>
+        {% endif %}
+
+      </div>
+    </section>
+
+
+    <!-- EMPRÉSTIMOS EM ATRASO -->
+    <section class="dashboard-section">
+      <div class="dashboard-section-heading">
+        <div>
+          <span class="dashboard-section-kicker">ACÇÃO PRIORITÁRIA</span>
+          <h2>Empréstimos em atraso</h2>
+          <p>Empréstimos não devolvidos cuja data prevista de entrega já passou.</p>
+        </div>
+
+        <span class="dashboard-count">
+          {{ total_emprestimos_atrasados|default:0 }}
+        </span>
+      </div>
+
+      <article class="dashboard-panel">
+        <div class="dashboard-panel-header">
+          <div class="dashboard-panel-title">
+            <span class="panel-heading-icon">
+              <i class="bi bi-exclamation-triangle"></i>
+            </span>
+            <div>
+              <h3>Acompanhamento de atrasos</h3>
+              <p>Aplicação ou consulta de multas por empréstimo</p>
+            </div>
+          </div>
+
+          <a href="{% url 'emprestimo_lista' %}" class="dashboard-view-all">
+            Ver empréstimos <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="dashboard-table-wrapper">
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th>Livro</th>
+                <th>Leitor</th>
+                <th>Data prevista</th>
+                <th>Situação</th>
+                <th>Multa</th>
+                <th>Acção</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for emprestimo in emprestimos_atrasados %}
+              <tr>
+                <td>
+                  <div class="dashboard-book-cell">
+                    <span class="table-item-icon">
+                      <i class="bi bi-book"></i>
+                    </span>
+                    <strong>
+                      {{ emprestimo.exemplar.livro.titulo|default:"Livro não identificado" }}
+                    </strong>
+                  </div>
+                </td>
+
+                <td>
+                  {{ emprestimo.leitor.nome_completo|default:"Não identificado" }}
+                </td>
+
+                <td class="dashboard-date-cell">
+                  {{ emprestimo.data_prevista|date:"d/m/Y" }}
+                </td>
+
+                <td>
+                  <span class="dashboard-status status-atrasado">
+                    <i class="bi bi-clock-history me-1"></i>
+                    Em atraso
+                  </span>
+                </td>
+
+                <td>
+                  {% if emprestimo.multa %}
+                  <span class="dashboard-status status-{{ emprestimo.multa.estado }}">
+                    {{ emprestimo.multa.get_estado_display }}
+                  </span>
+                  {% else %}
+                  <span class="dashboard-status status-pendente">
+                    Por aplicar
+                  </span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  {% if emprestimo.multa %}
+                  <a href="{% url 'multa_detalhe' emprestimo.multa.pk %}" class="dashboard-action">
+                    <i class="bi bi-eye"></i>
+                    Consultar
+                  </a>
+                  {% else %}
+                  <a href="{% url 'multa_criar' %}?emprestimo={{ emprestimo.pk }}"
+                    class="dashboard-action dashboard-action-warning">
+                    <i class="bi bi-receipt"></i>
+                    Aplicar multa
+                  </a>
+                  {% endif %}
+                </td>
+              </tr>
+
+              {% empty %}
+              <tr>
+                <td colspan="6">
+                  <div class="dashboard-empty">
+                    <i class="bi bi-check-circle"></i>
+                    <strong>Não existem empréstimos em atraso</strong>
+                    <span>Os empréstimos que ultrapassarem a data prevista aparecerão aqui.</span>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="dashboard-alert-note">
+          <i class="bi bi-info-circle"></i>
+          <span>
+            A aplicação da multa deve respeitar o regulamento da biblioteca.
+            Antes de registar, confirme o valor a cobrar ao leitor.
+          </span>
+        </div>
+      </article>
+    </section>
+
+
+    <!-- ACTIVIDADE RECENTE -->
+    <section class="dashboard-section">
+      <div class="dashboard-section-heading">
+        <div>
+          <span class="dashboard-section-kicker">ACOMPANHAMENTO</span>
+          <h2>Actividade recente</h2>
+          <p>Últimos movimentos registados nos serviços da biblioteca.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-activity-grid">
+
+        <!-- EMPRÉSTIMOS -->
+        <article class="dashboard-panel">
+          <div class="dashboard-panel-header">
+            <div class="dashboard-panel-title">
+              <span class="panel-heading-icon">
+                <i class="bi bi-arrow-left-right"></i>
+              </span>
+              <div>
+                <h3>Empréstimos recentes</h3>
+                <p>Últimos movimentos de circulação</p>
+              </div>
+            </div>
+
+            <a href="{% url 'emprestimo_lista' %}" class="dashboard-view-all">
+              Ver todos <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Livro</th>
+                  <th>Leitor</th>
+                  <th>Data</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for emprestimo in ultimos_emprestimos %}
+                <tr>
+                  <td>
+                    <div class="dashboard-book-cell">
+                      <span class="table-item-icon"><i class="bi bi-book"></i></span>
+                      <strong>{{ emprestimo.exemplar.livro.titulo|default:"Livro não identificado" }}</strong>
+                    </div>
+                  </td>
+                  <td>{{ emprestimo.leitor.nome_completo|default:"Não identificado" }}</td>
+                  <td class="dashboard-date-cell">
+                    {{ emprestimo.data_emprestimo|date:"d/m/Y H:i" }}
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="3">
+                    <div class="dashboard-empty">
+                      <i class="bi bi-inbox"></i>
+                      <strong>Sem empréstimos registados</strong>
+                      <span>Os movimentos recentes aparecerão aqui.</span>
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+
+        <!-- RESERVAS -->
+        <article class="dashboard-panel">
+          <div class="dashboard-panel-header">
+            <div class="dashboard-panel-title">
+              <span class="panel-heading-icon">
+                <i class="bi bi-calendar-check"></i>
+              </span>
+              <div>
+                <h3>Reservas recentes</h3>
+                <p>Últimas reservas submetidas</p>
+              </div>
+            </div>
+
+            <a href="{% url 'reserva_lista' %}" class="dashboard-view-all">
+              Ver todas <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Livro</th>
+                  <th>Leitor</th>
+                  <th>Estado</th>
+                  <th>Data</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for reserva in ultimas_reservas %}
+                <tr>
+                  <td>
+                    <div class="dashboard-book-cell">
+                      <span class="table-item-icon"><i class="bi bi-bookmark"></i></span>
+                      <strong>{{ reserva.livro.titulo|default:"Livro não identificado" }}</strong>
+                    </div>
+                  </td>
+                  <td>{{ reserva.leitor.nome_completo|default:"Não identificado" }}</td>
+                  <td>
+                    <span class="dashboard-status status-{{ reserva.estado }}">
+                      {{ reserva.get_estado_display }}
+                    </span>
+                  </td>
+                  <td class="dashboard-date-cell">
+                    {{ reserva.data_reserva|date:"d/m/Y H:i" }}
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="4">
+                    <div class="dashboard-empty">
+                      <i class="bi bi-calendar2-x"></i>
+                      <strong>Sem reservas registadas</strong>
+                      <span>As reservas recentes aparecerão aqui.</span>
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+
+        <!-- SOLICITAÇÕES -->
+        <article class="dashboard-panel dashboard-panel-wide">
+          <div class="dashboard-panel-header">
+            <div class="dashboard-panel-title">
+              <span class="panel-heading-icon">
+                <i class="bi bi-clipboard-check"></i>
+              </span>
+              <div>
+                <h3>Solicitações de empréstimo</h3>
+                <p>Pedidos recentes submetidos pelos leitores</p>
+              </div>
+            </div>
+
+            <a href="{% url 'solicitacao_emprestimo_lista' %}" class="dashboard-view-all">
+              Ver todas <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Livro</th>
+                  <th>Leitor</th>
+                  <th>Data do pedido</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for solicitacao in ultimas_solicitacoes %}
+                <tr>
+                  <td>
+                    <div class="dashboard-book-cell">
+                      <span class="table-item-icon"><i class="bi bi-book"></i></span>
+                      <strong>{{ solicitacao.exemplar.livro.titulo|default:"Livro não identificado" }}</strong>
+                    </div>
+                  </td>
+                  <td>{{ solicitacao.leitor.nome_completo|default:"Não identificado" }}</td>
+                  <td class="dashboard-date-cell">
+                    {{ solicitacao.data_solicitacao|date:"d/m/Y H:i" }}
+                  </td>
+                  <td>
+                    <span class="dashboard-status status-{{ solicitacao.estado }}">
+                      {{ solicitacao.get_estado_display }}
+                    </span>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="4">
+                    <div class="dashboard-empty">
+                      <i class="bi bi-clipboard-x"></i>
+                      <strong>Sem solicitações registadas</strong>
+                      <span>Os pedidos de empréstimo aparecerão aqui.</span>
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- RODAPÉ -->
+    <footer class="dashboard-footer">
+      <span>
+        <i class="bi bi-shield-check"></i>
+        Biblioteca do Instituto Superior Politécnico do Moxico
+      </span>
+      <span>Portal institucional de gestão</span>
+    </footer>
+
+  </div>
+</section>
+{% endblock %}

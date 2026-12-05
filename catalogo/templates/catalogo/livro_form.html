@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+{% if form.instance.pk %}
+Editar livro | Biblioteca ISPM
+{% else %}
+Registar livro | Biblioteca ISPM
+{% endif %}
+{% endblock %}
+
+{% block description %}
+Formulário de gestão bibliográfica da Biblioteca do ISPM.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/catalogo.css' %}?v=20261120-4">
+{% endblock %}
+
+{% block content %}
+
+<section class="catalog-page">
+  <div class="catalog-container">
+
+    <!-- Navegação -->
+    <nav class="catalog-breadcrumb" aria-label="Navegação">
+
+      <a href="{% url 'livro_lista' %}">
+        Catálogo
+      </a>
+
+      <span aria-hidden="true">/</span>
+
+      <span>
+        {% if form.instance.pk %}
+        Editar livro
+        {% else %}
+        Novo livro
+        {% endif %}
+      </span>
+
+    </nav>
+
+    <!-- Cabeçalho -->
+    <header class="catalog-form-header">
+
+      <span class="eyebrow">
+        Gestão bibliográfica
+      </span>
+
+      <h1>
+        {% if form.instance.pk %}
+        Editar livro
+        {% else %}
+        Registar novo livro
+        {% endif %}
+      </h1>
+
+      <p>
+        {% if form.instance.pk %}
+        Actualize as informações bibliográficas deste livro
+        para manter o catálogo da Biblioteca ISPM actualizado.
+        {% else %}
+        Adicione uma nova publicação ao acervo bibliográfico
+        da Biblioteca ISPM, preenchendo os dados abaixo.
+        {% endif %}
+      </p>
+
+    </header>
+
+    <!-- Cartão do formulário -->
+    <section class="catalog-form-card">
+
+      <div class="catalog-form-card-header">
+
+        <div>
+          <span class="eyebrow">
+            {% if form.instance.pk %}
+            Actualização do registo
+            {% else %}
+            Novo registo bibliográfico
+            {% endif %}
+          </span>
+
+          <h2>Informações do livro</h2>
+
+          <p>
+            Preencha os campos com os dados correspondentes
+            à publicação.
+          </p>
+        </div>
+
+      </div>
+
+      <form method="post" novalidate>
+
+        {% csrf_token %}
+
+        <!-- Erros gerais -->
+        {% if form.non_field_errors %}
+
+        <div class="catalog-form-errors" role="alert">
+
+          <strong>
+            Não foi possível validar o formulário.
+          </strong>
+
+          {{ form.non_field_errors }}
+
+        </div>
+
+        {% endif %}
+
+        <!-- Campos -->
+        <div class="catalog-form-grid">
+
+          {% for field in form %}
+
+          <div class="catalog-form-field
+              {% if field.name == 'descricao' %}catalog-field-full{% endif %}
+              {% if field.errors %}has-error{% endif %}">
+
+            <label for="{{ field.id_for_label }}">
+
+              {{ field.label }}
+
+              {% if field.field.required %}
+              <span class="required-mark" aria-label="Campo obrigatório">*</span>
+              {% endif %}
+
+            </label>
+
+            {{ field }}
+
+            {% if field.help_text %}
+
+            <small class="catalog-help">
+              {{ field.help_text }}
+            </small>
+
+            {% endif %}
+
+            {% if field.errors %}
+
+            <div class="catalog-field-error" role="alert">
+
+              {% for error in field.errors %}
+              <span>{{ error }}</span>
+              {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+          </div>
+
+          {% endfor %}
+
+        </div>
+
+        <!-- Nota informativa -->
+        <div class="catalog-form-note">
+
+          <span class="catalog-form-note-icon" aria-hidden="true">i</span>
+
+          <div>
+            <strong>Antes de guardar</strong>
+
+            <p>
+              Os campos assinalados com asterisco (*) são obrigatórios.
+              Verifique os dados bibliográficos antes de submeter
+              o formulário.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Botões -->
+        <div class="catalog-form-actions">
+
+          <a href="{% url 'livro_lista' %}" class="button button-outline">
+            Cancelar
+          </a>
+
+          <button type="submit" class="button button-primary">
+
+            {% if form.instance.pk %}
+            Guardar alterações
+            {% else %}
+            Registar livro
+            {% endif %}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+    <!-- Regresso ao catálogo -->
+    <div class="catalog-detail-actions">
+
+      <a href="{% url 'livro_lista' %}" class="button button-outline">
+        Voltar ao catálogo
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

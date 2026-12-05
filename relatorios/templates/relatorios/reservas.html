@@ -1,0 +1,195 @@
+{% extends "relatorios/base_relatorio.html" %}
+
+{% block report_actions %}
+
+<a class="rp-btn"
+  href="{% url 'relatorios:exportar_pdf' 'reservas' %}?inicio={{ inicio|default:''|urlencode }}&fim={{ fim|default:''|urlencode }}&estado={{ estado|default:''|urlencode }}&pesquisa={{ pesquisa|default:''|urlencode }}">
+  Exportar PDF
+</a>
+
+<a class="rp-btn rp-btn-primary"
+  href="{% url 'relatorios:exportar_excel' 'reservas' %}?inicio={{ inicio|default:''|urlencode }}&fim={{ fim|default:''|urlencode }}&estado={{ estado|default:''|urlencode }}&pesquisa={{ pesquisa|default:''|urlencode }}">
+  Exportar Excel
+</a>
+
+{% endblock %}
+
+
+{% block report_content %}
+
+<!-- Indicadores das reservas -->
+<section class="rp-stats">
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Total de reservas</span>
+    <strong class="rp-stat-value">{{ total|default:0 }}</strong>
+  </article>
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Pendentes</span>
+    <strong class="rp-stat-value">{{ pendentes|default:0 }}</strong>
+  </article>
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Atendidas</span>
+    <strong class="rp-stat-value">{{ atendidas|default:0 }}</strong>
+  </article>
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Canceladas</span>
+    <strong class="rp-stat-value">{{ canceladas|default:0 }}</strong>
+  </article>
+
+  <article class="rp-stat">
+    <span class="rp-stat-label">Expiradas</span>
+    <strong class="rp-stat-value">{{ expiradas|default:0 }}</strong>
+  </article>
+
+</section>
+
+
+<!-- Filtros -->
+<form method="get" class="rp-panel">
+
+  <h2>Filtros de reservas</h2>
+
+  <div class="rp-filters">
+
+    <div class="rp-field">
+      <label for="inicio">Data inicial</label>
+      <input type="date" id="inicio" name="inicio" value="{{ inicio|default:'' }}">
+    </div>
+
+    <div class="rp-field">
+      <label for="fim">Data final</label>
+      <input type="date" id="fim" name="fim" value="{{ fim|default:'' }}">
+    </div>
+
+    <div class="rp-field">
+      <label for="estado">Estado da reserva</label>
+
+      <select name="estado" id="estado">
+
+        <option value="">Todos os estados</option>
+
+        {% if estado == "pendente" %}
+        <option value="pendente" selected>Pendente</option>
+        {% else %}
+        <option value="pendente">Pendente</option>
+        {% endif %}
+
+        {% if estado == "atendida" %}
+        <option value="atendida" selected>Atendida</option>
+        {% else %}
+        <option value="atendida">Atendida</option>
+        {% endif %}
+
+        {% if estado == "cancelada" %}
+        <option value="cancelada" selected>Cancelada</option>
+        {% else %}
+        <option value="cancelada">Cancelada</option>
+        {% endif %}
+
+        {% if estado == "expirada" %}
+        <option value="expirada" selected>Expirada</option>
+        {% else %}
+        <option value="expirada">Expirada</option>
+        {% endif %}
+
+      </select>
+    </div>
+
+    <div class="rp-field">
+      <label for="pesquisa">Pesquisa</label>
+      <input type="search" id="pesquisa" name="pesquisa" value="{{ pesquisa|default:'' }}"
+        placeholder="Pesquisar leitor ou livro">
+    </div>
+
+    <button type="submit" class="rp-btn rp-btn-primary">
+      Filtrar
+    </button>
+
+    <a class="rp-btn" href="{% url 'relatorios:reservas' %}">
+      Limpar filtros
+    </a>
+
+  </div>
+
+</form>
+
+
+<!-- Tabela de reservas -->
+<section class="rp-panel">
+
+  <h2>Registos de reservas</h2>
+
+  <div class="rp-table-wrap">
+
+    <table class="rp-table">
+
+      <thead>
+        <tr>
+          <th>N.º</th>
+          <th>Leitor</th>
+          <th>Livro</th>
+          <th>Data da reserva</th>
+          <th>Estado</th>
+          <th>Observações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        {% for item in reservas %}
+
+        <tr>
+
+          <td>
+            {{ item.id_reserva }}
+          </td>
+
+          <td>
+            {{ item.leitor.nome_completo|default:"—" }}
+          </td>
+
+          <td>
+            {{ item.livro.titulo|default:"—" }}
+          </td>
+
+          <td>
+            {{ item.data_reserva|date:"d/m/Y H:i" }}
+          </td>
+
+          <td>
+            <span class="rp-status">
+              {{ item.get_estado_display }}
+            </span>
+          </td>
+
+          <td>
+            {{ item.observacoes|default:"—" }}
+          </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+          <td colspan="6" class="rp-empty">
+            Não foram encontradas reservas para os critérios seleccionados.
+          </td>
+        </tr>
+
+        {% endfor %}
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  {% include "relatorios/partials/paginacao.html" with pagina=reservas %}
+
+</section>
+
+{% endblock %}

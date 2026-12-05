@@ -1,0 +1,315 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Registar Multa | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Registo de uma nova multa associada a um empréstimo da Biblioteca ISPM.
+{% endblock %}
+
+{% block content %}
+<section class="circ-page multa-page multa-ui">
+
+  <!-- CABEÇALHO -->
+  <header class="circ-heading multa-ui-heading">
+    <div class="multa-ui-heading-content">
+      <span class="circ-eyebrow">
+        <i class="bi bi-house-door"></i>
+        CIRCULAÇÃO / MULTAS / NOVO REGISTO
+      </span>
+
+      <h1 class="circ-title">Registar multa</h1>
+
+      <p class="circ-description">
+        Preencha os dados necessários para associar uma multa
+        a um empréstimo da biblioteca.
+      </p>
+    </div>
+
+    <a href="{% url 'multa_lista' %}" class="circ-btn circ-btn-outline">
+      <i class="bi bi-arrow-left"></i>
+      Voltar às multas
+    </a>
+  </header>
+
+  <!-- MENSAGENS -->
+  {% if messages %}
+  <div class="multa-ui-messages">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+      <i class="bi bi-info-circle"></i>
+      <span>{{ message }}</span>
+
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar">
+      </button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="multa-form-layout multa-ui-form-layout">
+
+    <!-- FORMULÁRIO -->
+    <section class="circ-panel multa-form-panel multa-ui-form-panel">
+
+      <div class="circ-panel-header multa-ui-panel-header">
+        <div class="multa-ui-section-heading">
+          <div class="multa-ui-section-icon">
+            <i class="bi bi-receipt"></i>
+          </div>
+
+          <div>
+            <h2>Dados da multa</h2>
+            <p>Preencha os campos assinalados como obrigatórios.</p>
+          </div>
+        </div>
+
+        <span class="multa-ui-header-symbol">
+          <i class="bi bi-pencil-square"></i>
+        </span>
+      </div>
+
+      <div class="circ-panel-body">
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+          <div class="alert alert-danger multa-ui-error">
+            <i class="bi bi-exclamation-triangle"></i>
+
+            <div>
+              {% for error in form.non_field_errors %}
+              <p>{{ error }}</p>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          <div class="circ-form-grid multa-ui-fields">
+
+            <!-- EMPRÉSTIMO -->
+            <div class="circ-field circ-field-full multa-ui-field">
+
+              <label for="{{ form.emprestimo.id_for_label }}">
+                <i class="bi bi-arrow-left-right"></i>
+                Empréstimo associado
+                <span class="required-mark">*</span>
+              </label>
+
+              {{ form.emprestimo }}
+
+              <small class="circ-help">
+                Seleccione o empréstimo ao qual pretende
+                associar esta multa.
+              </small>
+
+              {% for error in form.emprestimo.errors %}
+              <small class="circ-field-error">
+                <i class="bi bi-exclamation-circle"></i>
+                {{ error }}
+              </small>
+              {% endfor %}
+
+            </div>
+
+            <!-- VALOR -->
+            <div class="circ-field multa-ui-field">
+
+              <label for="{{ form.valor.id_for_label }}">
+                <i class="bi bi-cash-coin"></i>
+                Valor da multa
+                <span class="required-mark">*</span>
+              </label>
+
+              <div class="multa-value-field">
+                {{ form.valor }}
+                <span class="multa-currency">Kz</span>
+              </div>
+
+              <small class="circ-help">
+                Introduza o montante em kwanzas.
+              </small>
+
+              {% for error in form.valor.errors %}
+              <small class="circ-field-error">
+                <i class="bi bi-exclamation-circle"></i>
+                {{ error }}
+              </small>
+              {% endfor %}
+
+            </div>
+
+          </div>
+
+          <!-- ESTADO INICIAL -->
+          <div class="multa-form-notice multa-ui-notice">
+
+            <span class="multa-ui-notice-icon">
+              <i class="bi bi-clock-history"></i>
+            </span>
+
+            <div>
+              <strong>Estado inicial: Pendente</strong>
+
+              <p>
+                A multa será registada como pendente.
+                O pagamento será efectuado por transferência
+                bancária, mediante os dados institucionais
+                configurados no sistema.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- PROCESSO DE PAGAMENTO -->
+          <div class="alert alert-info mt-3">
+            <i class="bi bi-shield-check"></i>
+
+            <strong>Procedimento de validação</strong>
+
+            <p class="mb-0">
+              Depois de criada a multa, o leitor poderá
+              submeter o comprovativo da transferência.
+              A multa só será considerada paga depois de
+              um funcionário autorizado verificar o
+              recebimento na conta bancária institucional.
+            </p>
+          </div>
+
+          <!-- BOTÕES -->
+          <div class="circ-form-footer multa-ui-form-footer">
+
+            <a href="{% url 'multa_lista' %}" class="circ-btn circ-btn-outline">
+              <i class="bi bi-x-lg"></i>
+              Cancelar
+            </a>
+
+            <button type="submit" class="circ-btn circ-btn-primary">
+              <i class="bi bi-check2-circle"></i>
+              Registar multa
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+
+    <!-- INFORMAÇÕES AUXILIARES -->
+    <aside class="circ-panel multa-form-aside multa-ui-aside">
+
+      <div class="circ-panel-header multa-ui-panel-header">
+
+        <div class="multa-ui-section-heading">
+          <div class="multa-ui-section-icon">
+            <i class="bi bi-info-circle"></i>
+          </div>
+
+          <div>
+            <h2>Informações úteis</h2>
+            <p>Orientações para o registo.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="circ-panel-body multa-ui-guidelines">
+
+        <!-- ASSOCIAÇÃO -->
+        <article class="multa-guideline multa-ui-guideline">
+
+          <span class="multa-guideline-icon">
+            <i class="bi bi-link-45deg"></i>
+          </span>
+
+          <div>
+            <strong>Associação ao empréstimo</strong>
+
+            <p>
+              Cada empréstimo só pode possuir uma multa
+              registada.
+            </p>
+          </div>
+
+        </article>
+
+        <!-- VALOR -->
+        <article class="multa-guideline multa-ui-guideline">
+
+          <span class="multa-guideline-icon">
+            <i class="bi bi-cash-coin"></i>
+          </span>
+
+          <div>
+            <strong>Valor da multa</strong>
+
+            <p>
+              O montante deve ser igual ou superior a zero
+              e é indicado em kwanzas.
+            </p>
+          </div>
+
+        </article>
+
+        <!-- VALIDAÇÃO -->
+        <article class="multa-guideline multa-ui-guideline">
+
+          <span class="multa-guideline-icon">
+            <i class="bi bi-shield-check"></i>
+          </span>
+
+          <div>
+            <strong>Validação do registo</strong>
+
+            <p>
+              O sistema verifica se o empréstimo já possui
+              uma multa associada, evitando duplicações.
+            </p>
+          </div>
+
+        </article>
+
+        <!-- PAGAMENTO -->
+        <article class="multa-guideline multa-ui-guideline">
+
+          <span class="multa-guideline-icon">
+            <i class="bi bi-bank"></i>
+          </span>
+
+          <div>
+            <strong>Pagamento bancário</strong>
+
+            <p>
+              O leitor recebe os dados bancários institucionais,
+              efectua a transferência e envia o comprovativo.
+            </p>
+          </div>
+
+        </article>
+
+        <!-- CONFIRMAÇÃO -->
+        <article class="multa-guideline multa-ui-guideline">
+
+          <span class="multa-guideline-icon">
+            <i class="bi bi-file-earmark-check"></i>
+          </span>
+
+          <div>
+            <strong>Confirmação do pagamento</strong>
+
+            <p>
+              O funcionário verifica o recebimento efectivo
+              antes de confirmar o pagamento no sistema.
+            </p>
+          </div>
+
+        </article>
+
+      </div>
+    </aside>
+
+  </div>
+
+</section>
+{% endblock %}

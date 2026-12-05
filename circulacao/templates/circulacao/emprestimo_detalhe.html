@@ -1,0 +1,695 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Empréstimo n.º {{ emprestimo.id_emprestimo }} | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Detalhes do empréstimo, identificação do leitor, dados do exemplar e situação da devolução e multa.
+{% endblock %}
+
+{% block content %}
+<main class="circ-page circ-modern">
+
+  <!-- CABEÇALHO -->
+  <header class="circ-heading circ-detail-heading">
+    <div class="circ-heading-content">
+
+      <a href="{% url 'emprestimo_lista' %}" class="circ-back-link">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        <span>Voltar aos empréstimos</span>
+      </a>
+
+      <span class="circ-eyebrow">
+        BIBLIOTECA ISPM / CIRCULAÇÃO
+      </span>
+
+      <h1>
+        <i class="bi bi-journal-bookmark" aria-hidden="true"></i>
+        Detalhes do empréstimo
+      </h1>
+
+      <p>
+        Consulte os dados do empréstimo, do leitor, do exemplar
+        e de eventuais multas associadas.
+      </p>
+    </div>
+
+    {% if emprestimo.data_devolucao %}
+    <a href="{% url 'emprestimo_ficha' emprestimo.pk %}" class="circ-btn circ-btn-primary">
+      <i class="bi bi-printer" aria-hidden="true"></i>
+      Ficha para impressão
+    </a>
+    {% endif %}
+  </header>
+
+  <!-- RESUMO DO EMPRÉSTIMO -->
+  <section class="circ-detail-hero circ-detail-hero-modern">
+
+    <div class="circ-loan-user">
+
+      {% if emprestimo.leitor.foto_url %}
+      <div class="circ-loan-user-avatar">
+        <img src="{{ emprestimo.leitor.foto_url }}"
+          alt="Fotografia de {{ emprestimo.leitor.nome_completo|default:emprestimo.leitor.nome_utilizador }}">
+      </div>
+      {% else %}
+      <div class="circ-loan-user-avatar" aria-label="Fotografia não disponível">
+        {{ emprestimo.leitor.nome_completo|default:emprestimo.leitor.nome_utilizador|first|upper }}
+      </div>
+      {% endif %}
+
+      <div class="circ-loan-user-info">
+        <span class="circ-eyebrow">REGISTO DE EMPRÉSTIMO</span>
+
+        <h2>
+          Empréstimo n.º {{ emprestimo.id_emprestimo }}
+        </h2>
+
+        <strong class="circ-loan-reader-name">
+          {{ emprestimo.leitor.nome_completo|default:emprestimo.leitor.nome_utilizador }}
+        </strong>
+
+        <span>
+          <i class="bi bi-person" aria-hidden="true"></i>
+          @{{ emprestimo.leitor.nome_utilizador }}
+        </span>
+      </div>
+    </div>
+
+    <div class="circ-loan-record-data">
+
+      <div class="circ-loan-reference">
+        <span>
+          Referência
+        </span>
+        <strong>EMP-{{ emprestimo.id_emprestimo }}</strong>
+      </div>
+
+      <div class="circ-loan-registration-date">
+        <span>
+          <i class="bi bi-calendar3" aria-hidden="true"></i>
+          Data do registo
+        </span>
+
+        <strong>
+          {{ emprestimo.data_emprestimo|date:"d/m/Y" }}
+          às {{ emprestimo.data_emprestimo|date:"H:i" }}
+        </strong>
+      </div>
+
+      <div class="circ-loan-current-status">
+        <span>
+          <i class="bi bi-activity" aria-hidden="true"></i>
+          Estado actual
+        </span>
+
+        {% if emprestimo.data_devolucao %}
+        <span class="circ-status circ-status-returned">
+          <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+          Devolvido
+        </span>
+
+        {% elif multa_paga %}
+        <span class="circ-status circ-status-returned">
+          <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+          Multa paga devolução pendente
+        </span>
+
+        {% elif atrasado %}
+        <span class="circ-status circ-status-overdue">
+          <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+          Em atraso
+        </span>
+
+        {% else %}
+        <span class="circ-status circ-status-active">
+          <i class="bi bi-clock-fill" aria-hidden="true"></i>
+          Em curso
+        </span>
+        {% endif %}
+      </div>
+    </div>
+
+    <p class="circ-loan-refresh-status" id="loan-refresh-status" aria-live="polite">
+      <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+      Estado actualizado automaticamente.
+    </p>
+
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <div class="circ-detail-layout">
+
+    <div class="circ-detail-main">
+
+      <!-- 01. IDENTIFICAÇÃO DO LEITOR -->
+      <section class="circ-panel circ-info-panel">
+
+        <div class="circ-panel-header">
+          <div>
+            <h2>
+              <i class="bi bi-person-vcard" aria-hidden="true"></i>
+              Identificação do leitor
+            </h2>
+            <p>Dados do utilizador associado ao empréstimo.</p>
+          </div>
+
+          <span class="circ-section-number">01</span>
+        </div>
+
+        <div class="circ-info-grid">
+
+          <div class="circ-info-item">
+            <span>
+              <i class="bi bi-person" aria-hidden="true"></i>
+              Nome completo
+            </span>
+            <strong>
+              {{ emprestimo.leitor.nome_completo|default:emprestimo.leitor.nome_utilizador }}
+            </strong>
+          </div>
+
+          <div class="circ-info-item">
+            <span>
+              <i class="bi bi-at" aria-hidden="true"></i>
+              Nome de utilizador
+            </span>
+            <strong>
+              @{{ emprestimo.leitor.nome_utilizador }}
+            </strong>
+          </div>
+
+          <div class="circ-info-item">
+            <span>
+              <i class="bi bi-fingerprint" aria-hidden="true"></i>
+              Identificação interna
+            </span>
+            <strong>{{ emprestimo.leitor.pk }}</strong>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 02. LIVRO E EXEMPLAR -->
+      <section class="circ-panel circ-info-panel">
+
+        <div class="circ-panel-header">
+          <div>
+            <h2>
+              <i class="bi bi-book" aria-hidden="true"></i>
+              Livro e exemplar
+            </h2>
+            <p>Identificação do material bibliográfico emprestado.</p>
+          </div>
+
+          <span class="circ-section-number">02</span>
+        </div>
+
+        <div class="circ-book-detail">
+
+          <span class="circ-book-detail-icon">
+            <i class="bi bi-journal-richtext" aria-hidden="true"></i>
+          </span>
+
+          <div>
+            <span class="circ-info-label">Título do livro</span>
+
+            <strong>
+              {{ emprestimo.exemplar.livro.titulo }}
+            </strong>
+
+            <small>
+              <i class="bi bi-upc-scan" aria-hidden="true"></i>
+              Exemplar: {{ emprestimo.exemplar.codigo }}
+            </small>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 03. DADOS DA CIRCULAÇÃO -->
+      <section class="circ-panel circ-info-panel">
+
+        <div class="circ-panel-header">
+          <div>
+            <h2>
+              <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+              Dados da circulação
+            </h2>
+            <p>Datas e responsável pelo registo do empréstimo.</p>
+          </div>
+
+          <span class="circ-section-number">03</span>
+        </div>
+
+        <div class="circ-info-grid">
+
+          <div class="circ-info-item">
+            <span>
+              <i class="bi bi-person-badge" aria-hidden="true"></i>
+              Funcionário responsável
+            </span>
+            <strong>
+              {% if emprestimo.funcionario %}
+              {{ emprestimo.funcionario.nome_completo|default:emprestimo.funcionario.nome_utilizador }}
+              {% else %}
+              Não identificado
+              {% endif %}
+            </strong>
+          </div>
+
+          <div class="circ-info-item">
+            <span>
+              <i class="bi bi-calendar-plus" aria-hidden="true"></i>
+              Data do empréstimo
+            </span>
+            <strong>
+              {{ emprestimo.data_emprestimo|date:"d/m/Y H:i" }}
+            </strong>
+          </div>
+
+          <div class="circ-info-item">
+            <span>
+              <i class="bi bi-calendar-event" aria-hidden="true"></i>
+              Data prevista de devolução
+            </span>
+            <strong>
+              {{ emprestimo.data_prevista|date:"d/m/Y" }}
+            </strong>
+          </div>
+
+          <div class="circ-info-item">
+            <span>
+              <i class="bi bi-calendar-check" aria-hidden="true"></i>
+              Data efectiva de devolução
+            </span>
+            <strong>
+              {% if emprestimo.data_devolucao %}
+              {{ emprestimo.data_devolucao|date:"d/m/Y H:i" }}
+              {% else %}
+              Ainda não devolvido
+              {% endif %}
+            </strong>
+          </div>
+
+          <div class="circ-info-item circ-info-item-full">
+            <span>
+              <i class="bi bi-card-text" aria-hidden="true"></i>
+              Observações
+            </span>
+            <strong>
+              {{ emprestimo.observacoes|default:"Sem observações registadas." }}
+            </strong>
+          </div>
+
+        </div>
+      </section>
+
+
+      <section class="circ-panel circ-info-panel circ-fine-panel">
+
+        <div class="circ-panel-header">
+          <div>
+            <h2>
+              <i class="bi bi-receipt" aria-hidden="true"></i>
+              Informação da multa
+            </h2>
+            <p>
+              Situação financeira associada a este empréstimo.
+            </p>
+          </div>
+
+          <span class="circ-section-number">04</span>
+        </div>
+
+        {% if multa %}
+
+        <div class="circ-fine-summary">
+
+          <div class="circ-fine-main">
+            <span>
+              <i class="bi bi-cash-stack" aria-hidden="true"></i>
+              Valor registado
+            </span>
+
+            <strong>
+              {{ multa.valor|floatformat:2 }} Kz
+            </strong>
+          </div>
+
+          <div class="circ-fine-status">
+            <span>
+              <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+              Estado da multa
+            </span>
+
+            {% if multa.estado == "pendente" %}
+            <span class="circ-status circ-status-overdue">
+              <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+              Pendente
+            </span>
+
+            {% elif multa.estado == "paga" %}
+            <span class="circ-status circ-status-returned">
+              <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+              Paga
+            </span>
+
+            {% elif multa.estado == "anulada" %}
+            <span class="circ-status circ-status-neutral">
+              <i class="bi bi-x-circle" aria-hidden="true"></i>
+              Anulada
+            </span>
+            {% endif %}
+          </div>
+
+        </div>
+        <div class="circ-info-grid circ-fine-info-grid">
+
+          <div class="circ-info-item">
+            <span>
+              Número da multa
+            </span>
+            <strong>{{ multa.id_multa }}</strong>
+          </div>
+
+          <div class="circ-info-item">
+            <span>
+              <i class="bi bi-calendar-plus" aria-hidden="true"></i>
+              Data de registo
+            </span>
+            <strong>
+              {{ multa.data_criacao|date:"d/m/Y H:i" }}
+            </strong>
+          </div>
+
+          <div class="circ-info-item">
+            <span>
+              <i class="bi bi-calendar-check" aria-hidden="true"></i>
+              Data de pagamento
+            </span>
+            <strong>
+              {% if multa.data_pagamento %}
+              {{ multa.data_pagamento|date:"d/m/Y H:i" }}
+              {% else %}
+              Não registada
+              {% endif %}
+            </strong>
+          </div>
+
+        </div>
+
+        {% if multa_paga and devolucao_pendente %}
+        <div class="circ-fine-paid-notice">
+
+          <strong>
+            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+            Multa paga devolução pendente
+          </strong>
+
+          <p>
+            O pagamento da multa foi confirmado pela Biblioteca.
+            No entanto, o exemplar ainda não foi devolvido.
+            Dirija-se à Biblioteca ISPM para efectuar a devolução.
+          </p>
+
+        </div>
+        {% endif %}
+
+        <div class="circ-fine-actions">
+
+          <a href="{% url 'multa_detalhe' multa.pk %}" class="circ-btn circ-btn-primary">
+            <i class="bi bi-eye" aria-hidden="true"></i>
+
+            {% if multa.estado == "pendente" %}
+            {% if pode_gerir %}
+            Consultar e gerir multa
+            {% else %}
+            Consultar multa e efectuar pagamento
+            {% endif %}
+
+            {% elif multa.estado == "paga" %}
+            Consultar pagamento
+
+            {% elif multa.estado == "anulada" %}
+            Consultar detalhes da multa
+            {% endif %}
+          </a>
+
+          {% if multa.estado == "pendente" and not pode_gerir %}
+
+          <div class="circ-payment-notice">
+            <strong>
+              <i class="bi bi-info-circle" aria-hidden="true"></i>
+              Regularização da multa
+            </strong>
+
+            <p>
+              Consulte os dados bancários da Biblioteca ISPM na página
+              da multa. Depois de efectuar a transferência, poderá enviar
+              o comprovativo para validação pelos funcionários.
+              O pagamento só será confirmado depois da verificação
+              do recebimento.
+            </p>
+          </div>
+
+          {% elif multa.estado == "pendente" and pode_gerir %}
+
+          <p class="circ-payment-help">
+            <i class="bi bi-shield-check" aria-hidden="true"></i>
+            Consulte os pagamentos submetidos e verifique os
+            comprovativos antes de confirmar qualquer pagamento.
+          </p>
+
+          {% elif multa.estado == "paga" %}
+
+          <p class="circ-payment-help">
+            <i class="bi bi-check-circle" aria-hidden="true"></i>
+            Esta multa encontra-se registada como paga após a
+            validação do pagamento pela Biblioteca.
+          </p>
+
+          {% elif multa.estado == "anulada" %}
+
+          <p class="circ-payment-help">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            Esta multa foi anulada e não necessita de pagamento.
+          </p>
+
+          {% endif %}
+
+        </div>
+
+        {% else %}
+
+        <div class="circ-no-fine-box">
+
+          <span class="circ-no-fine-icon">
+            <i class="bi bi-check-circle" aria-hidden="true"></i>
+          </span>
+
+          <div>
+            <strong>Não existe multa associada</strong>
+            <p>
+              Este empréstimo não possui qualquer multa
+              registada no sistema.
+            </p>
+          </div>
+
+        </div>
+
+        {% endif %}
+
+      </section>
+
+    </div>
+
+    <aside class="circ-detail-sidebar">
+
+      <section class="circ-panel circ-action-panel">
+
+        <div class="circ-panel-header">
+          <div>
+            <h2>
+              <i class="bi bi-lightning-charge" aria-hidden="true"></i>
+              Acções disponíveis
+            </h2>
+            <p>Operações relacionadas com este empréstimo.</p>
+          </div>
+        </div>
+
+        {% if emprestimo.data_devolucao %}
+
+        <div class="circ-action-notice circ-notice-success">
+          <strong>
+            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+            Empréstimo concluído
+          </strong>
+          <p>
+            A devolução deste exemplar já foi registada.
+          </p>
+        </div>
+
+        <a href="{% url 'emprestimo_ficha' emprestimo.pk %}" class="circ-btn circ-btn-primary circ-btn-block">
+          <i class="bi bi-printer" aria-hidden="true"></i>
+          Imprimir ficha
+        </a>
+
+        {% elif pode_gerir %}
+
+        {% if multa_paga %}
+
+        <div class="circ-action-notice">
+          <strong>
+            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+            Multa paga devolução pendente
+          </strong>
+          <p>
+            O pagamento foi confirmado, mas o exemplar continua
+            associado a este empréstimo. Registe a devolução
+            apenas depois de receber o livro.
+          </p>
+        </div>
+
+        {% else %}
+
+        <div class="circ-action-notice">
+          <strong>
+            <i class="bi bi-box-arrow-in-down" aria-hidden="true"></i>
+            Devolução pendente
+          </strong>
+          <p>
+            Registe a devolução quando o exemplar for
+            efectivamente recebido pela Biblioteca.
+          </p>
+        </div>
+
+        {% endif %}
+
+        <form method="post" action="{% url 'emprestimo_devolver' emprestimo.pk %}"
+          onsubmit="return confirm('Confirma que pretende registar a devolução deste exemplar?');">
+          {% csrf_token %}
+
+          <button type="submit" class="circ-btn circ-btn-primary circ-btn-block">
+            <i class="bi bi-box-arrow-in-down" aria-hidden="true"></i>
+            Registar devolução
+          </button>
+        </form>
+
+        {% else %}
+
+        <div class="circ-action-notice {% if atrasado %}circ-notice-warning{% endif %}">
+
+          {% if multa_paga %}
+
+          <strong>
+            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+            Multa paga devolução pendente
+          </strong>
+          <p>
+            O pagamento da multa foi confirmado.
+            A devolução do exemplar continua pendente.
+            Dirija-se à Biblioteca para devolver o livro.
+          </p>
+
+          {% elif atrasado %}
+
+          <strong>
+            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+            Prazo ultrapassado
+          </strong>
+          <p>
+            Este empréstimo encontra-se em atraso.
+            Contacte a Biblioteca para regularizar a situação.
+          </p>
+
+          {% else %}
+
+          <strong>
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            Empréstimo em curso
+          </strong>
+          <p>
+            A devolução deverá ser efectuada até
+            {{ emprestimo.data_prevista|date:"d/m/Y" }}.
+          </p>
+
+          {% endif %}
+
+        </div>
+
+        {% endif %}
+
+        {% if multa %}
+
+        <div class="circ-sidebar-divider"></div>
+
+        <h3 class="circ-sidebar-subtitle">
+          <i class="bi bi-receipt" aria-hidden="true"></i>
+          Gestão da multa
+        </h3>
+
+        {% if multa.estado == "pendente" %}
+
+        <a href="{% url 'multa_detalhe' multa.pk %}" class="circ-btn circ-btn-primary circ-btn-block">
+
+          <i class="bi bi-arrow-right-circle" aria-hidden="true"></i>
+
+          {% if pode_gerir %}
+          Consultar e validar multa
+          {% else %}
+          Efectuar pagamento da multa
+          {% endif %}
+        </a>
+
+        {% elif multa.estado == "paga" %}
+
+        <a href="{% url 'multa_detalhe' multa.pk %}" class="circ-btn circ-btn-secondary circ-btn-block">
+          <i class="bi bi-receipt" aria-hidden="true"></i>
+          Consultar pagamento
+        </a>
+
+        {% elif multa.estado == "anulada" %}
+
+        <a href="{% url 'multa_detalhe' multa.pk %}" class="circ-btn circ-btn-secondary circ-btn-block">
+          <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+          Consultar multa anulada
+        </a>
+
+        {% endif %}
+
+        {% endif %}
+
+      </section>
+
+
+      <section class="circ-panel circ-action-panel circ-reference-panel">
+
+        <h2>
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          Referência do registo
+        </h2>
+
+        <div class="circ-info-item">
+          <span>Número do empréstimo</span>
+          <strong>EMP-{{ emprestimo.id_emprestimo }}</strong>
+        </div>
+
+        <div class="circ-info-item">
+          <span>Identificação do exemplar</span>
+          <strong>{{ emprestimo.exemplar.codigo }}</strong>
+        </div>
+
+        <div class="circ-info-item">
+          <span>Data prevista</span>
+          <strong>{{ emprestimo.data_prevista|date:"d/m/Y" }}</strong>
+        </div>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+</main>
+{% endblock %}

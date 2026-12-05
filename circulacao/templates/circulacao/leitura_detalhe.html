@@ -1,0 +1,230 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Leitura presencial #{{ leitura.id_leitura }} | Biblioteca ISPM{% endblock %}
+
+{% block content %}
+<section class="circ-page">
+
+  <header class="circ-heading">
+    <div>
+      <span class="circ-eyebrow">Biblioteca ISPM / Circulação</span>
+
+      <h1 class="circ-title">
+        Detalhes da leitura presencial
+      </h1>
+
+      <p class="circ-description">
+        Consulta os dados e acompanha a consulta realizada nas instalações da biblioteca.
+      </p>
+    </div>
+
+    <a href="{% url 'leitura_lista' %}" class="circ-btn circ-btn-outline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+
+      Voltar às leituras
+    </a>
+  </header>
+
+  <div class="circ-detail-hero">
+    <div>
+      <small>Referência da consulta</small>
+      <strong>Leitura presencial #{{ leitura.id_leitura }}</strong>
+    </div>
+
+    {% if leitura.hora_fim %}
+    <span class="circ-status circ-status-success">
+      Terminada
+    </span>
+    {% else %}
+    <span class="circ-status circ-status-active">
+      Em curso
+    </span>
+    {% endif %}
+  </div>
+
+  <div class="circ-detail-grid">
+
+    <div>
+
+      <!-- Leitor -->
+      <article class="circ-panel">
+        <header class="circ-panel-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+          </svg>
+
+          <h2>Identificação do leitor</h2>
+        </header>
+
+        <div class="circ-panel-body">
+          <div class="circ-info-grid">
+
+            <div class="circ-info-item">
+              <small>Nome completo</small>
+              <strong>{{ leitura.leitor.nome_completo }}</strong>
+            </div>
+
+            <div class="circ-info-item">
+              <small>Nome de utilizador</small>
+              <strong>{{ leitura.leitor.nome_utilizador }}</strong>
+            </div>
+
+          </div>
+        </div>
+      </article>
+
+      <!-- Livro e exemplar -->
+      <article class="circ-panel">
+        <header class="circ-panel-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z" />
+            <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20" />
+          </svg>
+
+          <h2>Livro e exemplar</h2>
+        </header>
+
+        <div class="circ-panel-body">
+          <div class="circ-info-grid">
+
+            <div class="circ-info-item circ-info-full">
+              <small>Título do livro</small>
+              <strong>{{ leitura.exemplar.livro.titulo }}</strong>
+            </div>
+
+            <div class="circ-info-item">
+              <small>Código do exemplar</small>
+              <strong>{{ leitura.exemplar.codigo }}</strong>
+            </div>
+
+            <div class="circ-info-item">
+              <small>Localização</small>
+              <strong>
+                {{ leitura.exemplar.localizacao|default:"Não informada" }}
+              </strong>
+            </div>
+
+          </div>
+        </div>
+      </article>
+
+      <!-- Informações da consulta -->
+      <article class="circ-panel">
+        <header class="circ-panel-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+
+          <h2>Informações da consulta</h2>
+        </header>
+
+        <div class="circ-panel-body">
+          <div class="circ-info-grid">
+
+            <div class="circ-info-item">
+              <small>Funcionário responsável</small>
+              <strong>{{ leitura.funcionario.nome_completo }}</strong>
+            </div>
+
+            <div class="circ-info-item">
+              <small>Hora de início</small>
+              <strong>
+                {{ leitura.hora_inicio|date:"d/m/Y H:i" }}
+              </strong>
+            </div>
+
+            <div class="circ-info-item">
+              <small>Hora de fim</small>
+              <strong>
+                {% if leitura.hora_fim %}
+                {{ leitura.hora_fim|date:"d/m/Y H:i" }}
+                {% else %}
+                Ainda em curso
+                {% endif %}
+              </strong>
+            </div>
+
+            <div class="circ-info-item">
+              <small>Assinatura confirmada</small>
+
+              {% if leitura.assinatura_ok %}
+              <strong>
+                <span class="circ-status circ-status-success">Sim</span>
+              </strong>
+              {% else %}
+              <strong>
+                <span class="circ-status circ-status-muted">Não</span>
+              </strong>
+              {% endif %}
+            </div>
+
+            <div class="circ-info-item circ-info-full">
+              <small>Observações</small>
+
+              <div class="circ-note">
+                {{ leitura.observacoes|default:"Sem observações." }}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Gestão da leitura -->
+    <aside>
+      <article class="circ-panel">
+        <header class="circ-panel-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3v18m9-9H3" />
+          </svg>
+
+          <h2>Gestão da leitura</h2>
+        </header>
+
+        <div class="circ-panel-body">
+
+          {% if not leitura.hora_fim %}
+
+          <p class="circ-description" style="margin:0 0 15px">
+            Quando o leitor terminar a consulta, regista o fim da leitura presencial.
+          </p>
+
+          <form method="post" action="{% url 'leitura_terminar' leitura.pk %}"
+            data-confirm-title="Terminar leitura presencial"
+            data-confirm="Confirma que o leitor terminou esta consulta presencial?"
+            data-confirm-button="Sim, terminar leitura">
+
+            {% csrf_token %}
+
+            <button type="submit" class="circ-action-btn circ-action-success">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m5 12 4 4L19 6" />
+              </svg>
+
+              Terminar leitura
+            </button>
+          </form>
+
+          {% else %}
+
+          <div class="circ-note">
+            Esta leitura presencial já foi terminada.
+            Não existem acções pendentes.
+          </div>
+
+          {% endif %}
+
+        </div>
+      </article>
+    </aside>
+
+  </div>
+
+</section>
+{% endblock %}

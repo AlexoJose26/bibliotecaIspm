@@ -1,0 +1,508 @@
+{% extends "base.html" %}
+
+{% block title %}Notificações | Biblioteca ISPM{% endblock %}
+
+{% block content %}
+
+<section class="notificacoes-page">
+
+  <div class="notificacoes-container">
+
+    <!-- CABEÇALHO -->
+    <header class="notificacoes-header">
+
+      <div class="notificacoes-header-content">
+
+        <div class="notificacoes-breadcrumb">
+          <a href="/">
+            <i class="bi bi-house-door"></i>
+            Início
+          </a>
+
+          <i class="bi bi-chevron-right"></i>
+
+          <span>Notificações</span>
+        </div>
+
+        <div class="notificacoes-title-wrapper">
+
+          <div class="notificacoes-title-icon">
+            <i class="bi bi-bell"></i>
+          </div>
+
+          <div>
+            <h1>Notificações</h1>
+
+            <p>
+              Acompanhe os avisos e actualizações da Biblioteca ISPM.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      {% if nao_lidas > 0 %}
+      <form method="post" action="{% url 'notificacoes:marcar_todas_lidas' %}" class="notificacoes-marcar-todas">
+
+        {% csrf_token %}
+
+        <button type="submit">
+          <i class="bi bi-check2-all"></i>
+          Marcar todas como lidas
+        </button>
+
+      </form>
+      {% endif %}
+
+    </header>
+
+
+    <!-- INDICADORES -->
+    <div class="notificacoes-stats">
+
+      <article class="notificacao-stat-card">
+
+        <div class="notificacao-stat-icon total">
+          <i class="bi bi-bell"></i>
+        </div>
+
+        <div class="notificacao-stat-info">
+          <span>Total de notificações</span>
+          <strong>{{ total_notificacoes|default:0 }}</strong>
+        </div>
+
+      </article>
+
+
+      <article class="notificacao-stat-card">
+
+        <div class="notificacao-stat-icon pendentes">
+          <i class="bi bi-envelope"></i>
+        </div>
+
+        <div class="notificacao-stat-info">
+          <span>Não lidas</span>
+          <strong>{{ nao_lidas|default:0 }}</strong>
+        </div>
+
+      </article>
+
+
+      <article class="notificacao-stat-card">
+
+        <div class="notificacao-stat-icon concluidas">
+          <i class="bi bi-envelope-check"></i>
+        </div>
+
+        <div class="notificacao-stat-info">
+          <span>Lidas</span>
+          <strong>{{ lidas|default:0 }}</strong>
+        </div>
+
+      </article>
+
+    </div>
+
+
+    <!-- FILTROS -->
+    <section class="notificacoes-filtros-card">
+
+      <div class="notificacoes-filtros-heading">
+
+        <div>
+          <h2>
+            <i class="bi bi-funnel"></i>
+            Filtrar notificações
+          </h2>
+
+          <p>
+            Encontre rapidamente os avisos que procura.
+          </p>
+        </div>
+
+      </div>
+
+
+      <form method="get" class="notificacoes-filtros-form">
+
+        <div class="notificacao-filtro-pesquisa">
+
+          <label for="{{ formulario.pesquisa.id_for_label }}">
+            Pesquisar
+          </label>
+
+          <div class="notificacao-input-wrapper">
+            <i class="bi bi-search"></i>
+            {{ formulario.pesquisa }}
+          </div>
+
+        </div>
+
+
+        <div class="notificacao-filtro-campo">
+
+          <label for="{{ formulario.tipo.id_for_label }}">
+            Categoria
+          </label>
+
+          {{ formulario.tipo }}
+
+        </div>
+
+
+        <div class="notificacao-filtro-campo">
+
+          <label for="{{ formulario.estado.id_for_label }}">
+            Estado
+          </label>
+
+          {{ formulario.estado }}
+
+        </div>
+
+
+        <div class="notificacao-filtro-acoes">
+
+          <button type="submit" class="notificacao-btn-filtrar">
+            <i class="bi bi-search"></i>
+            Filtrar
+          </button>
+
+          <a href="{% url 'notificacoes:lista' %}" class="notificacao-btn-limpar" title="Limpar filtros">
+
+            <i class="bi bi-arrow-counterclockwise"></i>
+            Limpar
+
+          </a>
+
+        </div>
+
+      </form>
+
+    </section>
+
+
+    <!-- LISTA DE NOTIFICAÇÕES -->
+    <section class="notificacoes-lista-section">
+
+      <div class="notificacoes-lista-heading">
+
+        <div>
+          <h2>As suas notificações</h2>
+
+          <p>
+            {% if notificacoes.paginator.count %}
+            {{ notificacoes.paginator.count }}
+            resultado(s) encontrado(s)
+            {% else %}
+            Nenhuma notificação encontrada
+            {% endif %}
+          </p>
+        </div>
+
+        <span class="notificacoes-lista-contador">
+          <i class="bi bi-bell"></i>
+          {{ notificacoes.paginator.count|default:0 }}
+        </span>
+
+      </div>
+
+
+      {% if notificacoes %}
+
+      <div class="notificacoes-lista">
+
+        {% for notificacao in notificacoes %}
+
+        {% with complemento=notificacao.complemento %}
+
+        <article
+          class="notificacao-item {% if not notificacao.lida %}notificacao-nao-lida{% else %}notificacao-lida{% endif %}">
+
+          <!-- ÍCONE DA NOTIFICAÇÃO -->
+          <div class="notificacao-item-icon notificacao-icon-{{ notificacao.tipo|default:'geral' }}">
+
+            {% if notificacao.tipo == "reserva" %}
+
+            <i class="bi bi-calendar-check"></i>
+
+            {% elif notificacao.tipo == "prazo" %}
+
+            {% if complemento.evento == "prazo_2_dias" %}
+            <i class="bi bi-calendar2-minus"></i>
+            {% elif complemento.evento == "prazo_1_dia" %}
+            <i class="bi bi-clock-history"></i>
+            {% else %}
+            <i class="bi bi-clock"></i>
+            {% endif %}
+
+            {% elif notificacao.tipo == "atraso" %}
+
+            <i class="bi bi-exclamation-triangle"></i>
+
+            {% elif notificacao.tipo == "multa" %}
+
+            <i class="bi bi-cash-coin"></i>
+
+            {% elif complemento.evento == "multa_paga" %}
+
+            <i class="bi bi-cash-stack"></i>
+
+            {% elif complemento.evento == "multa_criada" %}
+
+            <i class="bi bi-receipt"></i>
+
+            {% else %}
+
+            <i class="bi bi-info-circle"></i>
+
+            {% endif %}
+
+          </div>
+
+
+          <!-- CONTEÚDO -->
+          <div class="notificacao-item-content">
+
+            <div class="notificacao-item-top">
+
+              <div class="notificacao-item-heading">
+
+                <h3>
+                  {% if complemento and complemento.titulo %}
+                  {{ complemento.titulo }}
+                  {% else %}
+                  {{ notificacao.get_tipo_display }}
+                  {% endif %}
+                </h3>
+
+                {% if not notificacao.lida %}
+                <span class="notificacao-badge-nova">
+                  Nova
+                </span>
+                {% endif %}
+
+              </div>
+
+
+              <time datetime="{{ notificacao.data_envio|date:'c' }}">
+                <i class="bi bi-clock"></i>
+                {{ notificacao.data_envio|date:"d/m/Y H:i" }}
+              </time>
+
+            </div>
+
+
+            <!-- MENSAGEM -->
+            <p class="notificacao-item-mensagem">
+
+              {% if complemento and complemento.descricao %}
+              {{ complemento.descricao }}
+              {% else %}
+              {{ notificacao.mensagem }}
+              {% endif %}
+
+            </p>
+
+
+            <!-- RODAPÉ -->
+            <div class="notificacao-item-footer">
+
+              <span class="notificacao-categoria">
+
+                {% if complemento.evento == "multa_criada" %}
+
+                Multa registada
+
+                {% elif complemento.evento == "multa_paga" %}
+
+                Pagamento confirmado
+
+                {% elif complemento.evento == "prazo_2_dias" %}
+
+                Prazo de devolução — 2 dias
+
+                {% elif complemento.evento == "prazo_1_dia" %}
+
+                Prazo de devolução — 1 dia
+
+                {% elif complemento.evento == "atraso" %}
+
+                Empréstimo em atraso
+
+                {% else %}
+
+                {{ notificacao.get_tipo_display }}
+
+                {% endif %}
+
+              </span>
+
+
+              <div class="notificacao-item-acoes">
+
+                {% if complemento and complemento.url_destino %}
+
+                <a href="{{ complemento.url_destino }}" class="notificacao-btn-detalhes">
+
+                  Consultar
+                  <i class="bi bi-arrow-up-right"></i>
+
+                </a>
+
+                {% endif %}
+
+
+                {% if not notificacao.lida %}
+
+                <form method="post" action="{% url 'notificacoes:marcar_lida' notificacao.pk %}">
+
+                  {% csrf_token %}
+
+                  <button type="submit" class="notificacao-btn-marcar">
+
+                    <i class="bi bi-check2"></i>
+                    Marcar como lida
+
+                  </button>
+
+                </form>
+
+                {% else %}
+
+                <span class="notificacao-estado-lida">
+                  <i class="bi bi-check2-circle"></i>
+                  Lida
+                </span>
+
+                {% endif %}
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </article>
+
+        {% endwith %}
+
+        {% endfor %}
+
+      </div>
+
+
+      <!-- PAGINAÇÃO -->
+      {% if notificacoes.has_other_pages %}
+
+      <nav class="notificacoes-paginacao" aria-label="Paginação das notificações">
+
+        {% if notificacoes.has_previous %}
+
+        <a href="?page={{ notificacoes.previous_page_number }}{% if request.GET.pesquisa %}&pesquisa={{ request.GET.pesquisa|urlencode }}{% endif %}{% if request.GET.tipo %}&tipo={{ request.GET.tipo|urlencode }}{% endif %}{% if request.GET.estado %}&estado={{ request.GET.estado|urlencode }}{% endif %}"
+          class="notificacao-pagina-link" aria-label="Página anterior">
+
+          <i class="bi bi-chevron-left"></i>
+
+        </a>
+
+        {% else %}
+
+        <span class="notificacao-pagina-link desactivado">
+          <i class="bi bi-chevron-left"></i>
+        </span>
+
+        {% endif %}
+
+
+        <span class="notificacao-pagina-actual">
+          Página
+          <strong>{{ notificacoes.number }}</strong>
+          de
+          <strong>{{ notificacoes.paginator.num_pages }}</strong>
+        </span>
+
+
+        {% if notificacoes.has_next %}
+
+        <a href="?page={{ notificacoes.next_page_number }}{% if request.GET.pesquisa %}&pesquisa={{ request.GET.pesquisa|urlencode }}{% endif %}{% if request.GET.tipo %}&tipo={{ request.GET.tipo|urlencode }}{% endif %}{% if request.GET.estado %}&estado={{ request.GET.estado|urlencode }}{% endif %}"
+          class="notificacao-pagina-link" aria-label="Página seguinte">
+
+          <i class="bi bi-chevron-right"></i>
+
+        </a>
+
+        {% else %}
+
+        <span class="notificacao-pagina-link desactivado">
+          <i class="bi bi-chevron-right"></i>
+        </span>
+
+        {% endif %}
+
+      </nav>
+
+      {% endif %}
+
+
+      {% else %}
+
+      <!-- ESTADO VAZIO -->
+      <div class="notificacoes-vazio">
+
+        <div class="notificacoes-vazio-icon">
+          <i class="bi bi-bell-slash"></i>
+        </div>
+
+
+        <h3>
+
+          {% if request.GET %}
+          Nenhuma notificação encontrada
+          {% else %}
+          Ainda não tem notificações
+          {% endif %}
+
+        </h3>
+
+
+        <p>
+
+          {% if request.GET %}
+
+          Não encontrámos notificações com os filtros utilizados.
+          Experimente alterar os critérios de pesquisa.
+
+          {% else %}
+
+          Quando houver actualizações sobre reservas, prazos,
+          multas ou outros serviços, os avisos aparecerão aqui.
+
+          {% endif %}
+
+        </p>
+
+
+        {% if request.GET %}
+
+        <a href="{% url 'notificacoes:lista' %}" class="notificacoes-vazio-btn">
+
+          <i class="bi bi-arrow-counterclockwise"></i>
+          Ver todas as notificações
+
+        </a>
+
+        {% endif %}
+
+      </div>
+
+      {% endif %}
+
+    </section>
+
+  </div>
+
+</section>
+
+{% endblock %}

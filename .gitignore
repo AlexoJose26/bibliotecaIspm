@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+media/
+staticfiles/
+.env*
+!.env.example
+private_pagamentos/
+backups/
+*.sql
+
+media/
+*.log
+.pytest_cache/
+.mypy_cache/

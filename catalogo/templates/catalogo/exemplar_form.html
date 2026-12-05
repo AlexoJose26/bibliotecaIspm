@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Registar exemplar | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Registo de exemplares físicos no acervo da Biblioteca do ISPM.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/catalogo.css' %}?v=20261120-4">
+{% endblock %}
+
+{% block content %}
+
+<section class="catalog-page">
+  <div class="catalog-container">
+
+    <nav class="catalog-breadcrumb" aria-label="Navegação">
+      <a href="{% url 'livro_lista' %}">Catálogo</a>
+      <span aria-hidden="true">/</span>
+
+      <a href="{% url 'livro_detalhe' livro.id_livro %}">
+        {{ livro.titulo }}
+      </a>
+
+      <span aria-hidden="true">/</span>
+      <span>Novo exemplar</span>
+    </nav>
+
+    <header class="catalog-form-header">
+      <span class="eyebrow">Gestão do acervo físico</span>
+
+      <h1>Registar exemplar</h1>
+
+      <p>
+        Adicione um novo exemplar físico ao acervo da Biblioteca ISPM.
+        O registo ficará associado ao livro seleccionado.
+      </p>
+    </header>
+
+    <section class="catalog-info-card catalog-selected-book">
+
+      <div class="catalog-selected-book-content">
+
+        <div class="catalog-selected-book-icon" aria-hidden="true">
+          <span>▤</span>
+        </div>
+
+        <div>
+          <span class="eyebrow">Livro seleccionado</span>
+          <h2>{{ livro.titulo }}</h2>
+
+          <p>
+            {% for autor in livro.autores.all %}
+            {{ autor.nome }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+            Autor não indicado
+            {% endfor %}
+          </p>
+        </div>
+
+      </div>
+
+      <a href="{% url 'livro_detalhe' livro.id_livro %}" class="button button-outline">
+        Ver livro
+      </a>
+
+    </section>
+
+    <section class="catalog-form-card">
+
+      <div class="catalog-form-card-header">
+        <div>
+          <span class="eyebrow">Novo registo</span>
+          <h2>Dados do exemplar</h2>
+          <p>
+            Preencha os campos abaixo para adicionar o exemplar ao acervo.
+          </p>
+        </div>
+      </div>
+
+      <form method="post" novalidate>
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="catalog-form-errors" role="alert">
+          {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+
+        <div class="catalog-form-grid">
+
+          {% for field in form %}
+
+          <div class="catalog-form-field
+              {% if field.name == 'observacoes' %}catalog-field-full{% endif %}
+              {% if field.errors %}has-error{% endif %}">
+
+            <label for="{{ field.id_for_label }}">
+              {{ field.label }}
+
+              {% if field.field.required %}
+              <span class="required-mark" aria-label="Obrigatório">*</span>
+              {% endif %}
+            </label>
+
+            {{ field }}
+
+            {% if field.help_text %}
+            <small class="catalog-field-help">
+              {{ field.help_text }}
+            </small>
+            {% endif %}
+
+            {% if field.name == "estado" %}
+            <small class="catalog-field-help">
+              Um exemplar novo é registado como disponível.
+              O sistema actualizará o estado quando houver uma
+              reserva aprovada ou um empréstimo confirmado.
+            </small>
+            {% endif %}
+
+            {% if field.errors %}
+            <div class="catalog-field-error" role="alert">
+              {% for error in field.errors %}
+              <span>{{ error }}</span>
+              {% endfor %}
+            </div>
+            {% endif %}
+
+          </div>
+
+          {% endfor %}
+
+        </div>
+
+        <div class="catalog-form-note">
+          <span class="catalog-form-note-icon" aria-hidden="true">i</span>
+
+          <div>
+            <strong>Informação sobre o registo</strong>
+
+            <p>
+              O exemplar será associado ao livro seleccionado.
+              O seu estado inicial será Disponível e será actualizado
+              automaticamente durante o processo de circulação.
+            </p>
+          </div>
+        </div>
+
+        <div class="catalog-form-actions">
+
+          <a href="{% url 'livro_detalhe' livro.id_livro %}" class="button button-outline">
+            Cancelar
+          </a>
+
+          <button type="submit" class="button button-primary">
+            Registar exemplar
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+</section>
+
+{% endblock %}

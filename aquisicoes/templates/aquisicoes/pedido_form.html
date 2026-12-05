@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Novo Pedido de Aquisição | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Submeta um pedido de aquisição de livro à Biblioteca ISPM.
+{% endblock %}
+
+{% block content %}
+<section class="circ-page aquisicao-page aquisicao-ui">
+
+  <header class="circ-heading aquisicao-heading">
+    <div>
+      <span class="circ-eyebrow">
+        <i class="bi bi-house-door"></i>
+        ACERVO / AQUISIÇÕES / NOVO PEDIDO
+      </span>
+
+      <h1 class="circ-title">Novo pedido de aquisição</h1>
+
+      <p class="circ-description">
+        Seleccione um livro do catálogo que gostaria de ver
+        integrado no acervo da biblioteca.
+      </p>
+    </div>
+  </header>
+
+  <div class="aquisicao-form-layout">
+
+    <section class="circ-panel aquisicao-form-panel">
+
+      <div class="aquisicao-section-heading">
+        <div>
+          <span class="aquisicao-section-icon">
+            <i class="bi bi-journal-plus"></i>
+          </span>
+
+          <div>
+            <h2>Informações do pedido</h2>
+            <p>Seleccione o livro e indique os motivos da sua sugestão.</p>
+          </div>
+        </div>
+      </div>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="aquisicao-form-errors">
+          {% for error in form.non_field_errors %}
+          <p>
+            <i class="bi bi-exclamation-circle"></i>
+            {{ error }}
+          </p>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="aquisicao-form-field">
+          <label for="{{ form.livro.id_for_label }}">
+            Livro <span>*</span>
+          </label>
+
+          {{ form.livro }}
+
+          {% if form.livro.help_text %}
+          <small>{{ form.livro.help_text }}</small>
+          {% endif %}
+
+          {% for error in form.livro.errors %}
+          <span class="aquisicao-field-error">{{ error }}</span>
+          {% endfor %}
+        </div>
+
+        <div class="aquisicao-form-field">
+          <label for="{{ form.curso.id_for_label }}">
+            Curso relacionado
+          </label>
+
+          {{ form.curso }}
+
+          {% if form.curso.help_text %}
+          <small>{{ form.curso.help_text }}</small>
+          {% endif %}
+
+          {% for error in form.curso.errors %}
+          <span class="aquisicao-field-error">{{ error }}</span>
+          {% endfor %}
+
+          {% if is_docente %}
+          <small>
+            O preenchimento do curso não é necessário
+            para docentes.
+          </small>
+          {% endif %}
+        </div>
+
+        <div class="aquisicao-form-field">
+          <label for="{{ form.justificacao.id_for_label }}">
+            Justificação do pedido
+          </label>
+
+          {{ form.justificacao }}
+
+          {% if form.justificacao.help_text %}
+          <small>{{ form.justificacao.help_text }}</small>
+          {% endif %}
+
+          {% for error in form.justificacao.errors %}
+          <span class="aquisicao-field-error">{{ error }}</span>
+          {% endfor %}
+        </div>
+
+        <div class="aquisicao-form-notice">
+          <i class="bi bi-info-circle"></i>
+
+          <p>
+            Após a submissão, o pedido ficará com o estado
+            <strong>Pendente</strong> até ser analisado pelos
+            responsáveis da biblioteca.
+          </p>
+        </div>
+
+        <div class="aquisicao-form-footer">
+          <a href="{% url 'pedido_lista' %}" class="circ-btn aquisicao-btn-light">
+            <i class="bi bi-arrow-left"></i>
+            Cancelar
+          </a>
+
+          <button type="submit" class="circ-btn circ-btn-primary">
+            <i class="bi bi-send"></i>
+            Submeter pedido
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <aside class="aquisicao-form-aside">
+
+      <div class="aquisicao-aside-card">
+        <span class="aquisicao-aside-icon">
+          <i class="bi bi-lightbulb"></i>
+        </span>
+
+        <h3>Como funciona?</h3>
+
+        <ol>
+          <li>
+            <strong>Selecção</strong>
+            <span>Escolha um livro disponível no catálogo.</span>
+          </li>
+
+          <li>
+            <strong>Submissão</strong>
+            <span>Apresente os motivos da sua sugestão, se desejar.</span>
+          </li>
+
+          <li>
+            <strong>Análise</strong>
+            <span>A biblioteca avalia a pertinência do pedido.</span>
+          </li>
+
+          <li>
+            <strong>Decisão</strong>
+            <span>O pedido poderá ser aprovado ou recusado.</span>
+          </li>
+
+          <li>
+            <strong>Aquisição</strong>
+            <span>Os pedidos aprovados poderão ser marcados como adquiridos.</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="aquisicao-aside-card aquisicao-aside-secondary">
+        <i class="bi bi-book-half"></i>
+
+        <h3>Contribua para o acervo</h3>
+
+        <p>
+          As sugestões dos leitores ajudam a biblioteca a identificar
+          obras relevantes para o ensino, a investigação e a aprendizagem.
+        </p>
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+{% endblock %}

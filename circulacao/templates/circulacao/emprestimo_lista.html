@@ -1,0 +1,264 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Empréstimos | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Gestão e consulta dos empréstimos da Biblioteca do ISPM.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/portal.css' %}?v=20261122-4">
+{% endblock %}
+{% block content %}
+<main class="circ-page circ-modern">
+
+  <header class="circ-heading">
+    <div>
+      <span class="circ-eyebrow">BIBLIOTECA ISPM / CIRCULAÇÃO</span>
+      <h1>{% if pode_gerir %}Gestão de empréstimos{% else %}Os meus empréstimos{% endif %}</h1>
+      <p>
+        {% if pode_gerir %}
+        Consulte os empréstimos, acompanhe as devoluções e verifique as multas associadas.
+        {% else %}
+        Consulte o estado dos seus empréstimos, os prazos de devolução e eventuais multas.
+        {% endif %}
+      </p>
+    </div>
+
+    {% if pode_gerir %}
+    <a href="{% url 'emprestimo_criar' %}" class="circ-btn circ-btn-primary">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      Novo empréstimo
+    </a>
+    {% endif %}
+  </header>
+
+  <section class="circ-stats circ-stats-modern" aria-label="Resumo dos empréstimos">
+    <article class="circ-stat-card">
+      <span class="circ-stat-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z" />
+          <path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20" />
+        </svg>
+      </span>
+      <span class="circ-stat-label">Total de empréstimos</span>
+      <strong>{{ total_emprestimos|default:0 }}</strong>
+    </article>
+
+    <article class="circ-stat-card">
+      <span class="circ-stat-icon circ-icon-active">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+      </span>
+      <span class="circ-stat-label">Em curso</span>
+      <strong>{{ total_ativos|default:0 }}</strong>
+    </article>
+
+    <article class="circ-stat-card">
+      <span class="circ-stat-icon circ-icon-returned">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 7v5h-5" />
+          <path d="M19 12a7 7 0 1 1-2-5" />
+          <path d="m8 12 2.5 2.5L16 9" />
+        </svg>
+      </span>
+      <span class="circ-stat-label">Devolvidos</span>
+      <strong>{{ total_devolvidos|default:0 }}</strong>
+    </article>
+
+    <article class="circ-stat-card">
+      <span class="circ-stat-icon circ-icon-overdue">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 2.8 19h18.4z" />
+          <path d="M12 9v4M12 16h.01" />
+        </svg>
+      </span>
+      <span class="circ-stat-label">Em atraso</span>
+      <strong>{{ total_atrasados|default:0 }}</strong>
+    </article>
+  </section>
+
+  <section class="circ-panel circ-panel-modern">
+
+    <div class="circ-panel-header">
+      <div>
+        <h2>Registo de empréstimos</h2>
+        <p>Pesquise e consulte os movimentos de circulação.</p>
+      </div>
+      <span class="circ-results-count">
+        {{ emprestimos|length }} registo(s)
+      </span>
+    </div>
+
+    <form method="get" class="circ-toolbar circ-toolbar-modern">
+      <label class="circ-search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4-4" />
+        </svg>
+        <input type="search" name="q" value="{{ pesquisa }}" placeholder="Pesquisar leitor, livro ou exemplar..."
+          aria-label="Pesquisar empréstimos">
+      </label>
+
+      <select name="estado" aria-label="Filtrar por estado">
+        <option value="">Todos os estados</option>
+        <option value="activo" {% if filtro == "activo" %}selected{% endif %}>Em curso</option>
+        <option value="devolvido" {% if filtro == "devolvido" %}selected{% endif %}>Devolvidos</option>
+        <option value="atrasado" {% if filtro == "atrasado" %}selected{% endif %}>Em atraso</option>
+      </select>
+
+      <button type="submit" class="circ-btn circ-btn-secondary">
+        Filtrar
+      </button>
+
+      {% if pesquisa or filtro %}
+      <a href="{% url 'emprestimo_lista' %}" class="circ-clear-link">
+        Limpar filtros
+      </a>
+      {% endif %}
+    </form>
+
+    <div class="circ-table-wrap">
+      <table class="circ-table circ-table-modern">
+        <thead>
+          <tr>
+            <th>Empréstimo</th>
+            {% if pode_gerir %}
+            <th>Leitor</th>
+            {% endif %}
+            <th>Livro / Exemplar</th>
+            <th>Data do empréstimo</th>
+            <th>Prazo de devolução</th>
+            <th>Estado</th>
+            <th>Multa</th>
+            <th class="circ-actions-heading">Acções</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for emprestimo in emprestimos %}
+          <tr>
+            <td>
+              <div class="circ-reference-cell">
+                <span class="circ-reference-number">
+                  {{ emprestimo.id_emprestimo }}
+                </span>
+                <small>Registo de circulação</small>
+              </div>
+            </td>
+
+            {% if pode_gerir %}
+            <td>
+              <div class="circ-person-cell">
+                <strong>{{ emprestimo.leitor.nome_completo|default:emprestimo.leitor.nome_utilizador }}</strong>
+                <small>@{{ emprestimo.leitor.nome_utilizador }}</small>
+              </div>
+            </td>
+            {% endif %}
+
+            <td>
+              <div class="circ-book-cell">
+                <strong>{{ emprestimo.exemplar.livro.titulo }}</strong>
+                <small>Exemplar: {{ emprestimo.exemplar.codigo }}</small>
+              </div>
+            </td>
+
+            <td>
+              <span class="circ-date-value">
+                {{ emprestimo.data_emprestimo|date:"d/m/Y" }}
+              </span>
+              <small>{{ emprestimo.data_emprestimo|date:"H:i" }}</small>
+            </td>
+
+            <td>
+              <span class="circ-date-value">
+                {{ emprestimo.data_prevista|date:"d/m/Y" }}
+              </span>
+            </td>
+
+            <td>
+              {% if emprestimo.data_devolucao %}
+              <span class="circ-status circ-status-returned">Devolvido</span>
+              {% elif emprestimo.atrasado %}
+              <span class="circ-status circ-status-overdue">Em atraso</span>
+              {% else %}
+              <span class="circ-status circ-status-active">Em curso</span>
+              {% endif %}
+            </td>
+
+            <td>
+              {% if emprestimo.multa %}
+              <div class="circ-fine-cell">
+                <strong>{{ emprestimo.multa.valor|floatformat:2 }} Kz</strong>
+                {% if emprestimo.multa.estado == "pendente" %}
+                <span class="circ-status circ-status-overdue">Pendente</span>
+                {% elif emprestimo.multa.estado == "paga" %}
+                <span class="circ-status circ-status-returned">Paga</span>
+                {% elif emprestimo.multa.estado == "anulada" %}
+                <span class="circ-status circ-status-neutral">Anulada</span>
+                {% endif %}
+
+                {% if pode_gerir %}
+                <a href="{% url 'multa_detalhe' emprestimo.multa.pk %}" class="circ-fine-link">
+                  Consultar multa
+                </a>
+                {% endif %}
+              </div>
+              {% else %}
+              <span class="circ-no-fine">Sem multa</span>
+              {% endif %}
+            </td>
+
+            <td>
+              <div class="circ-row-actions">
+                <a href="{% url 'emprestimo_detalhe' emprestimo.pk %}" class="circ-action-link"
+                  title="Consultar empréstimo" aria-label="Consultar empréstimo {{ emprestimo.id_emprestimo }}">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <span>Detalhes</span>
+                </a>
+
+                {% if emprestimo.data_devolucao %}
+                <a href="{% url 'emprestimo_ficha' emprestimo.pk %}" class="circ-action-link circ-action-print"
+                  title="Ver ficha para impressão">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 8V3h10v5" />
+                    <path d="M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                    <path d="M7 14h10v7H7z" />
+                  </svg>
+                  <span>Ficha</span>
+                </a>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+
+          {% empty %}
+          <tr>
+            <td colspan="{% if pode_gerir %}8{% else %}7{% endif %}" class="circ-empty-cell">
+              <div class="circ-empty-state">
+                <span class="circ-empty-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z" />
+                    <path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20" />
+                  </svg>
+                </span>
+                <strong>Nenhum empréstimo encontrado</strong>
+                <p>Não existem registos correspondentes aos critérios seleccionados.</p>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+{% endblock %}

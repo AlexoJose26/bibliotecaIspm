@@ -1,0 +1,510 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Detalhes do utilizador | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Consulte as informações completas do utilizador na Biblioteca ISPM.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/usuarios.css' %}">
+
+<style>
+  .usuario-detalhe-page {
+    --multa-primary: #642D48;
+    --multa-primary-dark: #452034;
+    --multa-text: #8C526D;
+    --multa-muted: #F7F0F4;
+    --multa-border: #ECE4E9;
+    --multa-surface: #302832;
+
+    width: min(1180px, calc(100% - 36px));
+    margin: 35px auto 60px;
+    color: #302832;
+  }
+
+  .usuario-detalhe-page *,
+  .usuario-detalhe-page *::before,
+  .usuario-detalhe-page *::after {
+    box-sizing: border-box;
+  }
+
+  .usuario-detalhe-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 25px;
+    color: var(--multa-primary);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s ease;
+  }
+
+  .usuario-detalhe-back:hover {
+    color: var(--multa-primary-dark);
+  }
+
+  .usuario-detalhe-heading {
+    margin-bottom: 25px;
+  }
+
+  .usuario-detalhe-heading h1 {
+    margin: 0 0 8px;
+    color: var(--multa-primary-dark);
+    font-size: clamp(25px, 4vw, 32px);
+    font-weight: 800;
+    letter-spacing: -.6px;
+  }
+
+  .usuario-detalhe-heading p {
+    margin: 0;
+    color: #777078;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .usuario-detalhe-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 330px) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  .usuario-detalhe-card {
+    min-width: 0;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid var(--multa-border);
+    border-radius: 17px;
+    box-shadow: 0 5px 22px rgba(69, 32, 52, .055);
+  }
+
+  .usuario-detalhe-aside {
+    text-align: center;
+  }
+
+  .usuario-detalhe-photo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    margin: 5px auto 20px;
+    overflow: hidden;
+    background: var(--multa-muted);
+    border: 5px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--multa-border);
+  }
+
+  .usuario-detalhe-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .usuario-detalhe-photo-fallback {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #fff;
+    background: var(--multa-primary);
+    font-size: 52px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .usuario-detalhe-aside h2 {
+    margin: 0 0 7px;
+    color: var(--multa-primary-dark);
+    font-size: 20px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+
+  .usuario-detalhe-username {
+    margin: 0;
+    color: var(--multa-text);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .usuario-detalhe-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 17px;
+    padding: 8px 13px;
+    color: var(--multa-primary);
+    background: var(--multa-muted);
+    border: 1px solid var(--multa-border);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .usuario-detalhe-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .usuario-detalhe-status.activo {
+    color: #236b45;
+    background: #eaf6ef;
+  }
+
+  .usuario-detalhe-status.inactivo {
+    color: #a13d4a;
+    background: #fbecef;
+  }
+
+  .usuario-detalhe-information {
+    padding: 27px;
+  }
+
+  .usuario-detalhe-information-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 20px;
+    margin-bottom: 23px;
+    border-bottom: 1px solid var(--multa-border);
+  }
+
+  .usuario-detalhe-information-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--multa-primary-dark);
+    font-size: 19px;
+    font-weight: 800;
+  }
+
+  .usuario-detalhe-information-header h2 i {
+    color: var(--multa-primary);
+  }
+
+  .usuario-detalhe-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 15px;
+    color: #fff;
+    background: var(--multa-primary);
+    border: 1px solid var(--multa-primary);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+  }
+
+  .usuario-detalhe-edit:hover {
+    color: #fff;
+    background: var(--multa-primary-dark);
+    border-color: var(--multa-primary-dark);
+    transform: translateY(-1px);
+  }
+
+  .usuario-detalhe-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 16px;
+    color: var(--multa-text);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+
+  .usuario-detalhe-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .usuario-detalhe-item {
+    min-width: 0;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid var(--multa-border);
+    border-radius: 11px;
+  }
+
+  .usuario-detalhe-item small {
+    display: block;
+    margin-bottom: 7px;
+    color: #817780;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .35px;
+  }
+
+  .usuario-detalhe-item strong {
+    display: block;
+    color: #302832;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .usuario-detalhe-item.full-width {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 850px) {
+    .usuario-detalhe-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .usuario-detalhe-aside {
+      padding: 25px 20px;
+    }
+
+    .usuario-detalhe-photo {
+      width: 135px;
+      height: 135px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .usuario-detalhe-page {
+      width: min(100% - 24px, 1180px);
+      margin-top: 22px;
+    }
+
+    .usuario-detalhe-card,
+    .usuario-detalhe-information {
+      padding: 18px;
+    }
+
+    .usuario-detalhe-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .usuario-detalhe-item.full-width {
+      grid-column: auto;
+    }
+
+    .usuario-detalhe-information-header {
+      align-items: stretch;
+    }
+
+    .usuario-detalhe-edit {
+      width: 100%;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="usuario-detalhe-page">
+
+  <a href="{% url 'lista_utilizadores' %}" class="usuario-detalhe-back">
+    <i class="bi bi-arrow-left"></i>
+    Voltar à lista de utilizadores
+  </a>
+
+  <header class="usuario-detalhe-heading">
+    <h1>Detalhes do utilizador</h1>
+    <p>Consulte as informações pessoais, académicas e de acesso da conta seleccionada.</p>
+  </header>
+
+  <div class="usuario-detalhe-layout">
+
+    <!-- CARTÃO DO PERFIL -->
+    <aside class="usuario-detalhe-card usuario-detalhe-aside">
+
+      <div class="usuario-detalhe-photo">
+
+        {% if utilizador.foto_url %}
+        <img src="{{ utilizador.foto_url }}" alt="Fotografia de {{ utilizador.nome_completo }}" loading="eager"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        {% endif %}
+
+        <span class="usuario-detalhe-photo-fallback" {% if not utilizador.foto_url %}style="display:flex;" {% endif %}>
+          {{ utilizador.nome_completo|first|upper }}
+        </span>
+
+      </div>
+
+      <h2>{{ utilizador.nome_completo }}</h2>
+
+      <p class="usuario-detalhe-username">
+        @{{ utilizador.nome_utilizador }}
+      </p>
+
+      {% if utilizador.perfil %}
+      <div class="usuario-detalhe-profile">
+        <i class="bi bi-person-badge"></i>
+        {{ utilizador.perfil.nome }}
+      </div>
+      {% endif %}
+
+      <div>
+        {% if utilizador.activo %}
+        <span class="usuario-detalhe-status activo">
+          <i class="bi bi-check-circle-fill"></i>
+          Conta activa
+        </span>
+        {% else %}
+        <span class="usuario-detalhe-status inactivo">
+          <i class="bi bi-x-circle-fill"></i>
+          Conta inactiva
+        </span>
+        {% endif %}
+      </div>
+
+    </aside>
+
+    <!-- INFORMAÇÕES DA CONTA -->
+    <section class="usuario-detalhe-card usuario-detalhe-information">
+
+      <div class="usuario-detalhe-information-header">
+        <h2>
+          <i class="bi bi-person-vcard"></i>
+          Informação da conta
+        </h2>
+
+        <a href="{% url 'editar_utilizador' utilizador.pk %}" class="usuario-detalhe-edit">
+          <i class="bi bi-pencil-square"></i>
+          Editar utilizador
+        </a>
+      </div>
+
+      <h3 class="usuario-detalhe-section-title">
+        <i class="bi bi-person-lines-fill"></i>
+        Dados pessoais
+      </h3>
+
+      <div class="usuario-detalhe-grid">
+
+        <div class="usuario-detalhe-item">
+          <small>Identificador</small>
+          <strong>{{ utilizador.pk }}</strong>
+        </div>
+
+        <div class="usuario-detalhe-item">
+          <small>Nome completo</small>
+          <strong>{{ utilizador.nome_completo }}</strong>
+        </div>
+
+        <div class="usuario-detalhe-item">
+          <small>Nome de utilizador</small>
+          <strong>{{ utilizador.nome_utilizador }}</strong>
+        </div>
+
+        <div class="usuario-detalhe-item">
+          <small>Correio electrónico</small>
+          <strong>{{ utilizador.email|default:"Não indicado" }}</strong>
+        </div>
+
+        <div class="usuario-detalhe-item">
+          <small>Telefone</small>
+          <strong>{{ utilizador.telefone|default:"Não indicado" }}</strong>
+        </div>
+
+        <div class="usuario-detalhe-item">
+          <small>Data de registo</small>
+          <strong>
+            {% if utilizador.data_registo %}
+            {{ utilizador.data_registo|date:"d/m/Y H:i" }}
+            {% else %}
+            Não disponível
+            {% endif %}
+          </strong>
+        </div>
+
+      </div>
+
+      <h3 class="usuario-detalhe-section-title" style="margin-top:27px;">
+        <i class="bi bi-mortarboard"></i>
+        Informação académica e profissional
+      </h3>
+
+      <div class="usuario-detalhe-grid">
+
+        <div class="usuario-detalhe-item">
+          <small>Número de estudante</small>
+          <strong>
+            {{ utilizador.numero_estudante|default:"Não aplicável" }}
+          </strong>
+        </div>
+
+        <div class="usuario-detalhe-item">
+          <small>Número de funcionário</small>
+          <strong>
+            {{ utilizador.numero_funcionario|default:"Não aplicável" }}
+          </strong>
+        </div>
+
+        <div class="usuario-detalhe-item full-width">
+          <small>Curso</small>
+          <strong>
+            {% if utilizador.curso %}
+            {{ utilizador.curso.nome }}
+            {% else %}
+            Não indicado
+            {% endif %}
+          </strong>
+        </div>
+
+      </div>
+
+      <h3 class="usuario-detalhe-section-title" style="margin-top:27px;">
+        <i class="bi bi-shield-lock"></i>
+        Estado e permissões
+      </h3>
+
+      <div class="usuario-detalhe-grid">
+
+        <div class="usuario-detalhe-item">
+          <small>Perfil de acesso</small>
+          <strong>
+            {% if utilizador.perfil %}
+            {{ utilizador.perfil.nome }}
+            {% else %}
+            Não atribuído
+            {% endif %}
+          </strong>
+        </div>
+
+        <div class="usuario-detalhe-item">
+          <small>Estado da conta</small>
+          <strong>
+            {% if utilizador.activo %}
+            Activa
+            {% else %}
+            Inactiva
+            {% endif %}
+          </strong>
+        </div>
+
+      </div>
+
+    </section>
+  </div>
+</main>
+{% endblock %}
