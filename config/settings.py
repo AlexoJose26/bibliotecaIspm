@@ -1,14 +1,9 @@
-
 import os
 import ssl
 from pathlib import Path
-
 from dotenv import load_dotenv
 
 
-# ======================================================
-# CONFIGURAÇÕES GERAIS
-# ======================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -36,6 +31,7 @@ if not SECRET_KEY:
 
 DEBUG = env_bool("DJANGO_DEBUG", True)
 
+
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv(
@@ -45,6 +41,7 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
@@ -53,6 +50,43 @@ CSRF_TRUSTED_ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
+
+
+# ======================================================
+# CLOUDINARY - ARMAZENAMENTO DE IMAGENS
+# ======================================================
+
+CLOUDINARY_CLOUD_NAME = os.getenv(
+    "CLOUDINARY_CLOUD_NAME",
+    "",
+).strip()
+
+CLOUDINARY_API_KEY = os.getenv(
+    "CLOUDINARY_API_KEY",
+    "",
+).strip()
+
+CLOUDINARY_API_SECRET = os.getenv(
+    "CLOUDINARY_API_SECRET",
+    "",
+).strip()
+
+
+CLOUDINARY_CONFIGURED = all([
+    CLOUDINARY_CLOUD_NAME,
+    CLOUDINARY_API_KEY,
+    CLOUDINARY_API_SECRET,
+])
+
+
+if CLOUDINARY_CONFIGURED:
+
+    CLOUDINARY_STORAGE = {
+        "CLOUD_NAME": CLOUDINARY_CLOUD_NAME,
+        "API_KEY": CLOUDINARY_API_KEY,
+        "API_SECRET": CLOUDINARY_API_SECRET,
+        "SECURE": True,
+    }
 
 
 # ======================================================
@@ -68,11 +102,13 @@ DJANGO_APPS = [
     "django.contrib.staticfiles",
 ]
 
+
 THIRD_PARTY_APPS = [
     "django_filters",
     "crispy_forms",
     "crispy_bootstrap5",
 ]
+
 
 LOCAL_APPS = [
     "core",
@@ -86,10 +122,15 @@ LOCAL_APPS = [
     "relatorios",
 ]
 
+
 INSTALLED_APPS = (
     DJANGO_APPS
     + THIRD_PARTY_APPS
     + LOCAL_APPS
+    + [
+        "cloudinary_storage",
+        "cloudinary",
+    ]
 )
 
 
@@ -156,6 +197,7 @@ DB_OPTIONS = {
     "charset": "utf8mb4",
     "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
 }
+
 
 if DB_SSL_ENABLED:
 
@@ -230,10 +272,9 @@ AUTH_USER_MODEL = "usuarios.Utilizador"
 
 LOGIN_URL = "login"
 
-LOGIN_REDIRECT_URL = "dashboard"
+LOGIN_REDIRECT_URL = "pagina_inicial"
 
-LOGOUT_REDIRECT_URL = "login"
-
+LOGOUT_REDIRECT_URL = "pagina_inicial"
 
 # ======================================================
 # VALIDAÇÃO DE PALAVRAS-PASSE
@@ -303,6 +344,49 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 
 # ======================================================
+# ARMAZENAMENTO DE FICHEIROS
+# ======================================================
+
+if CLOUDINARY_CONFIGURED:
+
+    # Produção: armazenamento persistente no Cloudinary.
+    STORAGES = {
+        "default": {
+            "BACKEND": (
+                "cloudinary_storage.storage."
+                "MediaCloudinaryStorage"
+            ),
+        },
+
+        "staticfiles": {
+            "BACKEND": (
+                "django.contrib.staticfiles.storage."
+                "StaticFilesStorage"
+            ),
+        },
+    }
+
+else:
+
+    # Desenvolvimento: armazenamento local na pasta media/.
+    STORAGES = {
+        "default": {
+            "BACKEND": (
+                "django.core.files.storage."
+                "FileSystemStorage"
+            ),
+        },
+
+        "staticfiles": {
+            "BACKEND": (
+                "django.contrib.staticfiles.storage."
+                "StaticFilesStorage"
+            ),
+        },
+    }
+
+
+# ======================================================
 # CRISPY FORMS
 # ======================================================
 
@@ -317,7 +401,7 @@ CRISPY_TEMPLATE_PACK = "bootstrap5"
 
 SESSION_COOKIE_AGE = 60 * 60 * 8
 
-SESSION_SAVE_EVERY_REQUEST = True
+SESSION_SAVE_EVERY_REQUEST = False
 
 SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 
@@ -329,6 +413,7 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 X_FRAME_OPTIONS = "DENY"
 
 SECURE_CONTENT_TYPE_NOSNIFF = True
+
 
 if not DEBUG:
 
@@ -408,6 +493,7 @@ SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
 EMAIL_TIMEOUT = 20
 
+
 if EMAIL_USE_TLS and EMAIL_USE_SSL:
     raise ValueError(
         "EMAIL_USE_TLS e EMAIL_USE_SSL não podem "
@@ -452,8 +538,5 @@ BIBLIOTECA_PAGAMENTOS_INSTRUCOES = os.getenv(
 BIBLIOTECA_PAGAMENTOS_VALOR_MAX_MB = 5
 
 
-# ======================================================
-# CHAVE PRIMÁRIA PADRÃO
-# ======================================================
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

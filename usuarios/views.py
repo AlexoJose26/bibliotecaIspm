@@ -98,6 +98,7 @@ def registo(request):
     )
 
 
+
 @require_POST
 @login_required
 def terminar_sessao(request):
@@ -109,7 +110,7 @@ def terminar_sessao(request):
         "Sessão terminada com sucesso."
     )
 
-    return redirect("login")
+    return redirect("pagina_inicial")
 
 
 # ==========================================================

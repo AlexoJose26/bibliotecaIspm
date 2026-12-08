@@ -1,7 +1,7 @@
 
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
-from django.conf import settings
+from django.core.files.storage import default_storage
 
 
 # =========================================================
@@ -11,7 +11,12 @@ from django.conf import settings
 class Perfil(models.Model):
 
     id_perfil = models.AutoField(primary_key=True)
-    nome = models.CharField(max_length=30, unique=True)
+
+    nome = models.CharField(
+        max_length=30,
+        unique=True
+    )
+
     descricao = models.CharField(
         max_length=150,
         blank=True,
@@ -36,7 +41,12 @@ class Perfil(models.Model):
 class Curso(models.Model):
 
     id_curso = models.AutoField(primary_key=True)
-    nome = models.CharField(max_length=120, unique=True)
+
+    nome = models.CharField(
+        max_length=120,
+        unique=True
+    )
+
     sigla = models.CharField(
         max_length=20,
         blank=True,
@@ -171,6 +181,8 @@ class Utilizador(AbstractBaseUser):
         null=True
     )
 
+    # Guarda o caminho ou identificador da fotografia.
+    # O ficheiro propriamente dito fica no armazenamento.
     foto = models.CharField(
         max_length=255,
         blank=True,
@@ -226,6 +238,7 @@ class Utilizador(AbstractBaseUser):
 
     # -----------------------------------------------------
     # URL DA FOTOGRAFIA DO PERFIL
+    # COMPATÍVEL COM CLOUDINARY E ARMAZENAMENTO LOCAL
     # -----------------------------------------------------
 
     @property
@@ -234,14 +247,19 @@ class Utilizador(AbstractBaseUser):
         if not self.foto:
             return ""
 
-        # Fotografias externas ou caminhos absolutos
-        if self.foto.startswith(
-            ("http://", "https://", "/")
-        ):
+        # Fotografias que já possuem um endereço externo.
+        if self.foto.startswith(("http://", "https://")):
             return self.foto
 
-        # Fotografias guardadas localmente em MEDIA_ROOT
-        return (
-            f"{settings.MEDIA_URL}"
-            f"{self.foto.lstrip('/')}"
-        )
+        # Caminhos absolutos existentes, preservados.
+        if self.foto.startswith("/"):
+            return self.foto
+
+        # Obtém o endereço através do armazenamento activo.
+        # Cloudinary em produção ou armazenamento local
+        # quando o Cloudinary não estiver configurado.
+        try:
+            return default_storage.url(self.foto)
+
+        except Exception:
+            return ""

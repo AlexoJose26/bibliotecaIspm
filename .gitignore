@@ -15,8 +15,13 @@ media/
 *.log
 .pytest_cache/
 .mypy_cache/
-
+!certs/
+certs/*
+!certs/tidb-ca.pem
 # Certificado CA público necessário para a ligação TLS ao TiDB
 !certs/
 certs/*
 !certs/tidb-ca.pem
+
+# Backups locais
+backup_media_cloudinary.zip

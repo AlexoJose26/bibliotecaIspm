@@ -14,37 +14,32 @@
 
     <link rel="icon" type="image/png" href="{% static 'imagens/logo-ispm.png' %}">
 
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+
+    <!-- Ícones utilizados globalmente -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
+    <!-- CSS global -->
     <link rel="stylesheet" href="{% static 'css/portal.css' %}">
+    <link rel="stylesheet" href="{% static 'css/navbar-auth.css' %}?v=20261208-1">
 
-    <link rel="stylesheet" href="{% static 'css/navbar-auth.css' %}?v=20261120-2">
-
-    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
-
-    <link rel="stylesheet" href="{% static 'css/usuarios.css' %}">
-
+    <!-- CSS específico de cada página -->
     {% block extra_css %}{% endblock %}
 </head>
 
 <body class="{% if user.is_authenticated %}portal-authenticated{% else %}portal-guest{% endif %}">
 
-    {% if user.is_authenticated %}
-
-    <!-- ACESSIBILIDADE -->
     <a class="skip-link" href="#conteudo">
         Saltar para o conteúdo
     </a>
 
-    <!-- NAVEGAÇÃO PRINCIPAL -->
     {% include "includes/navbar.html" %}
 
-    <!-- MENU LATERAL -->
+    {% if user.is_authenticated %}
     {% include "includes/sidebar.html" %}
-
     {% endif %}
 
-    <!-- CONTEÚDO DA PÁGINA -->
     <main id="conteudo">
 
         {% include "includes/mensagens.html" %}
@@ -53,17 +48,10 @@
 
     </main>
 
-    {% if user.is_authenticated %}
-
-    <!-- RODAPÉ -->
     {% include "includes/footer.html" %}
 
-    <!-- JAVASCRIPT PRINCIPAL DO PORTAL -->
     <script src="{% static 'js/portal.js' %}" defer></script>
 
-    {% endif %}
-
-    <!-- JAVASCRIPT ADICIONAL DAS PÁGINAS -->
     {% block extra_js %}{% endblock %}
 
 </body>

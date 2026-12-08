@@ -1,5 +1,3 @@
-
-
 from functools import wraps
 
 from django.contrib import messages
@@ -140,8 +138,6 @@ def livros_com_disponibilidade():
 
 # =========================================================
 
-@login_required
-
 def livro_lista(request):
 
     """
@@ -158,7 +154,7 @@ def livro_lista(request):
 
     pesquisa = request.GET.get("q", "").strip()
 
-    perfil_id = request.user.perfil_id
+    perfil_id = getattr(request.user, 'perfil_id', None)
 
     livros = (
 
@@ -186,7 +182,7 @@ def livro_lista(request):
 
     # Restrição para estudantes e docentes.
 
-    if perfil_id in PERFIS_LEITORES:
+    if perfil_id not in PERFIS_GESTAO:
 
         livros = livros.filter(
 
@@ -218,7 +214,7 @@ def livro_lista(request):
 
         "livros_disponiveis": (
 
-            livros if perfil_id in PERFIS_LEITORES else None
+            livros if perfil_id not in PERFIS_GESTAO else None
 
         ),
 
@@ -262,8 +258,6 @@ def livro_lista(request):
 
 # =========================================================
 
-@login_required
-
 def livro_detalhe(request, pk):
 
     """
@@ -276,7 +270,7 @@ def livro_detalhe(request, pk):
 
     """
 
-    perfil_id = request.user.perfil_id
+    perfil_id = getattr(request.user, 'perfil_id', None)
 
     # Consulta principal do livro.
 
@@ -320,7 +314,7 @@ def livro_detalhe(request, pk):
 
     # Estudantes e docentes só podem abrir livros disponíveis.
 
-    if perfil_id in PERFIS_LEITORES:
+    if perfil_id not in PERFIS_GESTAO:
 
         livros = livros.filter(
 

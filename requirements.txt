@@ -11,3 +11,5 @@ reportlab==5.1.0
 PyMySQL==1.2.4
 qrcode==8.2
 openpyxl==3.1.5
+cloudinary==1.47.0
+django-cloudinary-storage==0.3.0

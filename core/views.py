@@ -2,7 +2,7 @@
 import hashlib
 import json
 import logging
-from django.utils import timezone
+
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -13,6 +13,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.cache import cache
 from django.http import JsonResponse
 from django.shortcuts import render, redirect
+from django.utils import timezone
 from django.views.decorators.http import require_GET
 
 from usuarios.models import Utilizador, Curso
@@ -39,8 +40,8 @@ logger = logging.getLogger(__name__)
 
 GOOGLE_BOOKS_API = "https://www.googleapis.com/books/v1/volumes"
 
-GOOGLE_BOOKS_TIMEOUT = 12
-GOOGLE_BOOKS_MAX_RESULTS = 40
+GOOGLE_BOOKS_TIMEOUT = 6
+GOOGLE_BOOKS_MAX_RESULTS = 20
 GOOGLE_BOOKS_CACHE_SECONDS = 900
 
 
@@ -48,7 +49,6 @@ GOOGLE_BOOKS_CACHE_SECONDS = 900
 # PÁGINA INICIAL
 # ======================================================
 
-@login_required
 def pagina_inicial(request):
     return render(
         request,
@@ -59,8 +59,10 @@ def pagina_inicial(request):
 # ======================================================
 # DASHBOARD ADMINISTRATIVO
 # ======================================================
+
 @login_required
 def dashboard(request):
+
     utilizador = request.user
 
     if utilizador.perfil_id not in (1, 2):
@@ -80,7 +82,6 @@ def dashboard(request):
         data_devolucao__isnull=True
     ).count()
 
-    # Empréstimos em atraso e ainda não devolvidos.
     emprestimos_atrasados = (
         Emprestimo.objects
         .filter(
@@ -190,11 +191,12 @@ def dashboard(request):
         "core/dashboard.html",
         contexto,
     )
+
+
 # ======================================================
 # BIBLIOTECA DIGITAL
 # ======================================================
 
-@login_required
 def livros_digitais(request):
 
     cursos = (
@@ -213,7 +215,7 @@ def livros_digitais(request):
 
 
 # ======================================================
-# PREPARAR LIVROS PARA LEITURA
+# PREPARAR URL SEGURA
 # ======================================================
 
 def _obter_url_segura(url):
@@ -235,15 +237,11 @@ def _obter_url_segura(url):
     return url
 
 
-def _preparar_livro_para_leitura(livro):
-    """
-    Aceita livros com:
-    - PDF disponível;
-    - Leitura integral no Google Books;
-    - Pré-visualização de páginas no Google Books.
+# ======================================================
+# PREPARAR LIVRO PARA LEITURA
+# ======================================================
 
-    Exclui livros sem qualquer possibilidade de leitura.
-    """
+def _preparar_livro_para_leitura(livro):
 
     if not isinstance(livro, dict):
         return None
@@ -277,13 +275,11 @@ def _preparar_livro_para_leitura(livro):
             pdf_info.get("downloadLink", "")
         )
 
-    # O Google Books pode permitir leitura integral ou parcial.
     permite_leitura = viewability in (
         "ALL_PAGES",
         "PARTIAL",
     )
 
-    # Ligações fornecidas pelo próprio Google Books.
     web_reader_url = _obter_url_segura(
         access_info.get("webReaderLink", "")
     )
@@ -292,15 +288,15 @@ def _preparar_livro_para_leitura(livro):
         volume_info.get("previewLink", "")
     )
 
-    # Preferir o leitor online do Google Books.
     reader_url = (
         web_reader_url
         or preview_url
         or pdf_url
     )
 
-    # Não apresentar livros sem acesso efectivo à leitura.
-    if not pdf_url and not (permite_leitura and reader_url):
+    if not pdf_url and not (
+        permite_leitura and reader_url
+    ):
         return None
 
     if pdf_url:
@@ -319,6 +315,10 @@ def _preparar_livro_para_leitura(livro):
 
     return livro
 
+
+# ======================================================
+# FILTRAR LIVROS LEGÍVEIS
+# ======================================================
 
 def _filtrar_livros_legiveis(livros):
 
@@ -352,18 +352,19 @@ def _resposta_erro(mensagem, status=400):
 
 
 # ======================================================
-# PESQUISA NA GOOGLE BOOKS API
+# PESQUISA PÚBLICA NA GOOGLE BOOKS API
 # ======================================================
 
-@login_required
 @require_GET
 def pesquisar_livros_digitais(request):
 
-    query = request.GET.get("q", "").strip()
+    # --------------------------------------------------
+    # VALIDAR E NORMALIZAR PESQUISA
+    # --------------------------------------------------
 
-    # --------------------------------------------------
-    # VALIDAR PESQUISA
-    # --------------------------------------------------
+    query = " ".join(
+        request.GET.get("q", "").split()
+    )
 
     if not query:
         return _resposta_erro(
@@ -381,7 +382,26 @@ def pesquisar_livros_digitais(request):
         )
 
     # --------------------------------------------------
-    # VERIFICAR CHAVE DA API
+    # CACHE
+    # --------------------------------------------------
+
+    hash_query = hashlib.sha256(
+        query.casefold().encode("utf-8")
+    ).hexdigest()
+
+    cache_key = f"biblioteca_ispm_leitura_v4_{hash_query}"
+
+    cached_result = cache.get(cache_key)
+
+    if cached_result is not None:
+
+        resultado = dict(cached_result)
+        resultado["cached"] = True
+
+        return JsonResponse(resultado)
+
+    # --------------------------------------------------
+    # CHAVE DA API OPCIONAL
     # --------------------------------------------------
 
     api_key = getattr(
@@ -390,43 +410,18 @@ def pesquisar_livros_digitais(request):
         "",
     )
 
-    api_key = api_key.strip() if isinstance(api_key, str) else ""
-
-    if not api_key:
-        logger.error(
-            "GOOGLE_BOOKS_API_KEY não está configurada."
-        )
-
-        return _resposta_erro(
-            "O serviço de pesquisa não está configurado.",
-            status=503,
-        )
+    api_key = (
+        api_key.strip()
+        if isinstance(api_key, str)
+        else ""
+    )
 
     # --------------------------------------------------
-    # CACHE
-    # --------------------------------------------------
-
-    hash_query = hashlib.sha256(
-        query.casefold().encode("utf-8")
-    ).hexdigest()
-
-    cache_key = f"biblioteca_ispm_leitura_v3_{hash_query}"
-
-    cached_result = cache.get(cache_key)
-
-    if cached_result is not None:
-        resultado = dict(cached_result)
-        resultado["cached"] = True
-
-        return JsonResponse(resultado)
-
-    # --------------------------------------------------
-    # PARÂMETROS DA GOOGLE BOOKS API
+    # PARÂMETROS DA API
     # --------------------------------------------------
 
     parametros = {
         "q": query,
-        "key": api_key,
         "maxResults": GOOGLE_BOOKS_MAX_RESULTS,
         "printType": "books",
         "orderBy": "relevance",
@@ -456,6 +451,9 @@ def pesquisar_livros_digitais(request):
         ),
     }
 
+    if api_key:
+        parametros["key"] = api_key
+
     url = (
         f"{GOOGLE_BOOKS_API}?{urlencode(parametros)}"
     )
@@ -464,7 +462,7 @@ def pesquisar_livros_digitais(request):
         url,
         headers={
             "Accept": "application/json",
-            "User-Agent": "BibliotecaISPM/3.0",
+            "User-Agent": "BibliotecaISPM/4.0",
         },
         method="GET",
     )
@@ -480,42 +478,42 @@ def pesquisar_livros_digitais(request):
             timeout=GOOGLE_BOOKS_TIMEOUT,
         ) as resposta:
 
-            conteudo = resposta.read().decode("utf-8")
-            dados = json.loads(conteudo)
-
-    # --------------------------------------------------
-    # ERROS HTTP
-    # --------------------------------------------------
+            dados = json.loads(
+                resposta.read().decode("utf-8")
+            )
 
     except HTTPError as erro:
 
         logger.warning(
-            "Google Books respondeu com erro HTTP %s "
-            "na pesquisa '%s'.",
+            "Google Books HTTP %s na pesquisa '%s'.",
             erro.code,
             query,
         )
 
         if erro.code == 429:
+
             mensagem = (
-                "O serviço de pesquisa atingiu temporariamente "
-                "o limite de consultas. Tenta novamente mais tarde."
+                "O serviço de pesquisa está temporariamente "
+                "sobrecarregado. Tenta novamente mais tarde."
             )
 
         elif erro.code in (401, 403):
+
             mensagem = (
-                "O Google Books recusou o pedido. "
-                "Verifica a chave, as permissões e a quota da API."
+                "O serviço Google Books recusou o pedido. "
+                "Verifica as permissões e a quota da API."
             )
 
         elif erro.code >= 500:
+
             mensagem = (
-                "O serviço Google Books está temporariamente indisponível."
+                "O Google Books está temporariamente indisponível."
             )
 
         else:
+
             mensagem = (
-                "Não foi possível concluir a pesquisa no Google Books."
+                "Não foi possível concluir a pesquisa."
             )
 
         return _resposta_erro(
@@ -523,29 +521,19 @@ def pesquisar_livros_digitais(request):
             status=502,
         )
 
-    # --------------------------------------------------
-    # ERROS DE LIGAÇÃO
-    # --------------------------------------------------
-
     except (URLError, TimeoutError, OSError):
 
-        logger.exception(
-            "Falha de ligação ao Google Books "
-            "na pesquisa '%s'.",
+        logger.warning(
+            "Falha de ligação ao Google Books na pesquisa '%s'.",
             query,
+            exc_info=True,
         )
 
         return _resposta_erro(
-            (
-                "Não foi possível estabelecer ligação ao Google Books. "
-                "Verifica a tua ligação e tenta novamente."
-            ),
-            status=502,
+            "O serviço de pesquisa demorou demasiado tempo "
+            "a responder. Tenta novamente.",
+            status=504,
         )
-
-    # --------------------------------------------------
-    # RESPOSTA INVÁLIDA
-    # --------------------------------------------------
 
     except (json.JSONDecodeError, UnicodeDecodeError):
 
@@ -559,20 +547,20 @@ def pesquisar_livros_digitais(request):
         )
 
     # --------------------------------------------------
-    # VALIDAR DADOS
+    # VALIDAR RESPOSTA
     # --------------------------------------------------
 
     if not isinstance(dados, dict):
 
         return _resposta_erro(
-            "Não foi possível interpretar os resultados da pesquisa.",
+            "Não foi possível interpretar os resultados.",
             status=502,
         )
 
     if dados.get("error"):
 
         logger.error(
-            "Erro devolvido pelo Google Books: %s",
+            "Erro Google Books: %s",
             dados.get("error"),
         )
 
@@ -586,18 +574,20 @@ def pesquisar_livros_digitais(request):
     if not isinstance(livros, list):
         livros = []
 
-    total_google = dados.get("totalItems", 0)
-
     try:
-        total_google = int(total_google)
+        total_google = int(
+            dados.get("totalItems", 0)
+        )
     except (TypeError, ValueError):
         total_google = 0
 
     # --------------------------------------------------
-    # FILTRAR LIVROS QUE PERMITEM LEITURA
+    # FILTRAR LIVROS COM POSSIBILIDADE DE LEITURA
     # --------------------------------------------------
 
-    livros_legiveis = _filtrar_livros_legiveis(livros)
+    livros_legiveis = _filtrar_livros_legiveis(
+        livros
+    )
 
     # --------------------------------------------------
     # PREPARAR RESULTADO
@@ -610,6 +600,7 @@ def pesquisar_livros_digitais(request):
         "items": livros_legiveis,
         "cached": False,
     }
+
 
     cache.set(
         cache_key,

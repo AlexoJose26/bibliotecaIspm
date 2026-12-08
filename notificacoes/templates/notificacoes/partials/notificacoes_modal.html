@@ -1,4 +1,4 @@
-<div class="notifications-popover" id="notificationsPopover" aria-hidden="true"
+﻿<div class="notifications-popover" id="notificationsPopover" aria-hidden="true"
     data-refresh-url="{% url 'notificacoes:actualizacoes' %}">
 
     <!-- CABEÇALHO -->
@@ -45,7 +45,8 @@
 
             <a class="notification-card-link"
                 href="{% if notificacao.complemento and notificacao.complemento.url_destino %}{{ notificacao.complemento.url_destino }}{% else %}{% url 'notificacoes:lista' %}{% endif %}"
-                {% if not notificacao.lida %}data-mark-read-url="{% url 'notificacoes:marcar_lida' notificacao.pk %}"{% endif %}>
+                {% if not notificacao.lida %}data-mark-read-url="{% url 'notificacoes:marcar_lida' notificacao.pk %}" {%
+                endif %}>
 
                 <!-- ÍCONE -->
                 <span class="notification-card-icon notification-icon-{{ notificacao.tipo }}">
