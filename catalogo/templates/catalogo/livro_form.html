@@ -10,11 +10,11 @@ Registar livro | Biblioteca ISPM
 {% endblock %}
 
 {% block description %}
-Formulário de gestão bibliográfica da Biblioteca do ISPM.
+Formulário de gestão bibliográfica da Biblioteca do Instituto Superior Politécnico do Moxico.
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/catalogo.css' %}?v=20261120-4">
+<link rel="stylesheet" href="{% static 'css/catalogo.css' %}?v=20261208-1">
 {% endblock %}
 
 {% block content %}
@@ -24,13 +24,8 @@ Formulário de gestão bibliográfica da Biblioteca do ISPM.
 
     <!-- Navegação -->
     <nav class="catalog-breadcrumb" aria-label="Navegação">
-
-      <a href="{% url 'livro_lista' %}">
-        Catálogo
-      </a>
-
+      <a href="{% url 'livro_lista' %}">Catálogo</a>
       <span aria-hidden="true">/</span>
-
       <span>
         {% if form.instance.pk %}
         Editar livro
@@ -38,15 +33,11 @@ Formulário de gestão bibliográfica da Biblioteca do ISPM.
         Novo livro
         {% endif %}
       </span>
-
     </nav>
 
     <!-- Cabeçalho -->
     <header class="catalog-form-header">
-
-      <span class="eyebrow">
-        Gestão bibliográfica
-      </span>
+      <span class="eyebrow">Gestão bibliográfica</span>
 
       <h1>
         {% if form.instance.pk %}
@@ -58,21 +49,19 @@ Formulário de gestão bibliográfica da Biblioteca do ISPM.
 
       <p>
         {% if form.instance.pk %}
-        Actualize as informações bibliográficas deste livro
-        para manter o catálogo da Biblioteca ISPM actualizado.
+        Actualize os dados bibliográficos e as associações
+        curriculares desta publicação.
         {% else %}
-        Adicione uma nova publicação ao acervo bibliográfico
-        da Biblioteca ISPM, preenchendo os dados abaixo.
+        Registe uma publicação no catálogo da Biblioteca ISPM
+        e indique os cursos para os quais constitui bibliografia.
         {% endif %}
       </p>
-
     </header>
 
-    <!-- Cartão do formulário -->
+    <!-- Formulário -->
     <section class="catalog-form-card">
 
       <div class="catalog-form-card-header">
-
         <div>
           <span class="eyebrow">
             {% if form.instance.pk %}
@@ -85,127 +74,183 @@ Formulário de gestão bibliográfica da Biblioteca do ISPM.
           <h2>Informações do livro</h2>
 
           <p>
-            Preencha os campos com os dados correspondentes
-            à publicação.
+            Preencha os dados da publicação e a respectiva
+            classificação bibliográfica.
           </p>
         </div>
-
       </div>
 
       <form method="post" novalidate>
-
         {% csrf_token %}
 
         <!-- Erros gerais -->
         {% if form.non_field_errors %}
-
         <div class="catalog-form-errors" role="alert">
-
           <strong>
             Não foi possível validar o formulário.
           </strong>
 
           {{ form.non_field_errors }}
-
         </div>
-
         {% endif %}
 
-        <!-- Campos -->
-        <div class="catalog-form-grid">
+        <!-- Dados bibliográficos -->
+        <div class="catalog-form-section">
+          <div class="catalog-form-section-heading">
+            <span class="eyebrow">01 · Identificação</span>
+            <h3>Dados bibliográficos</h3>
+            <p>
+              Informações fundamentais para identificar
+              e organizar a publicação.
+            </p>
+          </div>
 
-          {% for field in form %}
+          <div class="catalog-form-grid">
 
-          <div class="catalog-form-field
-              {% if field.name == 'descricao' %}catalog-field-full{% endif %}
-              {% if field.errors %}has-error{% endif %}">
+            {% for field in form %}
+            {% if field.name == "titulo" or field.name == "isbn" or field.name == "categoria" or field.name == "editora" or field.name == "ano_publicacao" or field.name == "edicao" or field.name == "autores" or field.name == "descricao" %}
 
-            <label for="{{ field.id_for_label }}">
+            <div class="catalog-form-field
+                                    {% if field.name == 'titulo' or field.name == 'autores' or field.name == 'descricao' %}catalog-field-full{% endif %}
+                                    {% if field.errors %}has-error{% endif %}">
 
-              {{ field.label }}
+              <label for="{{ field.id_for_label }}">
+                {{ field.label }}
 
-              {% if field.field.required %}
-              <span class="required-mark" aria-label="Campo obrigatório">*</span>
+                {% if field.field.required %}
+                <span class="required-mark" aria-label="Campo obrigatório">*</span>
+                {% endif %}
+              </label>
+
+              {{ field }}
+
+              {% if field.help_text %}
+              <small class="catalog-help">
+                {{ field.help_text }}
+              </small>
               {% endif %}
 
-            </label>
-
-            {{ field }}
-
-            {% if field.help_text %}
-
-            <small class="catalog-help">
-              {{ field.help_text }}
-            </small>
-
-            {% endif %}
-
-            {% if field.errors %}
-
-            <div class="catalog-field-error" role="alert">
-
-              {% for error in field.errors %}
-              <span>{{ error }}</span>
-              {% endfor %}
-
+              {% if field.errors %}
+              <div class="catalog-field-error" role="alert">
+                {% for error in field.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+              </div>
+              {% endif %}
             </div>
 
             {% endif %}
+            {% endfor %}
 
           </div>
+        </div>
 
-          {% endfor %}
+        <!-- Classificação curricular -->
+        <div class="catalog-form-section">
+          <div class="catalog-form-section-heading">
+            <span class="eyebrow">02 · Enquadramento curricular</span>
+            <h3>Bibliografia por curso</h3>
+            <p>
+              Associe esta publicação aos cursos em que
+              é utilizada como bibliografia básica
+              ou complementar.
+            </p>
+          </div>
 
+          <div class="catalog-form-grid">
+
+            <!-- Bibliografia básica -->
+            <div class="catalog-form-field catalog-field-full
+                            {% if form.cursos_basicos.errors %}has-error{% endif %}">
+
+              <label for="{{ form.cursos_basicos.id_for_label }}">
+                {{ form.cursos_basicos.label }}
+              </label>
+
+              {{ form.cursos_basicos }}
+
+              {% if form.cursos_basicos.help_text %}
+              <small class="catalog-help">
+                {{ form.cursos_basicos.help_text }}
+              </small>
+              {% endif %}
+
+              {% if form.cursos_basicos.errors %}
+              <div class="catalog-field-error" role="alert">
+                {% for error in form.cursos_basicos.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- Bibliografia complementar -->
+            <div class="catalog-form-field catalog-field-full
+                            {% if form.cursos_complementares.errors %}has-error{% endif %}">
+
+              <label for="{{ form.cursos_complementares.id_for_label }}">
+                {{ form.cursos_complementares.label }}
+              </label>
+
+              {{ form.cursos_complementares }}
+
+              {% if form.cursos_complementares.help_text %}
+              <small class="catalog-help">
+                {{ form.cursos_complementares.help_text }}
+              </small>
+              {% endif %}
+
+              {% if form.cursos_complementares.errors %}
+              <div class="catalog-field-error" role="alert">
+                {% for error in form.cursos_complementares.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+              </div>
+              {% endif %}
+            </div>
+
+          </div>
         </div>
 
         <!-- Nota informativa -->
         <div class="catalog-form-note">
-
           <span class="catalog-form-note-icon" aria-hidden="true">i</span>
 
           <div>
             <strong>Antes de guardar</strong>
 
             <p>
-              Os campos assinalados com asterisco (*) são obrigatórios.
-              Verifique os dados bibliográficos antes de submeter
-              o formulário.
+              Os campos assinalados com asterisco (*) são
+              obrigatórios. Um curso não pode ser seleccionado
+              simultaneamente como bibliografia básica e
+              complementar para o mesmo livro.
+            </p>
+
+            <p>
+              A associação curricular não representa a
+              existência de exemplares físicos. Os exemplares
+              são registados separadamente.
             </p>
           </div>
-
         </div>
 
-        <!-- Botões -->
+        <!-- Acções -->
         <div class="catalog-form-actions">
-
           <a href="{% url 'livro_lista' %}" class="button button-outline">
             Cancelar
           </a>
 
           <button type="submit" class="button button-primary">
-
             {% if form.instance.pk %}
             Guardar alterações
             {% else %}
             Registar livro
             {% endif %}
-
           </button>
-
         </div>
 
       </form>
-
     </section>
-
-    <!-- Regresso ao catálogo -->
-    <div class="catalog-detail-actions">
-
-      <a href="{% url 'livro_lista' %}" class="button button-outline">
-        Voltar ao catálogo
-      </a>
-
-    </div>
 
   </div>
 </section>

@@ -21319,3 +21319,1886 @@ a.notificacao-pagina-link:hover {
     flex-basis: auto;
   }
 }
+
+
+
+/* =========================================================
+   BIBLIOTECA DIGITAL ISPM
+   Estilos exclusivos da página .digital-page
+   ========================================================= */
+
+.digital-page {
+  --digital-primary: #642d48;
+  --digital-primary-dark: #452034;
+  --digital-primary-light: #8c526d;
+  --digital-accent: #bd8499;
+  --digital-text: #302832;
+  --digital-muted: #77717a;
+  --digital-border: #eee7ec;
+  --digital-soft: #faf6f9;
+
+  width: 100%;
+  padding: 0 0 55px;
+  color: var(--digital-text);
+  overflow: clip;
+}
+
+.digital-container {
+  width: min(1160px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* HERO */
+
+.digital-hero {
+  position: relative;
+  display: flex;
+  width: 100vw;
+  max-width: none;
+  min-height: 570px;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  margin-left: calc(50% - 50vw);
+  padding: 65px 0 75px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--digital-primary-dark);
+  background-image:
+    linear-gradient(90deg,
+      rgba(49, 20, 39, .96) 0%,
+      rgba(69, 32, 52, .91) 43%,
+      rgba(69, 32, 52, .55) 75%,
+      rgba(69, 32, 52, .35) 100%),
+    url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=2000&q=90");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+
+.digital-hero::before,
+.digital-hero::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.digital-hero::before {
+  width: 420px;
+  height: 420px;
+  top: -240px;
+  right: 8%;
+}
+
+.digital-hero::after {
+  width: 290px;
+  height: 290px;
+  right: 20%;
+  bottom: -220px;
+}
+
+.digital-hero-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: min(1160px, calc(100% - 40px));
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 45px;
+  margin-inline: auto;
+}
+
+.digital-hero-copy {
+  max-width: 660px;
+  animation: digitalFadeUp .8s ease both;
+}
+
+.digital-hero h1 {
+  max-width: 650px;
+  margin: 25px 0 20px;
+  color: #fff;
+  font-size: clamp(39px, 5.3vw, 63px);
+  font-weight: 850;
+  line-height: 1.09;
+  letter-spacing: -2px;
+}
+
+.digital-hero h1 span {
+  display: block;
+  color: #e9c8d5;
+}
+
+.digital-hero p {
+  max-width: 570px;
+  margin: 0;
+  color: rgba(255, 255, 255, .88);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.digital-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 29px;
+}
+
+.digital-hero-button {
+  display: inline-flex;
+  min-height: 49px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 21px;
+  border: 1px solid #fff;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--digital-primary-dark);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform .25s ease, background .25s ease;
+}
+
+.digital-hero-button:hover {
+  transform: translateY(-3px);
+  background: #f5eaf0;
+  color: var(--digital-primary-dark);
+}
+
+/* CONTEÚDO */
+
+.digital-main {
+  padding-top: 55px;
+}
+
+.digital-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--digital-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.digital-section-heading {
+  margin-bottom: 20px;
+}
+
+.digital-section-heading h2 {
+  margin: 9px 0 10px;
+  color: var(--digital-primary-dark);
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.digital-section-heading p {
+  margin: 0;
+  color: var(--digital-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* PESQUISA */
+
+.digital-search-section {
+  scroll-margin-top: 105px;
+}
+
+.digital-search {
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--digital-border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.digital-search-field {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  padding: 0 13px;
+  color: var(--digital-muted);
+}
+
+.digital-search-field>i {
+  font-size: 17px;
+}
+
+.digital-search-field input {
+  width: 100%;
+  min-width: 0;
+  height: 49px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--digital-text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.digital-search-field input::placeholder {
+  color: #a49ca5;
+}
+
+.digital-search button[type="submit"] {
+  display: flex;
+  min-width: 145px;
+  min-height: 49px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 19px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--digital-primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.digital-search button[type="submit"]:hover {
+  background: var(--digital-primary-dark);
+}
+
+.digital-search button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.digital-search-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 11px;
+  color: var(--digital-muted);
+  font-size: 11px;
+}
+
+.digital-search-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* CURSOS */
+
+.digital-courses-section {
+  margin-top: 48px;
+}
+
+.digital-course-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.digital-course-chip {
+  display: inline-flex;
+  min-height: 39px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid var(--digital-border);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--digital-primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease;
+}
+
+.digital-course-chip:hover {
+  border-color: var(--digital-accent);
+  background: var(--digital-soft);
+}
+
+.digital-course-chip:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+/* ESTADO DA PESQUISA */
+
+.digital-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 35px;
+  padding: 17px;
+  border: 1px solid var(--digital-border);
+  border-radius: 9px;
+  background: var(--digital-soft);
+}
+
+.digital-status[hidden] {
+  display: none;
+}
+
+.digital-status.is-error {
+  border-color: #e9c7c7;
+  background: #fff8f8;
+}
+
+.digital-status-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--digital-primary);
+  font-size: 18px;
+}
+
+.digital-status-content {
+  display: grid;
+  gap: 5px;
+}
+
+.digital-status-content strong {
+  color: var(--digital-primary-dark);
+  font-size: 13px;
+}
+
+.digital-status-content span {
+  color: var(--digital-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.digital-spinner {
+  width: 19px;
+  height: 19px;
+  border: 2px solid #e4d9e4;
+  border-top-color: var(--digital-primary);
+  border-radius: 50%;
+  animation: digitalSpin .7s linear infinite;
+}
+
+/* RESULTADOS */
+
+.digital-results-section {
+  margin-top: 35px;
+}
+
+.digital-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.digital-results-heading[hidden] {
+  display: none;
+}
+
+.digital-results-heading h2 {
+  margin: 7px 0 0;
+  color: var(--digital-primary-dark);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.digital-results-count {
+  padding: 7px 11px;
+  border-radius: 30px;
+  background: var(--digital-soft);
+  color: var(--digital-primary);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.digital-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.digital-book-card {
+  display: flex;
+  min-width: 0;
+  gap: 15px;
+  padding: 15px;
+  border: 1px solid var(--digital-border);
+  border-radius: 9px;
+  background: #fff;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.digital-book-card:hover {
+  transform: translateY(-2px);
+  border-color: #d9bdca;
+}
+
+.digital-book-cover,
+.digital-book-cover-placeholder {
+  display: grid;
+  width: 100px;
+  height: 145px;
+  flex: 0 0 100px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--digital-soft);
+  color: var(--digital-primary);
+  object-fit: cover;
+  font-size: 27px;
+}
+
+.digital-book-info {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.digital-book-info h3 {
+  margin: 0 0 7px;
+  color: var(--digital-primary-dark);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.digital-book-authors,
+.digital-book-meta,
+.digital-book-description {
+  margin: 0 0 7px;
+  color: var(--digital-muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.digital-book-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.digital-reading-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: var(--digital-soft);
+  color: var(--digital-primary);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.digital-read-button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 9px;
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--digital-primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.digital-read-button:hover {
+  background: var(--digital-primary-dark);
+  color: #fff;
+}
+
+.digital-reading-note {
+  margin-top: 25px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--digital-accent);
+  background: var(--digital-soft);
+  color: var(--digital-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* LEITOR GOOGLE BOOKS */
+
+.digital-reader-modal {
+  position: fixed;
+  z-index: 99999;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 12, 19, .78);
+  backdrop-filter: blur(5px);
+}
+
+.digital-reader-modal.is-open {
+  display: flex;
+}
+
+.digital-reader-dialog {
+  display: flex;
+  width: min(1100px, 100%);
+  height: min(850px, calc(100vh - 40px));
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, .35);
+}
+
+.digital-reader-header {
+  display: flex;
+  min-height: 65px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--digital-border);
+  background: #fff;
+}
+
+.digital-reader-heading {
+  min-width: 0;
+}
+
+.digital-reader-heading span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--digital-primary);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.digital-reader-heading h2 {
+  overflow: hidden;
+  margin: 0;
+  color: var(--digital-primary-dark);
+  font-size: 14px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.digital-reader-close {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: var(--digital-soft);
+  color: var(--digital-primary-dark);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.digital-reader-close:hover {
+  background: #f0e3eb;
+}
+
+.digital-reader-toolbar {
+  display: flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--digital-border);
+  background: #faf8fa;
+}
+
+.digital-reader-toolbar span {
+  color: var(--digital-muted);
+  font-size: 11px;
+}
+
+.digital-reader-external {
+  color: var(--digital-primary);
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.digital-reader-external:hover {
+  text-decoration: underline;
+}
+
+.digital-reader-body {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  background: #f3f0f2;
+}
+
+.digital-reader-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.digital-reader-loading {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  background: #fff;
+  color: var(--digital-primary-dark);
+  text-align: center;
+}
+
+.digital-reader-loading[hidden] {
+  display: none;
+}
+
+.digital-reader-loading .digital-spinner {
+  width: 30px;
+  height: 30px;
+}
+
+.digital-reader-loading strong {
+  font-size: 13px;
+}
+
+.digital-reader-loading span {
+  max-width: 330px;
+  color: var(--digital-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.digital-reader-message {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 25px;
+  background: #fff;
+  text-align: center;
+}
+
+.digital-reader-message.is-visible {
+  display: flex;
+}
+
+.digital-reader-message>i {
+  color: var(--digital-primary);
+  font-size: 38px;
+}
+
+.digital-reader-message h3 {
+  margin: 0;
+  color: var(--digital-primary-dark);
+  font-size: 17px;
+}
+
+.digital-reader-message p {
+  max-width: 470px;
+  margin: 0;
+  color: var(--digital-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.digital-reader-message a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  padding: 11px 16px;
+  border-radius: 6px;
+  background: var(--digital-primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes digitalSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes digitalFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+  .digital-hero-content {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .digital-hero {
+    min-height: 550px;
+    background-position: 62% center;
+  }
+
+  .digital-hero-content {
+    grid-template-columns: 1fr;
+    padding-top: 35px;
+    padding-bottom: 35px;
+  }
+
+  .digital-hero h1 {
+    font-size: clamp(38px, 8vw, 52px);
+  }
+
+  .digital-main {
+    padding-top: 42px;
+  }
+
+  .digital-results {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+
+  .digital-container,
+  .digital-hero-content {
+    width: calc(100% - 28px);
+  }
+
+  .digital-hero {
+    min-height: 520px;
+    padding: 45px 0;
+    background-position: 58% center;
+  }
+
+  .digital-hero h1 {
+    margin-top: 22px;
+    font-size: 39px;
+    letter-spacing: -1.4px;
+  }
+
+  .digital-hero p {
+    font-size: 13px;
+  }
+
+  .digital-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .digital-hero-button {
+    width: 100%;
+  }
+
+  .digital-search {
+    flex-direction: column;
+  }
+
+  .digital-search button[type="submit"] {
+    width: 100%;
+  }
+
+  .digital-search-footer {
+    flex-direction: column;
+  }
+
+  .digital-book-card {
+    gap: 11px;
+    padding: 11px;
+  }
+
+  .digital-book-cover,
+  .digital-book-cover-placeholder {
+    width: 76px;
+    height: 112px;
+    flex-basis: 76px;
+  }
+
+  .digital-results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .digital-reader-modal {
+    padding: 0;
+  }
+
+  .digital-reader-dialog {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+
+  .digital-reader-header {
+    min-height: 59px;
+    padding: 10px 12px;
+  }
+
+  .digital-reader-toolbar {
+    padding-inline: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .digital-page *,
+  .digital-page *::before,
+  .digital-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+
+/* ==========================================================
+   BIBLIOTECA ISPM — PÁGINA INICIAL
+   Identidade visual institucional
+   Vinho: #351333 | Bordô: #70243D
+   Ameixa: #4B172D | Dourado: #D6B477
+   ========================================================== */
+
+.opac-home {
+  --opac-wine: #351333;
+  --opac-burgundy: #70243D;
+  --opac-plum: #4B172D;
+  --opac-gold: #D6B477;
+  --opac-gold-light: #E9D5A8;
+  --opac-cream: #FAF7F1;
+  --opac-white: #FFFFFF;
+  --opac-text: #302631;
+  --opac-muted: #756C74;
+  --opac-border: #E9E1E5;
+
+  color: var(--opac-text);
+  background: var(--opac-white);
+  overflow: hidden;
+}
+
+.opac-home *,
+.opac-home *::before,
+.opac-home *::after {
+  box-sizing: border-box;
+}
+
+.opac-home .opac-container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+
+/* ==========================================================
+   HERO PRINCIPAL
+   ========================================================== */
+
+.opac-home .opac-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 450px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 82% 22%,
+      rgba(214, 180, 119, 0.15),
+      transparent 32%),
+    linear-gradient(115deg,
+      #351333 0%,
+      #4B172D 55%,
+      #70243D 100%);
+}
+
+.opac-home .opac-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -280px;
+  right: -80px;
+  width: 480px;
+  height: 480px;
+  border: 1px solid rgba(214, 180, 119, 0.22);
+  border-radius: 50%;
+}
+
+.opac-home .opac-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: -250px;
+  left: 25%;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+}
+
+.opac-home .opac-hero-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  padding-top: 75px;
+  padding-bottom: 85px;
+}
+
+.opac-home .opac-hero-copy {
+  max-width: 760px;
+}
+
+.opac-home .opac-hero-copy h1 {
+  margin: 0 0 22px;
+  color: var(--opac-white);
+  font-size: clamp(38px, 5vw, 59px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1.8px;
+}
+
+.opac-home .opac-hero-copy h1 span {
+  display: block;
+  color: var(--opac-gold);
+}
+
+.opac-home .opac-hero-copy>p {
+  max-width: 570px;
+  margin: 0 0 30px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.opac-home .opac-hero-bottom {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  background: linear-gradient(90deg,
+      var(--opac-gold),
+      var(--opac-burgundy),
+      var(--opac-gold));
+}
+
+
+/* ==========================================================
+   BOTÕES DO HERO
+   ========================================================== */
+
+.opac-home .opac-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.opac-home .opac-btn {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.opac-home .opac-btn-light {
+  color: var(--opac-wine);
+  background: var(--opac-gold);
+  border-color: var(--opac-gold);
+}
+
+.opac-home .opac-btn-light:hover {
+  color: var(--opac-wine);
+  background: var(--opac-gold-light);
+  border-color: var(--opac-gold-light);
+  transform: translateY(-2px);
+}
+
+.opac-home .opac-btn-outline {
+  color: var(--opac-white);
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+.opac-home .opac-btn-outline:hover {
+  color: var(--opac-wine);
+  background: var(--opac-white);
+  border-color: var(--opac-white);
+}
+
+
+/* ==========================================================
+   TÍTULOS E IDENTIFICAÇÃO DAS SECÇÕES
+   ========================================================== */
+
+.opac-home .opac-section-label {
+  display: inline-block;
+  margin-bottom: 11px;
+  color: var(--opac-burgundy);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.6;
+}
+
+.opac-home .opac-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.opac-home .opac-section-heading h2,
+.opac-home .opac-about-content h2 {
+  color: var(--opac-wine);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.6px;
+}
+
+.opac-home .opac-section-heading>p {
+  max-width: 390px;
+  margin: 0 0 3px;
+  color: var(--opac-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* ==========================================================
+   PESQUISA DO CATÁLOGO
+   ========================================================== */
+
+.opac-home .opac-search-section {
+  position: relative;
+  z-index: 2;
+  padding: 48px 0 52px;
+  background: var(--opac-cream);
+  border-bottom: 1px solid #EEE5E8;
+}
+
+.opac-home .opac-search-content {
+  width: min(100%, 820px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.opac-home .opac-search-content h2 {
+  margin: 0 0 9px;
+  color: var(--opac-wine);
+  font-size: clamp(25px, 3vw, 33px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.opac-home .opac-search-content>p {
+  margin: 0 0 23px;
+  color: var(--opac-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.opac-home .opac-search {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.opac-home .opac-search-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 7px 8px 7px 18px;
+  background: var(--opac-white);
+  border: 1px solid #E5D9DF;
+  border-radius: 9px;
+  box-shadow: 0 8px 25px rgba(53, 19, 51, 0.07);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.opac-home .opac-search-field:focus-within {
+  border-color: var(--opac-gold);
+  box-shadow: 0 0 0 3px rgba(214, 180, 119, 0.18);
+}
+
+.opac-home .opac-search-field>i {
+  flex: 0 0 auto;
+  color: var(--opac-burgundy);
+  font-size: 19px;
+}
+
+.opac-home .opac-search-field input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 45px;
+  padding: 0;
+  color: var(--opac-text);
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.opac-home .opac-search-field input::placeholder {
+  color: #968D94;
+}
+
+.opac-home .opac-search-field button {
+  display: inline-flex;
+  min-height: 46px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 23px;
+  color: var(--opac-white);
+  background: var(--opac-burgundy);
+  border: 0;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.opac-home .opac-search-field button:hover {
+  background: var(--opac-wine);
+}
+
+.opac-home .opac-search-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 13px;
+  color: var(--opac-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.opac-home .opac-search-hint i {
+  color: var(--opac-burgundy);
+}
+
+
+/* ==========================================================
+   SERVIÇOS DA BIBLIOTECA — ACESSO RÁPIDO
+   ========================================================== */
+
+.opac-home .opac-quick-section {
+  padding: 70px 0 76px;
+  background: var(--opac-white);
+}
+
+.opac-home .opac-heading-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 37px;
+  text-align: center;
+}
+
+.opac-home .opac-heading-centered .opac-section-label {
+  margin-bottom: 10px;
+}
+
+.opac-home .opac-heading-centered h2 {
+  margin: 0 0 11px;
+  color: var(--opac-wine);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.opac-home .opac-heading-centered>p {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--opac-muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.opac-home .opac-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.opac-home .opac-quick-card {
+  position: relative;
+  min-width: 0;
+  min-height: 205px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 25px 22px 23px;
+  background: linear-gradient(145deg, #FFFFFF 0%, #FCF9FA 100%);
+  border: 1px solid #E9DDE3;
+  border-top: 3px solid var(--opac-burgundy);
+  border-radius: 9px;
+  text-decoration: none;
+  box-shadow: 0 5px 17px rgba(53, 19, 51, 0.045);
+  transition:
+    transform 0.23s ease,
+    box-shadow 0.23s ease,
+    border-color 0.23s ease;
+}
+
+.opac-home .opac-quick-card:hover {
+  background: #FFFFFF;
+  border-color: rgba(112, 36, 61, 0.38);
+  border-top-color: var(--opac-gold);
+  box-shadow: 0 13px 28px rgba(53, 19, 51, 0.10);
+  transform: translateY(-4px);
+}
+
+/*
+   ÍCONES DOS CARTÕES
+   Sem fundo, sem caixa, sem círculo e sem sombra.
+   Apenas o símbolo com a cor institucional.
+*/
+
+.opac-home .opac-quick-icon {
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 17px;
+  padding: 0;
+  color: var(--opac-burgundy);
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-size: 31px;
+  line-height: 1;
+}
+
+.opac-home .opac-quick-icon i {
+  display: inline-block;
+  color: inherit;
+  background: transparent !important;
+  font-size: inherit;
+  line-height: 1;
+}
+
+.opac-home .opac-quick-card:hover .opac-quick-icon {
+  color: var(--opac-gold);
+  transform: none;
+}
+
+.opac-home .opac-quick-title {
+  display: block;
+  margin: 0 0 8px;
+  padding-right: 15px;
+  color: var(--opac-wine);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.opac-home .opac-quick-description {
+  display: block;
+  max-width: 250px;
+  color: var(--opac-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.opac-home .opac-card-arrow {
+  position: absolute;
+  top: 25px;
+  right: 20px;
+  color: var(--opac-gold);
+  font-size: 18px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.opac-home .opac-quick-card:hover .opac-card-arrow {
+  color: var(--opac-burgundy);
+  transform: translateX(4px);
+}
+
+
+/* ==========================================================
+   SOBRE A BIBLIOTECA
+   ========================================================== */
+
+.opac-home .opac-about-section {
+  padding: 76px 0 80px;
+  background: linear-gradient(135deg, #FAF7F1 0%, #F8F3F5 100%);
+  border-top: 1px solid #F0E6E9;
+}
+
+.opac-home .opac-about-content {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.opac-home .opac-about-content>.opac-section-label {
+  margin-bottom: 13px;
+}
+
+.opac-home .opac-about-content h2 {
+  max-width: 790px;
+  margin: 0 auto 24px;
+  color: var(--opac-wine);
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.7px;
+}
+
+.opac-home .opac-about-content h2 span {
+  display: block;
+  color: var(--opac-burgundy);
+}
+
+.opac-home .opac-about-description {
+  width: min(100%, 800px);
+  margin: 0 auto;
+}
+
+.opac-home .opac-about-description p {
+  margin: 0 0 15px;
+  color: #655B63;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.9;
+  text-align: center;
+}
+
+
+/* ==========================================================
+   DESTAQUES INSTITUCIONAIS
+   ÍCONES E TEXTOS SEM FUNDOS
+   ========================================================== */
+
+.opac-home .opac-about-highlights {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 38px;
+  width: 100%;
+  margin: 33px auto 0;
+}
+
+.opac-home .opac-about-highlight {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: none;
+}
+
+/* Ícones livres, sem qualquer elemento de fundo */
+.opac-home .opac-about-highlight>i {
+  display: inline-block;
+  flex: 0 0 auto;
+  padding: 0;
+  color: var(--opac-gold);
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-size: 23px;
+  line-height: 1;
+}
+
+/* Frases destacadas com cor diferente dos parágrafos */
+.opac-home .opac-about-highlight>span {
+  color: var(--opac-burgundy);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.opac-home .opac-about-highlight:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+
+/* ==========================================================
+   ÁREA DE GESTÃO
+   ========================================================== */
+
+.opac-home .opac-management-section {
+  padding: 0 0 70px;
+  background: var(--opac-white);
+}
+
+.opac-home .opac-management-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 30px 35px;
+  background: var(--opac-cream);
+  border: 1px solid #E8DCC7;
+  border-left: 5px solid var(--opac-gold);
+  border-radius: 9px;
+}
+
+.opac-home .opac-management-icon {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  display: grid;
+  place-items: center;
+  color: var(--opac-gold);
+  background: var(--opac-wine);
+  border-radius: 8px;
+  font-size: 25px;
+}
+
+.opac-home .opac-management-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.opac-home .opac-management-content>span {
+  color: var(--opac-burgundy);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.opac-home .opac-management-content h2 {
+  margin: 6px 0;
+  color: var(--opac-wine);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.opac-home .opac-management-content p {
+  margin: 0;
+  color: var(--opac-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.opac-home .opac-management-button {
+  display: inline-flex;
+  min-height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 18px;
+  color: var(--opac-white);
+  background: var(--opac-burgundy);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.opac-home .opac-management-button:hover {
+  color: var(--opac-white);
+  background: var(--opac-wine);
+}
+
+
+/* ==========================================================
+   ACESSIBILIDADE E FOCO
+   ========================================================== */
+
+.opac-home a:focus-visible,
+.opac-home button:focus-visible,
+.opac-home input:focus-visible {
+  outline: 3px solid var(--opac-gold);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .opac-home *,
+  .opac-home *::before,
+  .opac-home *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ==========================================================
+   RESPONSIVIDADE — TABLETS
+   ========================================================== */
+
+@media (max-width: 992px) {
+
+  .opac-home .opac-hero {
+    min-height: 410px;
+  }
+
+  .opac-home .opac-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .opac-home .opac-about-section {
+    padding: 65px 0;
+  }
+
+  .opac-home .opac-management-card {
+    gap: 18px;
+    padding: 26px;
+  }
+}
+
+
+/* ==========================================================
+   RESPONSIVIDADE — TELEMÓVEIS
+   ========================================================== */
+
+@media (max-width: 680px) {
+
+  .opac-home .opac-container {
+    width: calc(100% - 32px);
+  }
+
+  .opac-home .opac-hero {
+    min-height: auto;
+  }
+
+  .opac-home .opac-hero-content {
+    padding-top: 62px;
+    padding-bottom: 60px;
+  }
+
+  .opac-home .opac-hero-copy h1 {
+    font-size: 39px;
+    letter-spacing: -1px;
+  }
+
+  .opac-home .opac-hero-copy>p {
+    font-size: 14px;
+  }
+
+  .opac-home .opac-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .opac-home .opac-btn {
+    width: 100%;
+  }
+
+  .opac-home .opac-search-section {
+    padding: 40px 0;
+  }
+
+  .opac-home .opac-search-field {
+    gap: 8px;
+    padding-left: 12px;
+  }
+
+  .opac-home .opac-search-field input {
+    font-size: 12px;
+  }
+
+  .opac-home .opac-search-field button {
+    padding: 0 13px;
+    font-size: 11px;
+  }
+
+  .opac-home .opac-quick-section {
+    padding: 54px 0 60px;
+  }
+
+  .opac-home .opac-heading-centered {
+    margin-bottom: 28px;
+  }
+
+  .opac-home .opac-heading-centered h2 {
+    font-size: 28px;
+  }
+
+  .opac-home .opac-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .opac-home .opac-quick-card {
+    min-height: 190px;
+    padding: 20px 16px;
+  }
+
+  .opac-home .opac-quick-icon {
+    margin-bottom: 14px;
+    font-size: 28px;
+  }
+
+  .opac-home .opac-quick-title {
+    font-size: 13px;
+  }
+
+  .opac-home .opac-quick-description {
+    font-size: 11px;
+  }
+
+  .opac-home .opac-card-arrow {
+    top: 20px;
+    right: 14px;
+    font-size: 16px;
+  }
+
+  .opac-home .opac-about-section {
+    padding: 54px 0;
+  }
+
+  .opac-home .opac-about-content h2 {
+    font-size: 27px;
+  }
+
+  .opac-home .opac-about-description p {
+    font-size: 13px;
+    line-height: 1.85;
+    text-align: left;
+  }
+
+  .opac-home .opac-about-highlights {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 19px;
+    width: min(100%, 390px);
+    margin-top: 27px;
+  }
+
+  .opac-home .opac-about-highlight {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .opac-home .opac-about-highlight>i {
+    font-size: 22px;
+  }
+
+  .opac-home .opac-about-highlight>span {
+    font-size: 13px;
+  }
+
+  .opac-home .opac-management-section {
+    padding-bottom: 52px;
+  }
+
+  .opac-home .opac-management-card {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 24px 21px;
+  }
+
+  .opac-home .opac-management-button {
+    width: 100%;
+  }
+}
+
+
+/* ==========================================================
+   ECRÃS MUITO PEQUENOS
+   ========================================================== */
+
+@media (max-width: 380px) {
+
+  .opac-home .opac-hero-copy h1 {
+    font-size: 33px;
+  }
+
+  .opac-home .opac-search-field {
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+
+  .opac-home .opac-search-field input {
+    flex: 1 1 calc(100% - 35px);
+  }
+
+  .opac-home .opac-search-field button {
+    width: 100%;
+  }
+
+  .opac-home .opac-quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .opac-home .opac-quick-card {
+    min-height: 160px;
+    padding: 20px;
+  }
+
+  .opac-home .opac-about-content h2 {
+    font-size: 24px;
+  }
+}
+
+/* CENTRALIZACAO DOS SERVICOS — BIBLIOTECA ISPM */
+
+/* ==========================================================
+   CENTRALIZACAO DOS SERVICOS — BIBLIOTECA ISPM
+   Cartoes centrados independentemente da quantidade.
+   ========================================================== */
+
+.opac-home .opac-quick-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 270px));
+    justify-content: center;
+    justify-items: stretch;
+    gap: 18px;
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+    .opac-home .opac-quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 270px));
+        justify-content: center;
+        gap: 16px;
+    }
+}
+
+/* Telemoveis */
+@media (max-width: 680px) {
+    .opac-home .opac-quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-content: center;
+        gap: 12px;
+    }
+}
+
+/* Ecras muito estreitos */
+@media (max-width: 380px) {
+    .opac-home .opac-quick-grid {
+        grid-template-columns: minmax(0, 320px);
+        justify-content: center;
+    }
+}
+
+/* CORRECAO DEFINITIVA — CENTRALIZACAO DOS CARTOES OPAC */
+
+/* CORRECAO DEFINITIVA — CENTRALIZACAO DOS CARTOES OPAC */
+
+.opac-home .opac-quick-section .opac-quick-grid {
+    display: flex !important;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center !important;
+    align-items: stretch;
+    gap: 18px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.opac-home .opac-quick-section .opac-quick-card {
+    flex: 0 1 270px;
+    width: 270px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+    .opac-home .opac-quick-section .opac-quick-grid {
+        justify-content: center !important;
+        gap: 16px;
+    }
+
+    .opac-home .opac-quick-section .opac-quick-card {
+        flex-basis: 270px;
+    }
+}
+
+/* Telemoveis */
+@media (max-width: 680px) {
+    .opac-home .opac-quick-section .opac-quick-grid {
+        justify-content: center !important;
+        gap: 12px;
+    }
+
+    .opac-home .opac-quick-section .opac-quick-card {
+        flex: 1 1 220px;
+        width: auto;
+    }
+}
+
+/* Ecras muito estreitos */
+@media (max-width: 380px) {
+    .opac-home .opac-quick-section .opac-quick-card {
+        flex: 0 1 320px;
+        width: 100%;
+    }
+}

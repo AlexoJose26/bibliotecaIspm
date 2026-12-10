@@ -2,7 +2,7 @@
 "use strict";
 
 /* ==========================================================
-   BIBLIOTECA ISPM — JAVASCRIPT PRINCIPAL
+   BIBLIOTECA ISPM â€” JAVASCRIPT PRINCIPAL
    Funcionalidades gerais do portal
 ========================================================== */
 
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ======================================================
-       1. MODAL GLOBAL DE CONFIRMAÇÃO
+       1. MODAL GLOBAL DE CONFIRMAÃ‡ÃƒO
     ====================================================== */
 
     let modalConfirmacao = null;
@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
 
                 <div class="portal-confirm-content">
-                    <h2 id="portalConfirmTitle">Confirmar operação</h2>
+                    <h2 id="portalConfirmTitle">Confirmar operaÃ§Ã£o</h2>
                     <p id="portalConfirmMessage">
                         Tem a certeza de que pretende continuar?
                     </p>
@@ -300,7 +300,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     function confirmarOperacao({
-        titulo = "Confirmar operação",
+        titulo = "Confirmar operaÃ§Ã£o",
         mensagem = "Tem a certeza de que pretende continuar?",
         textoConfirmar = "Confirmar",
         textoCancelar = "Cancelar",
@@ -375,7 +375,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ======================================================
-       2. CONFIRMAÇÃO DE FORMULÁRIOS
+       2. CONFIRMAÃ‡ÃƒO DE FORMULÃRIOS
     ====================================================== */
 
     document.addEventListener("submit", async (event) => {
@@ -404,7 +404,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
             const confirmado = await confirmarOperacao({
-                titulo: formulario.dataset.confirmTitle || "Confirmar operação",
+                titulo: formulario.dataset.confirmTitle || "Confirmar operaÃ§Ã£o",
                 mensagem: formulario.dataset.confirm ||
                     "Tem a certeza de que pretende continuar?",
                 textoConfirmar: formulario.dataset.confirmButton || "Confirmar",
@@ -425,7 +425,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         } catch (erro) {
-            console.error("Erro ao confirmar a operação:", erro);
+            console.error("Erro ao confirmar a operaÃ§Ã£o:", erro);
         } finally {
             delete formulario.dataset.confirmProcessing;
         }
@@ -497,7 +497,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* ======================================================
+        /* ======================================================
        4. DATA E HORA DE ANGOLA
     ====================================================== */
 
@@ -506,32 +506,50 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const formatadorData = new Intl.DateTimeFormat("pt-PT", {
         timeZone: "Africa/Luanda",
-        weekday: "short",
+        weekday: "long",
         day: "2-digit",
-        month: "short"
+        month: "long",
+        year: "numeric"
     });
 
     const formatadorHora = new Intl.DateTimeFormat("pt-PT", {
         timeZone: "Africa/Luanda",
         hour: "2-digit",
         minute: "2-digit",
+        second: "2-digit",
         hour12: false
     });
+
+    function actualizarElemento(elemento, texto) {
+        if (!elemento) return;
+
+        const icone = elemento.querySelector("i");
+
+        if (icone) {
+            elemento.replaceChildren(
+                icone,
+                document.createTextNode(" " + texto)
+            );
+        } else {
+            elemento.textContent = texto;
+        }
+    }
 
     function actualizarDataHora() {
         const agora = new Date();
 
-        const data = formatadorData.format(agora)
-            .replace(/\.$/, "");
+        const data = formatadorData.format(agora);
+        const dataFormatada =
+            data.charAt(0).toLocaleUpperCase("pt-PT") + data.slice(1);
 
         const hora = formatadorHora.format(agora);
 
         elementosData.forEach((elemento) => {
-            definirTexto(elemento, data);
+            actualizarElemento(elemento, dataFormatada);
         });
 
         elementosHora.forEach((elemento) => {
-            definirTexto(elemento, hora);
+            actualizarElemento(elemento, hora);
         });
     }
 
@@ -540,12 +558,10 @@ document.addEventListener("DOMContentLoaded", () => {
     let intervaloRelogio = null;
 
     if (elementosData.length || elementosHora.length) {
-        intervaloRelogio = window.setInterval(actualizarDataHora, 30000);
+        intervaloRelogio = window.setInterval(actualizarDataHora, 1000);
     }
-
-
-    /* ======================================================
-       5. LARGURA DO ECRÃ E RODAPÉ
+/* ======================================================
+       5. LARGURA DO ECRÃƒ E RODAPÃ‰
     ====================================================== */
 
     function verificarLargura() {
@@ -564,7 +580,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ======================================================
-       6. PRÉ-VISUALIZAÇÃO DA FOTOGRAFIA DO PERFIL
+       6. PRÃ‰-VISUALIZAÃ‡ÃƒO DA FOTOGRAFIA DO PERFIL
     ====================================================== */
 
     const fotoInput = $(
@@ -622,13 +638,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const tamanhoMaximo = 5 * 1024 * 1024;
 
             if (!formatosPermitidos.includes(ficheiro.type)) {
-                alert("Formato inválido. Seleccione uma imagem JPG, PNG ou WEBP.");
+                alert("Formato invÃ¡lido. Seleccione uma imagem JPG, PNG ou WEBP.");
                 fotoInput.value = "";
                 return;
             }
 
             if (ficheiro.size > tamanhoMaximo) {
-                alert("A fotografia não pode ultrapassar 5 MB.");
+                alert("A fotografia nÃ£o pode ultrapassar 5 MB.");
                 fotoInput.value = "";
                 return;
             }
@@ -665,7 +681,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ======================================================
-       7. FORMULÁRIO DE EDIÇÃO DO PERFIL
+       7. FORMULÃRIO DE EDIÃ‡ÃƒO DO PERFIL
     ====================================================== */
 
     const perfilForm = $(".perfil-editor-form");
@@ -684,7 +700,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             botaoGuardar?.setAttribute(
                 "aria-label",
-                "A guardar as alterações"
+                "A guardar as alteraÃ§Ãµes"
             );
         });
     }
@@ -737,7 +753,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ======================================================
-       10. SUBMISSÃO DE RESERVA
+       10. SUBMISSÃƒO DE RESERVA
     ====================================================== */
 
     const reservaForm = $("#reservaForm");
@@ -757,8 +773,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ======================================================
-       11. NOTIFICAÇÕES
-       Actualização ao abrir e enquanto o painel estiver aberto
+       11. NOTIFICAÃ‡Ã•ES
+       ActualizaÃ§Ã£o ao abrir e enquanto o painel estiver aberto
     ====================================================== */
 
     const notificationsToggle = $("#notificationsToggle");
@@ -789,7 +805,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 notificationsToggle.setAttribute(
                     "aria-label",
-                    "Notificações"
+                    "NotificaÃ§Ãµes"
                 );
 
                 return;
@@ -806,12 +822,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             badge.setAttribute(
                 "aria-label",
-                `${total} notificações não lidas`
+                `${total} notificaÃ§Ãµes nÃ£o lidas`
             );
 
             notificationsToggle.setAttribute(
                 "aria-label",
-                `Notificações: ${total} não lidas`
+                `NotificaÃ§Ãµes: ${total} nÃ£o lidas`
             );
         }
 
@@ -983,7 +999,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        /* Marcar uma notificação como lida */
+        /* Marcar uma notificaÃ§Ã£o como lida */
 
         document.addEventListener("submit", async (event) => {
             const alvo = event.target;
@@ -1017,7 +1033,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
             } catch (erro) {
-                console.error("Erro ao marcar notificação como lida:", erro);
+                console.error("Erro ao marcar notificaÃ§Ã£o como lida:", erro);
 
                 definirEstadoBotao(botao, false);
                 delete formulario.dataset.processing;
@@ -1025,7 +1041,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
 
-        /* Marcar todas as notificações como lidas */
+        /* Marcar todas as notificaÃ§Ãµes como lidas */
 
         document.addEventListener("submit", async (event) => {
             const alvo = event.target;
@@ -1068,7 +1084,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
             } catch (erro) {
-                console.error("Erro ao actualizar notificações:", erro);
+                console.error("Erro ao actualizar notificaÃ§Ãµes:", erro);
 
                 definirEstadoBotao(
                     botao,
@@ -1081,7 +1097,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
 
-        /* Abrir uma notificação e marcá-la como lida */
+        /* Abrir uma notificaÃ§Ã£o e marcÃ¡-la como lida */
 
         document.addEventListener("click", async (event) => {
             const alvo = event.target;
@@ -1127,7 +1143,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
             } catch (erro) {
-                console.error("Erro ao actualizar notificação:", erro);
+                console.error("Erro ao actualizar notificaÃ§Ã£o:", erro);
 
             } finally {
                 window.location.assign(destino);
@@ -1159,7 +1175,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 if (!resposta.ok) {
                     throw new Error(
-                        `Falha ao actualizar notificações: ${resposta.status}.`
+                        `Falha ao actualizar notificaÃ§Ãµes: ${resposta.status}.`
                     );
                 }
 
@@ -1202,7 +1218,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             } catch (erro) {
                 console.error(
-                    "Erro na actualização das notificações:",
+                    "Erro na actualizaÃ§Ã£o das notificaÃ§Ãµes:",
                     erro
                 );
 
@@ -1292,7 +1308,7 @@ document.addEventListener("DOMContentLoaded", () => {
             !fullscreenButton
         ) {
             console.error(
-                "Biblioteca Digital: faltam elementos necessários no template."
+                "Biblioteca Digital: faltam elementos necessÃ¡rios no template."
             );
             return;
         }
@@ -1555,8 +1571,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 readerFrame.onerror = () => {
                     mostrarMensagemLeitor(
-                        "Não foi possível abrir o leitor",
-                        "A plataforma de origem não conseguiu carregar a publicação no leitor incorporado. Podes tentar consultar a pré-visualização através da ligação oficial.",
+                        "NÃ£o foi possÃ­vel abrir o leitor",
+                        "A plataforma de origem nÃ£o conseguiu carregar a publicaÃ§Ã£o no leitor incorporado. Podes tentar consultar a prÃ©-visualizaÃ§Ã£o atravÃ©s da ligaÃ§Ã£o oficial.",
                         book.previewLink || book.infoLink
                     );
                 };
@@ -1580,8 +1596,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (book.previewLink) {
                 mostrarMensagemLeitor(
-                    "Pré-visualização disponível",
-                    "Esta publicação não permite a incorporação directa do leitor no portal. Podes consultar a pré-visualização disponibilizada pela plataforma de origem através do acesso oficial.",
+                    "PrÃ©-visualizaÃ§Ã£o disponÃ­vel",
+                    "Esta publicaÃ§Ã£o nÃ£o permite a incorporaÃ§Ã£o directa do leitor no portal. Podes consultar a prÃ©-visualizaÃ§Ã£o disponibilizada pela plataforma de origem atravÃ©s do acesso oficial.",
                     book.previewLink
                 );
 
@@ -1589,8 +1605,8 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             mostrarMensagemLeitor(
-                "Leitura não disponibilizada",
-                "Esta publicação não apresenta uma pré-visualização de leitura. Podes consultar as informações bibliográficas através da ligação disponível, quando existir.",
+                "Leitura nÃ£o disponibilizada",
+                "Esta publicaÃ§Ã£o nÃ£o apresenta uma prÃ©-visualizaÃ§Ã£o de leitura. Podes consultar as informaÃ§Ãµes bibliogrÃ¡ficas atravÃ©s da ligaÃ§Ã£o disponÃ­vel, quando existir.",
                 book.infoLink
             );
         }
@@ -1628,7 +1644,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
 
-        /* Ecrã inteiro */
+        /* EcrÃ£ inteiro */
 
         fullscreenButton.addEventListener("click", async () => {
             try {
@@ -1638,7 +1654,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     await document.exitFullscreen();
                 }
             } catch (error) {
-                console.warn("Não foi possível activar o ecrã inteiro.", error);
+                console.warn("NÃ£o foi possÃ­vel activar o ecrÃ£ inteiro.", error);
             }
         });
 
@@ -1665,12 +1681,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             fullscreenButton.setAttribute(
                 "aria-label",
-                activo ? "Sair do ecrã inteiro" : "Activar ecrã inteiro"
+                activo ? "Sair do ecrÃ£ inteiro" : "Activar ecrÃ£ inteiro"
             );
         });
 
 
-        /* Acesso à publicação */
+        /* Acesso Ã  publicaÃ§Ã£o */
 
         function obterAcessoLivro(book) {
             const access = book.accessInfo || {};
@@ -1688,17 +1704,17 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        /* Cartões dos livros */
+        /* CartÃµes dos livros */
 
         function criarCartaoLivro(book) {
             const info = book.volumeInfo || {};
             const access = obterAcessoLivro(book);
 
-            const titulo = info.title || "Título não disponível";
+            const titulo = info.title || "TÃ­tulo nÃ£o disponÃ­vel";
 
             const autores = Array.isArray(info.authors) && info.authors.length
                 ? info.authors.join(", ")
-                : "Autor não identificado";
+                : "Autor nÃ£o identificado";
 
             const card = criarElemento("article", "digital-book");
             const cover = criarElemento("div", "digital-cover");
@@ -1748,15 +1764,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (access.embeddable) {
                 labelIcon.className = "bi bi-book-half";
-                labelText.textContent = "Leitura incorporada disponível";
+                labelText.textContent = "Leitura incorporada disponÃ­vel";
 
             } else if (access.previewLink) {
                 labelIcon.className = "bi bi-eye";
-                labelText.textContent = "Pré-visualização externa";
+                labelText.textContent = "PrÃ©-visualizaÃ§Ã£o externa";
 
             } else {
                 labelIcon.className = "bi bi-info-circle";
-                labelText.textContent = "Informação bibliográfica";
+                labelText.textContent = "InformaÃ§Ã£o bibliogrÃ¡fica";
             }
 
             label.append(labelIcon, labelText);
@@ -1768,7 +1784,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "p",
                 "digital-description",
                 info.description ||
-                    "Não existe descrição disponível para esta publicação."
+                    "NÃ£o existe descriÃ§Ã£o disponÃ­vel para esta publicaÃ§Ã£o."
             );
 
             const actions = criarElemento("div", "digital-book-actions");
@@ -1780,7 +1796,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     ? "Ler no portal"
                     : access.previewLink
                         ? "Consultar"
-                        : "Ver informação"
+                        : "Ver informaÃ§Ã£o"
             );
 
             readButton.type = "button";
@@ -1857,7 +1873,7 @@ document.addEventListener("DOMContentLoaded", () => {
             definirPesquisaEmCurso(true);
 
             definirEstadoPesquisa(
-                "A pesquisar publicações. Aguarda um momento...",
+                "A pesquisar publicaÃ§Ãµes. Aguarda um momento...",
                 "normal",
                 "bi-search"
             );
@@ -1883,13 +1899,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     data = await response.json();
                 } catch {
                     throw new Error(
-                        "O servidor devolveu uma resposta que não é JSON."
+                        "O servidor devolveu uma resposta que nÃ£o Ã© JSON."
                     );
                 }
 
                 if (!response.ok || !data.success) {
                     throw new Error(
-                        data.error || "Não foi possível concluir a pesquisa."
+                        data.error || "NÃ£o foi possÃ­vel concluir a pesquisa."
                     );
                 }
 
@@ -1899,7 +1915,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 if (!books.length) {
                     definirEstadoPesquisa(
-                        "Não foram encontradas publicações para esta pesquisa. Experimenta outras palavras-chave.",
+                        "NÃ£o foram encontradas publicaÃ§Ãµes para esta pesquisa. Experimenta outras palavras-chave.",
                         "normal",
                         "bi-search"
                     );
@@ -1922,11 +1938,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     resultsCount.textContent =
                         total.toLocaleString("pt-PT") +
-                        " publicação(ões) encontrada(s)";
+                        " publicaÃ§Ã£o(Ãµes) encontrada(s)";
                 }
 
                 definirEstadoPesquisa(
-                    `${books.length} resultados apresentados. Selecciona uma publicação para consultar a leitura ou a pré-visualização disponível.`,
+                    `${books.length} resultados apresentados. Selecciona uma publicaÃ§Ã£o para consultar a leitura ou a prÃ©-visualizaÃ§Ã£o disponÃ­vel.`,
                     "success",
                     "bi-check-circle"
                 );
@@ -1938,7 +1954,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 console.error("Erro na pesquisa de livros digitais:", error);
 
                 definirEstadoPesquisa(
-                    error.message || "Ocorreu um erro ao pesquisar publicações.",
+                    error.message || "Ocorreu um erro ao pesquisar publicaÃ§Ãµes.",
                     "error",
                     "bi-exclamation-circle"
                 );
@@ -1952,7 +1968,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        /* Formulário de pesquisa */
+        /* FormulÃ¡rio de pesquisa */
 
         form.addEventListener("submit", (event) => {
             event.preventDefault();
@@ -1972,7 +1988,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (query.length > 150) {
                 definirEstadoPesquisa(
-                    "A pesquisa não pode ultrapassar 150 caracteres.",
+                    "A pesquisa nÃ£o pode ultrapassar 150 caracteres.",
                     "error",
                     "bi-exclamation-circle"
                 );
@@ -1985,7 +2001,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
 
-        /* Sugestões por curso */
+        /* SugestÃµes por curso */
 
         page.querySelectorAll(
             ".digital-course-chip[data-query], .digital-suggestions button[data-query]"
@@ -2017,8 +2033,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 /* ==========================================================
-   FICHA DE EMPRÉSTIMO — EXPORTAÇÃO PDF
-   Uma única implementação para evitar duplicação
+   FICHA DE EMPRÃ‰STIMO â€” EXPORTAÃ‡ÃƒO PDF
+   Uma Ãºnica implementaÃ§Ã£o para evitar duplicaÃ§Ã£o
 ========================================================== */
 
 (() => {
@@ -2065,13 +2081,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const ficha = document.getElementById("emprestimo-pdf");
 
         if (!botao || !ficha) {
-            alert("Não foi possível localizar a ficha do empréstimo.");
+            alert("NÃ£o foi possÃ­vel localizar a ficha do emprÃ©stimo.");
             return;
         }
 
         if (typeof window.html2canvas !== "function") {
             alert(
-                "A biblioteca de captura da página não foi carregada. Verifique a ligação à Internet."
+                "A biblioteca de captura da pÃ¡gina nÃ£o foi carregada. Verifique a ligaÃ§Ã£o Ã  Internet."
             );
             return;
         }
@@ -2080,7 +2096,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (typeof jsPDF !== "function") {
             alert(
-                "A biblioteca de geração de PDF não foi carregada. Actualize a página e tente novamente."
+                "A biblioteca de geraÃ§Ã£o de PDF nÃ£o foi carregada. Actualize a pÃ¡gina e tente novamente."
             );
             return;
         }
@@ -2112,7 +2128,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!canvas.width || !canvas.height) {
                 throw new Error(
-                    "Não foi possível capturar o conteúdo da ficha."
+                    "NÃ£o foi possÃ­vel capturar o conteÃºdo da ficha."
                 );
             }
 
@@ -2161,7 +2177,7 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error("Erro ao gerar a ficha PDF:", erro);
 
             alert(
-                "Não foi possível gerar o PDF. Verifique se as fotografias e os recursos da página estão acessíveis e tente novamente."
+                "NÃ£o foi possÃ­vel gerar o PDF. Verifique se as fotografias e os recursos da pÃ¡gina estÃ£o acessÃ­veis e tente novamente."
             );
 
         } finally {
@@ -2188,7 +2204,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 /* ==========================================================
-   DETALHES DE MULTAS — COPIAR IBAN E REFERÊNCIA
+   DETALHES DE MULTAS â€” COPIAR IBAN E REFERÃŠNCIA
 ========================================================== */
 
 (() => {
@@ -2196,7 +2212,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function copiarTexto(texto) {
         if (!texto) {
-            throw new Error("Não existe conteúdo para copiar.");
+            throw new Error("NÃ£o existe conteÃºdo para copiar.");
         }
 
         if (navigator.clipboard && window.isSecureContext) {
@@ -2223,7 +2239,7 @@ document.addEventListener("DOMContentLoaded", () => {
         campo.remove();
 
         if (!sucesso) {
-            throw new Error("Não foi possível copiar o conteúdo.");
+            throw new Error("NÃ£o foi possÃ­vel copiar o conteÃºdo.");
         }
     }
 
@@ -2303,7 +2319,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 /* ==========================================================
-   MODAL DE CONFIRMAÇÃO DE PAGAMENTO
+   MODAL DE CONFIRMAÃ‡ÃƒO DE PAGAMENTO
 ========================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -2375,3 +2391,684 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+
+
+/* =========================================================
+   BIBLIOTECA DIGITAL ISPM
+   Pesquisa, resultados e leitor Google Books
+   ========================================================= */
+
+(() => {
+  "use strict";
+
+  function initDigitalLibrary() {
+    const page = document.querySelector(".digital-page");
+
+    if (!page || page.dataset.initialized === "true") {
+      return;
+    }
+
+    page.dataset.initialized = "true";
+
+    const form = page.querySelector("#digitalSearchForm");
+    const input = page.querySelector("#digitalSearchInput");
+    const searchButton = page.querySelector("#digitalSearchButton");
+    const statusBox = page.querySelector("#digitalStatus");
+    const resultsBox = page.querySelector("#digitalResults");
+    const resultsHeading = page.querySelector("#digitalResultsHeading");
+    const resultsCount = page.querySelector("#digitalResultsCount");
+    const searchUrl = page.dataset.searchUrl;
+
+    const readerModal = page.querySelector("#digitalReaderModal");
+    const readerTitle = page.querySelector("#digitalReaderTitle");
+    const readerFrame = page.querySelector("#digitalReaderFrame");
+    const readerLoading = page.querySelector("#digitalReaderLoading");
+    const readerMessage = page.querySelector("#digitalReaderMessage");
+    const readerMessageTitle = page.querySelector("#digitalReaderMessageTitle");
+    const readerMessageText = page.querySelector("#digitalReaderMessageText");
+    const readerFallbackLink = page.querySelector("#digitalReaderFallbackLink");
+    const externalPreview = page.querySelector("#digitalExternalPreview");
+    const closeReaderButton = page.querySelector("#digitalCloseReader");
+
+    if (
+      !form ||
+      !input ||
+      !searchButton ||
+      !statusBox ||
+      !resultsBox ||
+      !resultsHeading ||
+      !resultsCount ||
+      !searchUrl ||
+      !readerModal ||
+      !readerFrame ||
+      !readerLoading ||
+      !readerMessage ||
+      !readerMessageTitle ||
+      !readerMessageText ||
+      !readerFallbackLink ||
+      !externalPreview ||
+      !closeReaderButton
+    ) {
+      console.error("Biblioteca Digital: faltam elementos necessÃ¡rios.");
+      page.dataset.initialized = "false";
+      return;
+    }
+
+    let controller = null;
+    let requestId = 0;
+    let previousBodyOverflow = "";
+    let readerTimer = null;
+    let lastFocusedElement = null;
+
+    /* ELEMENTOS HTML */
+
+    function createElement(tag, className, text) {
+      const element = document.createElement(tag);
+
+      if (className) {
+        element.className = className;
+      }
+
+      if (text !== undefined) {
+        element.textContent = text;
+      }
+
+      return element;
+    }
+
+    function createIcon(className) {
+      const icon = document.createElement("i");
+      icon.className = className;
+      icon.setAttribute("aria-hidden", "true");
+      return icon;
+    }
+
+    /* VALIDAÃ‡ÃƒO DE URL */
+
+    function safeUrl(value) {
+      if (!value || typeof value !== "string") {
+        return "";
+      }
+
+      try {
+        const url = new URL(value.trim());
+
+        if (url.protocol !== "https:") {
+          return "";
+        }
+
+        return url.href;
+      } catch {
+        return "";
+      }
+    }
+
+    /* INFORMAÃ‡ÃƒO DE LEITURA */
+
+    function getReadingInformation(book) {
+      const access = book.accessInfo || {};
+      const volume = book.volumeInfo || {};
+      const pdfData = access.pdf || {};
+
+      const bookId = typeof book.id === "string"
+        ? book.id.trim()
+        : "";
+
+      const pdfUrl = safeUrl(
+        book.pdfUrl || pdfData.downloadLink || ""
+      );
+
+      const readerUrl = safeUrl(
+        book.readerUrl ||
+        access.webReaderLink ||
+        volume.previewLink ||
+        pdfUrl
+      );
+
+      let embeddedUrl = "";
+
+      if (bookId) {
+        const googleEmbed = new URL(
+          "https://books.google.com/books"
+        );
+
+        googleEmbed.searchParams.set("id", bookId);
+        googleEmbed.searchParams.set("printsec", "frontcover");
+        googleEmbed.searchParams.set("output", "embed");
+
+        embeddedUrl = googleEmbed.href;
+      } else if (readerUrl) {
+        embeddedUrl = readerUrl;
+      }
+
+      if (!embeddedUrl) {
+        return null;
+      }
+
+      const isPdf = Boolean(pdfUrl);
+
+      return {
+        bookId,
+        embeddedUrl,
+        readerUrl,
+        pdfUrl,
+        externalUrl: readerUrl || pdfUrl,
+        label: isPdf
+          ? "PDF disponÃ­vel"
+          : "PrÃ©-visualizaÃ§Ã£o online",
+        icon: isPdf
+          ? "bi bi-file-earmark-pdf"
+          : "bi bi-book-half"
+      };
+    }
+
+    /* CAPAS DOS LIVROS */
+
+    function getBookImage(book) {
+      const images = book.volumeInfo?.imageLinks || {};
+
+      return safeUrl(
+        images.extraLarge ||
+        images.large ||
+        images.medium ||
+        images.thumbnail ||
+        images.smallThumbnail ||
+        ""
+      );
+    }
+
+    function createCover(book) {
+      const info = book.volumeInfo || {};
+      const imageUrl = getBookImage(book);
+
+      if (imageUrl) {
+        const image = createElement("img", "digital-book-cover");
+
+        image.src = imageUrl;
+        image.alt = "Capa de " + (info.title || "livro");
+        image.loading = "lazy";
+        image.decoding = "async";
+
+        image.onerror = () => {
+          const placeholder = createElement(
+            "div",
+            "digital-book-cover-placeholder"
+          );
+
+          placeholder.appendChild(createIcon("bi bi-book"));
+          image.replaceWith(placeholder);
+        };
+
+        return image;
+      }
+
+      const placeholder = createElement(
+        "div",
+        "digital-book-cover-placeholder"
+      );
+
+      placeholder.appendChild(createIcon("bi bi-book"));
+      return placeholder;
+    }
+
+    /* ESTADO DA PESQUISA */
+
+    function showStatus(title, message, type = "info") {
+      statusBox.replaceChildren();
+
+      const iconBox = createElement("div", "digital-status-icon");
+
+      if (type === "loading") {
+        iconBox.appendChild(createElement("span", "digital-spinner"));
+      } else {
+        const iconClass = type === "error"
+          ? "bi bi-exclamation-circle"
+          : "bi bi-journal-text";
+
+        iconBox.appendChild(createIcon(iconClass));
+      }
+
+      const content = createElement("div", "digital-status-content");
+
+      content.append(
+        createElement("strong", "", title),
+        createElement("span", "", message)
+      );
+
+      statusBox.append(iconBox, content);
+      statusBox.classList.toggle("is-error", type === "error");
+      statusBox.hidden = false;
+    }
+
+    function setSearching(value) {
+      searchButton.disabled = value;
+
+      const buttonText = searchButton.querySelector("span");
+      const buttonIcon = searchButton.querySelector("i");
+
+      if (buttonText) {
+        buttonText.textContent = value ? "A pesquisar..." : "Pesquisar";
+      }
+
+      if (buttonIcon) {
+        buttonIcon.className = value
+          ? "bi bi-arrow-repeat"
+          : "bi bi-search";
+      }
+
+      page.querySelectorAll(".digital-course-chip").forEach(button => {
+        button.disabled = value;
+      });
+    }
+
+    /* CARTÃ•ES DOS LIVROS */
+
+    function createBookCard(book) {
+      const info = book.volumeInfo || {};
+      const reading = getReadingInformation(book);
+
+      if (!reading) {
+        return null;
+      }
+
+      const card = createElement("article", "digital-book-card");
+      card.appendChild(createCover(book));
+
+      const content = createElement("div", "digital-book-info");
+
+      content.appendChild(
+        createElement(
+          "h3",
+          "",
+          info.title || "TÃ­tulo nÃ£o disponÃ­vel"
+        )
+      );
+
+      const authors = Array.isArray(info.authors)
+        ? info.authors.join(", ")
+        : "Autor nÃ£o identificado";
+
+      content.appendChild(
+        createElement("p", "digital-book-authors", authors)
+      );
+
+      const metadata = [];
+
+      if (info.publishedDate) {
+        metadata.push("Publicado em " + info.publishedDate);
+      }
+
+      if (info.publisher) {
+        metadata.push(info.publisher);
+      }
+
+      if (metadata.length) {
+        content.appendChild(
+          createElement(
+            "p",
+            "digital-book-meta",
+            metadata.join(" Â· ")
+          )
+        );
+      }
+
+      if (info.description) {
+        const description = String(info.description)
+          .replace(/<[^>]*>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        if (description) {
+          content.appendChild(
+            createElement(
+              "p",
+              "digital-book-description",
+              description
+            )
+          );
+        }
+      }
+
+      const label = createElement("span", "digital-reading-label");
+      label.appendChild(createIcon(reading.icon));
+      label.appendChild(document.createTextNode(reading.label));
+      content.appendChild(label);
+
+      const readButton = createElement("button", "digital-read-button");
+      readButton.type = "button";
+      readButton.appendChild(createIcon("bi bi-book-open"));
+      readButton.appendChild(document.createTextNode(" Ler livro"));
+
+      readButton.addEventListener("click", () => {
+        openReader(info.title || "Leitura digital", reading);
+      });
+
+      content.appendChild(readButton);
+      card.appendChild(content);
+
+      return card;
+    }
+
+    /* LEITOR INCORPORADO */
+
+    function showReaderMessage(title, message) {
+      readerLoading.hidden = true;
+      readerMessageTitle.textContent = title;
+      readerMessageText.textContent = message;
+      readerMessage.classList.add("is-visible");
+    }
+
+    function openReader(title, reading) {
+      if (!reading || !reading.embeddedUrl) {
+        return;
+      }
+
+      clearTimeout(readerTimer);
+
+      lastFocusedElement = document.activeElement;
+      readerTitle.textContent = title;
+
+      readerMessage.classList.remove("is-visible");
+      readerLoading.hidden = false;
+
+      readerFallbackLink.href = reading.externalUrl || "#";
+      externalPreview.href = reading.externalUrl || "#";
+      externalPreview.hidden = !reading.externalUrl;
+
+      readerFrame.onload = null;
+      readerFrame.onerror = null;
+      readerFrame.removeAttribute("src");
+
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+
+      readerModal.classList.add("is-open");
+      readerModal.setAttribute("aria-hidden", "false");
+
+      readerFrame.onload = () => {
+        clearTimeout(readerTimer);
+        readerLoading.hidden = true;
+      };
+
+      readerFrame.onerror = () => {
+        clearTimeout(readerTimer);
+
+        showReaderMessage(
+          "NÃ£o foi possÃ­vel carregar o livro",
+          "O visualizador do Google Books nÃ£o conseguiu carregar esta publicaÃ§Ã£o. Podes tentar novamente mais tarde."
+        );
+      };
+
+      readerFrame.src = reading.embeddedUrl;
+
+      readerTimer = setTimeout(() => {
+        if (!readerLoading.hidden) {
+          showReaderMessage(
+            "O livro estÃ¡ a demorar a carregar",
+            "O Google Books nÃ£o respondeu dentro do tempo esperado. Verifica a ligaÃ§Ã£o ou utiliza a opÃ§Ã£o de consulta alternativa."
+          );
+        }
+      }, 15000);
+
+      closeReaderButton.focus();
+    }
+
+    function closeReader() {
+      clearTimeout(readerTimer);
+
+      readerModal.classList.remove("is-open");
+      readerModal.setAttribute("aria-hidden", "true");
+
+      readerFrame.onload = null;
+      readerFrame.onerror = null;
+      readerFrame.removeAttribute("src");
+
+      readerMessage.classList.remove("is-visible");
+      readerLoading.hidden = false;
+
+      document.body.style.overflow = previousBodyOverflow;
+
+      if (lastFocusedElement && document.contains(lastFocusedElement)) {
+        lastFocusedElement.focus();
+      } else {
+        input.focus();
+      }
+    }
+
+    closeReaderButton.addEventListener("click", closeReader);
+
+    readerModal.addEventListener("click", event => {
+      if (event.target === readerModal) {
+        closeReader();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (
+        event.key === "Escape" &&
+        readerModal.classList.contains("is-open")
+      ) {
+        closeReader();
+      }
+    });
+
+    /* PESQUISA */
+
+    async function searchBooks(query) {
+      const cleaned = query.trim();
+
+      if (cleaned.length < 2) {
+        showStatus(
+          "Pesquisa demasiado curta",
+          "Introduz pelo menos dois caracteres.",
+          "error"
+        );
+
+        input.focus();
+        return;
+      }
+
+      if (cleaned.length > 150) {
+        showStatus(
+          "Pesquisa demasiado longa",
+          "A pesquisa nÃ£o pode ultrapassar 150 caracteres.",
+          "error"
+        );
+
+        return;
+      }
+
+      if (controller) {
+        controller.abort();
+      }
+
+      controller = new AbortController();
+      const currentRequest = ++requestId;
+
+      setSearching(true);
+      resultsBox.replaceChildren();
+      resultsHeading.hidden = true;
+
+      showStatus(
+        "A pesquisar livros",
+        "A procurar publicaÃ§Ãµes disponÃ­veis no Google Books...",
+        "loading"
+      );
+
+      try {
+        const url = new URL(searchUrl, window.location.origin);
+        url.searchParams.set("q", cleaned);
+
+        const response = await fetch(url.toString(), {
+          method: "GET",
+          headers: {
+            "Accept": "application/json",
+            "X-Requested-With": "XMLHttpRequest"
+          },
+          credentials: "same-origin",
+          signal: controller.signal
+        });
+
+        let data;
+
+        try {
+          data = await response.json();
+        } catch {
+          throw new Error("O servidor devolveu uma resposta invÃ¡lida.");
+        }
+
+        if (currentRequest !== requestId) {
+          return;
+        }
+
+        if (!response.ok || !data.success) {
+          throw new Error(
+            data.error || "NÃ£o foi possÃ­vel efectuar a pesquisa."
+          );
+        }
+
+        const books = Array.isArray(data.items) ? data.items : [];
+
+        const readableBooks = books.filter(book => {
+          return getReadingInformation(book) !== null;
+        });
+
+        if (!readableBooks.length) {
+          showStatus(
+            "Nenhuma publicaÃ§Ã£o disponÃ­vel",
+            "NÃ£o foram encontrados livros com possibilidade de leitura online. Experimenta outro tÃ­tulo, autor ou assunto."
+          );
+
+          return;
+        }
+
+        let displayed = 0;
+
+        readableBooks.forEach(book => {
+          const card = createBookCard(book);
+
+          if (card) {
+            resultsBox.appendChild(card);
+            displayed++;
+          }
+        });
+
+        if (!displayed) {
+          showStatus(
+            "Nenhum livro disponÃ­vel",
+            "NÃ£o foi possÃ­vel apresentar publicaÃ§Ãµes nesta pesquisa."
+          );
+
+          return;
+        }
+
+        statusBox.hidden = true;
+        resultsHeading.hidden = false;
+
+        resultsCount.textContent =
+          displayed + (displayed === 1 ? " livro" : " livros");
+
+      } catch (error) {
+        if (error.name === "AbortError") {
+          return;
+        }
+
+        if (currentRequest !== requestId) {
+          return;
+        }
+
+        console.error(
+          "Erro na pesquisa da Biblioteca Digital:",
+          error
+        );
+
+        showStatus(
+          "NÃ£o foi possÃ­vel pesquisar",
+          error.message || "Verifica a ligaÃ§Ã£o e tenta novamente.",
+          "error"
+        );
+
+      } finally {
+        if (currentRequest === requestId) {
+          setSearching(false);
+        }
+      }
+    }
+
+    /* FORMULÃRIO DE PESQUISA */
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      searchBooks(input.value);
+    });
+
+    /* PESQUISA POR CURSO */
+
+    page.querySelectorAll(".digital-course-chip[data-query]").forEach(button => {
+      button.addEventListener("click", () => {
+        input.value = button.dataset.query || "";
+        searchBooks(input.value);
+
+        page.querySelector("#digitalSearchSection")?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+          block: "start"
+        });
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDigitalLibrary);
+  } else {
+    initDigitalLibrary();
+  }
+})();
+
+
+
+
+/* ==========================================================
+   NAVBAR ISPM â€” COMPORTAMENTO DE ROLAGEM
+   ========================================================== */
+(function () {
+    "use strict";
+
+    function iniciarNavbarCompacta() {
+        const header = document.querySelector(".site-header");
+
+        if (!header || header.dataset.scrollBehaviorBound === "true") {
+            return;
+        }
+
+        header.dataset.scrollBehaviorBound = "true";
+
+        let agendado = false;
+
+        function actualizarEstado() {
+            const deslocamento = window.scrollY || document.documentElement.scrollTop || 0;
+
+            header.classList.toggle("is-compact", deslocamento > 45);
+
+            agendado = false;
+        }
+
+        window.addEventListener("scroll", function () {
+            if (agendado) return;
+
+            agendado = true;
+
+            window.requestAnimationFrame(actualizarEstado);
+        }, { passive: true });
+
+        actualizarEstado();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", iniciarNavbarCompacta, { once: true });
+    } else {
+        iniciarNavbarCompacta();
+    }
+})();

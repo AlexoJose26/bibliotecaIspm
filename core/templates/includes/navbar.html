@@ -9,7 +9,7 @@
 
       <span class="brand-logo-wrapper">
         <img src="{% static 'img/ispm-logo.png' %}" alt="Logótipo do Instituto Superior Politécnico do Moxico"
-          class="brand-logo" width="48" height="48" loading="eager" decoding="async" fetchpriority="high"
+          class="brand-logo" width="42" height="42" loading="eager" decoding="async" fetchpriority="high"
           onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
 
         <span class="logo-fallback" hidden>ISPM</span>
@@ -23,18 +23,20 @@
 
 
     <!-- NAVEGAÇÃO PRINCIPAL -->
-    <nav
-      class="desktop-nav {% if user.is_authenticated and user.perfil_id == 1 or user.is_authenticated and user.perfil_id == 2 %}desktop-nav--staff{% endif %}" aria-label="Navegação principal"> <!-- PÁGINA INICIAL --> <a href="{% url 'pagina_inicial' %}" class="nav-link {% if request.resolver_match.url_name == 'pagina_inicial' %}active{% endif %}" {% if request.resolver_match.url_name == 'pagina_inicial' %}aria-current="page"{% endif %} title="Página inicial">
+    <nav class="desktop-nav" aria-label="Navegação principal">
 
+      <!-- PÁGINA INICIAL -->
+      <a href="{% url 'pagina_inicial' %}"
+        class="nav-link {% if request.resolver_match.url_name == 'pagina_inicial' %}active{% endif %}" {% if request.resolver_match.url_name == 'pagina_inicial' %}aria-current="page" {% endif %}>
         <i class="bi bi-house-door" aria-hidden="true"></i>
-        <span>Painel</span>
+        <span>Página inicial</span>
       </a>
 
 
       <!-- CATÁLOGO -->
       <a href="{% url 'livro_lista' %}"
-        class="nav-link {% if request.resolver_match.url_name == 'livro_lista' or request.resolver_match.url_name == 'livro_detalhe' %}active{% endif %}" {% if request.resolver_match.url_name == 'livro_lista' or request.resolver_match.url_name == 'livro_detalhe' %}aria-current="page"{% endif %} title="Catálogo de livros">
-
+        class="nav-link {% if request.resolver_match.url_name == 'livro_lista' or request.resolver_match.url_name == 'livro_detalhe' %}active{% endif %}"
+        {% if request.resolver_match.url_name == 'livro_lista' or request.resolver_match.url_name == 'livro_detalhe' %}aria-current="page" {% endif %}>
         <i class="bi bi-book" aria-hidden="true"></i>
         <span>Catálogo</span>
       </a>
@@ -42,82 +44,94 @@
 
       <!-- BIBLIOTECA DIGITAL -->
       <a href="{% url 'livros_digitais' %}"
-        class="nav-link {% if request.resolver_match.url_name == 'livros_digitais' or request.resolver_match.url_name == 'pesquisar_livros_digitais' %}active{% endif %}" {% if request.resolver_match.url_name == 'livros_digitais' or request.resolver_match.url_name == 'pesquisar_livros_digitais' %}aria-current="page"{% endif %}
-        title="Ler e pesquisar livros digitais">
-
-        <i class="bi bi-book-half" aria-hidden="true"></i>
+        class="nav-link {% if request.resolver_match.url_name == 'livros_digitais' or request.resolver_match.url_name == 'pesquisar_livros_digitais' %}active{% endif %}"
+        {% if request.resolver_match.url_name == 'livros_digitais' or request.resolver_match.url_name == 'pesquisar_livros_digitais' %}aria-current="page" {% endif %}>
+        <i class="bi bi-journal-richtext" aria-hidden="true"></i>
         <span>Biblioteca Digital</span>
       </a>
 
 
-      <!-- SERVIÇOS DE ESTUDANTES E DOCENTES -->
-      {% if user.is_authenticated and user.perfil_id == 3 or user.is_authenticated and user.perfil_id == 4 %} <a href="{% url 'reserva_lista' %}" class="nav-link {% if request.resolver_match.url_name == 'reserva_lista' or request.resolver_match.url_name == 'reserva_detalhe' %}active{% endif %}" {% if request.resolver_match.url_name == 'reserva_lista' or request.resolver_match.url_name == 'reserva_detalhe' %}aria-current="page"{% endif %} title="As minhas reservas">
+      <!-- SERVIÇOS DOS ESTUDANTES E DOCENTES -->
+      {% if user.is_authenticated and user.perfil_id == 3 or user.is_authenticated and user.perfil_id == 4 %}
+      <details class="nav-dropdown">
 
-        <i class="bi bi-bookmark-check" aria-hidden="true"></i>
-        <span>Reservas</span>
-      </a>
+        <summary
+          class="nav-link nav-dropdown-trigger {% if request.resolver_match.url_name == 'reserva_lista' or request.resolver_match.url_name == 'reserva_detalhe' or request.resolver_match.url_name == 'emprestimo_lista' or request.resolver_match.url_name == 'emprestimo_detalhe' or request.resolver_match.url_name == 'pedido_lista' or request.resolver_match.url_name == 'pedido_criar' or request.resolver_match.url_name == 'pedido_detalhe' %}active{% endif %}">
+          <i class="bi bi-grid" aria-hidden="true"></i>
+          <span>Serviços</span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </summary>
 
+        <div class="nav-dropdown-menu">
 
-      <a href="{% url 'emprestimo_lista' %}"
-        class="nav-link {% if request.resolver_match.url_name == 'emprestimo_lista' or request.resolver_match.url_name == 'emprestimo_detalhe' %}active{% endif %}" {% if request.resolver_match.url_name == 'emprestimo_lista' or request.resolver_match.url_name == 'emprestimo_detalhe' %}aria-current="page"{% endif %}
-        title="Os meus empréstimos">
+          <a href="{% url 'reserva_lista' %}"
+            class="{% if request.resolver_match.url_name == 'reserva_lista' or request.resolver_match.url_name == 'reserva_detalhe' %}active{% endif %}">
+            <i class="bi bi-bookmark-check" aria-hidden="true"></i>
+            <span>As minhas reservas</span>
+          </a>
 
-        <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
-        <span>Empréstimos</span>
-      </a>
+          <a href="{% url 'emprestimo_lista' %}"
+            class="{% if request.resolver_match.url_name == 'emprestimo_lista' or request.resolver_match.url_name == 'emprestimo_detalhe' %}active{% endif %}">
+            <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+            <span>Os meus empréstimos</span>
+          </a>
 
+          <a href="{% url 'pedido_lista' %}"
+            class="{% if request.resolver_match.url_name == 'pedido_lista' or request.resolver_match.url_name == 'pedido_criar' or request.resolver_match.url_name == 'pedido_detalhe' %}active{% endif %}">
+            <i class="bi bi-journal-plus" aria-hidden="true"></i>
+            <span>Os meus pedidos</span>
+          </a>
 
-      <a href="{% url 'pedido_lista' %}"
-        class="nav-link {% if request.resolver_match.url_name == 'pedido_lista' or request.resolver_match.url_name == 'pedido_criar' or request.resolver_match.url_name == 'pedido_detalhe' %}active{% endif %}" {% if request.resolver_match.url_name == 'pedido_lista' or request.resolver_match.url_name == 'pedido_criar' or request.resolver_match.url_name == 'pedido_detalhe' %}aria-current="page"{% endif %} title="Os meus pedidos">
-
-        <i class="bi bi-journal-plus" aria-hidden="true"></i>
-        <span>Pedidos</span>
-      </a>
-
+        </div>
+      </details>
       {% endif %}
 
 
       <!-- GESTÃO ADMINISTRATIVA -->
-      {% if user.is_authenticated and user.perfil_id == 1 or user.is_authenticated and user.perfil_id == 2 %} <span class="nav-separator" aria-hidden="true"></span> <a href="{% url 'dashboard' %}" class="nav-link nav-link--staff {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %} title="Painel de gestão">
+      {% if user.is_authenticated and user.perfil_id == 1 or user.is_authenticated and user.perfil_id == 2 %}
+      <details class="nav-dropdown nav-dropdown--staff">
 
-        <i class="bi bi-speedometer2" aria-hidden="true"></i>
-        <span>Gestão</span>
-      </a>
+        <summary
+          class="nav-link nav-dropdown-trigger {% if request.resolver_match.url_name == 'dashboard' or request.resolver_match.url_name == 'reserva_lista' or request.resolver_match.url_name == 'reserva_detalhe' or request.resolver_match.url_name == 'emprestimo_lista' or request.resolver_match.url_name == 'emprestimo_detalhe' or request.resolver_match.url_name == 'pedido_lista' or request.resolver_match.url_name == 'pedido_detalhe' or request.resolver_match.url_name == 'solicitacao_emprestimo_lista' or request.resolver_match.url_name == 'solicitacao_emprestimo_detalhe' or request.resolver_match.url_name == 'solicitacao_emprestimo_aprovar' or request.resolver_match.url_name == 'solicitacao_emprestimo_rejeitar' or request.resolver_match.url_name == 'solicitacao_emprestimo_confirmar_entrega' %}active{% endif %}">
+          <i class="bi bi-gear" aria-hidden="true"></i>
+          <span>Gestão</span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </summary>
 
+        <div class="nav-dropdown-menu">
 
-      <a href="{% url 'reserva_lista' %}"
-        class="nav-link nav-link--staff {% if request.resolver_match.url_name == 'reserva_lista' or request.resolver_match.url_name == 'reserva_detalhe' %}active{% endif %}" {% if request.resolver_match.url_name == 'reserva_lista' or request.resolver_match.url_name == 'reserva_detalhe' %}aria-current="page"{% endif %} title="Gestão de reservas">
+          <a href="{% url 'dashboard' %}"
+            class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+            <i class="bi bi-speedometer2" aria-hidden="true"></i>
+            <span>Painel de gestão</span>
+          </a>
 
-        <i class="bi bi-bookmark-check" aria-hidden="true"></i>
-        <span>Reservas</span>
-      </a>
+          <a href="{% url 'reserva_lista' %}"
+            class="{% if request.resolver_match.url_name == 'reserva_lista' or request.resolver_match.url_name == 'reserva_detalhe' %}active{% endif %}">
+            <i class="bi bi-bookmark-check" aria-hidden="true"></i>
+            <span>Gestão de reservas</span>
+          </a>
 
+          <a href="{% url 'emprestimo_lista' %}"
+            class="{% if request.resolver_match.url_name == 'emprestimo_lista' or request.resolver_match.url_name == 'emprestimo_detalhe' %}active{% endif %}">
+            <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+            <span>Gestão de empréstimos</span>
+          </a>
 
-      <a href="{% url 'emprestimo_lista' %}"
-        class="nav-link nav-link--staff {% if request.resolver_match.url_name == 'emprestimo_lista' or request.resolver_match.url_name == 'emprestimo_detalhe' %}active{% endif %}" {% if request.resolver_match.url_name == 'emprestimo_lista' or request.resolver_match.url_name == 'emprestimo_detalhe' %}aria-current="page"{% endif %}
-        title="Gestão de empréstimos">
+          <a href="{% url 'pedido_lista' %}"
+            class="{% if request.resolver_match.url_name == 'pedido_lista' or request.resolver_match.url_name == 'pedido_detalhe' %}active{% endif %}">
+            <i class="bi bi-journal-plus" aria-hidden="true"></i>
+            <span>Pedidos de aquisição</span>
+          </a>
 
-        <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
-        <span>Empréstimos</span>
-      </a>
+          <a href="{% url 'solicitacao_emprestimo_lista' %}"
+            class="{% if request.resolver_match.url_name == 'solicitacao_emprestimo_lista' or request.resolver_match.url_name == 'solicitacao_emprestimo_detalhe' or request.resolver_match.url_name == 'solicitacao_emprestimo_aprovar' or request.resolver_match.url_name == 'solicitacao_emprestimo_rejeitar' or request.resolver_match.url_name == 'solicitacao_emprestimo_confirmar_entrega' %}active{% endif %}">
+            <i class="bi bi-clipboard2-check" aria-hidden="true"></i>
+            <span>Solicitações de empréstimo</span>
+          </a>
 
-
-      <a href="{% url 'pedido_lista' %}"
-        class="nav-link nav-link--staff {% if request.resolver_match.url_name == 'pedido_lista' or request.resolver_match.url_name == 'pedido_detalhe' %}active{% endif %}" {% if request.resolver_match.url_name == 'pedido_lista' or request.resolver_match.url_name == 'pedido_detalhe' %}aria-current="page"{% endif %} title="Pedidos de aquisição">
-
-        <i class="bi bi-journal-plus" aria-hidden="true"></i>
-        <span>Aquisições</span>
-      </a>
-
-
-      <a href="{% url 'solicitacao_emprestimo_lista' %}"
-        class="nav-link nav-link--staff {% if request.resolver_match.url_name == 'solicitacao_emprestimo_lista' or request.resolver_match.url_name == 'solicitacao_emprestimo_detalhe' or request.resolver_match.url_name == 'solicitacao_emprestimo_aprovar' or request.resolver_match.url_name == 'solicitacao_emprestimo_rejeitar' or request.resolver_match.url_name == 'solicitacao_emprestimo_confirmar_entrega' %}active{% endif %}" {% if request.resolver_match.url_name == 'solicitacao_emprestimo_lista' or request.resolver_match.url_name == 'solicitacao_emprestimo_detalhe' or request.resolver_match.url_name == 'solicitacao_emprestimo_aprovar' or request.resolver_match.url_name == 'solicitacao_emprestimo_rejeitar' or request.resolver_match.url_name == 'solicitacao_emprestimo_confirmar_entrega' %}aria-current="page"{% endif %}
-        title="Solicitações de empréstimo">
-
-        <i class="bi bi-clipboard2-check" aria-hidden="true"></i>
-        <span>Solicitações</span>
-      </a>
-
+        </div>
+      </details>
       {% endif %}
 
     </nav>
@@ -125,14 +139,8 @@
 
     <!-- DATA E HORA -->
     <div class="header-datetime" aria-label="Data e hora de Angola">
-
-      <i class="bi bi-calendar3 header-calendar-icon" aria-hidden="true"></i>
-
-      <div class="clock-content">
-        <span id="headerDate" class="header-date">A carregar data...</span>
-        <strong id="headerTime" class="header-time">--:--:--</strong>
-      </div>
-
+      <span id="headerDate" class="header-date"><i class="bi bi-calendar3" aria-hidden="true"></i> A carregar...</span>
+      <strong id="headerTime" class="header-time"><i class="bi bi-clock" aria-hidden="true"></i> --:--</strong>
     </div>
 
 
@@ -141,21 +149,42 @@
 
       <!-- VISITANTES -->
       {% if not user.is_authenticated %}
-
-      <a href="{% url 'login' %}" class="nav-link">
+      <a href="{% url 'login' %}" class="header-login">
         <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
         <span>Iniciar sessão</span>
       </a>
 
-      <a href="{% url 'registo' %}" class="nav-link">
+      <a href="{% url 'registo' %}" class="header-register">
         <i class="bi bi-person-plus" aria-hidden="true"></i>
         <span>Criar conta</span>
       </a>
-
       {% endif %}
 
 
+      <!-- UTILIZADORES AUTENTICADOS -->
       {% if user.is_authenticated %}
+
+      <!-- NOTIFICAÇÕES -->
+      <div class="header-notifications">
+
+        <button type="button" class="header-notification-link" id="notificationsToggle" aria-label="Abrir notificações"
+          title="Notificações" aria-expanded="false" aria-controls="notificationsPopover">
+
+          <i class="bi bi-bell" aria-hidden="true"></i>
+
+          {% if notificacoes_nao_lidas %}
+          <span class="notification-badge" id="notificationsBadge"
+            aria-label="{{ notificacoes_nao_lidas }} notificações não lidas">
+            {% if notificacoes_nao_lidas > 99 %}99+{% else %}{{ notificacoes_nao_lidas }}{% endif %}
+          </span>
+          {% endif %}
+
+        </button>
+
+        {% include "notificacoes/partials/notificacoes_modal.html" %}
+
+      </div>
+
 
       <!-- MENU DO UTILIZADOR -->
       <details class="header-user-menu">
@@ -163,22 +192,18 @@
         <summary class="header-user-trigger">
 
           <span class="header-user-avatar">
-
             {% if user.foto_url %}
-            <img src="{{ user.foto_url }}" alt="Fotografia de {{ user.nome_completo }}" width="36" height="36"
+            <img src="{{ user.foto_url }}" alt="Fotografia de {{ user.nome_completo }}" width="34" height="34"
               loading="lazy" decoding="async">
             {% else %}
             {{ user.nome_completo|first|upper }}
             {% endif %}
-
           </span>
-
 
           <span class="header-user-info">
             <strong>{{ user.nome_completo }}</strong>
             <small>{{ user.perfil.nome|default:"Utilizador" }}</small>
           </span>
-
 
           <i class="bi bi-chevron-down header-user-chevron" aria-hidden="true"></i>
 
@@ -189,22 +214,19 @@
 
           <!-- PERFIL -->
           <a href="{% url 'perfil' %}" class="user-dropdown-profile">
-
             <i class="bi bi-person-circle" aria-hidden="true"></i>
 
             <span>
               <strong>Meu perfil</strong>
               <small>Consultar e actualizar os meus dados</small>
             </span>
-
           </a>
 
 
-          <!-- SERVIÇOS DO LEITOR -->
+          <!-- SERVIÇOS DO ESTUDANTE E DOCENTE -->
           {% if user.perfil_id == 3 or user.perfil_id == 4 %}
 
           <div class="header-user-divider"></div>
-
           <span class="dropdown-section-label">Os meus serviços</span>
 
           <a href="{% url 'reserva_lista' %}">
@@ -229,7 +251,6 @@
           {% if user.perfil_id == 1 or user.perfil_id == 2 %}
 
           <div class="header-user-divider"></div>
-
           <span class="dropdown-section-label">Administração</span>
 
           <a href="{% url 'dashboard' %}">
@@ -262,7 +283,6 @@
 
           <!-- CONTA -->
           <div class="header-user-divider"></div>
-
           <span class="dropdown-section-label">Conta</span>
 
           <a href="{% url 'notificacoes:lista' %}">
@@ -272,8 +292,6 @@
 
           <div class="header-user-divider"></div>
 
-
-          <!-- TERMINAR SESSÃO -->
           <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}
 
@@ -284,38 +302,9 @@
           </form>
 
         </div>
-
       </details>
 
-
-      <!-- NOTIFICAÇÕES -->
-      <div class="header-notifications">
-
-        <button type="button" class="header-notification-link" id="notificationsToggle" aria-label="Abrir notificações"
-          title="Notificações" aria-expanded="false" aria-controls="notificationsPopover">
-
-          <i class="bi bi-bell" aria-hidden="true"></i>
-
-          {% if notificacoes_nao_lidas %}
-          <span class="notification-badge" id="notificationsBadge"
-            aria-label="{{ notificacoes_nao_lidas }} notificações não lidas">
-
-            {% if notificacoes_nao_lidas > 99 %}
-            99+
-            {% else %}
-            {{ notificacoes_nao_lidas }}
-            {% endif %}
-
-          </span>
-          {% endif %}
-
-        </button>
-
-
-        <!-- PAINEL DE NOTIFICAÇÕES -->
-        {% include "notificacoes/partials/notificacoes_modal.html" %}
-
-      </div>
+      {% endif %}
 
 
       <!-- MENU RESPONSIVO -->
@@ -328,9 +317,6 @@
 
       </button>
 
-      {% endif %}
-
     </div>
-
   </div>
 </header>

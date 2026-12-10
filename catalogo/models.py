@@ -173,7 +173,16 @@ class LivroCurso(models.Model):
         related_name="relacoes_livros"
     )
 
-    tipo = models.CharField(max_length=12)
+    TIPOS = [
+    ("basica", "Bibliografia básica"),
+    ("complementar", "Bibliografia complementar"),
+    ]
+
+    tipo = models.CharField(
+        max_length=12,
+        choices=TIPOS,
+        default="basica",
+    )
 
     class Meta:
         managed = False
@@ -196,7 +205,17 @@ class LivroDigital(models.Model):
         related_name="versoes_digitais"
     )
 
-    formato = models.CharField(max_length=5)
+    FORMATOS = [
+    ("pdf", "PDF"),
+    ("epub", "EPUB"),
+    ("outro", "Outro"),
+    ]
+
+    formato = models.CharField(
+        max_length=5,
+        choices=FORMATOS,
+        default="pdf",
+    )
     caminho = models.CharField(max_length=255)
     activo = models.BooleanField(default=True)
 

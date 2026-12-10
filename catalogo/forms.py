@@ -1,13 +1,14 @@
 
 from django import forms
 
-from .models import Livro, Autor, Categoria, Editora, Exemplar
+from usuarios.models import Curso
+from .models import Livro, Autor, Categoria, Editora, Exemplar, LivroCurso
 
 
 class LivroForm(forms.ModelForm):
 
     autores = forms.ModelMultipleChoiceField(
-        queryset=Autor.objects.all(),
+        queryset=Autor.objects.none(),
         required=False,
         label="Autores",
         widget=forms.SelectMultiple(attrs={
@@ -16,9 +17,30 @@ class LivroForm(forms.ModelForm):
         }),
         help_text=(
             "Pode seleccionar vários autores. "
-            "No computador, mantenha Ctrl pressionado "
-            "para seleccionar mais de um."
+            "Mantenha Ctrl pressionado para seleccionar mais de um."
         ),
+    )
+
+    cursos_basicos = forms.ModelMultipleChoiceField(
+        queryset=Curso.objects.none(),
+        required=False,
+        label="Bibliografia básica",
+        widget=forms.SelectMultiple(attrs={
+            "class": "form-control",
+            "size": "6",
+        }),
+        help_text="Seleccione os cursos para os quais o livro é bibliografia básica.",
+    )
+
+    cursos_complementares = forms.ModelMultipleChoiceField(
+        queryset=Curso.objects.none(),
+        required=False,
+        label="Bibliografia complementar",
+        widget=forms.SelectMultiple(attrs={
+            "class": "form-control",
+            "size": "6",
+        }),
+        help_text="Seleccione os cursos para os quais o livro é bibliografia complementar.",
     )
 
     class Meta:
@@ -32,6 +54,8 @@ class LivroForm(forms.ModelForm):
             "ano_publicacao",
             "edicao",
             "descricao",
+            "cursos_basicos",
+            "cursos_complementares",
         ]
 
         labels = {
@@ -80,34 +104,60 @@ class LivroForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields["autores"].queryset = (
-            Autor.objects.order_by("nome")
-        )
+        self.fields["autores"].queryset = Autor.objects.order_by("nome")
+        self.fields["categoria"].queryset = Categoria.objects.order_by("nome")
+        self.fields["editora"].queryset = Editora.objects.order_by("nome")
 
-        self.fields["categoria"].queryset = (
-            Categoria.objects.order_by("nome")
-        )
+        cursos = Curso.objects.order_by("nome")
 
-        self.fields["editora"].queryset = (
-            Editora.objects.order_by("nome")
-        )
+        self.fields["cursos_basicos"].queryset = cursos
+        self.fields["cursos_complementares"].queryset = cursos
 
-        self.fields["categoria"].empty_label = (
-            "Seleccione uma categoria"
-        )
+        self.fields["categoria"].empty_label = "Seleccione uma categoria"
+        self.fields["editora"].empty_label = "Seleccione uma editora"
 
-        self.fields["editora"].empty_label = (
-            "Seleccione uma editora"
-        )
+        if self.instance and self.instance.pk:
+            associacoes = LivroCurso.objects.filter(
+                livro=self.instance
+            )
+
+            self.fields["cursos_basicos"].initial = associacoes.filter(
+                tipo="basica"
+            ).values_list("curso_id", flat=True)
+
+            self.fields["cursos_complementares"].initial = associacoes.filter(
+                tipo="complementar"
+            ).values_list("curso_id", flat=True)
 
         for field in self.fields.values():
-            field.widget.attrs.setdefault(
-                "class",
-                "form-control",
-            )
+            field.widget.attrs.setdefault("class", "form-control")
 
             if field.required:
                 field.widget.attrs["required"] = "required"
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        cursos_basicos = cleaned_data.get("cursos_basicos")
+        cursos_complementares = cleaned_data.get("cursos_complementares")
+
+        if cursos_basicos is not None and cursos_complementares is not None:
+            ids_basicos = set(
+                cursos_basicos.values_list("pk", flat=True)
+            )
+            ids_complementares = set(
+                cursos_complementares.values_list("pk", flat=True)
+            )
+
+            repetidos = ids_basicos.intersection(ids_complementares)
+
+            if repetidos:
+                raise forms.ValidationError(
+                    "Um curso não pode ter o mesmo livro classificado "
+                    "simultaneamente como bibliografia básica e complementar."
+                )
+
+        return cleaned_data
 
     def clean_isbn(self):
         isbn = self.cleaned_data.get("isbn")
@@ -189,5 +239,4 @@ class ExemplarForm(forms.ModelForm):
         return codigo
 
     def clean_estado(self):
-      
-        return "disponivel"
+        return self.cleaned_data["estado"]
