@@ -1335,3 +1335,861 @@
         transition: none !important;
     }
 }
+
+/* ==========================================================
+   CORRECCAO FINAL - CABECALHO TRANSPARENTE ISPM
+   Transparência permanente, incluindo o estado compacto.
+   ========================================================== */
+
+.site-header,
+.site-header.is-compact {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.site-header::before,
+.site-header::after,
+.site-header.is-compact::before,
+.site-header.is-compact::after {
+    content: none !important;
+    display: none !important;
+}
+
+.site-header .brand-logo-wrapper,
+.site-header.is-compact .brand-logo-wrapper {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    padding: 0 !important;
+}
+
+.site-header .brand-logo-wrapper img,
+.site-header .brand-logo,
+.site-header.is-compact .brand-logo-wrapper img,
+.site-header.is-compact .brand-logo {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+.site-header .brand-logo-wrapper::before,
+.site-header .brand-logo-wrapper::after,
+.site-header.is-compact .brand-logo-wrapper::before,
+.site-header.is-compact .brand-logo-wrapper::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Fim da correcção do cabeçalho */
+
+/* VISITANTES — MENU RESPONSIVO */
+@media (max-width: 600px) {
+    .site-header .header-actions > .header-login,
+    .site-header .header-actions > .header-register {
+        display: none !important;
+    }
+}
+
+
+/* ==========================================================
+   NAVBAR TRANSPARENTE SOBRE A HERO — APENAS HOME
+   ========================================================== */
+
+body:has(.opac-home) .site-header,
+body:has(.opac-home) .site-header.is-compact {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    min-height: 60px !important;
+    height: auto !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    z-index: 1200 !important;
+}
+
+body:has(.opac-home) .site-header::before,
+body:has(.opac-home) .site-header::after {
+    display: none !important;
+    content: none !important;
+}
+
+body:has(.opac-home) {
+    background: transparent !important;
+}
+
+
+/* ==========================================================
+   CORRECÇÃO FINAL — NAVBAR FIXA NA PÁGINA INICIAL
+   Esta regra prevalece sobre os estados anteriores.
+   ========================================================== */
+
+html:has(.opac-home),
+body:has(.opac-home) {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body:has(.opac-home) .site-header,
+body:has(.opac-home) .site-header.is-compact {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    z-index: 99999 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    transform: none !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Compensação para o conteúdo não ficar escondido */
+body:has(.opac-home) .opac-home {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+body:has(.opac-home) .opac-hero {
+    margin-top: 0 !important;
+    padding-top: 104px !important;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    body:has(.opac-home) .opac-hero {
+        padding-top: 88px !important;
+    }
+}
+/* ==========================================================
+   NAVBAR ISPM — IDENTIDADE INSTITUCIONAL E LEGIBILIDADE
+   Actualização: 11-12-2026
+   ========================================================== */
+
+.site-header {
+    color: #fff !important;
+    background: rgba(53, 19, 51, .94) !important;
+    border-bottom: 1px solid rgba(214, 180, 119, .24) !important;
+    box-shadow: 0 5px 22px rgba(20, 5, 20, .16) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+.site-header .header-inner {
+    min-height: 76px;
+    gap: clamp(10px, 1.4vw, 22px);
+}
+
+/* Identidade institucional */
+.site-header .brand {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 11px;
+    min-width: max-content;
+    color: #fff !important;
+    text-decoration: none !important;
+}
+
+.site-header .brand-logo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.site-header .brand-logo {
+    display: block;
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    background: transparent !important;
+}
+
+.site-header .brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    line-height: 1.15;
+}
+
+.site-header .brand-text strong {
+    color: #fff !important;
+    font-size: 1.04rem;
+    font-weight: 800;
+    letter-spacing: .025em;
+}
+
+.site-header .brand-institution {
+    color: #e6c98f !important;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .035em;
+}
+
+/* Navegação principal */
+.site-header .desktop-nav {
+    align-items: center;
+    gap: 4px;
+}
+
+.site-header .desktop-nav .nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 9px 11px;
+    color: rgba(255, 255, 255, .94) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 9px;
+    font-size: .84rem;
+    font-weight: 650;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.site-header .desktop-nav .nav-link i {
+    color: #e6c98f !important;
+    font-size: .98rem;
+}
+
+.site-header .desktop-nav .nav-link:hover,
+.site-header .desktop-nav .nav-link.active,
+.site-header .desktop-nav .nav-link[aria-current="page"] {
+    color: #fff !important;
+    background: rgba(214, 180, 119, .14) !important;
+    border-color: rgba(214, 180, 119, .28) !important;
+}
+
+.site-header .desktop-nav .nav-link:hover i,
+.site-header .desktop-nav .nav-link.active i {
+    color: #f0cf8e !important;
+}
+
+/* Data e hora */
+.site-header .header-datetime {
+    color: rgba(255, 255, 255, .94) !important;
+    font-size: .76rem;
+    font-weight: 600;
+}
+
+.site-header .header-date,
+.site-header .header-time {
+    color: inherit !important;
+}
+
+.site-header .header-datetime i {
+    color: #e6c98f !important;
+}
+
+/* Área das acções */
+.site-header .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+/* Botão iniciar sessão */
+.site-header .header-login {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 41px;
+    padding: 9px 14px;
+    color: #fff !important;
+    background: rgba(255, 255, 255, .08) !important;
+    border: 1px solid rgba(230, 201, 143, .72) !important;
+    border-radius: 9px;
+    font-size: .83rem;
+    font-weight: 750;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.site-header .header-login i {
+    color: #f0cf8e !important;
+}
+
+.site-header .header-login:hover {
+    color: #351333 !important;
+    background: #e6c98f !important;
+    border-color: #e6c98f !important;
+}
+
+/* Botão criar conta */
+.site-header .header-register {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 41px;
+    padding: 9px 15px;
+    color: #351333 !important;
+    background: linear-gradient(135deg, #f0d69e, #d6b477) !important;
+    border: 1px solid #e6c98f !important;
+    border-radius: 9px;
+    font-size: .83rem;
+    font-weight: 800;
+    text-decoration: none !important;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
+    transition: .2s ease;
+}
+
+.site-header .header-register i {
+    color: #351333 !important;
+}
+
+.site-header .header-register:hover {
+    color: #fff !important;
+    background: #70243d !important;
+    border-color: #e6c98f !important;
+    transform: translateY(-1px);
+}
+
+/* Notificações */
+.site-header .header-notification-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 41px;
+    height: 41px;
+    color: #fff !important;
+    background: rgba(255, 255, 255, .08) !important;
+    border: 1px solid rgba(230, 201, 143, .3) !important;
+    border-radius: 10px;
+}
+
+.site-header .header-notification-link i {
+    color: #f0cf8e !important;
+    font-size: 1.12rem;
+}
+
+.site-header .header-notification-link:hover {
+    background: rgba(214, 180, 119, .18) !important;
+    border-color: #e6c98f !important;
+}
+
+/* Identificação do utilizador autenticado */
+.site-header .header-user-trigger {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 4px 9px;
+    color: #fff !important;
+    background: rgba(255, 255, 255, .07) !important;
+    border: 1px solid rgba(230, 201, 143, .3) !important;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.site-header .header-user-info strong {
+    display: block;
+    max-width: 150px;
+    overflow: hidden;
+    color: #fff !important;
+    font-size: .79rem;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.site-header .header-user-info small {
+    display: block;
+    margin-top: 2px;
+    color: #e6c98f !important;
+    font-size: .68rem;
+    font-weight: 600;
+}
+
+.site-header .header-user-chevron {
+    color: #e6c98f !important;
+}
+
+/* Menus suspensos */
+.site-header .nav-dropdown-menu,
+.site-header .header-user-dropdown {
+    color: #351333 !important;
+    background: #fff !important;
+    border: 1px solid rgba(112, 36, 61, .14) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 14px 35px rgba(25, 8, 25, .2) !important;
+}
+
+.site-header .nav-dropdown-menu a,
+.site-header .header-user-dropdown a {
+    color: #4b172d !important;
+    font-weight: 600;
+    text-decoration: none !important;
+}
+
+.site-header .nav-dropdown-menu a:hover,
+.site-header .header-user-dropdown a:hover {
+    color: #70243d !important;
+    background: #f8f1f4 !important;
+}
+
+.site-header .nav-dropdown-menu a i,
+.site-header .header-user-dropdown a i {
+    color: #9a5369 !important;
+}
+
+.site-header .header-user-dropdown strong,
+.site-header .header-user-dropdown small,
+.site-header .dropdown-section-label {
+    color: #4b172d !important;
+}
+
+.site-header .header-user-dropdown .dropdown-section-label {
+    font-size: .69rem;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+/* Terminar sessão */
+.site-header .header-logout-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 10px 13px;
+    color: #8b263e !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 8px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.site-header .header-logout-button:hover {
+    background: #fbf0f2 !important;
+}
+
+/* Menu móvel */
+.site-header .menu-toggle {
+    color: #fff !important;
+    background: rgba(255, 255, 255, .08) !important;
+    border: 1px solid rgba(230, 201, 143, .4) !important;
+    border-radius: 9px;
+}
+
+.site-header .menu-toggle .menu-icon {
+    stroke: #f0cf8e !important;
+}
+
+/* Adaptação a ecrãs menores */
+@media (max-width: 1100px) {
+    .site-header .header-datetime {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-header .brand-institution {
+        font-size: .61rem;
+    }
+
+    .site-header .brand-text strong {
+        font-size: .94rem;
+    }
+
+    .site-header .header-inner {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header .header-login,
+    .site-header .header-register {
+        min-height: 36px;
+        padding: 7px 9px;
+        gap: 5px;
+        font-size: .72rem;
+    }
+
+    .site-header .header-actions {
+        gap: 5px;
+    }
+
+    .site-header .brand-logo-wrapper,
+    .site-header .brand-logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    .site-header .brand-logo-wrapper {
+        flex-basis: 38px;
+    }
+
+    .site-header .brand-institution {
+        max-width: 145px;
+        line-height: 1.2;
+    }
+}
+
+
+/* ==========================================================
+   NAVBAR ISPM — DIMENSÕES COMPACTAS E FOTOGRAFIA DO UTILIZADOR
+   ========================================================== */
+
+.site-header .header-inner {
+    min-height: 66px !important;
+    gap: 12px !important;
+}
+
+/* Logótipo e identidade */
+.site-header .brand {
+    gap: 8px !important;
+}
+
+.site-header .brand-logo-wrapper,
+.site-header .brand-logo {
+    width: 38px !important;
+    height: 38px !important;
+}
+
+.site-header .brand-logo-wrapper {
+    flex-basis: 38px !important;
+}
+
+.site-header .brand-text strong {
+    font-size: .88rem !important;
+    line-height: 1.15 !important;
+}
+
+.site-header .brand-institution {
+    font-size: .59rem !important;
+    line-height: 1.2 !important;
+}
+
+/* Links da navegação */
+.site-header .desktop-nav {
+    gap: 2px !important;
+}
+
+.site-header .desktop-nav .nav-link {
+    min-height: 34px !important;
+    padding: 7px 8px !important;
+    gap: 5px !important;
+    font-size: .75rem !important;
+    font-weight: 650 !important;
+    border-radius: 7px !important;
+}
+
+.site-header .desktop-nav .nav-link i {
+    font-size: .82rem !important;
+}
+
+/* Data e hora */
+.site-header .header-datetime {
+    font-size: .68rem !important;
+}
+
+/* Botões de autenticação */
+.site-header .header-login,
+.site-header .header-register {
+    min-height: 35px !important;
+    padding: 7px 10px !important;
+    gap: 6px !important;
+    font-size: .74rem !important;
+    border-radius: 8px !important;
+}
+
+.site-header .header-login i,
+.site-header .header-register i {
+    font-size: .82rem !important;
+}
+
+/* Notificações */
+.site-header .header-notification-link {
+    width: 35px !important;
+    height: 35px !important;
+}
+
+.site-header .header-notification-link i {
+    font-size: .95rem !important;
+}
+
+/* Fotografia do utilizador autenticado */
+.site-header .header-user-trigger {
+    min-height: 38px !important;
+    padding: 3px 7px !important;
+    gap: 7px !important;
+}
+
+.site-header .header-user-avatar {
+    display: flex !important;
+    flex: 0 0 32px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 32px !important;
+    height: 32px !important;
+    overflow: hidden !important;
+    border-radius: 50% !important;
+    background: #70243d !important;
+    color: #fff !important;
+    font-size: .78rem !important;
+    font-weight: 750 !important;
+}
+
+.site-header .header-user-avatar img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border: 2px solid #d6b477 !important;
+    border-radius: 50% !important;
+}
+
+.site-header .header-user-info strong {
+    max-width: 115px !important;
+    font-size: .71rem !important;
+    line-height: 1.2 !important;
+}
+
+.site-header .header-user-info small {
+    font-size: .61rem !important;
+}
+
+.site-header .header-user-chevron {
+    font-size: .68rem !important;
+}
+
+/* Ícones e textos dos menus */
+.site-header .nav-dropdown-menu a,
+.site-header .header-user-dropdown a {
+    font-size: .79rem !important;
+}
+
+.site-header .nav-dropdown-menu a i,
+.site-header .header-user-dropdown a i {
+    font-size: .88rem !important;
+}
+
+/* Botão do menu responsivo */
+.site-header .menu-toggle {
+    width: 35px !important;
+    height: 35px !important;
+}
+
+.site-header .menu-icon {
+    width: 19px !important;
+    height: 19px !important;
+}
+
+/* Ecrãs pequenos */
+@media (max-width: 768px) {
+    .site-header .header-inner {
+        min-height: 60px !important;
+        gap: 7px !important;
+    }
+
+    .site-header .brand-text strong {
+        font-size: .82rem !important;
+    }
+
+    .site-header .brand-institution {
+        font-size: .55rem !important;
+    }
+
+    .site-header .header-user-info strong {
+        max-width: 85px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-header .header-user-info {
+        display: none !important;
+    }
+
+    .site-header .header-user-trigger {
+        padding: 2px !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+}
+
+
+/* ==========================================================
+   AJUSTE FINAL NAVBAR ISPM 2026-12-11
+   Acento rosa-malva, sem fundos nem bordas nos controlos
+   ========================================================== */
+
+:root {
+    --ispm-navbar-accent: #d9a6b5;
+}
+
+/* Garantir a apresentação dos ícones Bootstrap */
+.site-header .desktop-nav .nav-link > i,
+.site-header .header-actions i,
+.site-header .header-datetime i,
+.site-header .header-user-chevron,
+.site-sidebar .sidebar-nav .sidebar-link > i,
+.site-sidebar .sidebar-notification-link > i,
+.site-sidebar .sidebar-note-icon i {
+    display: inline-block !important;
+    font-family: "bootstrap-icons" !important;
+    font-style: normal !important;
+    font-weight: normal !important;
+    line-height: 1;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Ícones e indicadores da navbar */
+.site-header .desktop-nav .nav-link > i,
+.site-header .desktop-nav .nav-link:hover > i,
+.site-header .desktop-nav .nav-link.active > i,
+.site-header .header-datetime i,
+.site-header .header-notification-link i,
+.site-header .header-user-chevron,
+.site-header .header-login i,
+.site-header .header-register i {
+    color: var(--ispm-navbar-accent) !important;
+}
+
+/* Links principais: sem fundo, borda ou sombra */
+.site-header .desktop-nav .nav-link,
+.site-header .desktop-nav .nav-link:hover,
+.site-header .desktop-nav .nav-link:active,
+.site-header .desktop-nav .nav-link.active,
+.site-header .desktop-nav .nav-link[aria-current="page"],
+.site-header .desktop-nav .nav-dropdown[open] > .nav-dropdown-trigger {
+    color: #fff !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Realce discreto do texto ao passar o cursor */
+.site-header .desktop-nav .nav-link:hover,
+.site-header .desktop-nav .nav-link.active,
+.site-header .desktop-nav .nav-link[aria-current="page"] {
+    color: var(--ispm-navbar-accent) !important;
+}
+
+/* Botões de autenticação: apresentação simples */
+.site-header .header-login,
+.site-header .header-login:hover,
+.site-header .header-register,
+.site-header .header-register:hover {
+    color: #fff !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    transform: none !important;
+}
+
+.site-header .header-login i,
+.site-header .header-register i {
+    color: var(--ispm-navbar-accent) !important;
+}
+
+/* Notificações: sem caixa, fundo ou borda */
+.site-header .header-notification-link,
+.site-header .header-notification-link:hover,
+.site-header .header-notification-link:active,
+.site-header .header-notification-link[aria-expanded="true"] {
+    color: var(--ispm-navbar-accent) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Área do utilizador: sem caixa */
+.site-header .header-user-trigger,
+.site-header .header-user-trigger:hover,
+.site-header .header-user-menu[open] .header-user-trigger {
+    color: #fff !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+.site-header .header-user-info small,
+.site-header .header-user-chevron {
+    color: var(--ispm-navbar-accent) !important;
+}
+
+/* Botão do menu móvel: sem fundo nem borda */
+.site-header .menu-toggle,
+.site-header .menu-toggle:hover,
+.site-header .menu-toggle:active,
+.site-header .menu-toggle[aria-expanded="true"] {
+    color: var(--ispm-navbar-accent) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+.site-header .menu-toggle .menu-icon {
+    stroke: var(--ispm-navbar-accent) !important;
+}
+
+/* Foco visível para navegação por teclado */
+.site-header .desktop-nav .nav-link:focus-visible,
+.site-header .header-notification-link:focus-visible,
+.site-header .header-login:focus-visible,
+.site-header .header-register:focus-visible,
+.site-header .menu-toggle:focus-visible,
+.site-header .header-user-trigger:focus-visible {
+    outline: 2px solid var(--ispm-navbar-accent) !important;
+    outline-offset: 3px;
+    box-shadow: none !important;
+}
+
+/* Sidebar: garantir que os ícones continuam visíveis */
+.site-sidebar .sidebar-nav .sidebar-link > i,
+.site-sidebar .sidebar-notification-link > i,
+.site-sidebar .sidebar-note-icon i {
+    color: #9a5369 !important;
+}
+
+.site-sidebar .sidebar-link:hover > i,
+.site-sidebar .sidebar-link.active > i {
+    color: #70243d !important;
+}

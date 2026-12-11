@@ -22197,6 +22197,172 @@ a.notificacao-pagina-link:hover {
   }
 }
 
+/* PAINEL LATERAL — ACÇÕES DOS VISITANTES */
+.sidebar-visitor-content {
+  padding: 22px 0;
+}
+
+.sidebar-visitor-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(112, 36, 61, .055);
+}
+
+.sidebar-visitor-intro>i {
+  color: #70243d;
+  font-size: 25px;
+}
+
+.sidebar-visitor-intro strong {
+  color: #351333;
+  font-size: 15px;
+}
+
+.sidebar-visitor-intro p {
+  margin: 0;
+  color: var(--text-muted, #746b73);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sidebar-visitor-actions {
+  display: grid;
+  gap: 11px;
+}
+
+.sidebar-visitor-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid #70243d;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.sidebar-visitor-login {
+  color: #fff;
+  background: #70243d;
+}
+
+.sidebar-visitor-login:hover {
+  color: #fff;
+  background: #4b172d;
+  transform: translateY(-1px);
+}
+
+.sidebar-visitor-register {
+  color: #70243d;
+  background: transparent;
+}
+
+.sidebar-visitor-register:hover {
+  color: #fff;
+  background: #70243d;
+}
+
+.sidebar-visitor-actions a i {
+  font-size: 17px;
+}
+
+
+.sidebar-visitor-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-visitor-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 45px;
+  padding: 11px 15px;
+  border: 1px solid #70243d;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease;
+}
+
+.sidebar-visitor-login {
+  color: #fff;
+  background: #70243d;
+}
+
+.sidebar-visitor-login:hover {
+  color: #fff;
+  background: #4b172d;
+}
+
+.sidebar-visitor-register {
+  color: #70243d;
+  background: transparent;
+}
+
+.sidebar-visitor-register:hover {
+  color: #fff;
+  background: #70243d;
+}
+
+.sidebar-visitor-actions i {
+  font-size: 16px;
+}
+
+/* Identidade institucional da sidebar */
+.sidebar-logo-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 48px;
+  flex: 0 0 58px;
+  overflow: hidden;
+}
+
+.sidebar-logo {
+  width: 58px !important;
+  height: 48px !important;
+  object-fit: contain;
+}
+
+.sidebar-brand-text span {
+  max-width: 210px;
+  line-height: 1.45;
+}
+
+/* NAVBAR OCULTA COM SIDEBAR ABERTA - MOBILE */
+@media (max-width: 768px) {
+
+  body.menu-open .site-header {
+    visibility: hidden !important;
+  }
+
+  /* O botão permanece visível para permitir fechar o menu */
+  body.menu-open .site-header .menu-toggle {
+    visibility: visible !important;
+    position: fixed !important;
+    top: max(12px, env(safe-area-inset-top)) !important;
+    right: max(12px, env(safe-area-inset-right)) !important;
+    z-index: 1205 !important;
+  }
+}
+
 
 
 /* ==========================================================
@@ -22205,6 +22371,10 @@ a.notificacao-pagina-link:hover {
    Vinho: #351333 | Bordô: #70243D
    Ameixa: #4B172D | Dourado: #D6B477
    ========================================================== */
+
+/* ----------------------------------------------------------
+   1. VARIÁVEIS E CONFIGURAÇÃO GERAL
+   ---------------------------------------------------------- */
 
 .opac-home {
   --opac-wine: #351333;
@@ -22221,6 +22391,7 @@ a.notificacao-pagina-link:hover {
   color: var(--opac-text);
   background: var(--opac-white);
   overflow: hidden;
+  font-family: inherit;
 }
 
 .opac-home *,
@@ -22231,21 +22402,21 @@ a.notificacao-pagina-link:hover {
 
 .opac-home .opac-container {
   width: min(1180px, calc(100% - 48px));
-  margin: 0 auto;
+  margin-inline: auto;
 }
 
-
-/* ==========================================================
-   HERO PRINCIPAL
-   ========================================================== */
+/* ----------------------------------------------------------
+   2. HERO PRINCIPAL
+   ---------------------------------------------------------- */
 
 .opac-home .opac-hero {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  min-height: 450px;
   display: flex;
   align-items: center;
+  min-height: 450px;
+  overflow: hidden;
+
   background:
     radial-gradient(circle at 82% 22%,
       rgba(214, 180, 119, 0.15),
@@ -22266,6 +22437,7 @@ a.notificacao-pagina-link:hover {
   height: 480px;
   border: 1px solid rgba(214, 180, 119, 0.22);
   border-radius: 50%;
+  pointer-events: none;
 }
 
 .opac-home .opac-hero::after {
@@ -22278,6 +22450,7 @@ a.notificacao-pagina-link:hover {
   height: 350px;
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 50%;
+  pointer-events: none;
 }
 
 .opac-home .opac-hero-content {
@@ -22286,8 +22459,7 @@ a.notificacao-pagina-link:hover {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  padding-top: 75px;
-  padding-bottom: 85px;
+  padding-block: 75px 85px;
 }
 
 .opac-home .opac-hero-copy {
@@ -22311,7 +22483,7 @@ a.notificacao-pagina-link:hover {
 .opac-home .opac-hero-copy>p {
   max-width: 570px;
   margin: 0 0 30px;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.84);
   font-size: 15px;
   line-height: 1.85;
 }
@@ -22328,10 +22500,9 @@ a.notificacao-pagina-link:hover {
       var(--opac-gold));
 }
 
-
-/* ==========================================================
-   BOTÕES DO HERO
-   ========================================================== */
+/* ----------------------------------------------------------
+   3. BOTÕES DO HERO
+   ---------------------------------------------------------- */
 
 .opac-home .opac-hero-actions {
   display: flex;
@@ -22347,11 +22518,14 @@ a.notificacao-pagina-link:hover {
   justify-content: center;
   gap: 9px;
   padding: 0 20px;
+
   border: 1px solid transparent;
   border-radius: 6px;
+
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
+
   transition:
     background 0.2s ease,
     color 0.2s ease,
@@ -22384,10 +22558,9 @@ a.notificacao-pagina-link:hover {
   border-color: var(--opac-white);
 }
 
-
-/* ==========================================================
-   TÍTULOS E IDENTIFICAÇÃO DAS SECÇÕES
-   ========================================================== */
+/* ----------------------------------------------------------
+   4. TÍTULOS DAS SECÇÕES
+   ---------------------------------------------------------- */
 
 .opac-home .opac-section-label {
   display: inline-block;
@@ -22397,6 +22570,7 @@ a.notificacao-pagina-link:hover {
   font-weight: 800;
   letter-spacing: 1.8px;
   line-height: 1.6;
+  text-transform: uppercase;
 }
 
 .opac-home .opac-section-heading {
@@ -22424,10 +22598,9 @@ a.notificacao-pagina-link:hover {
   line-height: 1.7;
 }
 
-
-/* ==========================================================
-   PESQUISA DO CATÁLOGO
-   ========================================================== */
+/* ----------------------------------------------------------
+   5. PESQUISA DO CATÁLOGO
+   ---------------------------------------------------------- */
 
 .opac-home .opac-search-section {
   position: relative;
@@ -22439,7 +22612,7 @@ a.notificacao-pagina-link:hover {
 
 .opac-home .opac-search-content {
   width: min(100%, 820px);
-  margin: 0 auto;
+  margin-inline: auto;
   text-align: center;
 }
 
@@ -22461,7 +22634,7 @@ a.notificacao-pagina-link:hover {
 .opac-home .opac-search {
   width: 100%;
   max-width: 720px;
-  margin: 0 auto;
+  margin-inline: auto;
 }
 
 .opac-home .opac-search-field {
@@ -22470,11 +22643,15 @@ a.notificacao-pagina-link:hover {
   gap: 12px;
   min-height: 62px;
   padding: 7px 8px 7px 18px;
+
   background: var(--opac-white);
   border: 1px solid #E5D9DF;
   border-radius: 9px;
   box-shadow: 0 8px 25px rgba(53, 19, 51, 0.07);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .opac-home .opac-search-field:focus-within {
@@ -22494,10 +22671,12 @@ a.notificacao-pagina-link:hover {
   min-width: 0;
   height: 45px;
   padding: 0;
+
   color: var(--opac-text);
   background: transparent;
   border: 0;
   outline: none;
+
   font-family: inherit;
   font-size: 14px;
 }
@@ -22514,14 +22693,17 @@ a.notificacao-pagina-link:hover {
   justify-content: center;
   gap: 9px;
   padding: 0 23px;
+
   color: var(--opac-white);
   background: var(--opac-burgundy);
   border: 0;
   border-radius: 6px;
+
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+
   transition: background 0.2s ease;
 }
 
@@ -22535,6 +22717,7 @@ a.notificacao-pagina-link:hover {
   justify-content: center;
   gap: 8px;
   margin-top: 13px;
+
   color: var(--opac-muted);
   font-size: 11px;
   line-height: 1.6;
@@ -22544,10 +22727,9 @@ a.notificacao-pagina-link:hover {
   color: var(--opac-burgundy);
 }
 
-
-/* ==========================================================
-   SERVIÇOS DA BIBLIOTECA — ACESSO RÁPIDO
-   ========================================================== */
+/* ----------------------------------------------------------
+   6. SERVIÇOS — ACESSO RÁPIDO
+   ---------------------------------------------------------- */
 
 .opac-home .opac-quick-section {
   padding: 70px 0 76px;
@@ -22583,26 +22765,46 @@ a.notificacao-pagina-link:hover {
   line-height: 1.75;
 }
 
+/*
+   Os cartões ficam centralizados automaticamente.
+   Quando existe espaço, aparecem lado a lado.
+   Quando não existe espaço suficiente, passam para
+   a linha seguinte sem ficarem desalinhados.
+*/
+
 .opac-home .opac-quick-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit,
+      minmax(min(100%, 250px), 270px));
+  justify-content: center;
+  align-items: stretch;
   gap: 18px;
+  width: 100%;
+  margin-inline: auto;
 }
 
 .opac-home .opac-quick-card {
   position: relative;
-  min-width: 0;
-  min-height: 205px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 205px;
   padding: 25px 22px 23px;
-  background: linear-gradient(145deg, #FFFFFF 0%, #FCF9FA 100%);
+
+  background: linear-gradient(145deg,
+      #FFFFFF 0%,
+      #FCF9FA 100%);
+
   border: 1px solid #E9DDE3;
   border-top: 3px solid var(--opac-burgundy);
   border-radius: 9px;
+
   text-decoration: none;
   box-shadow: 0 5px 17px rgba(53, 19, 51, 0.045);
+
   transition:
     transform 0.23s ease,
     box-shadow 0.23s ease,
@@ -22610,34 +22812,34 @@ a.notificacao-pagina-link:hover {
 }
 
 .opac-home .opac-quick-card:hover {
-  background: #FFFFFF;
+  background: var(--opac-white);
   border-color: rgba(112, 36, 61, 0.38);
   border-top-color: var(--opac-gold);
   box-shadow: 0 13px 28px rgba(53, 19, 51, 0.10);
   transform: translateY(-4px);
 }
 
-/*
-   ÍCONES DOS CARTÕES
-   Sem fundo, sem caixa, sem círculo e sem sombra.
-   Apenas o símbolo com a cor institucional.
-*/
+/* Ícones sem caixas, círculos ou fundos decorativos */
 
 .opac-home .opac-quick-icon {
-  width: auto;
-  height: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
+  width: auto;
+  height: auto;
   margin: 0 0 17px;
   padding: 0;
+
   color: var(--opac-burgundy);
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
+
   font-size: 31px;
   line-height: 1;
+  transition: color 0.2s ease;
 }
 
 .opac-home .opac-quick-icon i {
@@ -22650,13 +22852,13 @@ a.notificacao-pagina-link:hover {
 
 .opac-home .opac-quick-card:hover .opac-quick-icon {
   color: var(--opac-gold);
-  transform: none;
 }
 
 .opac-home .opac-quick-title {
   display: block;
   margin: 0 0 8px;
   padding-right: 15px;
+
   color: var(--opac-wine);
   font-size: 14px;
   font-weight: 800;
@@ -22675,9 +22877,13 @@ a.notificacao-pagina-link:hover {
   position: absolute;
   top: 25px;
   right: 20px;
+
   color: var(--opac-gold);
   font-size: 18px;
-  transition: transform 0.2s ease, color 0.2s ease;
+
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
 }
 
 .opac-home .opac-quick-card:hover .opac-card-arrow {
@@ -22685,20 +22891,21 @@ a.notificacao-pagina-link:hover {
   transform: translateX(4px);
 }
 
-
-/* ==========================================================
-   SOBRE A BIBLIOTECA
-   ========================================================== */
+/* ----------------------------------------------------------
+   7. SOBRE A BIBLIOTECA
+   ---------------------------------------------------------- */
 
 .opac-home .opac-about-section {
   padding: 76px 0 80px;
-  background: linear-gradient(135deg, #FAF7F1 0%, #F8F3F5 100%);
+  background: linear-gradient(135deg,
+      #FAF7F1 0%,
+      #F8F3F5 100%);
   border-top: 1px solid #F0E6E9;
 }
 
 .opac-home .opac-about-content {
   width: min(100%, 900px);
-  margin: 0 auto;
+  margin-inline: auto;
   text-align: center;
 }
 
@@ -22709,6 +22916,7 @@ a.notificacao-pagina-link:hover {
 .opac-home .opac-about-content h2 {
   max-width: 790px;
   margin: 0 auto 24px;
+
   color: var(--opac-wine);
   font-size: clamp(28px, 3.4vw, 38px);
   font-weight: 800;
@@ -22723,7 +22931,7 @@ a.notificacao-pagina-link:hover {
 
 .opac-home .opac-about-description {
   width: min(100%, 800px);
-  margin: 0 auto;
+  margin-inline: auto;
 }
 
 .opac-home .opac-about-description p {
@@ -22735,11 +22943,9 @@ a.notificacao-pagina-link:hover {
   text-align: center;
 }
 
-
-/* ==========================================================
-   DESTAQUES INSTITUCIONAIS
-   ÍCONES E TEXTOS SEM FUNDOS
-   ========================================================== */
+/* ----------------------------------------------------------
+   8. DESTAQUES INSTITUCIONAIS
+   ---------------------------------------------------------- */
 
 .opac-home .opac-about-highlights {
   display: flex;
@@ -22747,6 +22953,7 @@ a.notificacao-pagina-link:hover {
   justify-content: center;
   flex-wrap: wrap;
   gap: 38px;
+
   width: 100%;
   margin: 33px auto 0;
 }
@@ -22757,28 +22964,28 @@ a.notificacao-pagina-link:hover {
   justify-content: center;
   gap: 11px;
   padding: 0;
+
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  transition: none;
 }
 
-/* Ícones livres, sem qualquer elemento de fundo */
 .opac-home .opac-about-highlight>i {
   display: inline-block;
   flex: 0 0 auto;
   padding: 0;
+
   color: var(--opac-gold);
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
+
   font-size: 23px;
   line-height: 1;
 }
 
-/* Frases destacadas com cor diferente dos parágrafos */
 .opac-home .opac-about-highlight>span {
   color: var(--opac-burgundy);
   font-size: 14px;
@@ -22787,15 +22994,9 @@ a.notificacao-pagina-link:hover {
   text-align: left;
 }
 
-.opac-home .opac-about-highlight:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-
-/* ==========================================================
-   ÁREA DE GESTÃO
-   ========================================================== */
+/* ----------------------------------------------------------
+   9. ÁREA DE GESTÃO
+   ---------------------------------------------------------- */
 
 .opac-home .opac-management-section {
   padding: 0 0 70px;
@@ -22807,6 +23008,7 @@ a.notificacao-pagina-link:hover {
   align-items: center;
   gap: 25px;
   padding: 30px 35px;
+
   background: var(--opac-cream);
   border: 1px solid #E8DCC7;
   border-left: 5px solid var(--opac-gold);
@@ -22814,14 +23016,17 @@ a.notificacao-pagina-link:hover {
 }
 
 .opac-home .opac-management-icon {
+  display: grid;
+  place-items: center;
+
   width: 58px;
   height: 58px;
   flex: 0 0 58px;
-  display: grid;
-  place-items: center;
+
   color: var(--opac-gold);
   background: var(--opac-wine);
   border-radius: 8px;
+
   font-size: 25px;
 }
 
@@ -22859,12 +23064,15 @@ a.notificacao-pagina-link:hover {
   justify-content: center;
   gap: 10px;
   padding: 0 18px;
+
   color: var(--opac-white);
   background: var(--opac-burgundy);
   border-radius: 6px;
+
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
+
   transition: background 0.2s ease;
 }
 
@@ -22873,16 +23081,19 @@ a.notificacao-pagina-link:hover {
   background: var(--opac-wine);
 }
 
-
-/* ==========================================================
-   ACESSIBILIDADE E FOCO
-   ========================================================== */
+/* ----------------------------------------------------------
+   10. ACESSIBILIDADE E INTERAÇÃO
+   ---------------------------------------------------------- */
 
 .opac-home a:focus-visible,
 .opac-home button:focus-visible,
 .opac-home input:focus-visible {
   outline: 3px solid var(--opac-gold);
   outline-offset: 4px;
+}
+
+.opac-home a {
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -22897,23 +23108,17 @@ a.notificacao-pagina-link:hover {
   }
 }
 
-
-/* ==========================================================
-   RESPONSIVIDADE — TABLETS
-   ========================================================== */
+/* ----------------------------------------------------------
+   11. TABLETS E ECRÃS INTERMÉDIOS
+   ---------------------------------------------------------- */
 
 @media (max-width: 992px) {
-
   .opac-home .opac-hero {
     min-height: 410px;
   }
 
-  .opac-home .opac-quick-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .opac-home .opac-about-section {
-    padding: 65px 0;
+    padding-block: 65px;
   }
 
   .opac-home .opac-management-card {
@@ -22922,13 +23127,11 @@ a.notificacao-pagina-link:hover {
   }
 }
 
-
-/* ==========================================================
-   RESPONSIVIDADE — TELEMÓVEIS
-   ========================================================== */
+/* ----------------------------------------------------------
+   12. TELEMÓVEIS
+   ---------------------------------------------------------- */
 
 @media (max-width: 680px) {
-
   .opac-home .opac-container {
     width: calc(100% - 32px);
   }
@@ -22938,17 +23141,17 @@ a.notificacao-pagina-link:hover {
   }
 
   .opac-home .opac-hero-content {
-    padding-top: 62px;
-    padding-bottom: 60px;
+    padding-block: 62px 60px;
   }
 
   .opac-home .opac-hero-copy h1 {
-    font-size: 39px;
+    font-size: clamp(34px, 8vw, 39px);
     letter-spacing: -1px;
   }
 
   .opac-home .opac-hero-copy>p {
     font-size: 14px;
+    line-height: 1.8;
   }
 
   .opac-home .opac-hero-actions {
@@ -22959,6 +23162,8 @@ a.notificacao-pagina-link:hover {
   .opac-home .opac-btn {
     width: 100%;
   }
+
+  /* Pesquisa */
 
   .opac-home .opac-search-section {
     padding: 40px 0;
@@ -22974,9 +23179,11 @@ a.notificacao-pagina-link:hover {
   }
 
   .opac-home .opac-search-field button {
-    padding: 0 13px;
+    padding-inline: 13px;
     font-size: 11px;
   }
+
+  /* Serviços */
 
   .opac-home .opac-quick-section {
     padding: 54px 0 60px;
@@ -22991,13 +23198,14 @@ a.notificacao-pagina-link:hover {
   }
 
   .opac-home .opac-quick-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit,
+        minmax(min(100%, 220px), 270px));
+    gap: 13px;
   }
 
   .opac-home .opac-quick-card {
     min-height: 190px;
-    padding: 20px 16px;
+    padding: 20px 17px;
   }
 
   .opac-home .opac-quick-icon {
@@ -23019,6 +23227,8 @@ a.notificacao-pagina-link:hover {
     font-size: 16px;
   }
 
+  /* Sobre */
+
   .opac-home .opac-about-section {
     padding: 54px 0;
   }
@@ -23037,6 +23247,7 @@ a.notificacao-pagina-link:hover {
     flex-direction: column;
     align-items: flex-start;
     gap: 19px;
+
     width: min(100%, 390px);
     margin-top: 27px;
   }
@@ -23054,6 +23265,8 @@ a.notificacao-pagina-link:hover {
     font-size: 13px;
   }
 
+  /* Gestão */
+
   .opac-home .opac-management-section {
     padding-bottom: 52px;
   }
@@ -23069,12 +23282,14 @@ a.notificacao-pagina-link:hover {
   }
 }
 
-
-/* ==========================================================
-   ECRÃS MUITO PEQUENOS
-   ========================================================== */
+/* ----------------------------------------------------------
+   13. ECRÃS MUITO PEQUENOS
+   ---------------------------------------------------------- */
 
 @media (max-width: 380px) {
+  .opac-home .opac-container {
+    width: calc(100% - 26px);
+  }
 
   .opac-home .opac-hero-copy h1 {
     font-size: 33px;
@@ -23094,111 +23309,460 @@ a.notificacao-pagina-link:hover {
   }
 
   .opac-home .opac-quick-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 270px);
+    justify-content: center;
   }
 
   .opac-home .opac-quick-card {
-    min-height: 160px;
+    min-height: 165px;
     padding: 20px;
   }
 
   .opac-home .opac-about-content h2 {
     font-size: 24px;
   }
+
+  .opac-home .opac-management-card {
+    padding: 21px 17px;
+  }
 }
 
-/* CENTRALIZACAO DOS SERVICOS — BIBLIOTECA ISPM */
 
-/* ==========================================================
-   CENTRALIZACAO DOS SERVICOS — BIBLIOTECA ISPM
-   Cartoes centrados independentemente da quantidade.
-   ========================================================== */
+/* Identificação institucional no hero */
+
+.opac-home .opac-hero-label {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--opac-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.6;
+}
+
+/* Cartões de serviços centralizados */
 
 .opac-home .opac-quick-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 270px));
-    justify-content: center;
-    justify-items: stretch;
-    gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,
+      minmax(min(100%, 250px), 270px));
+  justify-content: center;
+  align-items: stretch;
+  gap: 18px;
+  width: 100%;
+  margin-inline: auto;
 }
 
-/* Tablets */
-@media (max-width: 992px) {
-    .opac-home .opac-quick-grid {
-        grid-template-columns: repeat(2, minmax(0, 270px));
-        justify-content: center;
-        gap: 16px;
-    }
-}
+/* Melhor leitura em dispositivos móveis */
 
-/* Telemoveis */
 @media (max-width: 680px) {
-    .opac-home .opac-quick-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        justify-content: center;
-        gap: 12px;
-    }
+  .opac-home .opac-hero-label {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .opac-home .opac-quick-grid {
+    grid-template-columns: repeat(auto-fit,
+        minmax(min(100%, 220px), 270px));
+    justify-content: center;
+    gap: 13px;
+  }
 }
 
-/* Ecras muito estreitos */
 @media (max-width: 380px) {
-    .opac-home .opac-quick-grid {
-        grid-template-columns: minmax(0, 320px);
-        justify-content: center;
-    }
+  .opac-home .opac-quick-grid {
+    grid-template-columns: minmax(0, 270px);
+  }
 }
 
-/* CORRECAO DEFINITIVA — CENTRALIZACAO DOS CARTOES OPAC */
+/* ==========================================================
+   CORREÇÃO — CONTINUIDADE VISUAL DA NAVBAR COM A HERO
+   Página inicial da Biblioteca ISPM
+   ========================================================== */
 
-/* CORRECAO DEFINITIVA — CENTRALIZACAO DOS CARTOES OPAC */
-
-.opac-home .opac-quick-section .opac-quick-grid {
-    display: flex !important;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center !important;
-    align-items: stretch;
-    gap: 18px;
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
+.opac-home {
+    background: transparent !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
 }
 
-.opac-home .opac-quick-section .opac-quick-card {
-    flex: 0 1 270px;
-    width: 270px;
-    max-width: 100%;
+.opac-home .opac-hero {
+    margin-top: 0 !important;
+    border-top: 0 !important;
+}
+
+/* Evita espaços brancos causados pelo contentor da página */
+body:has(.opac-home) {
+    background: #351333 !important;
+}
+
+body:has(.opac-home) .site-header,
+body:has(.opac-home) .site-header.is-compact {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ========================================================== */
+
+
+/* ==========================================================
+   HERO COMPACTA — PÁGINA INICIAL
+   ========================================================== */
+
+.opac-home {
+    background: transparent !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.opac-home .opac-hero {
+    min-height: clamp(340px, 54vh, 490px) !important;
+    height: auto !important;
+    margin-top: 0 !important;
+    padding-top: 100px !important;
+    padding-bottom: 48px !important;
+    display: flex;
+    align-items: center;
     box-sizing: border-box;
 }
 
-/* Tablets */
-@media (max-width: 992px) {
-    .opac-home .opac-quick-section .opac-quick-grid {
-        justify-content: center !important;
-        gap: 16px;
-    }
+.opac-home .opac-hero-content {
+    width: min(100% - 40px, 1180px);
+    margin-inline: auto;
+}
 
-    .opac-home .opac-quick-section .opac-quick-card {
-        flex-basis: 270px;
+@media (max-width: 768px) {
+    .opac-home .opac-hero {
+        min-height: 390px !important;
+        padding-top: 100px !important;
+        padding-bottom: 36px !important;
     }
 }
 
-/* Telemoveis */
-@media (max-width: 680px) {
-    .opac-home .opac-quick-section .opac-quick-grid {
-        justify-content: center !important;
-        gap: 12px;
-    }
-
-    .opac-home .opac-quick-section .opac-quick-card {
-        flex: 1 1 220px;
-        width: auto;
+@media (max-width: 480px) {
+    .opac-home .opac-hero {
+        min-height: 360px !important;
+        padding-top: 90px !important;
+        padding-bottom: 30px !important;
     }
 }
 
-/* Ecras muito estreitos */
-@media (max-width: 380px) {
-    .opac-home .opac-quick-section .opac-quick-card {
-        flex: 0 1 320px;
-        width: 100%;
+
+/* ==========================================================
+   REESTRUTURAÇÃO VISUAL — NAVBAR E HERO DA PÁGINA INICIAL
+   ========================================================== */
+
+/* Fundo geral: evita a faixa roxa nos espaços entre elementos */
+html:has(.opac-home),
+body:has(.opac-home) {
+    background: #FAF7F1 !important;
+}
+
+body:has(.opac-home) {
+    margin: 0 !important;
+}
+
+/* Navbar: altura flexível e conteúdo sem cortes */
+body:has(.opac-home) .site-header,
+body:has(.opac-home) .site-header.is-compact {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1200 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 68px !important;
+    max-height: none !important;
+    padding-block: 8px !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Evita que o conteúdo interno da navbar seja cortado */
+body:has(.opac-home) .site-header *,
+body:has(.opac-home) .site-header *::before,
+body:has(.opac-home) .site-header *::after {
+    max-height: none;
+}
+
+body:has(.opac-home) .brand-logo-wrapper {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Página inicial sem margens ou fundos desnecessários */
+.opac-home {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    overflow: clip;
+}
+
+/* Hero mais compacta e alinhada com a navbar */
+.opac-home .opac-hero {
+    position: relative;
+    width: 100%;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: clamp(42px, 5vw, 68px) 0 clamp(48px, 5.5vw, 72px) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Conteúdo centralizado e com largura controlada */
+.opac-home .opac-hero-content {
+    width: min(1160px, calc(100% - 48px)) !important;
+    max-width: 1160px !important;
+    margin-inline: auto !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+}
+
+/* Texto da hero */
+.opac-home .opac-hero-copy {
+    max-width: 720px;
+}
+
+.opac-home .opac-hero-label {
+    margin-bottom: 16px !important;
+    line-height: 1.4 !important;
+    letter-spacing: .12em;
+}
+
+.opac-home .opac-hero h1 {
+    max-width: 700px;
+    margin: 0 0 20px !important;
+    font-size: clamp(2.2rem, 4.2vw, 3.65rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.035em;
+    overflow-wrap: break-word;
+}
+
+.opac-home .opac-hero p {
+    max-width: 620px;
+    line-height: 1.7;
+}
+
+/* Botões com espaçamento equilibrado */
+.opac-home .opac-hero .opac-btn,
+.opac-home .opac-hero a {
+    max-width: 100%;
+}
+
+/* Ecrãs médios */
+@media (max-width: 768px) {
+    body:has(.opac-home) .site-header,
+    body:has(.opac-home) .site-header.is-compact {
+        min-height: 62px !important;
+        padding-block: 7px !important;
+    }
+
+    .opac-home .opac-hero {
+        padding: 38px 0 46px !important;
+    }
+
+    .opac-home .opac-hero-content {
+        width: calc(100% - 36px) !important;
+    }
+
+    .opac-home .opac-hero h1 {
+        font-size: clamp(2rem, 7vw, 2.8rem) !important;
+        line-height: 1.16 !important;
+    }
+}
+
+/* Telemóveis */
+@media (max-width: 480px) {
+    body:has(.opac-home) .site-header,
+    body:has(.opac-home) .site-header.is-compact {
+        padding-block: 6px !important;
+    }
+
+    .opac-home .opac-hero {
+        padding: 32px 0 40px !important;
+    }
+
+    .opac-home .opac-hero-content {
+        width: calc(100% - 28px) !important;
+    }
+
+    .opac-home .opac-hero h1 {
+        font-size: clamp(1.8rem, 8vw, 2.3rem) !important;
+    }
+}
+
+
+/* ==========================================================
+   NAVBAR FIXA E ELIMINAÇÃO DA FAIXA SUPERIOR
+   BIBLIOTECA ISPM — PÁGINA INICIAL
+   ========================================================== */
+
+html:has(.opac-home) {
+    margin: 0 !important;
+    padding: 0 !important;
+    scroll-padding-top: 76px;
+}
+
+body:has(.opac-home) {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FAF7F1 !important;
+}
+
+/* Navbar permanentemente fixa no topo */
+body:has(.opac-home) .site-header,
+body:has(.opac-home) .site-header.is-compact {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 9999 !important;
+
+    width: 100% !important;
+    min-height: 72px !important;
+    height: auto !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 8px 0 !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    overflow: visible !important;
+}
+
+/* Remove eventuais espaços criados pelos pseudo-elementos */
+body:has(.opac-home) .site-header::before,
+body:has(.opac-home) .site-header::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Hero começa no topo e passa visualmente por trás da navbar.
+   O conteúdo textual fica abaixo da área ocupada pela navbar. */
+body:has(.opac-home) .opac-home {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+body:has(.opac-home) .opac-home .opac-hero {
+    margin: 0 !important;
+    padding-top: 104px !important;
+    box-sizing: border-box;
+}
+
+/* Rolagem com compensação para a navbar fixa */
+body:has(.opac-home) {
+    scroll-padding-top: 80px;
+}
+
+/* Telemóveis */
+@media (max-width: 768px) {
+    body:has(.opac-home) .site-header,
+    body:has(.opac-home) .site-header.is-compact {
+        min-height: 64px !important;
+        padding: 6px 0 !important;
+    }
+
+    body:has(.opac-home) .opac-home .opac-hero {
+        padding-top: 88px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    body:has(.opac-home) .site-header,
+    body:has(.opac-home) .site-header.is-compact {
+        min-height: 60px !important;
+    }
+
+    body:has(.opac-home) .opac-home .opac-hero {
+        padding-top: 82px !important;
+    }
+}
+
+/* ==========================================================
+   HOMEPAGE ISPM — FUNDO CONTÍNUO E HERO COM IMAGEM
+   ========================================================== */
+
+html:has(.opac-home),
+body:has(.opac-home) {
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: #351333 !important;
+}
+
+body:has(.opac-home) #conteudo {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+body:has(.opac-home) .opac-home {
+    display: block;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+body:has(.opac-home) .opac-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: clamp(390px, 58vh, 560px);
+    margin: 0 !important;
+    padding: 112px 0 64px !important;
+    box-sizing: border-box;
+    color: #fff;
+    background-color: #351333 !important;
+    background-image:
+        linear-gradient(
+            105deg,
+            rgba(53, 19, 51, 0.96) 0%,
+            rgba(75, 23, 45, 0.88) 55%,
+            rgba(53, 19, 51, 0.78) 100%
+        ),
+        url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=2000&q=85") !important;
+    background-size: cover !important;
+    background-position: center 48% !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Evita que os elementos internos criem fundos brancos */
+body:has(.opac-home) .opac-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    body:has(.opac-home) .opac-hero {
+        min-height: 390px;
+        padding: 96px 0 48px !important;
+        background-position: center !important;
     }
 }

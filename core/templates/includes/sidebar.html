@@ -1,65 +1,58 @@
-﻿{% load static %}
-
-{% if user.is_authenticated %}
+{% load static %}
 
 <!-- SOBREPOSIÇÃO DO MENU -->
 <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
-
 <!-- MENU LATERAL -->
-<aside class="site-sidebar" id="siteSidebar" aria-label="Menu de navegação" aria-hidden="true">
+<aside class="site-sidebar"
+       id="siteSidebar"
+       aria-label="Menu de navegação"
+       aria-hidden="true">
 
-    <!-- CABEÇALHO -->
+    <!-- CABEÇALHO INSTITUCIONAL -->
     <div class="sidebar-header">
-
         <a href="{% url 'pagina_inicial' %}" class="sidebar-brand">
 
             <span class="sidebar-logo-wrapper">
+                <img
+                    src="{% static 'img/ispm-logo.png' %}"
+                    alt="Logótipo do Instituto Superior Politécnico do Moxico"
+                    class="sidebar-logo"
+                    width="58"
+                    height="58"
+                    loading="eager"
+                    decoding="async"
+                    onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+                >
 
-                <img src="https://ispmoxico.co.ao/images/2022/08/08/ispm1.jpg" alt="Logótipo do ISPM"
-                    class="sidebar-logo" width="58" height="58" loading="eager" decoding="async"
-                    onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-
-                <span class="sidebar-logo-fallback" hidden>
-                    ISPM
-                </span>
-
+                <span class="sidebar-logo-fallback" hidden>ISPM</span>
             </span>
 
             <span class="sidebar-brand-text">
                 <strong>Biblioteca ISPM</strong>
-                <span>Portal da biblioteca</span>
+                <span>Instituto Superior Politécnico do Moxico</span>
             </span>
 
         </a>
-
-
-        <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Fechar menu">
-
-            <i class="bi bi-x-lg" aria-hidden="true"></i>
-
-        </button>
-
     </div>
 
-
-    <!-- INFORMAÇÕES DO UTILIZADOR -->
+    <!-- INFORMAÇÕES DO UTILIZADOR AUTENTICADO -->
+    {% if user.is_authenticated %}
     <div class="sidebar-profile">
 
         <a href="{% url 'perfil' %}" class="sidebar-profile-user">
 
             {% if user.foto_url %}
-
-            <img src="{{ user.foto_url }}" alt="Fotografia de {{ user.nome_completo }}" loading="lazy">
-
+                <img
+                    src="{{ user.foto_url }}"
+                    alt="Fotografia de {{ user.nome_completo }}"
+                    loading="lazy"
+                >
             {% else %}
-
-            <span class="sidebar-profile-avatar">
-                {{ user.nome_completo|first|upper }}
-            </span>
-
+                <span class="sidebar-profile-avatar">
+                    {{ user.nome_completo|first|upper }}
+                </span>
             {% endif %}
-
 
             <div class="sidebar-profile-info">
                 <strong>{{ user.nome_completo }}</strong>
@@ -69,208 +62,155 @@
         </a>
 
 
-        <!-- ACESSO ÀS NOTIFICAÇÕES -->
-        <a href="{% url 'notificacoes:lista' %}"
-            class="sidebar-notification-link {% if request.resolver_match.app_name == 'notificacoes' %}active{% endif %}"
-            aria-label="Centro de notificações" title="Notificações">
-
-            <i class="bi bi-bell" aria-hidden="true"></i>
-
-            {% if notificacoes_nao_lidas %}
-
-            <span class="notification-badge" aria-label="{{ notificacoes_nao_lidas }} notificações não lidas">
-
-                {{ notificacoes_nao_lidas }}
-
-            </span>
-
-            {% endif %}
-
-        </a>
-
     </div>
+    {% endif %}
 
-
-    <!-- NAVEGAÇÃO -->
+    <!-- NAVEGAÇÃO PRINCIPAL -->
     <nav class="sidebar-nav" aria-label="Navegação principal">
 
-        <!-- GERAL -->
-        <span class="sidebar-section-title">
-            GERAL
-        </span>
+        <span class="sidebar-section-title">GERAL</span>
 
-
-        <!-- PAINEL PRINCIPAL -->
-        <a href="{% url 'pagina_inicial' %}"
-            class="sidebar-link {% if request.resolver_match.url_name == 'pagina_inicial' %}active{% endif %}">
-
+        <a
+            href="{% url 'pagina_inicial' %}"
+            class="sidebar-link {% if request.resolver_match.url_name == 'pagina_inicial' %}active{% endif %}"
+        >
             <i class="bi bi-house-door" aria-hidden="true"></i>
-            <span>Painel principal</span>
-
+            <span>Página inicial</span>
         </a>
 
-
-        <!-- CATÁLOGO -->
-        <a href="{% url 'livro_lista' %}"
-            class="sidebar-link {% if request.resolver_match.url_name == 'livro_lista' or request.resolver_match.url_name == 'livro_detalhe' %}active{% endif %}">
-
+        <a
+            href="{% url 'livro_lista' %}"
+            class="sidebar-link {% if request.resolver_match.url_name == 'livro_lista' or request.resolver_match.url_name == 'livro_detalhe' %}active{% endif %}"
+        >
             <i class="bi bi-book" aria-hidden="true"></i>
             <span>Catálogo de livros</span>
-
         </a>
 
-
-        <!-- BIBLIOTECA DIGITAL -->
-        <a href="{% url 'livros_digitais' %}"
-            class="sidebar-link {% if request.resolver_match.url_name == 'livros_digitais' or request.resolver_match.url_name == 'pesquisar_livros_digitais' %}active{% endif %}">
-
+        <a
+            href="{% url 'livros_digitais' %}"
+            class="sidebar-link {% if request.resolver_match.url_name == 'livros_digitais' or request.resolver_match.url_name == 'pesquisar_livros_digitais' %}active{% endif %}"
+        >
             <i class="bi bi-book-half" aria-hidden="true"></i>
             <span>Biblioteca Digital</span>
-
         </a>
 
+        <!-- SERVIÇOS DE ESTUDANTES E DOCENTES -->
+        {% if user.is_authenticated and user.perfil_id == 3 or user.is_authenticated and user.perfil_id == 4 %}
 
-        <!-- SERVIÇOS DO ESTUDANTE E DOCENTE -->
-        {% if user.perfil_id == 3 or user.perfil_id == 4 %}
+        <span class="sidebar-section-title">OS MEUS SERVIÇOS</span>
 
-        <span class="sidebar-section-title">
-            OS MEUS SERVIÇOS
-        </span>
-
-
-        <!-- RESERVAS -->
-        <a href="{% url 'reserva_lista' %}"
-            class="sidebar-link {% if request.resolver_match.url_name == 'reserva_lista' or request.resolver_match.url_name == 'reserva_detalhe' %}active{% endif %}">
-
+        <a
+            href="{% url 'reserva_lista' %}"
+            class="sidebar-link {% if request.resolver_match.url_name == 'reserva_lista' or request.resolver_match.url_name == 'reserva_detalhe' %}active{% endif %}"
+        >
             <i class="bi bi-bookmark" aria-hidden="true"></i>
             <span>As minhas reservas</span>
-
         </a>
 
-
-        <!-- EMPRÉSTIMOS -->
-        <a href="{% url 'emprestimo_lista' %}"
-            class="sidebar-link {% if request.resolver_match.url_name == 'emprestimo_lista' or request.resolver_match.url_name == 'emprestimo_detalhe' %}active{% endif %}">
-
+        <a
+            href="{% url 'emprestimo_lista' %}"
+            class="sidebar-link {% if request.resolver_match.url_name == 'emprestimo_lista' or request.resolver_match.url_name == 'emprestimo_detalhe' %}active{% endif %}"
+        >
             <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
             <span>Os meus empréstimos</span>
-
         </a>
 
-
-        <!-- PEDIDOS DE AQUISIÇÃO -->
-        <a href="{% url 'pedido_lista' %}"
-            class="sidebar-link {% if request.resolver_match.url_name == 'pedido_lista' or request.resolver_match.url_name == 'pedido_criar' or request.resolver_match.url_name == 'pedido_detalhe' %}active{% endif %}">
-
+        <a
+            href="{% url 'pedido_lista' %}"
+            class="sidebar-link {% if request.resolver_match.url_name == 'pedido_lista' or request.resolver_match.url_name == 'pedido_criar' or request.resolver_match.url_name == 'pedido_detalhe' %}active{% endif %}"
+        >
             <i class="bi bi-journal-text" aria-hidden="true"></i>
             <span>Pedidos de aquisição</span>
-
         </a>
 
         {% endif %}
-
 
         <!-- GESTÃO BIBLIOTECÁRIA -->
-        {% if user.perfil_id == 1 or user.perfil_id == 2 %}
+        {% if user.is_authenticated and user.perfil_id == 1 or user.is_authenticated and user.perfil_id == 2 %}
 
-        <span class="sidebar-section-title">
-            GESTÃO BIBLIOTECÁRIA
-        </span>
+        <span class="sidebar-section-title">GESTÃO BIBLIOTECÁRIA</span>
 
-
-        <!-- DASHBOARD -->
-        <a href="{% url 'dashboard' %}"
-            class="sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
-
+        <a
+            href="{% url 'dashboard' %}"
+            class="sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+        >
             <i class="bi bi-speedometer2" aria-hidden="true"></i>
             <span>Dashboard</span>
-
         </a>
 
-
-        <!-- RESERVAS -->
-        <a href="{% url 'reserva_lista' %}"
-            class="sidebar-link {% if request.resolver_match.url_name == 'reserva_lista' or request.resolver_match.url_name == 'reserva_detalhe' %}active{% endif %}">
-
+        <a
+            href="{% url 'reserva_lista' %}"
+            class="sidebar-link {% if request.resolver_match.url_name == 'reserva_lista' or request.resolver_match.url_name == 'reserva_detalhe' %}active{% endif %}"
+        >
             <i class="bi bi-bookmark-check" aria-hidden="true"></i>
             <span>Gestão de reservas</span>
-
         </a>
 
-
-        <!-- EMPRÉSTIMOS -->
-        <a href="{% url 'emprestimo_lista' %}"
-            class="sidebar-link {% if request.resolver_match.url_name == 'emprestimo_lista' or request.resolver_match.url_name == 'emprestimo_detalhe' %}active{% endif %}">
-
+        <a
+            href="{% url 'emprestimo_lista' %}"
+            class="sidebar-link {% if request.resolver_match.url_name == 'emprestimo_lista' or request.resolver_match.url_name == 'emprestimo_detalhe' %}active{% endif %}"
+        >
             <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
             <span>Gestão de empréstimos</span>
-
         </a>
 
-
-        <!-- PEDIDOS DE AQUISIÇÃO -->
-        <a href="{% url 'pedido_lista' %}"
-            class="sidebar-link {% if request.resolver_match.url_name == 'pedido_lista' or request.resolver_match.url_name == 'pedido_detalhe' %}active{% endif %}">
-
+        <a
+            href="{% url 'pedido_lista' %}"
+            class="sidebar-link {% if request.resolver_match.url_name == 'pedido_lista' or request.resolver_match.url_name == 'pedido_detalhe' %}active{% endif %}"
+        >
             <i class="bi bi-journal-plus" aria-hidden="true"></i>
             <span>Pedidos de aquisição</span>
-
         </a>
 
-
-        <!-- SOLICITAÇÕES DE EMPRÉSTIMO -->
-        <a href="{% url 'solicitacao_emprestimo_lista' %}"
-            class="sidebar-link {% if request.resolver_match.url_name == 'solicitacao_emprestimo_lista' or request.resolver_match.url_name == 'solicitacao_emprestimo_detalhe' or request.resolver_match.url_name == 'solicitacao_emprestimo_aprovar' or request.resolver_match.url_name == 'solicitacao_emprestimo_rejeitar' or request.resolver_match.url_name == 'solicitacao_emprestimo_confirmar_entrega' %}active{% endif %}">
-
+        <a
+            href="{% url 'solicitacao_emprestimo_lista' %}"
+            class="sidebar-link {% if request.resolver_match.url_name == 'solicitacao_emprestimo_lista' or request.resolver_match.url_name == 'solicitacao_emprestimo_detalhe' or request.resolver_match.url_name == 'solicitacao_emprestimo_aprovar' or request.resolver_match.url_name == 'solicitacao_emprestimo_rejeitar' or request.resolver_match.url_name == 'solicitacao_emprestimo_confirmar_entrega' %}active{% endif %}"
+        >
             <i class="bi bi-clipboard-check" aria-hidden="true"></i>
             <span>Solicitações de empréstimo</span>
-
         </a>
 
         {% endif %}
 
-
         <!-- CONTA -->
-        <span class="sidebar-section-title">
-            CONTA
-        </span>
+        {% if user.is_authenticated %}
 
+        <span class="sidebar-section-title">CONTA</span>
 
-        <!-- PERFIL -->
-        <a href="{% url 'perfil' %}"
-            class="sidebar-link {% if request.resolver_match.url_name == 'perfil' or request.resolver_match.url_name == 'editar_perfil' %}active{% endif %}">
-
+        <a
+            href="{% url 'perfil' %}"
+            class="sidebar-link {% if request.resolver_match.url_name == 'perfil' or request.resolver_match.url_name == 'editar_perfil' %}active{% endif %}"
+        >
             <i class="bi bi-person-circle" aria-hidden="true"></i>
             <span>Meu perfil</span>
-
         </a>
 
 
-        <!-- NOTIFICAÇÕES -->
-        <a href="{% url 'notificacoes:lista' %}"
-            class="sidebar-link {% if request.resolver_match.app_name == 'notificacoes' %}active{% endif %}">
-
-            <i class="bi bi-bell" aria-hidden="true"></i>
-            <span>Centro de notificações</span>
-
-            {% if notificacoes_nao_lidas %}
-
-            <span class="sidebar-link-count">
-                {{ notificacoes_nao_lidas }}
-            </span>
-
-            {% endif %}
-
-        </a>
+        {% endif %}
 
     </nav>
 
+    <!-- ACESSO DOS VISITANTES -->
+    {% if not user.is_authenticated %}
+    <div class="sidebar-visitor-actions">
+
+        <a href="{% url 'login' %}" class="sidebar-visitor-login">
+            <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+            <span>Iniciar sessão</span>
+        </a>
+
+        <a href="{% url 'registo' %}" class="sidebar-visitor-register">
+            <i class="bi bi-person-plus" aria-hidden="true"></i>
+            <span>Criar conta</span>
+        </a>
+
+    </div>
+    {% endif %}
 
     <!-- RODAPÉ -->
     <div class="sidebar-bottom">
 
         <div class="sidebar-note">
-
             <span class="sidebar-note-icon">
                 <i class="bi bi-book-half" aria-hidden="true"></i>
             </span>
@@ -279,11 +219,8 @@
                 <strong>Biblioteca ISPM</strong>
                 <p>Aprender, investigar e evoluir.</p>
             </div>
-
         </div>
 
     </div>
 
 </aside>
-
-{% endif %}

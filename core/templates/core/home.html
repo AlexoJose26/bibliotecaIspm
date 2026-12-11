@@ -4,31 +4,31 @@
 {% block title %}Página Inicial | Biblioteca ISPM{% endblock %}
 
 {% block description %}
-Biblioteca do Instituto Superior Politécnico do Moxico. Consulte o catálogo
-bibliográfico, pesquise livros e aceda aos serviços da biblioteca.
+Biblioteca do Instituto Superior Politécnico do Moxico. Consulte o catálogo bibliográfico, pesquise livros e aceda aos
+serviços da biblioteca.
 {% endblock %}
 
 {% block content %}
 
-<main class="opac-home">
+<div class="opac-home">
 
-    <!-- HERO PRINCIPAL -->
+    <!-- APRESENTAÇÃO PRINCIPAL -->
     <section class="opac-hero">
         <div class="opac-container opac-hero-content">
-
             <div class="opac-hero-copy">
+
                 <h1>
                     O conhecimento começa
                     <span>na biblioteca.</span>
                 </h1>
 
                 <p>
-                    Consulte o catálogo bibliográfico, encontre livros
-                    e aceda aos recursos de apoio ao ensino,
-                    à aprendizagem e à investigação.
+                    Consulte livros, encontre recursos de aprendizagem
+                    e utilize os serviços da Biblioteca ISPM num único portal.
                 </p>
 
                 <div class="opac-hero-actions">
+
                     <a href="{% url 'livro_lista' %}" class="opac-btn opac-btn-light">
                         <i class="bi bi-journals" aria-hidden="true"></i>
                         Explorar catálogo
@@ -38,16 +38,16 @@ bibliográfico, pesquise livros e aceda aos serviços da biblioteca.
                         <i class="bi bi-book-half" aria-hidden="true"></i>
                         Biblioteca digital
                     </a>
+
                 </div>
             </div>
-
         </div>
 
         <div class="opac-hero-bottom"></div>
     </section>
 
 
-    <!-- PESQUISA DO CATÁLOGO -->
+    <!-- PESQUISA -->
     <section class="opac-search-section">
         <div class="opac-container">
 
@@ -57,10 +57,10 @@ bibliográfico, pesquise livros e aceda aos serviços da biblioteca.
                     CATÁLOGO BIBLIOGRÁFICO
                 </span>
 
-                <h2>Encontre o livro que procura</h2>
+                <h2>O que pretende encontrar?</h2>
 
                 <p>
-                    Pesquise por título, autor, ISBN ou palavra-chave.
+                    Pesquise livros por título, autor, ISBN ou palavra-chave.
                 </p>
 
                 <form class="opac-search" method="get" action="{% url 'livro_lista' %}" role="search">
@@ -68,11 +68,12 @@ bibliográfico, pesquise livros e aceda aos serviços da biblioteca.
 
                         <i class="bi bi-search" aria-hidden="true"></i>
 
-                        <input type="search" id="opac-search-input" name="q" placeholder="O que pretende encontrar?"
+                        <input type="search" id="opac-search-input" name="q"
+                            placeholder="Introduza o título, autor ou palavra-chave..."
                             aria-label="Pesquisar no catálogo bibliográfico">
 
                         <button type="submit">
-                            Pesquisar
+                            <span>Pesquisar</span>
                             <i class="bi bi-arrow-right" aria-hidden="true"></i>
                         </button>
 
@@ -81,41 +82,35 @@ bibliográfico, pesquise livros e aceda aos serviços da biblioteca.
 
                 <div class="opac-search-hint">
                     <i class="bi bi-info-circle" aria-hidden="true"></i>
-                    <span>
-                        Introduza um termo de pesquisa para consultar
-                        os resultados do catálogo.
-                    </span>
+                    <span>Consulte os recursos bibliográficos disponíveis.</span>
                 </div>
 
             </div>
-
         </div>
     </section>
 
 
-    <!-- SERVIÇOS DA BIBLIOTECA / ACESSO RÁPIDO -->
+    <!-- SERVIÇOS -->
     <section class="opac-quick-section">
         <div class="opac-container">
 
             <div class="opac-section-heading opac-heading-centered">
 
                 <span class="opac-section-label">
-                    SERVIÇOS DA BIBLIOTECA
+                    SERVIÇOS
                 </span>
 
-                <h2>Acesso rápido</h2>
+                <h2>Serviços da biblioteca</h2>
 
                 <p>
-                    Aceda directamente aos principais serviços
-                    da Biblioteca ISPM.
+                    Encontre rapidamente os serviços de que necessita.
                 </p>
 
             </div>
 
-
             <div class="opac-quick-grid">
 
-                <!-- CATÁLOGO BIBLIOGRÁFICO -->
+                <!-- CATÁLOGO -->
                 <a href="{% url 'livro_lista' %}" class="opac-quick-card">
 
                     <span class="opac-quick-icon" aria-hidden="true">
@@ -127,7 +122,7 @@ bibliográfico, pesquise livros e aceda aos serviços da biblioteca.
                     </span>
 
                     <span class="opac-quick-description">
-                        Consulte livros e materiais bibliográficos
+                        Consulte livros e outros materiais bibliográficos
                         disponíveis na biblioteca.
                     </span>
 
@@ -150,8 +145,8 @@ bibliográfico, pesquise livros e aceda aos serviços da biblioteca.
                     </span>
 
                     <span class="opac-quick-description">
-                        Explore recursos digitais de apoio
-                        à aprendizagem e à investigação.
+                        Explore livros e recursos digitais de apoio
+                        ao estudo e à investigação.
                     </span>
 
                     <span class="opac-card-arrow" aria-hidden="true">
@@ -161,9 +156,10 @@ bibliográfico, pesquise livros e aceda aos serviços da biblioteca.
                 </a>
 
 
+                <!-- SERVIÇOS DOS LEITORES -->
                 {% if user.is_authenticated %}
+                {% if user.perfil_id == 3 or user.perfil_id == 4 %}
 
-                <!-- RESERVAS -->
                 <a href="{% url 'reserva_lista' %}" class="opac-quick-card">
 
                     <span class="opac-quick-icon" aria-hidden="true">
@@ -171,7 +167,7 @@ bibliográfico, pesquise livros e aceda aos serviços da biblioteca.
                     </span>
 
                     <span class="opac-quick-title">
-                        Reservas
+                        Minhas reservas
                     </span>
 
                     <span class="opac-quick-description">
@@ -185,8 +181,6 @@ bibliográfico, pesquise livros e aceda aos serviços da biblioteca.
 
                 </a>
 
-
-                <!-- EMPRÉSTIMOS -->
                 <a href="{% url 'emprestimo_lista' %}" class="opac-quick-card">
 
                     <span class="opac-quick-icon" aria-hidden="true">
@@ -194,12 +188,12 @@ bibliográfico, pesquise livros e aceda aos serviços da biblioteca.
                     </span>
 
                     <span class="opac-quick-title">
-                        Empréstimos
+                        Meus empréstimos
                     </span>
 
                     <span class="opac-quick-description">
                         Consulte os seus empréstimos
-                        e acompanhe as devoluções.
+                        e acompanhe os prazos de devolução.
                     </span>
 
                     <span class="opac-card-arrow" aria-hidden="true">
@@ -209,26 +203,26 @@ bibliográfico, pesquise livros e aceda aos serviços da biblioteca.
                 </a>
 
                 {% endif %}
+                {% endif %}
 
             </div>
-
         </div>
     </section>
 
 
-    <!-- SOBRE A BIBLIOTECA -->
+    <!-- INFORMAÇÃO INSTITUCIONAL -->
     <section class="opac-about-section">
         <div class="opac-container">
 
             <div class="opac-about-content">
 
                 <span class="opac-section-label">
-                    SOBRE A BIBLIOTECA
+                    BIBLIOTECA ISPM
                 </span>
 
                 <h2>
-                    Biblioteca do Instituto Superior
-                    <span>Politécnico do Moxico</span>
+                    Informação ao serviço
+                    <span>do conhecimento.</span>
                 </h2>
 
                 <div class="opac-about-description">
@@ -236,41 +230,38 @@ bibliográfico, pesquise livros e aceda aos serviços da biblioteca.
                     <p>
                         A Biblioteca do Instituto Superior Politécnico do Moxico
                         disponibiliza recursos bibliográficos e serviços de
-                        informação destinados a apoiar a formação académica,
-                        o ensino e a investigação científica.
+                        informação para apoiar o ensino, a aprendizagem
+                        e a investigação científica.
                     </p>
 
                     <p>
-                        Este portal permite à comunidade académica consultar
-                        o catálogo bibliográfico, pesquisar recursos digitais
-                        e acompanhar os serviços de reserva e empréstimo.
+                        Através deste portal, a comunidade académica pode
+                        consultar o catálogo, aceder à biblioteca digital
+                        e acompanhar os seus serviços de reserva e empréstimo.
                     </p>
 
                 </div>
 
-
-                <!-- DESTAQUES INSTITUCIONAIS -->
                 <div class="opac-about-highlights">
 
                     <div class="opac-about-highlight">
                         <i class="bi bi-book-half" aria-hidden="true"></i>
-                        <span>Informação e conhecimento</span>
+                        <span>Recursos de informação</span>
                     </div>
 
                     <div class="opac-about-highlight">
                         <i class="bi bi-mortarboard" aria-hidden="true"></i>
-                        <span>Apoio à comunidade académica</span>
+                        <span>Apoio académico</span>
                     </div>
 
                 </div>
 
             </div>
-
         </div>
     </section>
 
 
-    <!-- ÁREA DE GESTÃO -->
+    <!-- GESTÃO — ADMINISTRADOR E BIBLIOTECÁRIO -->
     {% if user.is_authenticated %}
     {% if user.perfil_id == 1 or user.perfil_id == 2 %}
 
@@ -291,7 +282,7 @@ bibliográfico, pesquise livros e aceda aos serviços da biblioteca.
 
                     <p>
                         Aceda ao painel de gestão para administrar
-                        e acompanhar os serviços da biblioteca.
+                        e acompanhar as actividades da biblioteca.
                     </p>
 
                 </div>
@@ -309,6 +300,6 @@ bibliográfico, pesquise livros e aceda aos serviços da biblioteca.
     {% endif %}
     {% endif %}
 
-</main>
+</div>
 
 {% endblock %}
