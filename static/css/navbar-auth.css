@@ -2193,3 +2193,372 @@ body:has(.opac-home) .opac-hero {
 .site-sidebar .sidebar-link.active > i {
     color: #70243d !important;
 }
+
+
+/* ==========================================================
+   ISPM NAVBAR FINAL OVERRIDE 2026-12-11
+   Cabecalho transparente, identidade institucional e mobile.
+   ========================================================== */
+
+/* Estrutura principal */
+.site-header,
+.site-header.is-compact {
+    color: #351333 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+.site-header::before,
+.site-header::after,
+.site-header.is-compact::before,
+.site-header.is-compact::after {
+    content: none !important;
+    display: none !important;
+}
+
+.site-header .header-inner,
+.site-header.is-compact .header-inner {
+    display: flex;
+    align-items: center;
+    width: min(1440px, calc(100% - 40px));
+    min-height: 68px;
+    margin-inline: auto;
+    gap: clamp(10px, 1.5vw, 22px);
+}
+
+/* Identidade institucional */
+.site-header .brand {
+    display: inline-flex !important;
+    align-items: center;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 270px;
+    gap: 9px;
+    color: #351333 !important;
+    text-decoration: none !important;
+}
+
+.site-header .brand-logo-wrapper,
+.site-header.is-compact .brand-logo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+.site-header .brand-logo,
+.site-header .brand-logo-wrapper img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.site-header .brand-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+    line-height: 1.15;
+}
+
+.site-header .brand-text strong {
+    color: #351333 !important;
+    font-size: .98rem;
+    font-weight: 800;
+    letter-spacing: .01em;
+    white-space: nowrap;
+}
+
+.site-header .brand-institution {
+    display: block;
+    max-width: 210px;
+    color: #70243d !important;
+    font-size: .62rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: .01em;
+}
+
+/* Navegacao */
+.site-header .desktop-nav {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    gap: 3px;
+}
+
+.site-header .nav-link,
+.site-header .header-user-trigger {
+    color: #351333 !important;
+}
+
+.site-header .header-datetime {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+/* Acoes e notificacoes */
+.site-header .header-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+    margin-left: auto;
+    gap: 7px;
+}
+
+.site-header .header-notifications {
+    flex: 0 0 auto;
+}
+
+.site-header .header-notification-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    padding: 0;
+    color: inherit;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.site-header .menu-toggle {
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    background: transparent;
+}
+
+/* Homepage: texto claro sobre a secao principal */
+body:has(.opac-home) .site-header,
+body:has(.opac-home) .site-header.is-compact {
+    color: #fff !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+body:has(.opac-home) .site-header .brand,
+body:has(.opac-home) .site-header .brand-text strong,
+body:has(.opac-home) .site-header .nav-link,
+body:has(.opac-home) .site-header .header-user-trigger,
+body:has(.opac-home) .site-header .header-notification-link,
+body:has(.opac-home) .site-header .menu-toggle {
+    color: #fff !important;
+}
+
+body:has(.opac-home) .site-header .brand-institution {
+    color: #e6c98f !important;
+}
+
+/* Tablets e telemoveis */
+@media (max-width: 900px) {
+    .site-header .header-inner,
+    .site-header.is-compact .header-inner {
+        width: calc(100% - 28px);
+        min-height: 60px;
+        gap: 8px;
+    }
+
+    .site-header .desktop-nav {
+        display: none !important;
+    }
+
+    .site-header .header-datetime {
+        display: none !important;
+    }
+
+    .site-header .brand {
+        flex: 1 1 auto;
+        max-width: none;
+        min-width: 0;
+        gap: 7px;
+    }
+
+    .site-header .header-actions {
+        flex: 0 0 auto;
+        gap: 5px;
+    }
+
+    .site-header .menu-toggle {
+        display: inline-flex !important;
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+    }
+
+    .site-header .header-notification-link {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+    }
+
+    .site-header .brand-logo-wrapper,
+    .site-header .brand-logo,
+    .site-header .brand-logo-wrapper img,
+    .site-header.is-compact .brand-logo-wrapper,
+    .site-header.is-compact .brand-logo {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        flex-basis: 36px;
+    }
+
+    .site-header .brand-text strong {
+        font-size: .86rem;
+    }
+
+    .site-header .brand-institution {
+        max-width: 165px;
+        font-size: .56rem;
+        line-height: 1.15;
+    }
+}
+
+/* Smartphones, incluindo ecras estreitos */
+@media (max-width: 600px) {
+    .site-header .header-inner,
+    .site-header.is-compact .header-inner {
+        width: calc(100% - 22px);
+        min-height: 56px;
+        gap: 5px;
+    }
+
+    .site-header .brand {
+        gap: 6px;
+    }
+
+    .site-header .brand-logo-wrapper,
+    .site-header .brand-logo,
+    .site-header .brand-logo-wrapper img,
+    .site-header.is-compact .brand-logo-wrapper,
+    .site-header.is-compact .brand-logo {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        min-height: 34px !important;
+        flex-basis: 34px;
+    }
+
+    .site-header .brand-text {
+        gap: 2px;
+    }
+
+    .site-header .brand-text strong {
+        font-size: .78rem;
+        letter-spacing: 0;
+    }
+
+    .site-header .brand-institution {
+        max-width: clamp(100px, 34vw, 145px);
+        font-size: .51rem;
+        line-height: 1.12;
+        letter-spacing: 0;
+    }
+
+    .site-header .header-actions {
+        gap: 3px;
+    }
+
+    .site-header .header-notification-link {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    .site-header .menu-toggle {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    .site-header .header-user-trigger {
+        gap: 4px;
+        padding-inline: 2px;
+    }
+
+    .site-header .header-user-avatar {
+        width: 31px;
+        height: 31px;
+        min-width: 31px;
+        flex-basis: 31px;
+    }
+}
+
+/* Ecras muito estreitos */
+@media (max-width: 380px) {
+    .site-header .header-inner,
+    .site-header.is-compact .header-inner {
+        width: calc(100% - 16px);
+        gap: 4px;
+    }
+
+    .site-header .brand {
+        gap: 5px;
+    }
+
+    .site-header .brand-logo-wrapper,
+    .site-header .brand-logo,
+    .site-header .brand-logo-wrapper img,
+    .site-header.is-compact .brand-logo-wrapper,
+    .site-header.is-compact .brand-logo {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        min-height: 32px !important;
+        flex-basis: 32px;
+    }
+
+    .site-header .brand-text strong {
+        font-size: .73rem;
+    }
+
+    .site-header .brand-institution {
+        max-width: 112px;
+        font-size: .48rem;
+    }
+
+    .site-header .header-user-info,
+    .site-header .header-user-chevron {
+        display: none !important;
+    }
+
+    .site-header .header-notification-link,
+    .site-header .menu-toggle {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+    }
+}
+
+/* Fim da correcao final da navbar */

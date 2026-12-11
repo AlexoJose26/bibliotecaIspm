@@ -105,11 +105,6 @@ def terminar_sessao(request):
 
     logout(request)
 
-    messages.success(
-        request,
-        "Sessão terminada com sucesso."
-    )
-
     return redirect("pagina_inicial")
 
 
