@@ -1,13 +1,39 @@
+
 import os
 import ssl
 from pathlib import Path
 from dotenv import load_dotenv
 
 
+# ======================================================
+# DIRECTÓRIO BASE E AMBIENTES
+# ======================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-load_dotenv(BASE_DIR / ".env")
+# Carregar primeiro as variáveis do ambiente principal.
+load_dotenv(BASE_DIR / ".env", override=True)
+
+DB_TARGET = os.getenv(
+    "DJANGO_DB_TARGET",
+    "local",
+).strip().lower()
+
+if DB_TARGET not in ("local", "tidb"):
+    raise ValueError(
+        "DJANGO_DB_TARGET deve ser local ou tidb."
+    )
+
+# Carregar configurações adicionais do TiDB.
+if DB_TARGET == "tidb":
+    ficheiro_tidb = BASE_DIR / ".env.tidb"
+
+    if not ficheiro_tidb.exists():
+        raise FileNotFoundError(
+            "Ficheiro .env.tidb não encontrado."
+        )
+
+    load_dotenv(ficheiro_tidb, override=True)
 
 
 def env_bool(nome, valor_padrao=False):
@@ -21,6 +47,10 @@ def env_bool(nome, valor_padrao=False):
         "on",
     )
 
+
+# ======================================================
+# SEGREDOS E MODO DE EXECUÇÃO
+# ======================================================
 
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 
@@ -79,8 +109,8 @@ CLOUDINARY_CONFIGURED = all([
 ])
 
 
+# Só configurar Cloudinary quando as credenciais existem.
 if CLOUDINARY_CONFIGURED:
-
     CLOUDINARY_STORAGE = {
         "CLOUD_NAME": CLOUDINARY_CLOUD_NAME,
         "API_KEY": CLOUDINARY_API_KEY,
@@ -144,9 +174,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
-
     "core.middleware.AutenticacaoPortalMiddleware",
-
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -200,7 +228,6 @@ DB_OPTIONS = {
 
 
 if DB_SSL_ENABLED:
-
     DB_SSL_CA = Path(
         os.getenv(
             "DB_SSL_CA",
@@ -216,7 +243,6 @@ if DB_SSL_ENABLED:
             f"Certificado CA não encontrado: {DB_SSL_CA}"
         )
 
-    # TLS com validação do certificado e do hostname.
     DB_SSL_CONTEXT = ssl.create_default_context(
         cafile=str(DB_SSL_CA)
     )
@@ -227,38 +253,28 @@ if DB_SSL_ENABLED:
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
-
         "NAME": os.getenv(
             "DB_NAME",
             "biblioteca_ispm",
         ),
-
         "USER": os.getenv(
             "DB_USER",
             "root",
         ),
-
         "PASSWORD": os.getenv(
             "DB_PASSWORD",
             "",
         ),
-
         "HOST": os.getenv(
             "DB_HOST",
             "127.0.0.1",
         ),
-
         "PORT": os.getenv(
             "DB_PORT",
             "3307",
         ),
-
         "OPTIONS": DB_OPTIONS,
-
-        # No TiDB, manter ligações curtas.
-        # Localmente, permitir ligações persistentes.
         "CONN_MAX_AGE": 0 if DB_SSL_ENABLED else 60,
-
         "CONN_HEALTH_CHECKS": not DB_SSL_ENABLED,
     }
 }
@@ -275,6 +291,7 @@ LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "pagina_inicial"
 
 LOGOUT_REDIRECT_URL = "pagina_inicial"
+
 
 # ======================================================
 # VALIDAÇÃO DE PALAVRAS-PASSE
@@ -347,40 +364,49 @@ MEDIA_ROOT = BASE_DIR / "media"
 # ARMAZENAMENTO DE FICHEIROS
 # ======================================================
 
-if CLOUDINARY_CONFIGURED:
+if DEBUG:
+    # DESENVOLVIMENTO LOCAL:
+    # As imagens são guardadas no computador, em media/.
+    DEFAULT_FILE_STORAGE = (
+        "django.core.files.storage.FileSystemStorage"
+    )
 
-    # Produção: armazenamento persistente no Cloudinary.
     STORAGES = {
         "default": {
             "BACKEND": (
-                "cloudinary_storage.storage."
-                "MediaCloudinaryStorage"
+                "django.core.files.storage.FileSystemStorage"
             ),
         },
-
         "staticfiles": {
             "BACKEND": (
-                "django.contrib.staticfiles.storage."
-                "StaticFilesStorage"
+                "django.contrib.staticfiles.storage.StaticFilesStorage"
             ),
         },
     }
 
 else:
+    # PRODUÇÃO:
+    # Exigir Cloudinary configurado para evitar armazenamento
+    # acidental de imagens no disco efémero do servidor.
+    if not CLOUDINARY_CONFIGURED:
+        raise ValueError(
+            "Em produção, configura CLOUDINARY_CLOUD_NAME, "
+            "CLOUDINARY_API_KEY e CLOUDINARY_API_SECRET."
+        )
 
-    # Desenvolvimento: armazenamento local na pasta media/.
+    DEFAULT_FILE_STORAGE = (
+        "cloudinary_storage.storage.MediaCloudinaryStorage"
+    )
+
     STORAGES = {
         "default": {
             "BACKEND": (
-                "django.core.files.storage."
-                "FileSystemStorage"
+                "cloudinary_storage.storage.MediaCloudinaryStorage"
             ),
         },
-
         "staticfiles": {
             "BACKEND": (
-                "django.contrib.staticfiles.storage."
-                "StaticFilesStorage"
+                "django.contrib.staticfiles.storage.StaticFilesStorage"
             ),
         },
     }
@@ -416,7 +442,6 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 
 
 if not DEBUG:
-
     SECURE_PROXY_SSL_HEADER = (
         "HTTP_X_FORWARDED_PROTO",
         "https",
@@ -538,5 +563,8 @@ BIBLIOTECA_PAGAMENTOS_INSTRUCOES = os.getenv(
 BIBLIOTECA_PAGAMENTOS_VALOR_MAX_MB = 5
 
 
+# ======================================================
+# CONFIGURAÇÃO FINAL
+# ======================================================
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

@@ -374,7 +374,6 @@ def detalhe_utilizador(request, pk):
         }
     )
 
-
 # ==========================================================
 # CRIAR UTILIZADOR
 # EXCLUSIVO DO ADMINISTRADOR
@@ -385,7 +384,10 @@ def criar_utilizador(request):
 
     if request.method == "POST":
 
-        form = UtilizadorForm(request.POST)
+        form = UtilizadorForm(
+            request.POST,
+            request.FILES
+        )
 
         if form.is_valid():
 
@@ -402,7 +404,6 @@ def criar_utilizador(request):
             )
 
     else:
-
         form = UtilizadorForm()
 
     return render(
@@ -434,6 +435,7 @@ def editar_utilizador(request, pk):
 
         form = UtilizadorForm(
             request.POST,
+            request.FILES,
             instance=utilizador
         )
 
@@ -452,7 +454,6 @@ def editar_utilizador(request, pk):
             )
 
     else:
-
         form = UtilizadorForm(
             instance=utilizador
         )

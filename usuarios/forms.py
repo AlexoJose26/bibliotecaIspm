@@ -347,6 +347,16 @@ class UtilizadorForm(forms.ModelForm):
         })
     )
 
+    foto_upload = forms.FileField(
+        label="Fotografia de perfil",
+        required=False,
+        widget=forms.FileInput(attrs={
+            "class": "form-control",
+            "accept": "image/jpeg,image/png,image/webp",
+            "id": "id_foto_upload",
+        })
+    )
+
     class Meta:
 
         model = Utilizador
@@ -360,7 +370,6 @@ class UtilizadorForm(forms.ModelForm):
             "numero_funcionario",
             "perfil",
             "curso",
-            "foto",
             "activo",
         ]
 
@@ -373,7 +382,6 @@ class UtilizadorForm(forms.ModelForm):
             "numero_funcionario": "Número de funcionário",
             "perfil": "Perfil de acesso",
             "curso": "Curso",
-            "foto": "Endereço da fotografia",
             "activo": "Conta activa",
         }
 
@@ -416,11 +424,6 @@ class UtilizadorForm(forms.ModelForm):
                 "class": "form-control",
             }),
 
-            "foto": forms.TextInput(attrs={
-                "class": "form-control",
-                "placeholder": "Endereço da fotografia",
-            }),
-
             "activo": forms.CheckboxInput(attrs={
                 "class": "form-check-input",
             }),
@@ -436,31 +439,80 @@ class UtilizadorForm(forms.ModelForm):
             "telefone",
             "numero_estudante",
             "numero_funcionario",
-            "foto",
         ]
 
         for campo in campos_opcionais:
             self.fields[campo].required = False
 
-        # Ao criar um utilizador, a palavra-passe é obrigatória.
         if not self.instance.pk:
             self.fields["password1"].required = True
             self.fields["password2"].required = True
 
+    def clean_foto_upload(self):
+
+        ficheiro = self.cleaned_data.get("foto_upload")
+
+        if not ficheiro:
+            return None
+
+        if ficheiro.size > 5 * 1024 * 1024:
+            raise forms.ValidationError(
+                "A fotografia não pode ultrapassar 5 MB."
+            )
+
+        cabecalho = ficheiro.read(12)
+        ficheiro.seek(0)
+
+        jpeg = cabecalho.startswith(b"\xff\xd8\xff")
+
+        png = cabecalho.startswith(
+            b"\x89PNG\r\n\x1a\n"
+        )
+
+        webp = (
+            cabecalho.startswith(b"RIFF")
+            and cabecalho[8:12] == b"WEBP"
+        )
+
+        extensao = os.path.splitext(
+            ficheiro.name
+        )[1].lower()
+
+        extensao_valida = (
+            (jpeg and extensao in (".jpg", ".jpeg"))
+            or (png and extensao == ".png")
+            or (webp and extensao == ".webp")
+        )
+
+        if not extensao_valida:
+            raise forms.ValidationError(
+                "Seleccione uma imagem JPG, PNG ou WEBP válida."
+            )
+
+        return ficheiro
+
     def clean_email(self):
+
         valor = self.cleaned_data.get("email")
+
         return valor.strip().lower() if valor else None
 
     def clean_numero_estudante(self):
+
         valor = self.cleaned_data.get("numero_estudante")
+
         return valor.strip() if valor else None
 
     def clean_numero_funcionario(self):
+
         valor = self.cleaned_data.get("numero_funcionario")
+
         return valor.strip() if valor else None
 
     def clean_telefone(self):
+
         valor = self.cleaned_data.get("telefone")
+
         return valor.strip() if valor else None
 
     def clean(self):
@@ -499,12 +551,28 @@ class UtilizadorForm(forms.ModelForm):
         if not utilizador.pk:
             utilizador.data_registo = timezone.now()
 
+        fotografia = self.cleaned_data.get("foto_upload")
+
+        if fotografia:
+
+            extensao = os.path.splitext(
+                fotografia.name
+            )[1].lower()
+
+            nome_ficheiro = (
+                f"fotos/perfil/{uuid.uuid4().hex}{extensao}"
+            )
+
+            utilizador.foto = default_storage.save(
+                nome_ficheiro,
+                fotografia
+            )
+
         if commit:
             utilizador.save()
             self.save_m2m()
 
         return utilizador
-
 
 # ==========================================================
 # FORMULÁRIO DE EDIÇÃO DO PERFIL PESSOAL

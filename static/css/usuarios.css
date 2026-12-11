@@ -2477,3 +2477,43 @@
         align-self: flex-start;
     }
 }
+
+
+/* =====================================================
+   PRÉ-VISUALIZAÇÃO DA FOTOGRAFIA DO UTILIZADOR
+===================================================== */
+
+.fotografia-utilizador-grupo {
+    margin-bottom: 24px;
+}
+
+.fotografia-utilizador-preview {
+    display: flex;
+    align-items: center;
+    margin: 12px 0;
+}
+
+.fotografia-utilizador-imagem,
+.fotografia-utilizador-inicial {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #d6b477;
+    background: #f7f1f3;
+}
+
+.fotografia-utilizador-inicial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #70243d;
+    font-size: 42px;
+}
+
+.fotografia-utilizador-grupo .helptext {
+    display: block;
+    margin-top: 8px;
+    color: #777;
+    font-size: 0.85rem;
+}

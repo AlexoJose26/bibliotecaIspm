@@ -437,10 +437,10 @@ document.addEventListener("DOMContentLoaded", () => {
        3. MENU LATERAL RESPONSIVO
     ====================================================== */
 
-    const menuToggle = $("#menuToggle");
+        const menuToggle = $("#menuToggle");
     const sidebar = $("#siteSidebar");
-    const sidebarClose = $("#sidebarClose");
     const sidebarOverlay = $("#sidebarOverlay");
+    const menuIconPath = menuToggle?.querySelector(".menu-icon path");
 
     const menuEstaAberto = () =>
         document.body.classList.contains("menu-open");
@@ -453,22 +453,28 @@ document.addEventListener("DOMContentLoaded", () => {
         menuToggle.setAttribute("aria-expanded", "true");
         menuToggle.setAttribute("aria-label", "Fechar menu");
 
+        if (menuIconPath) {
+            menuIconPath.setAttribute("d", "M5 5l14 14M19 5L5 19");
+        }
+
         sidebar.setAttribute("aria-hidden", "false");
         sidebarOverlay.setAttribute("aria-hidden", "false");
-
-        requestAnimationFrame(() => sidebarClose?.focus());
     }
 
     function fecharMenu(devolverFoco = true) {
-        if (!menuToggle || !sidebar) return;
+        if (!menuToggle || !sidebar || !sidebarOverlay) return;
 
         document.body.classList.remove("menu-open");
 
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Abrir menu");
 
+        if (menuIconPath) {
+            menuIconPath.setAttribute("d", "M4 7h16M4 12h16M4 17h16");
+        }
+
         sidebar.setAttribute("aria-hidden", "true");
-        sidebarOverlay?.setAttribute("aria-hidden", "true");
+        sidebarOverlay.setAttribute("aria-hidden", "true");
 
         if (devolverFoco) menuToggle.focus();
     }
@@ -482,7 +488,6 @@ document.addEventListener("DOMContentLoaded", () => {
             menuEstaAberto() ? fecharMenu() : abrirMenu();
         });
 
-        sidebarClose?.addEventListener("click", () => fecharMenu());
         sidebarOverlay.addEventListener("click", () => fecharMenu());
 
         $$("a", sidebar).forEach((link) => {
@@ -3072,3 +3077,76 @@ document.addEventListener("DOMContentLoaded", () => {
         iniciarNavbarCompacta();
     }
 })();
+
+
+    /* ======================================================
+       6.1. PRÉ-VISUALIZAÇÃO DA FOTOGRAFIA
+            NOS FORMULÁRIOS ADMINISTRATIVOS
+    ====================================================== */
+
+    const fotoAdminInput = $("#id_foto_upload");
+    const fotoAdminPreview = $("#fotoAdminPreview");
+    const fotoAdminInicial = $("#fotoAdminInicial");
+
+    let fotoAdminTemporaria = null;
+
+    function libertarFotoAdminTemporaria() {
+        if (!fotoAdminTemporaria) return;
+
+        URL.revokeObjectURL(fotoAdminTemporaria);
+        fotoAdminTemporaria = null;
+    }
+
+    if (fotoAdminInput && fotoAdminPreview) {
+
+        fotoAdminInput.addEventListener("change", () => {
+
+            const ficheiro = fotoAdminInput.files?.[0];
+
+            if (!ficheiro) return;
+
+            const formatosPermitidos = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            const tamanhoMaximo = 5 * 1024 * 1024;
+
+            if (!formatosPermitidos.includes(ficheiro.type)) {
+                alert(
+                    "Formato inválido. Seleccione uma imagem JPG, PNG ou WEBP."
+                );
+
+                fotoAdminInput.value = "";
+                return;
+            }
+
+            if (ficheiro.size > tamanhoMaximo) {
+                alert(
+                    "A fotografia não pode ultrapassar 5 MB."
+                );
+
+                fotoAdminInput.value = "";
+                return;
+            }
+
+            libertarFotoAdminTemporaria();
+
+            fotoAdminTemporaria = URL.createObjectURL(ficheiro);
+
+            fotoAdminPreview.src = fotoAdminTemporaria;
+            fotoAdminPreview.style.display = "block";
+
+            if (fotoAdminInicial) {
+                fotoAdminInicial.style.display = "none";
+            }
+
+        });
+
+    }
+
+    window.addEventListener(
+        "pagehide",
+        libertarFotoAdminTemporaria
+    );

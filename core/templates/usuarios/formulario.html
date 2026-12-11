@@ -9,52 +9,124 @@
 
 {% block content %}
 <section class="usuarios-page" style="max-width:850px">
+
     <a href="{% url 'lista_utilizadores' %}" class="usuarios-back">
-        <i class="bi bi-arrow-left"></i> Voltar à lista
+        <i class="bi bi-arrow-left"></i>
+        Voltar à lista
     </a>
 
     <header class="usuarios-header">
         <h1>{{ titulo|default:"Dados do utilizador" }}</h1>
-        <p>{{ descricao|default:"Preencha os campos para guardar as informações do utilizador." }}</p>
+        <p>
+            {{ descricao|default:"Preencha os campos para guardar as informações do utilizador." }}
+        </p>
     </header>
 
     <div class="usuarios-card">
+
         {% if form.non_field_errors %}
         <div class="usuarios-alert">
-            {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+            {% for error in form.non_field_errors %}
+            {{ error }}
+            {% endfor %}
         </div>
         {% endif %}
 
-        <form method="post" enctype="multipart/form-data" class="usuarios-form">
+        <form method="post" enctype="multipart/form-data" class="usuarios-form" id="formUtilizador">
             {% csrf_token %}
 
+            <!-- FOTOGRAFIA DO UTILIZADOR -->
+            <div class="form-group fotografia-utilizador-grupo">
+
+                <label for="id_foto_upload">
+                    Fotografia de perfil
+                </label>
+
+                <div class="fotografia-utilizador-preview">
+
+                    {% if utilizador and utilizador.foto_url %}
+                    <img id="fotoAdminPreview" src="{{ utilizador.foto_url }}"
+                        alt="Fotografia de {{ utilizador.nome_completo }}" class="fotografia-utilizador-imagem">
+
+                    <div id="fotoAdminInicial" class="fotografia-utilizador-inicial" style="display:none;">
+                        <i class="bi bi-person"></i>
+                    </div>
+
+                    {% else %}
+                    <div id="fotoAdminInicial" class="fotografia-utilizador-inicial">
+                        <i class="bi bi-person"></i>
+                    </div>
+
+                    <img id="fotoAdminPreview" src="" alt="Pré-visualização da fotografia"
+                        class="fotografia-utilizador-imagem" style="display:none;">
+                    {% endif %}
+
+                </div>
+
+                {% if utilizador and utilizador.foto_url %}
+                <small class="helptext">
+                    Fotografia actualmente associada à conta.
+                    Seleccione outra imagem para a substituir.
+                </small>
+                {% else %}
+                <small class="helptext">
+                    Seleccione uma fotografia para o perfil do utilizador.
+                </small>
+                {% endif %}
+
+            </div>
+
+            <!-- CAMPOS DO FORMULÁRIO -->
             {% for field in form %}
+
             <div class="form-group">
-                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
                 {{ field }}
 
+                {% if field.name == "foto_upload" %}
+                <small class="helptext">
+                    Formatos permitidos: JPG, JPEG, PNG e WEBP.
+                    Tamanho máximo: 5 MB.
+                </small>
+                {% endif %}
+
                 {% if field.help_text %}
-                    <small class="helptext">{{ field.help_text }}</small>
+                <small class="helptext">
+                    {{ field.help_text }}
+                </small>
                 {% endif %}
 
                 {% for error in field.errors %}
-                    <p class="usuarios-errors">{{ error }}</p>
+                <p class="usuarios-errors">
+                    {{ error }}
+                </p>
                 {% endfor %}
+
             </div>
+
             {% endfor %}
 
+            <!-- ACÇÕES -->
             <div class="usuarios-actions">
+
                 <button type="submit" class="usuarios-btn">
                     <i class="bi bi-check-circle"></i>
                     {{ texto_botao|default:"Guardar alterações" }}
                 </button>
 
-                <a href="{% url 'lista_utilizadores' %}"
-                   class="usuarios-btn usuarios-btn-secondary">
+                <a href="{% url 'lista_utilizadores' %}" class="usuarios-btn usuarios-btn-secondary">
                     Cancelar
                 </a>
+
             </div>
+
         </form>
+
     </div>
+
 </section>
 {% endblock %}
