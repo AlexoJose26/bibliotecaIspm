@@ -1,3 +1,4 @@
+from django.conf import settings
 
 from django.db import models
 
@@ -227,3 +228,42 @@ class LivroDigital(models.Model):
 
     def __str__(self):
         return f"{self.livro} ({self.formato})"
+
+
+class ConsultaCatalogo(models.Model):
+    """Regista pesquisas e consultas ?s obras do cat?logo."""
+
+    id_consulta = models.AutoField(primary_key=True)
+
+    utilizador = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="consultas_catalogo",
+    )
+
+    livro = models.ForeignKey(
+        "catalogo.Livro",
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        related_name="consultas_catalogo",
+    )
+
+    termo_pesquisa = models.CharField(
+        max_length=255,
+        blank=True,
+        default="",
+    )
+
+    data_consulta = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "consulta_catalogo"
+        ordering = ["-data_consulta"]
+        verbose_name = "Consulta ao cat?logo"
+        verbose_name_plural = "Consultas ao cat?logo"
+
+    def __str__(self):
+        if self.livro_id:
+            return f"Consulta: {self.livro.titulo}"
+        return f"Pesquisa: {self.termo_pesquisa}"

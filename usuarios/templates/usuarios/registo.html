@@ -1,0 +1,217 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Criar conta | Biblioteca ISPM{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/registo.css' %}?v=20261217-5">
+{% endblock %}
+
+{% block content %}
+<main class="auth-scene">
+    <div class="auth-layout">
+
+        <!-- Apresentação institucional -->
+        <aside class="auth-intro">
+
+            <div class="auth-brand">
+                <img src="{% static 'img/ispm-logo.png' %}" alt="Logótipo do Instituto Superior Politécnico do Moxico"
+                    class="auth-logo" loading="eager">
+
+                <div class="auth-brand-name">
+                    Instituto Superior
+                    <br>
+                    Politécnico do Moxico
+                    <span>Biblioteca Digital</span>
+                </div>
+            </div>
+
+            <div class="auth-intro-content">
+                <div class="auth-eyebrow">
+                    Comunidade académica
+                </div>
+
+                <h1>
+                    O conhecimento começa
+                    <span>com novas oportunidades.</span>
+                </h1>
+
+                <p>
+                    Crie a sua conta e tenha acesso ao catálogo,
+                    às reservas, aos empréstimos e aos recursos
+                    disponíveis na Biblioteca do ISPM.
+                </p>
+            </div>
+
+            <div class="auth-motto">
+    <strong>Ciência · Trabalho · Esplendor</strong>
+</div>
+
+        </aside>
+
+        <!-- Formulário de registo -->
+        <section class="auth-panel auth-register-panel" aria-labelledby="auth-title">
+
+            <div class="auth-mobile-brand">
+                <img src="{% static 'img/ispm-logo.png' %}" alt="Logótipo do ISPM" loading="eager">
+            </div>
+
+            <!-- Cabeçalho -->
+            <header class="auth-heading">
+
+                <div class="auth-small-title">
+                    Acesso à comunidade académica
+                </div>
+
+                <h2 id="auth-title">
+                    Crie a sua conta
+                </h2>
+
+                <p>
+                    Preencha os seus dados para solicitar
+                    acesso aos serviços da Biblioteca do ISPM.
+                </p>
+
+            </header>
+
+            <!-- Mensagens do sistema -->
+            {% if messages %}
+            <div class="auth-messages" aria-live="polite">
+                {% for message in messages %}
+                <div class="auth-alert">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Erros gerais -->
+            {% if form.non_field_errors %}
+            <div class="auth-alert" role="alert">
+                {% for error in form.non_field_errors %}
+                <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Formulário -->
+            <form method="post" class="auth-form auth-register-form" id="registerForm" enctype="multipart/form-data"
+                novalidate>
+                {% csrf_token %}
+
+                <fieldset class="auth-register-fieldset">
+
+                    <legend class="auth-register-legend">
+                        Dados da conta
+                    </legend>
+
+                    <div class="auth-register-fields">
+
+                        {% for field in form %}
+
+                        {% if field.is_hidden %}
+
+                        {{ field }}
+
+                        {% else %}
+
+                        <div class="auth-form-group auth-register-field" data-field-name="{{ field.name }}">
+
+                            <label for="{{ field.id_for_label }}">
+
+                                {% if field.name == "email" %}
+                                Email
+                                {% else %}
+                                {{ field.label }}
+                                {% endif %}
+
+                                {% if field.field.required %}
+                                <span class="required-indicator" aria-hidden="true">*</span>
+                                {% endif %}
+
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                            <small class="help-text">
+                                {{ field.help_text|safe }}
+                            </small>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                            <div class="auth-error" role="alert">
+                                {{ error }}
+                            </div>
+                            {% endfor %}
+
+                        </div>
+
+                        {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                </fieldset>
+
+                <!-- Informação sobre campos obrigatórios -->
+                <p class="auth-register-required">
+                    <span class="required-indicator">*</span>
+                    Campos de preenchimento obrigatório.
+                </p>
+
+                <!-- Botão de submissão -->
+                <button type="submit" class="auth-submit" id="registerSubmit">
+                    <span class="button-label">
+                        Criar a minha conta
+                    </span>
+
+                    <span class="auth-submit-icon" aria-hidden="true">→</span>
+                </button>
+
+            </form>
+
+            <!-- Acesso à conta existente -->
+            <div class="auth-footer">
+                Já possui uma conta?
+                <a href="{% url 'login' %}">
+                    Iniciar sessão
+                </a>
+            </div>
+
+            <!-- Informação de segurança -->
+            <div class="auth-security">
+                Os dados fornecidos serão utilizados para gerir
+                o acesso aos serviços da Biblioteca do ISPM.
+            </div>
+
+        </section>
+
+    </div>
+</main>
+
+<!-- Indicador de carregamento -->
+<div class="auth-loading" id="authLoading" aria-hidden="true">
+
+    <div class="auth-loading-card" role="status" aria-live="polite">
+
+        <div class="auth-spinner"></div>
+
+        <h3>A criar a sua conta</h3>
+
+        <p>
+            Estamos a processar os seus dados
+            <span class="auth-loading-dots"></span>
+        </p>
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/registo.js' %}?v=20261217-4" defer></script>
+{% endblock %}
+
+

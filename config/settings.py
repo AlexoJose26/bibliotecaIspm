@@ -5,9 +5,6 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 
-# ======================================================
-# DIRECTÓRIO BASE E AMBIENTES
-# ======================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -145,11 +142,11 @@ LOCAL_APPS = [
     "usuarios",
     "catalogo",
     "circulacao",
-    "reservas",
-    "multas",
-    "aquisicoes",
     "notificacoes",
-    "relatorios",
+    "catalogo.aquisicoes.apps.AquisicoesConfig",
+    "circulacao.reservas.apps.ReservasConfig",
+    "circulacao.multas.apps.MultasConfig",
+    "core.relatorios.apps.RelatoriosConfig",
 ]
 
 
@@ -200,6 +197,9 @@ TEMPLATES = [
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [
             BASE_DIR / "templates",
+            BASE_DIR / "circulacao" / "emprestimos" / "templates",
+            BASE_DIR / "circulacao" / "solicitacoes" / "templates",
+            BASE_DIR / "circulacao" / "leituras" / "templates",
         ],
         "APP_DIRS": True,
         "OPTIONS": {
@@ -563,8 +563,6 @@ BIBLIOTECA_PAGAMENTOS_INSTRUCOES = os.getenv(
 BIBLIOTECA_PAGAMENTOS_VALOR_MAX_MB = 5
 
 
-# ======================================================
-# CONFIGURAÇÃO FINAL
-# ======================================================
+
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

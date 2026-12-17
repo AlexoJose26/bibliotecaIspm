@@ -34,7 +34,17 @@
             </span>
 
         </a>
-    </div>
+
+        <button
+            type="button"
+            class="sidebar-close"
+            id="sidebarClose"
+            aria-label="Fechar menu"
+            title="Fechar menu"
+        >
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+</div>
 
     <!-- INFORMAÇÕES DO UTILIZADOR AUTENTICADO -->
     {% if user.is_authenticated %}

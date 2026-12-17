@@ -1,0 +1,412 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Detalhes do utilizador | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Consulte as informações pessoais, académicas e de acesso do utilizador na Biblioteca ISPM.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/usuarios.css' %}?v=20261217-10">
+{% endblock %}
+
+{% block content %}
+<main class="perfil-page usuario-detalhe-page">
+
+  <!-- NAVEGAÇÃO -->
+  <a href="{% url 'lista_utilizadores' %}" class="usuario-detalhe-back">
+    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+    Voltar à lista de utilizadores
+  </a>
+
+  <!-- CABEÇALHO DO PERFIL -->
+  <section class="perfil-profile-header" aria-label="Perfil do utilizador">
+
+    <div class="perfil-profile-photo-wrap">
+      <div class="perfil-profile-photo">
+
+        {% if utilizador.foto_url %}
+        <img src="{{ utilizador.foto_url }}" alt="Fotografia de {{ utilizador.nome_completo }}" loading="eager">
+        {% else %}
+        <span class="perfil-profile-photo-initial">
+          {{ utilizador.nome_completo|default:utilizador.nome_utilizador|slice:":1"|upper }}
+        </span>
+        {% endif %}
+
+      </div>
+    </div>
+
+    <div class="perfil-profile-content">
+
+      <div class="perfil-profile-topline">
+
+        <div class="perfil-profile-identity">
+
+          <span class="perfil-profile-eyebrow">
+            <i class="bi bi-person-badge"></i>
+            Registo de utilizador
+          </span>
+
+          <h1 class="perfil-profile-name">
+            {{ utilizador.nome_completo|default:utilizador.nome_utilizador }}
+          </h1>
+
+          <p class="perfil-profile-description">
+            {% if utilizador.perfil %}
+            {{ utilizador.perfil.nome }}
+            {% else %}
+            Perfil não atribuído
+            {% endif %}
+
+            {% if utilizador.curso %}
+            <span class="perfil-profile-separator">·</span>
+            {{ utilizador.curso.nome }}
+            {% endif %}
+          </p>
+
+        </div>
+
+        <span class="perfil-profile-status {% if not utilizador.activo %}is-inactive{% endif %}">
+          <i class="bi bi-circle-fill"></i>
+
+          {% if utilizador.activo %}
+          Conta activa
+          {% else %}
+          Conta inactiva
+          {% endif %}
+        </span>
+
+      </div>
+
+      <!-- IDENTIFICAÇÃO -->
+      <div class="perfil-profile-meta">
+
+        <span class="perfil-profile-meta-item">
+          <i class="bi bi-person"></i>
+          {{ utilizador.nome_utilizador }}
+        </span>
+
+        <span class="perfil-profile-meta-item">
+          <i class="bi bi-hash"></i>
+          ID {{ utilizador.pk }}
+        </span>
+
+        {% if utilizador.perfil_id == 4 and utilizador.numero_estudante %}
+        <span class="perfil-profile-meta-item">
+          <i class="bi bi-mortarboard"></i>
+          Nº {{ utilizador.numero_estudante }}
+        </span>
+        {% endif %}
+
+        {% if utilizador.perfil_id == 2 or utilizador.perfil_id == 3 %}
+        {% if utilizador.numero_funcionario %}
+        <span class="perfil-profile-meta-item">
+          <i class="bi bi-briefcase"></i>
+          Nº {{ utilizador.numero_funcionario }}
+        </span>
+        {% endif %}
+        {% endif %}
+
+        {% if utilizador.email %}
+        <span class="perfil-profile-meta-item">
+          <i class="bi bi-envelope"></i>
+          {{ utilizador.email }}
+        </span>
+        {% endif %}
+
+      </div>
+
+      <!-- ACÇÕES -->
+      <div class="perfil-profile-actions">
+
+        <a href="{% url 'editar_utilizador' utilizador.pk %}"
+          class="perfil-profile-button perfil-profile-button-primary">
+          <i class="bi bi-pencil-square"></i>
+          Editar utilizador
+        </a>
+
+        <a href="{% url 'lista_utilizadores' %}" class="perfil-profile-button">
+          <i class="bi bi-people"></i>
+          Lista de utilizadores
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INFORMAÇÕES DA CONTA -->
+  <section class="perfil-information-section">
+
+    <div class="perfil-section-heading">
+      <div>
+        <span class="perfil-section-kicker">DADOS DA CONTA</span>
+        <h2>Informações do utilizador</h2>
+      </div>
+
+      <span class="perfil-section-description">
+        Dados registados na plataforma
+      </span>
+    </div>
+
+    <div class="perfil-information-card">
+
+      <!-- DADOS PESSOAIS -->
+      <div class="perfil-information-group">
+
+        <div class="perfil-information-title">
+          <i class="bi bi-person-vcard"></i>
+          <h3>Identificação pessoal</h3>
+        </div>
+
+        <div class="perfil-information-grid">
+
+          <div class="perfil-information-item">
+            <span>Identificador</span>
+            <strong>{{ utilizador.pk }}</strong>
+          </div>
+
+          <div class="perfil-information-item">
+            <span>Nome completo</span>
+            <strong>
+              {{ utilizador.nome_completo|default:"Não informado" }}
+            </strong>
+          </div>
+
+          <div class="perfil-information-item">
+            <span>Nome de utilizador</span>
+            <strong>
+              {{ utilizador.nome_utilizador|default:"Não informado" }}
+            </strong>
+          </div>
+
+          <div class="perfil-information-item">
+            <span>Data de registo</span>
+            <strong>
+              {% if utilizador.data_registo %}
+              {{ utilizador.data_registo|date:"d/m/Y H:i" }}
+              {% else %}
+              Não disponível
+              {% endif %}
+            </strong>
+          </div>
+
+        </div>
+
+      </div>
+
+      <hr class="perfil-information-divider">
+
+      <!-- CONTACTOS -->
+      <div class="perfil-information-group">
+
+        <div class="perfil-information-title">
+          <i class="bi bi-telephone"></i>
+          <h3>Contactos</h3>
+        </div>
+
+        <div class="perfil-information-grid">
+
+          <div class="perfil-information-item">
+            <span>Endereço de e-mail</span>
+            <strong>
+              {{ utilizador.email|default:"Não informado" }}
+            </strong>
+          </div>
+
+          <div class="perfil-information-item">
+            <span>Telefone</span>
+            <strong>
+              {{ utilizador.telefone|default:"Não informado" }}
+            </strong>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- INFORMAÇÕES ACADÉMICAS -->
+      {% if utilizador.perfil_id == 3 or utilizador.perfil_id == 4 %}
+
+      <hr class="perfil-information-divider">
+
+      <div class="perfil-information-group">
+
+        <div class="perfil-information-title">
+          <i class="bi bi-mortarboard"></i>
+          <h3>Informações académicas</h3>
+        </div>
+
+        <div class="perfil-information-grid">
+
+          <div class="perfil-information-item">
+            <span>Curso</span>
+            <strong>
+              {% if utilizador.curso %}
+              {{ utilizador.curso.nome }}
+              {% else %}
+              Não informado
+              {% endif %}
+            </strong>
+          </div>
+
+          {% if utilizador.perfil_id == 4 %}
+          <div class="perfil-information-item">
+            <span>Número de estudante</span>
+            <strong>
+              {{ utilizador.numero_estudante|default:"Não informado" }}
+            </strong>
+          </div>
+          {% endif %}
+
+          {% if utilizador.perfil_id == 3 %}
+          <div class="perfil-information-item">
+            <span>Número de funcionário</span>
+            <strong>
+              {{ utilizador.numero_funcionario|default:"Não informado" }}
+            </strong>
+          </div>
+          {% endif %}
+
+        </div>
+
+      </div>
+
+      {% endif %}
+
+      <!-- INFORMAÇÕES PROFISSIONAIS -->
+      {% if utilizador.perfil_id == 1 or utilizador.perfil_id == 2 %}
+
+      <hr class="perfil-information-divider">
+
+      <div class="perfil-information-group">
+
+        <div class="perfil-information-title">
+          <i class="bi bi-building"></i>
+          <h3>Informações institucionais</h3>
+        </div>
+
+        <div class="perfil-information-grid">
+
+          <div class="perfil-information-item">
+            <span>Número de funcionário</span>
+            <strong>
+              {{ utilizador.numero_funcionario|default:"Não informado" }}
+            </strong>
+          </div>
+
+        </div>
+
+      </div>
+
+      {% endif %}
+
+      <hr class="perfil-information-divider">
+
+      <!-- ESTADO E PERMISSÕES -->
+      <div class="perfil-information-group">
+
+        <div class="perfil-information-title">
+          <i class="bi bi-shield-lock"></i>
+          <h3>Estado e permissões</h3>
+        </div>
+
+        <div class="perfil-information-grid">
+
+          <div class="perfil-information-item">
+            <span>Perfil de acesso</span>
+            <strong>
+              {% if utilizador.perfil %}
+              {{ utilizador.perfil.nome }}
+              {% else %}
+              Não atribuído
+              {% endif %}
+            </strong>
+          </div>
+
+          <div class="perfil-information-item">
+            <span>Estado da conta</span>
+            <strong>
+              {% if utilizador.activo %}
+              Activa
+              {% else %}
+              Inactiva
+              {% endif %}
+            </strong>
+          </div>
+
+          <div class="perfil-information-item">
+            <span>Nível de acesso</span>
+            <strong>
+              {% if utilizador.perfil_id == 1 %}
+              Gestão e administração do sistema
+              {% elif utilizador.perfil_id == 2 %}
+              Gestão dos serviços bibliotecários
+              {% elif utilizador.perfil_id == 3 %}
+              Consulta e serviços destinados a docentes
+              {% elif utilizador.perfil_id == 4 %}
+              Consulta e serviços destinados a estudantes
+              {% else %}
+              Não definido
+              {% endif %}
+            </strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ACÇÕES FINAIS -->
+  <section class="perfil-shortcuts-section">
+
+    <div class="perfil-section-heading">
+      <div>
+        <span class="perfil-section-kicker">GESTÃO DA CONTA</span>
+        <h2>Acções disponíveis</h2>
+      </div>
+    </div>
+
+    <div class="perfil-shortcuts">
+
+      <a href="{% url 'editar_utilizador' utilizador.pk %}" class="perfil-shortcut">
+        <span class="perfil-shortcut-icon">
+          <i class="bi bi-person-gear"></i>
+        </span>
+
+        <span class="perfil-shortcut-text">
+          <strong>Editar utilizador</strong>
+          <small>
+            Actualiza os dados pessoais e as informações de acesso.
+          </small>
+        </span>
+
+        <i class="bi bi-arrow-right perfil-shortcut-arrow"></i>
+      </a>
+
+      <a href="{% url 'lista_utilizadores' %}" class="perfil-shortcut">
+        <span class="perfil-shortcut-icon">
+          <i class="bi bi-people"></i>
+        </span>
+
+        <span class="perfil-shortcut-text">
+          <strong>Gestão de utilizadores</strong>
+          <small>
+            Regressa à listagem geral de utilizadores.
+          </small>
+        </span>
+
+        <i class="bi bi-arrow-right perfil-shortcut-arrow"></i>
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
+{% endblock %}

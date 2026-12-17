@@ -1,0 +1,813 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}O meu perfil | Biblioteca ISPM{% endblock %}
+
+{% block description %}
+Consulte os seus dados pessoais, acompanhe a sua actividade e visualize o histórico da sua conta na Biblioteca ISPM.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/usuarios.css' %}?v=20261216-7">
+{% endblock %}
+
+{% block content %}
+<main class="perfil-page">
+
+
+    <section class="perfil-profile-header" aria-label="Perfil do utilizador">
+
+        <div class="perfil-profile-photo-wrap">
+            <div class="perfil-profile-photo">
+
+                {% if user.foto_url %}
+                    <img
+                        src="{{ user.foto_url }}"
+                        alt="Fotografia de {{ user.nome_completo }}"
+                        loading="eager"
+                    >
+                {% else %}
+                    <span class="perfil-profile-photo-initial">
+                        {{ user.nome_completo|default:user.nome_utilizador|slice:":1" }}
+                    </span>
+                {% endif %}
+
+            </div>
+        </div>
+
+        <div class="perfil-profile-content">
+
+            <div class="perfil-profile-topline">
+                <div class="perfil-profile-identity">
+                    <span class="perfil-profile-eyebrow">
+                        <i class="bi bi-person-badge"></i>
+                        Área pessoal
+                    </span>
+
+                    <h1 class="perfil-profile-name">
+                        {{ user.nome_completo|default:user.nome_utilizador }}
+                    </h1>
+
+                    <p class="perfil-profile-description">
+                        {{ user.perfil }}
+                        {% if user.curso %}
+                            <span class="perfil-profile-separator">·</span>
+                            {{ user.curso }}
+                        {% endif %}
+                    </p>
+                </div>
+
+                <span class="perfil-profile-status {% if not user.activo %}is-inactive{% endif %}">
+                    <i class="bi bi-circle-fill"></i>
+                    {% if user.activo %}
+                        Conta activa
+                    {% else %}
+                        Conta inactiva
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="perfil-profile-meta">
+
+                <span class="perfil-profile-meta-item">
+                    <i class="bi bi-person"></i>
+                    {{ user.nome_utilizador }}
+                </span>
+
+                {% if user.perfil_id == 4 and user.numero_estudante %}
+                    <span class="perfil-profile-meta-item">
+                        <i class="bi bi-mortarboard"></i>
+                        Nº {{ user.numero_estudante }}
+                    </span>
+                {% endif %}
+
+                {% if user.perfil_id == 3 and user.numero_funcionario %}
+                    <span class="perfil-profile-meta-item">
+                        <i class="bi bi-briefcase"></i>
+                        Nº {{ user.numero_funcionario }}
+                    </span>
+                {% endif %}
+
+                {% if user.email %}
+                    <span class="perfil-profile-meta-item">
+                        <i class="bi bi-envelope"></i>
+                        {{ user.email }}
+                    </span>
+                {% endif %}
+
+            </div>
+
+            <div class="perfil-profile-actions">
+
+                <a href="{% url 'editar_perfil' %}"
+                   class="perfil-profile-button perfil-profile-button-primary">
+                    <i class="bi bi-pencil-square"></i>
+                    Editar perfil
+                </a>
+
+                <a href="#historico"
+                   class="perfil-profile-button">
+                    <i class="bi bi-clock-history"></i>
+                    Consultar histórico
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {% if user.perfil_id == 3 or user.perfil_id == 4 %}
+
+    <section class="perfil-statistics">
+        <div class="perfil-section-heading">
+            <div>
+                <span class="perfil-section-kicker">RESUMO DA CONTA</span>
+                <h2>A tua actividade</h2>
+            </div>
+            <span class="perfil-section-description">
+                Indicadores da tua utilização da biblioteca
+            </span>
+        </div>
+
+        <div class="perfil-stats-grid">
+
+            <article class="perfil-stat-item stat-loans">
+                <div class="perfil-stat-icon">
+                    <i class="bi bi-journal-arrow-up"></i>
+                </div>
+                <div class="perfil-stat-content">
+                    <span class="perfil-stat-label">Empréstimos activos</span>
+                    <strong class="perfil-stat-value">{{ total_emprestimos_ativos|default:0 }}</strong>
+                    <small>Livros actualmente emprestados</small>
+                </div>
+            </article>
+
+            <article class="perfil-stat-item">
+                <div class="perfil-stat-icon">
+                    <i class="bi bi-bookmark-check"></i>
+                </div>
+                <div class="perfil-stat-content">
+                    <span class="perfil-stat-label">Reservas pendentes</span>
+                    <strong class="perfil-stat-value">{{ total_reservas_pendentes|default:0 }}</strong>
+                    <small>Reservas por atender</small>
+                </div>
+            </article>
+
+            <article class="perfil-stat-item stat-fines">
+                <div class="perfil-stat-icon">
+                    <i class="bi bi-cash-coin"></i>
+                </div>
+                <div class="perfil-stat-content">
+                    <span class="perfil-stat-label">Multas pendentes</span>
+                    <strong class="perfil-stat-value">{{ total_multas_pendentes|default:0 }}</strong>
+                    <small>Multas por regularizar</small>
+                </div>
+            </article>
+
+            <article class="perfil-stat-item stat-books">
+                <div class="perfil-stat-icon">
+                    <i class="bi bi-journal-bookmark"></i>
+                </div>
+                <div class="perfil-stat-content">
+                    <span class="perfil-stat-label">Empréstimos realizados</span>
+                    <strong class="perfil-stat-value">{{ total_emprestimos|default:0 }}</strong>
+                    <small>Total de empréstimos registados</small>
+                </div>
+            </article>
+
+            <article class="perfil-stat-item">
+                <div class="perfil-stat-icon">
+                    <i class="bi bi-bookmarks"></i>
+                </div>
+                <div class="perfil-stat-content">
+                    <span class="perfil-stat-label">Reservas realizadas</span>
+                    <strong class="perfil-stat-value">{{ total_reservas|default:0 }}</strong>
+                    <small>Total de reservas registadas</small>
+                </div>
+            </article>
+
+            <article class="perfil-stat-item">
+                <div class="perfil-stat-icon">
+                    <i class="bi bi-send-check"></i>
+                </div>
+                <div class="perfil-stat-content">
+                    <span class="perfil-stat-label">Solicitações</span>
+                    <strong class="perfil-stat-value">{{ total_solicitacoes|default:0 }}</strong>
+                    <small>{{ solicitacoes_pendentes|default:0 }} pendentes</small>
+                </div>
+            </article>
+
+            <article class="perfil-stat-item">
+                <div class="perfil-stat-icon">
+                    <i class="bi bi-search"></i>
+                </div>
+                <div class="perfil-stat-content">
+                    <span class="perfil-stat-label">Consultas ao catálogo</span>
+                    <strong class="perfil-stat-value">{{ total_consultas_catalogo|default:0 }}</strong>
+                    <small>Pesquisas e fichas consultadas</small>
+                </div>
+            </article>
+
+            <article class="perfil-stat-item">
+                <div class="perfil-stat-icon">
+                    <i class="bi bi-book-half"></i>
+                </div>
+                <div class="perfil-stat-content">
+                    <span class="perfil-stat-label">Leituras presenciais</span>
+                    <strong class="perfil-stat-value">{{ total_leituras_presenciais|default:0 }}</strong>
+                    <small>Registos de leitura na biblioteca</small>
+                </div>
+            </article>
+
+            <article class="perfil-stat-item stat-fines">
+                <div class="perfil-stat-icon">
+                    <i class="bi bi-receipt"></i>
+                </div>
+                <div class="perfil-stat-content">
+                    <span class="perfil-stat-label">Multas registadas</span>
+                    <strong class="perfil-stat-value">{{ total_multas|default:0 }}</strong>
+                    <small>Total de multas associadas à conta</small>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    {% endif %}
+
+    {% if user.perfil_id == 3 or user.perfil_id == 4 %}
+
+    <section class="perfil-history-section" id="historico">
+
+        <div class="perfil-section-heading">
+            <div>
+                <span class="perfil-section-kicker">REGISTOS DA CONTA</span>
+                <h2>Histórico de actividades</h2>
+            </div>
+            <span class="perfil-section-description">
+                Consulta os movimentos associados à tua conta
+            </span>
+        </div>
+
+        {# Empréstimos #}
+        <article class="perfil-history-group">
+            <div class="perfil-history-heading">
+                <span class="perfil-history-icon">
+                    <i class="bi bi-journal-arrow-up"></i>
+                </span>
+                <h3 class="perfil-history-title">
+                    Empréstimos
+                    <span class="perfil-history-count">{{ historico_emprestimos|length }}</span>
+                </h3>
+            </div>
+
+            {% if historico_emprestimos %}
+            <div class="perfil-history-list">
+                {% for emprestimo in historico_emprestimos %}
+                <div class="perfil-history-entry">
+                    <span class="perfil-entry-symbol">
+                        <i class="bi bi-book"></i>
+                    </span>
+
+                    <div class="perfil-entry-main">
+                        <strong>
+                            {{ emprestimo.exemplar.livro.titulo|default:"Livro sem título" }}
+                        </strong>
+                        <small>
+                            Empréstimo: {{ emprestimo.data_emprestimo|date:"d/m/Y" }}
+                            · Devolução prevista:
+                            {{ emprestimo.data_prevista|date:"d/m/Y" }}
+                            {% if emprestimo.data_devolucao %}
+                            · Devolvido em:
+                            {{ emprestimo.data_devolucao|date:"d/m/Y" }}
+                            {% endif %}
+                        </small>
+                    </div>
+
+                    <span class="perfil-history-status
+                                    {% if emprestimo.data_devolucao %}concluida
+                                    {% elif emprestimo.estado == 'activo' %}activo
+                                    {% else %}pendente{% endif %}">
+                        {% if emprestimo.data_devolucao %}
+                        Devolvido
+                        {% elif emprestimo.estado == "activo" %}
+                        Activo
+                        {% else %}
+                        {{ emprestimo.estado|capfirst }}
+                        {% endif %}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="perfil-history-empty">
+                Ainda não existem empréstimos registados na tua conta.
+            </div>
+            {% endif %}
+        </article>
+
+        {# Reservas #}
+        <article class="perfil-history-group">
+            <div class="perfil-history-heading">
+                <span class="perfil-history-icon">
+                    <i class="bi bi-bookmark-check"></i>
+                </span>
+                <h3 class="perfil-history-title">
+                    Reservas
+                    <span class="perfil-history-count">{{ historico_reservas|length }}</span>
+                </h3>
+            </div>
+
+            {% if historico_reservas %}
+            <div class="perfil-history-list">
+                {% for reserva in historico_reservas %}
+                <div class="perfil-history-entry">
+                    <span class="perfil-entry-symbol">
+                        <i class="bi bi-bookmark"></i>
+                    </span>
+
+                    <div class="perfil-entry-main">
+                        <strong>{{ reserva.livro.titulo|default:"Livro sem título" }}</strong>
+                        <small>
+                            Reserva efectuada em:
+                            {{ reserva.data_reserva|date:"d/m/Y H:i" }}
+                        </small>
+                    </div>
+
+                    <span class="perfil-history-status {{ reserva.estado }}">
+                        {{ reserva.estado_display }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="perfil-history-empty">
+                Ainda não existem reservas registadas na tua conta.
+            </div>
+            {% endif %}
+        </article>
+
+        {# Solicitações de empréstimo #}
+        <article class="perfil-history-group">
+            <div class="perfil-history-heading">
+                <span class="perfil-history-icon">
+                    <i class="bi bi-send-check"></i>
+                </span>
+                <h3 class="perfil-history-title">
+                    Solicitações de empréstimo
+                    <span class="perfil-history-count">{{ historico_solicitacoes|length }}</span>
+                </h3>
+            </div>
+
+            {% if historico_solicitacoes %}
+            <div class="perfil-history-list">
+                {% for solicitacao in historico_solicitacoes %}
+                <div class="perfil-history-entry">
+                    <span class="perfil-entry-symbol">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </span>
+
+                    <div class="perfil-entry-main">
+                        <strong>
+                            {{ solicitacao.exemplar.livro.titulo|default:"Livro sem título" }}
+                        </strong>
+                        <small>
+                            Referência: {{ solicitacao.referencia }}
+                            · Pedido:
+                            {{ solicitacao.data_solicitacao|date:"d/m/Y H:i" }}
+                            {% if solicitacao.data_decisao %}
+                            · Decisão:
+                            {{ solicitacao.data_decisao|date:"d/m/Y H:i" }}
+                            {% endif %}
+                        </small>
+                    </div>
+
+                    <span class="perfil-history-status {{ solicitacao.estado }}">
+                        {{ solicitacao.get_estado_display }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="perfil-history-empty">
+                Ainda não existem solicitações de empréstimo registadas.
+            </div>
+            {% endif %}
+        </article>
+
+        {# Multas #}
+        <article class="perfil-history-group">
+            <div class="perfil-history-heading">
+                <span class="perfil-history-icon">
+                    <i class="bi bi-cash-coin"></i>
+                </span>
+                <h3 class="perfil-history-title">
+                    Multas
+                    <span class="perfil-history-count">{{ historico_multas|length }}</span>
+                </h3>
+            </div>
+
+            {% if historico_multas %}
+            <div class="perfil-history-list">
+                {% for multa in historico_multas %}
+                <div class="perfil-history-entry">
+                    <span class="perfil-entry-symbol">
+                        <i class="bi bi-receipt"></i>
+                    </span>
+
+                    <div class="perfil-entry-main">
+                        <strong>
+                            {{ multa.emprestimo.exemplar.livro.titulo|default:"Multa associada a empréstimo" }}
+                        </strong>
+                        <small>
+                            Valor: {{ multa.valor }}
+                            · Registada em:
+                            {{ multa.data_criacao|date:"d/m/Y" }}
+                            {% if multa.data_pagamento %}
+                            · Paga em:
+                            {{ multa.data_pagamento|date:"d/m/Y" }}
+                            {% endif %}
+                        </small>
+                    </div>
+
+                    <span class="perfil-history-status {{ multa.estado }}">
+                        {{ multa.get_estado_display }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="perfil-history-empty">
+                Não existem multas associadas à tua conta.
+            </div>
+            {% endif %}
+        </article>
+
+        {# Consultas ao catálogo #}
+        <article class="perfil-history-group">
+            <div class="perfil-history-heading">
+                <span class="perfil-history-icon">
+                    <i class="bi bi-search"></i>
+                </span>
+                <h3 class="perfil-history-title">
+                    Consultas ao catálogo
+                    <span class="perfil-history-count">{{ historico_consultas_catalogo|length }}</span>
+                </h3>
+            </div>
+
+            {% if historico_consultas_catalogo %}
+            <div class="perfil-history-list">
+                {% for consulta in historico_consultas_catalogo %}
+                <div class="perfil-history-entry">
+                    <span class="perfil-entry-symbol">
+                        <i class="bi bi-search"></i>
+                    </span>
+
+                    <div class="perfil-entry-main">
+                        <strong>
+                            {% if consulta.livro %}
+                            {{ consulta.livro.titulo }}
+                            {% elif consulta.termo_pesquisa %}
+                            Pesquisa: {{ consulta.termo_pesquisa }}
+                            {% else %}
+                            Consulta ao catálogo
+                            {% endif %}
+                        </strong>
+                        <small>
+                            {{ consulta.data_consulta|date:"d/m/Y H:i" }}
+                        </small>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="perfil-history-empty">
+                Ainda não existem consultas ao catálogo registadas.
+            </div>
+            {% endif %}
+        </article>
+
+        {# Leituras presenciais #}
+        <article class="perfil-history-group">
+            <div class="perfil-history-heading">
+                <span class="perfil-history-icon">
+                    <i class="bi bi-book-half"></i>
+                </span>
+                <h3 class="perfil-history-title">
+                    Leituras presenciais
+                    <span class="perfil-history-count">{{ historico_leituras|length }}</span>
+                </h3>
+            </div>
+
+            {% if historico_leituras %}
+            <div class="perfil-history-list">
+                {% for leitura in historico_leituras %}
+                <div class="perfil-history-entry">
+                    <span class="perfil-entry-symbol">
+                        <i class="bi bi-book-half"></i>
+                    </span>
+
+                    <div class="perfil-entry-main">
+                        <strong>
+                            {{ leitura.exemplar.livro.titulo|default:"Livro sem título" }}
+                        </strong>
+                        <small>
+                            Início:
+                            {{ leitura.hora_inicio|date:"d/m/Y H:i" }}
+                            {% if leitura.hora_fim %}
+                            · Fim:
+                            {{ leitura.hora_fim|date:"d/m/Y H:i" }}
+                            {% else %}
+                            · Leitura em curso
+                            {% endif %}
+                        </small>
+                    </div>
+
+                    <span class="perfil-history-status
+                                    {% if leitura.hora_fim %}concluida{% else %}activo{% endif %}">
+                        {% if leitura.hora_fim %}
+                        Finalizada
+                        {% else %}
+                        Em curso
+                        {% endif %}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="perfil-history-empty">
+                Ainda não existem leituras presenciais registadas.
+            </div>
+            {% endif %}
+        </article>
+
+    </section>
+
+    {% endif %}
+
+    {% if user.perfil_id == 2 %}
+    <section class="perfil-statistics">
+        <div class="perfil-section-heading">
+            <div>
+                <span class="perfil-section-kicker">RESUMO PROFISSIONAL</span>
+                <h2>Actividade na biblioteca</h2>
+            </div>
+        </div>
+
+        <div class="perfil-stats-grid">
+
+            <article class="perfil-stat-item stat-loans">
+                <div class="perfil-stat-icon">
+                    <i class="bi bi-journal-check"></i>
+                </div>
+                <div class="perfil-stat-content">
+                    <span class="perfil-stat-label">Empréstimos processados</span>
+                    <strong class="perfil-stat-value">{{ total_emprestimos_processados|default:0 }}</strong>
+                    <small>Total de empréstimos tratados</small>
+                </div>
+            </article>
+
+            <article class="perfil-stat-item">
+                <div class="perfil-stat-icon">
+                    <i class="bi bi-send-check"></i>
+                </div>
+                <div class="perfil-stat-content">
+                    <span class="perfil-stat-label">Solicitações atendidas</span>
+                    <strong class="perfil-stat-value">{{ total_solicitacoes_atendidas|default:0 }}</strong>
+                    <small>Pedidos processados</small>
+                </div>
+            </article>
+
+            <article class="perfil-stat-item">
+                <div class="perfil-stat-icon">
+                    <i class="bi bi-book-half"></i>
+                </div>
+                <div class="perfil-stat-content">
+                    <span class="perfil-stat-label">Leituras registadas</span>
+                    <strong class="perfil-stat-value">{{ total_leituras_registadas|default:0 }}</strong>
+                    <small>Registos de leitura presencial</small>
+                </div>
+            </article>
+
+        </div>
+    </section>
+    {% endif %}
+
+    {% if user.perfil_id == 1 %}
+    <section class="perfil-statistics">
+        <div class="perfil-section-heading">
+            <div>
+                <span class="perfil-section-kicker">RESUMO ADMINISTRATIVO</span>
+                <h2>Utilizadores da plataforma</h2>
+            </div>
+        </div>
+
+        <div class="perfil-stats-grid">
+
+            <article class="perfil-stat-item">
+                <div class="perfil-stat-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+                <div class="perfil-stat-content">
+                    <span class="perfil-stat-label">Total de utilizadores</span>
+                    <strong class="perfil-stat-value">{{ total_utilizadores|default:0 }}</strong>
+                    <small>Contas registadas</small>
+                </div>
+            </article>
+
+            <article class="perfil-stat-item">
+                <div class="perfil-stat-icon">
+                    <i class="bi bi-person-check"></i>
+                </div>
+                <div class="perfil-stat-content">
+                    <span class="perfil-stat-label">Utilizadores activos</span>
+                    <strong class="perfil-stat-value">{{ utilizadores_activos|default:0 }}</strong>
+                    <small>Contas em funcionamento</small>
+                </div>
+            </article>
+
+            <article class="perfil-stat-item stat-fines">
+                <div class="perfil-stat-icon">
+                    <i class="bi bi-person-x"></i>
+                </div>
+                <div class="perfil-stat-content">
+                    <span class="perfil-stat-label">Utilizadores inactivos</span>
+                    <strong class="perfil-stat-value">{{ utilizadores_inactivos|default:0 }}</strong>
+                    <small>Contas desactivadas</small>
+                </div>
+            </article>
+
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="perfil-information-section">
+        <div class="perfil-section-heading">
+            <div>
+                <span class="perfil-section-kicker">DADOS DA CONTA</span>
+                <h2>Informações pessoais</h2>
+            </div>
+        </div>
+
+        <div class="perfil-information-card">
+
+            <div class="perfil-information-group">
+                <div class="perfil-information-title">
+                    <i class="bi bi-person-vcard"></i>
+                    <h3>Identificação</h3>
+                </div>
+
+                <div class="perfil-information-grid">
+                    <div class="perfil-information-item">
+                        <span>Nome completo</span>
+                        <strong>{{ user.nome_completo|default:"Não informado" }}</strong>
+                    </div>
+
+                    <div class="perfil-information-item">
+                        <span>Nome de utilizador</span>
+                        <strong>{{ user.nome_utilizador|default:"Não informado" }}</strong>
+                    </div>
+
+                    <div class="perfil-information-item">
+                        <span>Perfil de acesso</span>
+                        <strong>{{ user.perfil|default:"Não informado" }}</strong>
+                    </div>
+
+                    <div class="perfil-information-item">
+                        <span>Data de registo</span>
+                        <strong>
+                            {% if user.data_registo %}
+                            {{ user.data_registo|date:"d/m/Y" }}
+                            {% else %}
+                            Não disponível
+                            {% endif %}
+                        </strong>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="perfil-information-divider">
+
+            <div class="perfil-information-group">
+                <div class="perfil-information-title">
+                    <i class="bi bi-telephone"></i>
+                    <h3>Contactos</h3>
+                </div>
+
+                <div class="perfil-information-grid">
+                    <div class="perfil-information-item">
+                        <span>Endereço de e-mail</span>
+                        <strong>{{ user.email|default:"Não informado" }}</strong>
+                    </div>
+
+                    <div class="perfil-information-item">
+                        <span>Telefone</span>
+                        <strong>{{ user.telefone|default:"Não informado" }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            {% if user.perfil_id == 3 or user.perfil_id == 4 %}
+            <hr class="perfil-information-divider">
+
+            <div class="perfil-information-group">
+                <div class="perfil-information-title">
+                    <i class="bi bi-mortarboard"></i>
+                    <h3>Informações académicas</h3>
+                </div>
+
+                <div class="perfil-information-grid">
+                    <div class="perfil-information-item">
+                        <span>Curso</span>
+                        <strong>{{ user.curso|default:"Não informado" }}</strong>
+                    </div>
+
+                    {% if user.perfil_id == 4 %}
+                    <div class="perfil-information-item">
+                        <span>Número de estudante</span>
+                        <strong>{{ user.numero_estudante|default:"Não informado" }}</strong>
+                    </div>
+                    {% endif %}
+
+                    {% if user.perfil_id == 3 %}
+                    <div class="perfil-information-item">
+                        <span>Número de funcionário</span>
+                        <strong>{{ user.numero_funcionario|default:"Não informado" }}</strong>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if user.perfil_id == 1 or user.perfil_id == 2 %}
+            <hr class="perfil-information-divider">
+
+            <div class="perfil-information-group">
+                <div class="perfil-information-title">
+                    <i class="bi bi-building"></i>
+                    <h3>Informações institucionais</h3>
+                </div>
+
+                <div class="perfil-information-grid">
+                    <div class="perfil-information-item">
+                        <span>Número de funcionário</span>
+                        <strong>{{ user.numero_funcionario|default:"Não informado" }}</strong>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+    </section>
+
+    <section class="perfil-shortcuts-section">
+        <div class="perfil-section-heading">
+            <div>
+                <span class="perfil-section-kicker">ACESSO RÁPIDO</span>
+                <h2>Atalhos úteis</h2>
+            </div>
+        </div>
+
+        <div class="perfil-shortcuts">
+
+            <a href="{% url 'livro_lista' %}" class="perfil-shortcut">
+                <span class="perfil-shortcut-icon">
+                    <i class="bi bi-book"></i>
+                </span>
+                <span class="perfil-shortcut-text">
+                    <strong>Consultar catálogo</strong>
+                    <small>Explora os livros disponíveis na biblioteca.</small>
+                </span>
+                <i class="bi bi-arrow-right perfil-shortcut-arrow"></i>
+            </a>
+
+            <a href="{% url 'notificacoes:lista' %}" class="perfil-shortcut">
+                <span class="perfil-shortcut-icon">
+                    <i class="bi bi-bell"></i>
+                </span>
+                <span class="perfil-shortcut-text">
+                    <strong>Notificações</strong>
+                    <small>Consulta as actualizações da tua conta.</small>
+                </span>
+                <i class="bi bi-arrow-right perfil-shortcut-arrow"></i>
+            </a>
+
+            <a href="{% url 'editar_perfil' %}" class="perfil-shortcut">
+                <span class="perfil-shortcut-icon">
+                    <i class="bi bi-person-gear"></i>
+                </span>
+                <span class="perfil-shortcut-text">
+                    <strong>Editar os meus dados</strong>
+                    <small>Actualiza as informações do teu perfil.</small>
+                </span>
+                <i class="bi bi-arrow-right perfil-shortcut-arrow"></i>
+            </a>
+
+        </div>
+    </section>
+
+</main>
+{% endblock %}
+

@@ -6,7 +6,7 @@ from django.conf.urls.static import static
 
 
 urlpatterns = [
-   
+
     path("admin/", admin.site.urls),
 
     path("", include("core.urls")),
@@ -17,11 +17,12 @@ urlpatterns = [
 
     path("catalogo/", include("catalogo.urls")),
     path("circulacao/", include("circulacao.urls")),
-    path("reservas/", include("reservas.urls")),
-    path("multas/", include("multas.urls")),
-    path("aquisicoes/", include("aquisicoes.urls")),
     path("notificacoes/", include("notificacoes.urls")),
-    path("relatorios/", include("relatorios.urls")),
+    path("reservas/", include("circulacao.reservas.urls")),
+    path("multas/", include("circulacao.multas.urls")),
+    path("aquisicoes/", include("catalogo.aquisicoes.urls")),
+    path("relatorios/", include("core.relatorios.urls")),
+
 ]
 
 

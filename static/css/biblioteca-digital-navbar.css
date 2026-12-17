@@ -1,0 +1,260 @@
+/* =========================================================
+   BIBLIOTECA DIGITAL — NAVBAR E HERO
+   Identidade visual ISPM
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. ESTRUTURA GERAL
+   --------------------------------------------------------- */
+
+body:has(.digital-page) {
+    overflow-x: hidden;
+}
+
+body:has(.digital-page)>main#conteudo {
+    position: relative !important;
+    top: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+body:has(.digital-page) #conteudo>.digital-page {
+    position: relative !important;
+    top: -25px !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 0 55px !important;
+    background: transparent !important;
+}
+
+/* ---------------------------------------------------------
+   2. NAVBAR — TRANSPARENTE SOBRE A HERO
+   O JavaScript controla o limite inferior da hero.
+   --------------------------------------------------------- */
+
+body:has(.digital-page)>.site-header {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 2000 !important;
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 68px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body:has(.digital-page)>.site-header::before,
+body:has(.digital-page)>.site-header::after,
+body:has(.digital-page)>.site-header .header-inner::before,
+body:has(.digital-page)>.site-header .header-inner::after {
+    content: none !important;
+    display: none !important;
+}
+
+body:has(.digital-page)>.site-header .header-inner {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ---------------------------------------------------------
+   3. TEXTOS E ÍCONES — BRANCOS, SEM DOURADO
+   --------------------------------------------------------- */
+
+body:has(.digital-page)>.site-header,
+body:has(.digital-page)>.site-header a,
+body:has(.digital-page)>.site-header button,
+body:has(.digital-page)>.site-header i,
+body:has(.digital-page)>.site-header svg,
+body:has(.digital-page)>.site-header .brand-text strong,
+body:has(.digital-page)>.site-header .brand-institution,
+body:has(.digital-page)>.site-header .nav-link,
+body:has(.digital-page)>.site-header .nav-link *,
+body:has(.digital-page)>.site-header .nav-dropdown-trigger,
+body:has(.digital-page)>.site-header .header-datetime,
+body:has(.digital-page)>.site-header .header-datetime *,
+body:has(.digital-page)>.site-header .header-notification-link,
+body:has(.digital-page)>.site-header .header-notification-link *,
+body:has(.digital-page)>.site-header .header-user-trigger,
+body:has(.digital-page)>.site-header .header-user-trigger *,
+body:has(.digital-page)>.site-header .header-user-chevron,
+body:has(.digital-page)>.site-header .menu-toggle,
+body:has(.digital-page)>.site-header .menu-toggle * {
+    color: #fff !important;
+}
+
+/* Estados activo e hover sem amarelo */
+body:has(.digital-page)>.site-header .nav-link.active,
+body:has(.digital-page)>.site-header .nav-link:hover,
+body:has(.digital-page)>.site-header .nav-link.active *,
+body:has(.digital-page)>.site-header .nav-link:hover * {
+    color: #fff !important;
+}
+
+/* ---------------------------------------------------------
+   4. MENUS SUSPENSOS
+   --------------------------------------------------------- */
+
+body:has(.digital-page)>.site-header .nav-dropdown-menu,
+body:has(.digital-page)>.site-header .header-user-dropdown {
+    background: #fff !important;
+    color: #351333 !important;
+}
+
+body:has(.digital-page)>.site-header .nav-dropdown-menu *,
+body:has(.digital-page)>.site-header .header-user-dropdown * {
+    color: #351333 !important;
+}
+
+body:has(.digital-page)>.site-header .nav-dropdown-menu a:hover,
+body:has(.digital-page)>.site-header .header-user-dropdown a:hover,
+body:has(.digital-page)>.site-header .header-user-dropdown button:hover {
+    background: #f7f0f3 !important;
+}
+
+body:has(.digital-page)>.site-header .nav-dropdown,
+body:has(.digital-page)>.site-header .header-user-menu,
+body:has(.digital-page)>.site-header .header-notifications {
+    position: relative;
+}
+
+/* ---------------------------------------------------------
+   5. AVATAR
+   --------------------------------------------------------- */
+
+body:has(.digital-page)>.site-header .header-user-avatar {
+    background: #70243d !important;
+    color: #fff !important;
+    border: 2px solid rgba(255, 255, 255, .8) !important;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+body:has(.digital-page)>.site-header .header-user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------------------------------------------------------
+   6. HERO — IMAGEM DE FUNDO
+   --------------------------------------------------------- */
+
+body:has(.digital-page) .digital-hero {
+    position: relative !important;
+    isolation: isolate;
+
+    display: flex !important;
+    align-items: center !important;
+
+    width: 100vw !important;
+    max-width: none !important;
+    min-height: 346px !important;
+    height: 346px !important;
+
+    margin: 0 0 0 calc(50% - 50vw) !important;
+    padding: 112px 24px 34px !important;
+
+    box-sizing: border-box !important;
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(90deg,
+            rgba(53, 19, 51, .94) 0%,
+            rgba(75, 23, 45, .82) 52%,
+            rgba(53, 19, 51, .55) 100%),
+        url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=2000&q=85") !important;
+
+    background-size: cover !important;
+    background-position: center 48% !important;
+    background-repeat: no-repeat !important;
+}
+
+/* ---------------------------------------------------------
+   7. CONTEÚDO DA HERO
+   --------------------------------------------------------- */
+
+body:has(.digital-page) .digital-hero-content {
+    position: relative;
+    z-index: 1;
+
+    width: min(100%, 1200px) !important;
+    margin: 0 auto !important;
+    padding: 0 0 14px !important;
+
+    text-align: left;
+}
+
+body:has(.digital-page) .digital-hero-content h1 {
+    max-width: 760px;
+    margin: 0 0 14px;
+
+    color: #fff !important;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    line-height: 1.15;
+    font-weight: 700;
+}
+
+body:has(.digital-page) .digital-hero-content p {
+    max-width: 650px;
+    margin: 0 0 20px;
+
+    color: rgba(255, 255, 255, .9) !important;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+body:has(.digital-page) .digital-hero-content a[href="#digitalSearchSection"] {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 8px !important;
+    margin-bottom: 20px !important;
+}
+
+/* ---------------------------------------------------------
+   8. RESPONSIVIDADE
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    body:has(.digital-page)>.site-header {
+        min-height: 60px !important;
+    }
+
+    body:has(.digital-page) .digital-hero {
+        min-height: 326px !important;
+        height: 326px !important;
+        padding: 100px 22px 30px !important;
+        background-position: center !important;
+    }
+}
+
+@media (max-width: 480px) {
+
+    body:has(.digital-page) .digital-hero {
+        min-height: 306px !important;
+        height: 306px !important;
+        padding: 90px 18px 26px !important;
+    }
+
+    body:has(.digital-page) .digital-hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    body:has(.digital-page) .digital-hero-content p {
+        font-size: .92rem;
+    }
+}

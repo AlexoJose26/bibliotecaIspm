@@ -84,7 +84,7 @@ disponíveis directamente no portal.
 
       <div class="digital-course-list">
         {% for curso in cursos %}
-        <button type="button" class="digital-course-chip" data-query="{{ curso.nome }}"
+        <button type="button" class="digital-course-chip" data-course-id="{{ curso.pk }}" data-query="{{ curso.nome }}"
           title="Pesquisar livros de {{ curso.nome }}">
           <i class="bi bi-mortarboard" aria-hidden="true"></i>
           <span>{{ curso.nome }}</span>
@@ -187,4 +187,10 @@ disponíveis directamente no portal.
     </div>
   </div>
 </div>
+
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/biblioteca-digital.js' %}" defer></script>
 {% endblock %}

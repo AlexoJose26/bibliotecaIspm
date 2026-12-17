@@ -1,29 +1,24 @@
-/* ==========================================================
-   NAVBAR — BIBLIOTECA ISPM
-   Identidade institucional: vinho, ameixa e dourado
-   ========================================================== */
-
 .site-header {
-  position: relative;
-  z-index: 1000;
-  width: 100%;
-  min-height: 64px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 0;
-  border-bottom: 1px solid rgba(53, 19, 51, 0.08);
-  box-shadow: 0 3px 14px rgba(40, 20, 30, 0.045);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+    position: relative;
+    z-index: 1000;
+    width: 100%;
+    min-height: 64px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 0;
+    border-bottom: 1px solid rgba(53, 19, 51, 0.08);
+    box-shadow: 0 3px 14px rgba(40, 20, 30, 0.045);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .header-inner {
-  width: min(100% - 48px, 1440px);
-  min-height: 64px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 22px;
+    width: min(100% - 48px, 1440px);
+    min-height: 64px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
 }
 
 /* ==========================================================
@@ -31,124 +26,124 @@
    ========================================================== */
 
 .site-header .brand {
-  flex: 0 0 auto;
-  min-width: 205px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 9px;
-  margin: 0;
-  padding: 0;
-  color: #351333;
-  text-decoration: none;
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
+    flex: 0 0 auto;
+    min-width: 205px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    color: #351333;
+    text-decoration: none;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
 }
 
 .site-header .brand-logo-wrapper {
-  position: relative;
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
-  flex: 0 0 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 !important;
-  padding: 0 !important;
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  outline: none !important;
-  box-shadow: none !important;
-  overflow: visible !important;
+    position: relative;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    flex: 0 0 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
 }
 
 .site-header .brand-logo-wrapper::before,
 .site-header .brand-logo-wrapper::after {
-  content: none !important;
-  display: none !important;
+    content: none !important;
+    display: none !important;
 }
 
 .site-header .brand-logo,
 .site-header .brand-logo-wrapper img {
-  display: block !important;
-  width: 42px !important;
-  height: 42px !important;
-  min-width: 42px !important;
-  min-height: 42px !important;
-  max-width: none !important;
-  max-height: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  object-fit: contain !important;
-  object-position: center !important;
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  outline: none !important;
-  box-shadow: none !important;
-  filter: none !important;
+    display: block !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    filter: none !important;
 }
 
 .site-header .logo-fallback {
-  color: #70243d;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.4px;
+    color: #70243d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
 }
 
 .site-header .brand-text {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 3px;
-  margin: 0;
-  padding: 0;
-  line-height: 1.15;
-  text-align: left;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3px;
+    margin: 0;
+    padding: 0;
+    line-height: 1.15;
+    text-align: left;
 }
 
 .site-header .brand-text strong {
-  display: block;
-  margin: 0;
-  padding: 0;
-  color: #351333;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: -0.35px;
-  line-height: 1.15;
-  white-space: nowrap;
+    display: block;
+    margin: 0;
+    padding: 0;
+    color: #351333;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.35px;
+    line-height: 1.15;
+    white-space: nowrap;
 }
 
 .site-header .brand-institution {
-  display: block;
-  max-width: 190px;
-  margin: 0;
-  padding: 0;
-  color: #81717b;
-  font-size: 9px;
-  font-weight: 500;
-  line-height: 1.2;
-  white-space: nowrap;
+    display: block;
+    max-width: 190px;
+    margin: 0;
+    padding: 0;
+    color: #81717b;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 
 .site-header .brand:hover,
 .site-header .brand:focus,
 .site-header .brand:focus-visible {
-  color: #70243d;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  text-decoration: none;
+    color: #70243d;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    text-decoration: none;
 }
 
 .site-header .brand:hover .brand-text strong {
-  color: #70243d;
+    color: #70243d;
 }
 
 /* ==========================================================
@@ -156,63 +151,63 @@
    ========================================================== */
 
 .desktop-nav {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
 }
 
 .site-header .nav-link {
-  position: relative;
-  min-height: 38px;
-  padding: 0 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: #65545e;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color 0.18s ease;
+    position: relative;
+    min-height: 38px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #65545e;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.18s ease;
 }
 
 .site-header .nav-link::after {
-  position: absolute;
-  right: 12px;
-  bottom: 2px;
-  left: 12px;
-  height: 2px;
-  content: "";
-  background: #70243d;
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.18s ease;
+    position: absolute;
+    right: 12px;
+    bottom: 2px;
+    left: 12px;
+    height: 2px;
+    content: "";
+    background: #70243d;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.18s ease;
 }
 
 .site-header .nav-link:hover,
 .site-header .nav-link.active {
-  color: #70243d;
-  background: transparent;
+    color: #70243d;
+    background: transparent;
 }
 
 .site-header .nav-link:hover::after,
 .site-header .nav-link.active::after {
-  transform: scaleX(1);
+    transform: scaleX(1);
 }
 
 .site-header .nav-link:focus-visible {
-  outline: 2px solid #70243d;
-  outline-offset: 3px;
+    outline: 2px solid #70243d;
+    outline-offset: 3px;
 }
 
 /* ==========================================================
@@ -220,101 +215,101 @@
    ========================================================== */
 
 .nav-dropdown {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
 }
 
 .nav-dropdown>summary {
-  list-style: none;
+    list-style: none;
 }
 
 .nav-dropdown>summary::-webkit-details-marker {
-  display: none;
+    display: none;
 }
 
 .nav-dropdown>summary::marker {
-  content: "";
+    content: "";
 }
 
 .site-header .nav-dropdown-trigger {
-  gap: 7px;
-  cursor: pointer;
+    gap: 7px;
+    cursor: pointer;
 }
 
 .site-header .nav-dropdown-trigger>i {
-  font-size: 10px;
-  transition: transform 0.18s ease;
+    font-size: 10px;
+    transition: transform 0.18s ease;
 }
 
 .nav-dropdown[open] .nav-dropdown-trigger>i {
-  transform: rotate(180deg);
+    transform: rotate(180deg);
 }
 
 .nav-dropdown-menu {
-  position: absolute;
-  z-index: 1300;
-  top: calc(100% + 7px);
-  left: 0;
-  width: 245px;
-  padding: 7px;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid rgba(53, 19, 51, 0.10);
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 14px 34px rgba(40, 20, 30, 0.13);
-  animation: navMenuIn 0.16s ease;
+    position: absolute;
+    z-index: 1300;
+    top: calc(100% + 7px);
+    left: 0;
+    width: 245px;
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(53, 19, 51, 0.10);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 14px 34px rgba(40, 20, 30, 0.13);
+    animation: navMenuIn 0.16s ease;
 }
 
 .nav-dropdown--staff .nav-dropdown-menu {
-  width: 260px;
+    width: 260px;
 }
 
 .nav-dropdown-menu a {
-  min-height: 38px;
-  padding: 9px 11px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border-radius: 6px;
-  color: #65545e;
-  background: transparent;
-  font-size: 11.5px;
-  font-weight: 550;
-  text-decoration: none;
-  transition: color 0.16s ease, background 0.16s ease;
+    min-height: 38px;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 6px;
+    color: #65545e;
+    background: transparent;
+    font-size: 11.5px;
+    font-weight: 550;
+    text-decoration: none;
+    transition: color 0.16s ease, background 0.16s ease;
 }
 
 .nav-dropdown-menu a>i {
-  width: 17px;
-  flex: 0 0 17px;
-  color: #8a5369;
-  font-size: 14px;
-  text-align: center;
+    width: 17px;
+    flex: 0 0 17px;
+    color: #8a5369;
+    font-size: 14px;
+    text-align: center;
 }
 
 .nav-dropdown-menu a:hover,
 .nav-dropdown-menu a.active {
-  color: #70243d;
-  background: #f8f1f4;
+    color: #70243d;
+    background: #f8f1f4;
 }
 
 .nav-dropdown-menu a:hover>i,
 .nav-dropdown-menu a.active>i {
-  color: #70243d;
+    color: #70243d;
 }
 
 @keyframes navMenuIn {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* ==========================================================
@@ -322,33 +317,33 @@
    ========================================================== */
 
 .header-datetime {
-  flex: 0 0 auto;
-  min-width: 75px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 2px;
-  padding: 0 5px;
-  background: transparent;
-  border: 0;
+    flex: 0 0 auto;
+    min-width: 75px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 5px;
+    background: transparent;
+    border: 0;
 }
 
 .header-date {
-  color: #8a7982;
-  font-size: 9px;
-  font-weight: 500;
-  line-height: 1.2;
-  white-space: nowrap;
+    color: #8a7982;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 
 .header-time {
-  color: #54243b;
-  font-size: 12px;
-  font-weight: 750;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.2px;
-  line-height: 1.2;
+    color: #54243b;
+    font-size: 12px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.2px;
+    line-height: 1.2;
 }
 
 /* ==========================================================
@@ -356,52 +351,52 @@
    ========================================================== */
 
 .header-actions {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 9px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
 }
 
 /* Visitantes */
 
 .header-login,
 .header-register {
-  min-height: 35px;
-  padding: 0 13px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 5px;
-  font-size: 11px;
-  font-weight: 650;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    min-height: 35px;
+    padding: 0 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .header-login {
-  color: #70243d;
-  background: transparent;
-  border: 1px solid rgba(112, 36, 61, 0.35);
+    color: #70243d;
+    background: transparent;
+    border: 1px solid rgba(112, 36, 61, 0.35);
 }
 
 .header-login:hover {
-  color: #fff;
-  background: #70243d;
-  border-color: #70243d;
+    color: #fff;
+    background: #70243d;
+    border-color: #70243d;
 }
 
 .header-register {
-  color: #fff;
-  background: #70243d;
-  border: 1px solid #70243d;
+    color: #fff;
+    background: #70243d;
+    border: 1px solid #70243d;
 }
 
 .header-register:hover {
-  color: #fff;
-  background: #4b172d;
-  border-color: #4b172d;
+    color: #fff;
+    background: #4b172d;
+    border-color: #4b172d;
 }
 
 /* ==========================================================
@@ -409,242 +404,242 @@
    ========================================================== */
 
 .header-user-menu {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
 }
 
 .header-user-trigger {
-  min-height: 38px;
-  padding: 3px 5px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  border: 0;
-  border-radius: 7px;
-  outline: none;
-  background: transparent;
-  color: #351333;
-  cursor: pointer;
-  list-style: none;
-  box-shadow: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.18s ease;
+    min-height: 38px;
+    padding: 3px 5px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 0;
+    border-radius: 7px;
+    outline: none;
+    background: transparent;
+    color: #351333;
+    cursor: pointer;
+    list-style: none;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.18s ease;
 }
 
 .header-user-trigger::-webkit-details-marker {
-  display: none;
+    display: none;
 }
 
 .header-user-trigger::marker {
-  content: "";
+    content: "";
 }
 
 .header-user-trigger:hover,
 .header-user-trigger:focus-visible,
 .header-user-menu[open] .header-user-trigger {
-  background: #f8f1f4;
+    background: #f8f1f4;
 }
 
 .header-user-trigger:focus-visible {
-  outline: 2px solid #70243d;
-  outline-offset: 2px;
+    outline: 2px solid #70243d;
+    outline-offset: 2px;
 }
 
 .header-user-avatar {
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  flex: 0 0 32px;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid rgba(112, 36, 61, 0.13);
-  border-radius: 50%;
-  background: #f3e9ed;
-  color: #70243d;
-  font-size: 14px;
-  font-weight: 750;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    flex: 0 0 32px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(112, 36, 61, 0.13);
+    border-radius: 50%;
+    background: #f3e9ed;
+    color: #70243d;
+    font-size: 14px;
+    font-weight: 750;
 }
 
 .header-user-avatar img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border: 0;
-  border-radius: 50%;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+    border-radius: 50%;
 }
 
 .header-user-info {
-  max-width: 112px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  line-height: 1.2;
+    max-width: 112px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    line-height: 1.2;
 }
 
 .header-user-info strong {
-  display: block;
-  max-width: 100%;
-  overflow: hidden;
-  color: #351333;
-  font-size: 10px;
-  font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    color: #351333;
+    font-size: 10px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .header-user-info small {
-  color: #887782;
-  font-size: 8px;
-  font-weight: 500;
-  white-space: nowrap;
+    color: #887782;
+    font-size: 8px;
+    font-weight: 500;
+    white-space: nowrap;
 }
 
 .header-user-chevron {
-  margin-left: 1px;
-  color: #887782;
-  font-size: 10px;
-  transition: transform 0.18s ease;
+    margin-left: 1px;
+    color: #887782;
+    font-size: 10px;
+    transition: transform 0.18s ease;
 }
 
 .header-user-menu[open] .header-user-chevron {
-  transform: rotate(180deg);
+    transform: rotate(180deg);
 }
 
 /* Dropdown da conta */
 
 .header-user-dropdown {
-  position: absolute;
-  z-index: 1400;
-  top: calc(100% + 8px);
-  right: 0;
-  width: 260px;
-  max-height: min(72vh, 520px);
-  padding: 8px;
-  overflow-y: auto;
-  border: 1px solid rgba(53, 19, 51, 0.10);
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 14px 36px rgba(40, 20, 30, 0.14);
-  animation: navMenuIn 0.16s ease;
+    position: absolute;
+    z-index: 1400;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 260px;
+    max-height: min(72vh, 520px);
+    padding: 8px;
+    overflow-y: auto;
+    border: 1px solid rgba(53, 19, 51, 0.10);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 14px 36px rgba(40, 20, 30, 0.14);
+    animation: navMenuIn 0.16s ease;
 }
 
 .header-user-dropdown>a {
-  min-height: 37px;
-  padding: 8px 10px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: 0;
-  border-radius: 6px;
-  outline: none;
-  background: transparent;
-  color: #65545e;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 550;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-  transition: color 0.16s ease, background 0.16s ease;
+    min-height: 37px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    border-radius: 6px;
+    outline: none;
+    background: transparent;
+    color: #65545e;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 550;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.16s ease, background 0.16s ease;
 }
 
 .header-user-dropdown>a:hover,
 .header-user-dropdown>a:focus-visible {
-  color: #70243d;
-  background: #f8f1f4;
+    color: #70243d;
+    background: #f8f1f4;
 }
 
 .header-user-dropdown>a>i {
-  width: 18px;
-  flex: 0 0 18px;
-  color: #8a5369;
-  font-family: "bootstrap-icons" !important;
-  font-size: 14px;
-  text-align: center;
+    width: 18px;
+    flex: 0 0 18px;
+    color: #8a5369;
+    font-family: "bootstrap-icons" !important;
+    font-size: 14px;
+    text-align: center;
 }
 
 .header-user-divider {
-  height: 1px;
-  margin: 6px 4px;
-  background: rgba(53, 19, 51, 0.09);
+    height: 1px;
+    margin: 6px 4px;
+    background: rgba(53, 19, 51, 0.09);
 }
 
 .header-user-dropdown form {
-  margin: 0;
+    margin: 0;
 }
 
 .user-dropdown-profile {
-  min-height: 52px !important;
-  background: #faf6f8 !important;
+    min-height: 52px !important;
+    background: #faf6f8 !important;
 }
 
 .user-dropdown-profile>span {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
 }
 
 .user-dropdown-profile strong {
-  color: #54243b;
-  font-size: 11px;
-  font-weight: 750;
+    color: #54243b;
+    font-size: 11px;
+    font-weight: 750;
 }
 
 .user-dropdown-profile small {
-  color: #887782;
-  font-size: 9px;
-  font-weight: 500;
+    color: #887782;
+    font-size: 9px;
+    font-weight: 500;
 }
 
 .dropdown-section-label {
-  padding: 8px 10px 4px;
-  display: block;
-  color: #9a7c8b;
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
+    padding: 8px 10px 4px;
+    display: block;
+    color: #9a7c8b;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
 }
 
 .header-logout-button {
-  width: 100%;
-  min-height: 37px;
-  padding: 8px 10px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: #a33e52;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 650;
-  text-align: left;
-  cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease;
+    width: 100%;
+    min-height: 37px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #a33e52;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 650;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
 }
 
 .header-logout-button:hover,
 .header-logout-button:focus-visible {
-  outline: none;
-  background: #fff0f2;
-  color: #8d263b;
+    outline: none;
+    background: #fff0f2;
+    color: #8d263b;
 }
 
 .header-logout-button>i {
-  width: 18px;
-  flex: 0 0 18px;
-  font-family: "bootstrap-icons" !important;
-  font-size: 14px;
-  text-align: center;
+    width: 18px;
+    flex: 0 0 18px;
+    font-family: "bootstrap-icons" !important;
+    font-size: 14px;
+    text-align: center;
 }
 
 /* ==========================================================
@@ -652,55 +647,55 @@
    ========================================================== */
 
 .header-notifications {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
 }
 
 .header-notification-link {
-  position: relative;
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  color: #725b68;
-  background: transparent;
-  cursor: pointer;
-  transition: color 0.18s ease, background 0.18s ease;
+    position: relative;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    color: #725b68;
+    background: transparent;
+    cursor: pointer;
+    transition: color 0.18s ease, background 0.18s ease;
 }
 
 .header-notification-link>i {
-  font-size: 17px;
-  line-height: 1;
+    font-size: 17px;
+    line-height: 1;
 }
 
 .header-notification-link:hover,
 .header-notification-link.active {
-  color: #70243d;
-  background: #f8f1f4;
+    color: #70243d;
+    background: #f8f1f4;
 }
 
 .notification-badge {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  min-width: 9px;
-  height: 9px;
-  display: block;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: #a51546;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    min-width: 9px;
+    height: 9px;
+    display: block;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #a51546;
 }
 
 .header-notification-link:focus-visible,
 .sidebar-notification-link:focus-visible {
-  outline: 2px solid #86123c;
-  outline-offset: 3px;
+    outline: 2px solid #86123c;
+    outline-offset: 3px;
 }
 
 /* ==========================================================
@@ -708,48 +703,48 @@
    ========================================================== */
 
 .sidebar-profile {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
 }
 
 .sidebar-profile>a {
-  flex: 1;
-  min-width: 0;
+    flex: 1;
+    min-width: 0;
 }
 
 .sidebar-notification-link {
-  position: relative;
-  width: 36px;
-  height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border: 1px solid #e9dfe6;
-  border-radius: 8px;
-  color: #766b76;
-  background: #fff;
-  text-decoration: none;
-  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    position: relative;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid #e9dfe6;
+    border-radius: 8px;
+    color: #766b76;
+    background: #fff;
+    text-decoration: none;
+    transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
 
 .sidebar-notification-link>i {
-  font-size: 17px;
-  line-height: 1;
+    font-size: 17px;
+    line-height: 1;
 }
 
 .sidebar-notification-link:hover,
 .sidebar-notification-link.active {
-  color: #69265f;
-  background: #f8eaf0;
-  border-color: #edbdd0;
+    color: #69265f;
+    background: #f8eaf0;
+    border-color: #edbdd0;
 }
 
 .sidebar-notification-link .notification-badge {
-  top: 3px;
-  right: 3px;
+    top: 3px;
+    right: 3px;
 }
 
 /* ==========================================================
@@ -757,37 +752,37 @@
    ========================================================== */
 
 .menu-toggle {
-  width: 35px;
-  height: 35px;
-  flex: 0 0 35px;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(112, 36, 61, 0.17);
-  border-radius: 7px;
-  background: transparent;
-  color: #70243d;
-  cursor: pointer;
-  transition: background 0.18s ease, border-color 0.18s ease;
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(112, 36, 61, 0.17);
+    border-radius: 7px;
+    background: transparent;
+    color: #70243d;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
 }
 
 .menu-toggle:hover {
-  background: #f8f1f4;
-  border-color: rgba(112, 36, 61, 0.35);
+    background: #f8f1f4;
+    border-color: rgba(112, 36, 61, 0.35);
 }
 
 .menu-toggle:focus-visible {
-  outline: 2px solid #70243d;
-  outline-offset: 3px;
+    outline: 2px solid #70243d;
+    outline-offset: 3px;
 }
 
 .menu-icon {
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
 }
 
 /* ==========================================================
@@ -795,77 +790,77 @@
    ========================================================== */
 
 @media (max-width: 1250px) {
-  .header-inner {
-    width: min(100% - 32px, 1440px);
-    gap: 12px;
-  }
+    .header-inner {
+        width: min(100% - 32px, 1440px);
+        gap: 12px;
+    }
 
-  .site-header .brand {
-    min-width: 190px;
-  }
+    .site-header .brand {
+        min-width: 190px;
+    }
 
-  .desktop-nav {
-    gap: 1px;
-  }
+    .desktop-nav {
+        gap: 1px;
+    }
 
-  .site-header .nav-link {
-    padding-inline: 9px;
-    font-size: 11px;
-  }
+    .site-header .nav-link {
+        padding-inline: 9px;
+        font-size: 11px;
+    }
 
-  .header-datetime {
-    display: none;
-  }
+    .header-datetime {
+        display: none;
+    }
 
-  .header-user-info {
-    max-width: 95px;
-  }
+    .header-user-info {
+        max-width: 95px;
+    }
 }
 
 @media (max-width: 1050px) {
-  .header-inner {
-    width: calc(100% - 28px);
-    gap: 9px;
-  }
+    .header-inner {
+        width: calc(100% - 28px);
+        gap: 9px;
+    }
 
-  .site-header .brand {
-    min-width: 175px;
-  }
+    .site-header .brand {
+        min-width: 175px;
+    }
 
-  .site-header .brand-logo-wrapper,
-  .site-header .brand-logo,
-  .site-header .brand-logo-wrapper img {
-    width: 39px !important;
-    height: 39px !important;
-    min-width: 39px !important;
-    min-height: 39px !important;
-    flex-basis: 39px;
-  }
+    .site-header .brand-logo-wrapper,
+    .site-header .brand-logo,
+    .site-header .brand-logo-wrapper img {
+        width: 39px !important;
+        height: 39px !important;
+        min-width: 39px !important;
+        min-height: 39px !important;
+        flex-basis: 39px;
+    }
 
-  .site-header .brand-text strong {
-    font-size: 13px;
-  }
+    .site-header .brand-text strong {
+        font-size: 8px;
+    }
 
-  .site-header .brand-institution {
-    font-size: 8px;
-  }
+    .site-header .brand-institution {
+        font-size: 4px;
+    }
 
-  .site-header .nav-link {
-    padding-inline: 7px;
-    font-size: 10.5px;
-  }
+    .site-header .nav-link {
+        padding-inline: 7px;
+        font-size: 10.5px;
+    }
 
-  .header-actions {
-    gap: 5px;
-  }
+    .header-actions {
+        gap: 5px;
+    }
 
-  .header-user-info {
-    display: none;
-  }
+    .header-user-info {
+        display: none;
+    }
 
-  .header-user-chevron {
-    display: none;
-  }
+    .header-user-chevron {
+        display: none;
+    }
 }
 
 /* ==========================================================
@@ -873,148 +868,148 @@
    ========================================================== */
 
 @media (max-width: 900px) {
-  .site-header {
-    min-height: 60px;
-  }
+    .site-header {
+        min-height: 60px;
+    }
 
-  .header-inner {
-    width: calc(100% - 28px);
-    min-height: 60px;
-    gap: 10px;
-  }
+    .header-inner {
+        width: calc(100% - 28px);
+        min-height: 60px;
+        gap: 10px;
+    }
 
-  .desktop-nav {
-    display: none !important;
-  }
+    .desktop-nav {
+        display: none !important;
+    }
 
-  .site-header .brand {
-    flex: 1 1 auto;
-  }
+    .site-header .brand {
+        flex: 1 1 auto;
+    }
 
-  .header-actions {
-    margin-left: auto;
-  }
+    .header-actions {
+        margin-left: auto;
+    }
 
-  .menu-toggle {
-    display: inline-flex;
-  }
+    .menu-toggle {
+        display: inline-flex;
+    }
 
-  .header-user-info,
-  .header-user-chevron {
-    display: none;
-  }
+    .header-user-info,
+    .header-user-chevron {
+        display: none;
+    }
 
-  .header-user-trigger {
-    padding: 2px;
-  }
+    .header-user-trigger {
+        padding: 2px;
+    }
 
-  .header-user-dropdown {
-    right: 0;
-  }
+    .header-user-dropdown {
+        right: 0;
+    }
 }
 
 @media (max-width: 600px) {
-  .site-header {
-    min-height: 58px;
-  }
+    .site-header {
+        min-height: 58px;
+    }
 
-  .header-inner {
-    width: calc(100% - 22px);
-    min-height: 58px;
-    gap: 6px;
-  }
+    .header-inner {
+        width: calc(100% - 22px);
+        min-height: 58px;
+        gap: 6px;
+    }
 
-  .site-header .brand {
-    gap: 7px;
-  }
+    .site-header .brand {
+        gap: 7px;
+    }
 
-  .site-header .brand-logo-wrapper,
-  .site-header .brand-logo,
-  .site-header .brand-logo-wrapper img {
-    width: 36px !important;
-    height: 36px !important;
-    min-width: 36px !important;
-    min-height: 36px !important;
-    flex-basis: 36px;
-  }
+    .site-header .brand-logo-wrapper,
+    .site-header .brand-logo,
+    .site-header .brand-logo-wrapper img {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        flex-basis: 36px;
+    }
 
-  .site-header .brand-text {
-    gap: 2px;
-  }
+    .site-header .brand-text {
+        gap: 2px;
+    }
 
-  .site-header .brand-text strong {
-    font-size: 12px;
-  }
+    .site-header .brand-text strong {
+        font-size: 8px;
+    }
 
-  .site-header .brand-institution {
-    max-width: 175px;
-    font-size: 7.5px;
-  }
+    .site-header .brand-institution {
+        max-width: 140px;
+        font-size: 4px;
+    }
 
-  .header-actions {
-    gap: 4px;
-  }
+    .header-actions {
+        gap: 4px;
+    }
 
-  .header-user-avatar {
-    width: 30px;
-    height: 30px;
-    min-width: 30px;
-    flex-basis: 30px;
-  }
+    .header-user-avatar {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        flex-basis: 30px;
+    }
 
-  .header-notification-link,
-  .menu-toggle {
-    width: 33px;
-    height: 33px;
-    flex-basis: 33px;
-  }
+    .header-notification-link,
+    .menu-toggle {
+        width: 33px;
+        height: 33px;
+        flex-basis: 33px;
+    }
 
-  .header-user-dropdown {
-    position: fixed;
-    top: 58px;
-    right: 8px;
-    width: min(275px, calc(100vw - 16px));
-  }
+    .header-user-dropdown {
+        position: fixed;
+        top: 58px;
+        right: 8px;
+        width: min(275px, calc(100vw - 16px));
+    }
 }
 
 @media (max-width: 380px) {
-  .header-inner {
-    width: calc(100% - 16px);
-  }
+    .header-inner {
+        width: calc(100% - 16px);
+    }
 
-  .site-header .brand {
-    gap: 5px;
-  }
+    .site-header .brand {
+        gap: 5px;
+    }
 
-  .site-header .brand-logo-wrapper,
-  .site-header .brand-logo,
-  .site-header .brand-logo-wrapper img {
-    width: 32px !important;
-    height: 32px !important;
-    min-width: 32px !important;
-    min-height: 32px !important;
-    flex-basis: 32px;
-  }
+    .site-header .brand-logo-wrapper,
+    .site-header .brand-logo,
+    .site-header .brand-logo-wrapper img {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        min-height: 32px !important;
+        flex-basis: 32px;
+    }
 
-  .site-header .brand-text strong {
-    font-size: 11px;
-  }
+    .site-header .brand-text strong {
+        font-size: 8px;
+    }
 
-  .site-header .brand-institution {
-    max-width: 145px;
-    font-size: 7px;
-  }
+    .site-header .brand-institution {
+        max-width: 120px;
+        font-size: 4px;
+    }
 
-  .header-actions {
-    gap: 2px;
-  }
+    .header-actions {
+        gap: 2px;
+    }
 
-  .header-notification-link,
-  .menu-toggle {
-    width: 31px;
-    height: 31px;
-    flex-basis: 31px;
-  }
+    .header-notification-link,
+    .menu-toggle {
+        width: 31px;
+        height: 31px;
+        flex-basis: 31px;
+    }
 }
 
 /* ==========================================================
@@ -1023,17 +1018,14 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-  .site-header *,
-  .site-header *::before,
-  .site-header *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
+    .site-header *,
+    .site-header *::before,
+    .site-header *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }
-
-
-/* NAVBAR ISPM — ACTUALIZAÇÃO COMPACTA 2026 */
 
 
 /* ==========================================================
@@ -1069,7 +1061,7 @@
 }
 
 .site-header .brand {
-    min-width: 190px;
+    min-width: 140px;
     gap: 8px;
 }
 
@@ -1084,12 +1076,12 @@
 }
 
 .site-header .brand-text strong {
-    font-size: 13px;
+    font-size: 8px;
     line-height: 1.15;
 }
 
 .site-header .brand-institution {
-    font-size: 8px;
+    font-size: 4px;
     line-height: 1.2;
 }
 
@@ -1108,7 +1100,7 @@
     white-space: nowrap;
 }
 
-.site-header .nav-link > i:not(.bi-chevron-down) {
+.site-header .nav-link>i:not(.bi-chevron-down) {
     font-size: 14px;
     line-height: 1;
     flex: 0 0 auto;
@@ -1118,7 +1110,7 @@
     gap: 7px;
 }
 
-.site-header .nav-dropdown-trigger > i.bi-chevron-down {
+.site-header .nav-dropdown-trigger>i.bi-chevron-down {
     font-size: 9px;
 }
 
@@ -1136,7 +1128,7 @@
     width: 265px;
 }
 
-.site-header .nav-dropdown-menu > a {
+.site-header .nav-dropdown-menu>a {
     width: 100%;
     min-height: 36px;
     display: flex;
@@ -1150,7 +1142,7 @@
     white-space: normal;
 }
 
-.site-header .nav-dropdown-menu > a > i {
+.site-header .nav-dropdown-menu>a>i {
     flex: 0 0 18px;
     width: 18px;
     font-size: 14px;
@@ -1282,6 +1274,7 @@
 /* Tablets e telemóveis */
 
 @media (max-width: 900px) {
+
     .site-header,
     .site-header.is-compact {
         min-height: 56px;
@@ -1322,13 +1315,14 @@
     }
 
     .site-header .brand-institution {
-        max-width: 175px;
+        max-width: 150px;
     }
 }
 
 /* Respeitar preferências de movimento reduzido */
 
 @media (prefers-reduced-motion: reduce) {
+
     .site-header,
     .site-header .header-inner,
     .site-header * {
@@ -1398,8 +1392,9 @@
 
 /* VISITANTES — MENU RESPONSIVO */
 @media (max-width: 600px) {
-    .site-header .header-actions > .header-login,
-    .site-header .header-actions > .header-register {
+
+    .site-header .header-actions>.header-login,
+    .site-header .header-actions>.header-register {
         display: none !important;
     }
 }
@@ -1483,6 +1478,7 @@ body:has(.opac-home) .opac-hero {
         padding-top: 88px !important;
     }
 }
+
 /* ==========================================================
    NAVBAR ISPM — IDENTIDADE INSTITUCIONAL E LEGIBILIDADE
    Actualização: 11-12-2026
@@ -1548,9 +1544,9 @@ body:has(.opac-home) .opac-hero {
 }
 
 .site-header .brand-institution {
-    color: #e6c98f !important;
-    font-size: .68rem;
-    font-weight: 600;
+    color: #7b0546 !important;
+    font-size: .25rem;
+    font-weight: 400;
     letter-spacing: .035em;
 }
 
@@ -1579,7 +1575,7 @@ body:has(.opac-home) .opac-hero {
 }
 
 .site-header .desktop-nav .nav-link i {
-    color: #e6c98f !important;
+    color: #7c0a41 !important;
     font-size: .98rem;
 }
 
@@ -1593,7 +1589,7 @@ body:has(.opac-home) .opac-hero {
 
 .site-header .desktop-nav .nav-link:hover i,
 .site-header .desktop-nav .nav-link.active i {
-    color: #f0cf8e !important;
+    color: #71193d !important;
 }
 
 /* Data e hora */
@@ -1835,6 +1831,7 @@ body:has(.opac-home) .opac-hero {
 }
 
 @media (max-width: 600px) {
+
     .site-header .header-login,
     .site-header .header-register {
         min-height: 36px;
@@ -1863,11 +1860,9 @@ body:has(.opac-home) .opac-hero {
     }
 }
 
-
 /* ==========================================================
    NAVBAR ISPM — DIMENSÕES COMPACTAS E FOTOGRAFIA DO UTILIZADOR
    ========================================================== */
-
 .site-header .header-inner {
     min-height: 66px !important;
     gap: 12px !important;
@@ -2048,23 +2043,21 @@ body:has(.opac-home) .opac-hero {
     }
 }
 
-
 /* ==========================================================
    AJUSTE FINAL NAVBAR ISPM 2026-12-11
    Acento rosa-malva, sem fundos nem bordas nos controlos
    ========================================================== */
-
 :root {
     --ispm-navbar-accent: #d9a6b5;
 }
 
 /* Garantir a apresentação dos ícones Bootstrap */
-.site-header .desktop-nav .nav-link > i,
+.site-header .desktop-nav .nav-link>i,
 .site-header .header-actions i,
 .site-header .header-datetime i,
 .site-header .header-user-chevron,
-.site-sidebar .sidebar-nav .sidebar-link > i,
-.site-sidebar .sidebar-notification-link > i,
+.site-sidebar .sidebar-nav .sidebar-link>i,
+.site-sidebar .sidebar-notification-link>i,
 .site-sidebar .sidebar-note-icon i {
     display: inline-block !important;
     font-family: "bootstrap-icons" !important;
@@ -2076,9 +2069,9 @@ body:has(.opac-home) .opac-hero {
 }
 
 /* Ícones e indicadores da navbar */
-.site-header .desktop-nav .nav-link > i,
-.site-header .desktop-nav .nav-link:hover > i,
-.site-header .desktop-nav .nav-link.active > i,
+.site-header .desktop-nav .nav-link>i,
+.site-header .desktop-nav .nav-link:hover>i,
+.site-header .desktop-nav .nav-link.active>i,
 .site-header .header-datetime i,
 .site-header .header-notification-link i,
 .site-header .header-user-chevron,
@@ -2093,7 +2086,7 @@ body:has(.opac-home) .opac-hero {
 .site-header .desktop-nav .nav-link:active,
 .site-header .desktop-nav .nav-link.active,
 .site-header .desktop-nav .nav-link[aria-current="page"],
-.site-header .desktop-nav .nav-dropdown[open] > .nav-dropdown-trigger {
+.site-header .desktop-nav .nav-dropdown[open]>.nav-dropdown-trigger {
     color: #fff !important;
     background: transparent !important;
     border: 0 !important;
@@ -2183,24 +2176,21 @@ body:has(.opac-home) .opac-hero {
 }
 
 /* Sidebar: garantir que os ícones continuam visíveis */
-.site-sidebar .sidebar-nav .sidebar-link > i,
-.site-sidebar .sidebar-notification-link > i,
+.site-sidebar .sidebar-nav .sidebar-link>i,
+.site-sidebar .sidebar-notification-link>i,
 .site-sidebar .sidebar-note-icon i {
     color: #9a5369 !important;
 }
 
-.site-sidebar .sidebar-link:hover > i,
-.site-sidebar .sidebar-link.active > i {
+.site-sidebar .sidebar-link:hover>i,
+.site-sidebar .sidebar-link.active>i {
     color: #70243d !important;
 }
-
 
 /* ==========================================================
    ISPM NAVBAR FINAL OVERRIDE 2026-12-11
    Cabecalho transparente, identidade institucional e mobile.
    ========================================================== */
-
-/* Estrutura principal */
 .site-header,
 .site-header.is-compact {
     color: #351333 !important;
@@ -2382,6 +2372,7 @@ body:has(.opac-home) .site-header .brand-institution {
 
 /* Tablets e telemoveis */
 @media (max-width: 900px) {
+
     .site-header .header-inner,
     .site-header.is-compact .header-inner {
         width: calc(100% - 28px);
@@ -2447,6 +2438,7 @@ body:has(.opac-home) .site-header .brand-institution {
 
 /* Smartphones, incluindo ecras estreitos */
 @media (max-width: 600px) {
+
     .site-header .header-inner,
     .site-header.is-compact .header-inner {
         width: calc(100% - 22px);
@@ -2517,6 +2509,7 @@ body:has(.opac-home) .site-header .brand-institution {
 
 /* Ecras muito estreitos */
 @media (max-width: 380px) {
+
     .site-header .header-inner,
     .site-header.is-compact .header-inner {
         width: calc(100% - 16px);
@@ -2561,4 +2554,908 @@ body:has(.opac-home) .site-header .brand-institution {
     }
 }
 
-/* Fim da correcao final da navbar */
+/* ==========================================================
+   NAVBAR ISPM — AJUSTE FINAL
+   Comportamento limitado à secção hero da página inicial
+   ========================================================== */
+
+/* Navbar transparente sobre a hero */
+body:has(.opac-home) .site-header,
+body:has(.opac-home) .site-header.is-compact {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    z-index: 1200 !important;
+    width: 100% !important;
+    min-height: 60px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding-top: 0 !important;
+    transform: none !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    transition:
+        opacity .2s ease,
+        visibility .2s ease;
+}
+
+/* Esconder a navbar quando a hero terminar */
+body:has(.opac-home) .site-header.is-hero-ended {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Remover elementos decorativos do cabeçalho */
+body:has(.opac-home) .site-header::before,
+body:has(.opac-home) .site-header::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Garantir que a hero começa correctamente */
+body:has(.opac-home) .opac-home {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+body:has(.opac-home) .opac-hero {
+    margin-top: 0 !important;
+    padding-top: 104px !important;
+    box-sizing: border-box;
+}
+
+/* Identidade institucional — texto principal */
+.site-header .brand-text strong {
+    font-size: .92rem !important;
+    line-height: 1.15 !important;
+    font-weight: 700 !important;
+}
+
+/* Identidade institucional — subtítulo */
+.site-header .brand-institution {
+    display: block !important;
+    max-width: 210px !important;
+    margin-top: 2px !important;
+
+    font-size: .53rem !important;
+    line-height: 1.15 !important;
+    font-weight: 500 !important;
+    letter-spacing: .015em !important;
+
+    white-space: normal !important;
+}
+
+/* Ajustes para tablets */
+@media (max-width: 900px) {
+    .site-header .brand-text strong {
+        font-size: .88rem !important;
+    }
+
+    .site-header .brand-institution {
+        max-width: 185px !important;
+        font-size: .51rem !important;
+    }
+}
+
+/* Ajustes para telemóveis */
+@media (max-width: 768px) {
+    body:has(.opac-home) .opac-hero {
+        padding-top: 88px !important;
+    }
+
+    .site-header .brand-text strong {
+        font-size: .84rem !important;
+    }
+
+    .site-header .brand-institution {
+        max-width: 165px !important;
+        font-size: .49rem !important;
+        line-height: 1.12 !important;
+    }
+}
+
+/* Ecrãs pequenos */
+@media (max-width: 380px) {
+    .site-header .brand-institution {
+        max-width: 145px !important;
+        font-size: .46rem !important;
+    }
+}
+
+/* Evitar animações desnecessárias para quem as desactivou */
+@media (prefers-reduced-motion: reduce) {
+    body:has(.opac-home) .site-header {
+        transition: none !important;
+    }
+}
+
+/* ==========================================================
+   NAVBAR ISPM — NAVEGAÇÃO AGRUPADA E UNIFORME
+   ========================================================== */
+
+
+/* ==========================================================
+   NAVBAR ISPM — ALINHAMENTO E IDENTIDADE VISUAL UNIFORMES
+   ========================================================== */
+
+/* Manter a estrutura horizontal do cabeçalho */
+.site-header .header-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+}
+
+/* Página inicial, Catálogo, Biblioteca Digital,
+   Serviços e Gestão */
+.site-header .header-inner>a.nav-link,
+.site-header .desktop-nav>a.nav-link,
+.site-header .desktop-nav>details>summary.nav-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 auto !important;
+    box-sizing: border-box !important;
+
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 10px !important;
+    margin: 0 !important;
+
+    gap: 7px !important;
+
+    font-family: inherit !important;
+    font-size: .75rem !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    color: inherit !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+}
+
+/* Deslocar ligeiramente a navegação para a direita */
+.site-header .header-inner>a.nav-link {
+    margin-left: 5px !important;
+}
+
+/* Manter os botões próximos e centralizados */
+.site-header .desktop-nav {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 0 !important;
+    width: auto !important;
+    margin: 0 !important;
+    gap: 3px !important;
+}
+
+/* Dropdowns com o mesmo alinhamento */
+.site-header .desktop-nav>details {
+    display: flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+}
+
+/* Centralizar cada ícone */
+.site-header .header-inner>a.nav-link>i,
+.site-header .desktop-nav .nav-link>i:first-child {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: inherit !important;
+    font-size: .9rem !important;
+    line-height: 1 !important;
+}
+
+/* Centralizar os textos relativamente aos ícones */
+.site-header .header-inner>a.nav-link>span,
+.site-header .desktop-nav .nav-link>span {
+    display: inline-flex !important;
+    align-items: center !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: inherit !important;
+    font: inherit !important;
+    line-height: 1 !important;
+}
+
+/* Seta dos menus */
+.site-header .desktop-nav>details>summary>i.bi-chevron-down {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: auto !important;
+
+    margin: 0 0 0 1px !important;
+    color: inherit !important;
+    font-size: .65rem !important;
+}
+
+/* Cor uniforme em todos os estados:
+   herda o branco na homepage e o ameixa nas restantes páginas */
+.site-header .header-inner>a.nav-link,
+.site-header .header-inner>a.nav-link>i,
+.site-header .header-inner>a.nav-link>span,
+.site-header .desktop-nav .nav-link,
+.site-header .desktop-nav .nav-link>i,
+.site-header .desktop-nav .nav-link>span {
+    color: inherit !important;
+}
+
+/* Mesmo realce ao passar o cursor ou seleccionar */
+.site-header .header-inner>a.nav-link:hover,
+.site-header .header-inner>a.nav-link.active,
+.site-header .desktop-nav .nav-link:hover,
+.site-header .desktop-nav .nav-link.active,
+.site-header .desktop-nav>details[open]>summary {
+    color: inherit !important;
+    background: rgba(214, 180, 119, .13) !important;
+    border-radius: 6px !important;
+}
+
+/* Preservar a navegação móvel */
+@media (max-width: 900px) {
+    .site-header .desktop-nav {
+        display: none !important;
+    }
+
+    .site-header .header-inner>a.nav-link {
+        display: none !important;
+    }
+}
+
+/* ==========================================================
+   NAVBAR ISPM — AGRUPAMENTO E CORES DOS ELEMENTOS
+   ========================================================== */
+
+/* Aproximar Página inicial dos restantes botões */
+@media (min-width: 901px) {
+    .site-header .header-inner>a.nav-link {
+        margin-left: auto !important;
+        margin-right: 0 !important;
+    }
+
+    .site-header .desktop-nav {
+        flex: 0 0 auto !important;
+        justify-content: flex-start !important;
+        margin-right: 12px !important;
+    }
+
+    /* Manter data e acções alinhadas à direita */
+    .site-header .header-datetime {
+        margin-left: auto !important;
+    }
+}
+
+/* Calendário e data seguem a cor principal da navbar */
+.site-header .header-datetime,
+.site-header .header-datetime i,
+.site-header .header-datetime span {
+    color: inherit !important;
+}
+
+/* Área do utilizador */
+.site-header .header-user-trigger,
+.site-header .header-user-trigger i,
+.site-header .header-user-info,
+.site-header .header-user-info strong,
+.site-header .header-user-info small,
+.site-header .header-user-chevron {
+    color: inherit !important;
+}
+
+/* Ícone de notificações */
+.site-header .header-notification-link,
+.site-header .header-notification-link i {
+    color: inherit !important;
+}
+
+/* Garantir a mesma cor nos estados interactivos */
+.site-header .header-notification-link:hover,
+.site-header .header-notification-link:focus-visible,
+.site-header .header-user-trigger:hover,
+.site-header .header-user-trigger:focus-visible {
+    color: inherit !important;
+}
+
+/* Na homepage, os elementos permanecem brancos */
+body:has(.opac-home) .site-header .header-datetime,
+body:has(.opac-home) .site-header .header-datetime i,
+body:has(.opac-home) .site-header .header-datetime span,
+body:has(.opac-home) .site-header .header-user-trigger,
+body:has(.opac-home) .site-header .header-user-trigger i,
+body:has(.opac-home) .site-header .header-user-info,
+body:has(.opac-home) .site-header .header-user-info strong,
+body:has(.opac-home) .site-header .header-user-info small,
+body:has(.opac-home) .site-header .header-user-chevron,
+body:has(.opac-home) .site-header .header-notification-link,
+body:has(.opac-home) .site-header .header-notification-link i {
+    color: #fff !important;
+}
+
+/* NAVBAR ISPM — REMOVER CONTORNOS E SOMBRAS DOS LINKS */
+.site-header .header-inner>a.nav-link,
+.site-header .desktop-nav .nav-link,
+.site-header .desktop-nav>details>summary {
+    outline: none !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+
+/* Hover, foco e estado activo sem contorno */
+.site-header .header-inner>a.nav-link:hover,
+.site-header .header-inner>a.nav-link:focus,
+.site-header .header-inner>a.nav-link:focus-visible,
+.site-header .header-inner>a.nav-link.active,
+.site-header .desktop-nav .nav-link:hover,
+.site-header .desktop-nav .nav-link:focus,
+.site-header .desktop-nav .nav-link:focus-visible,
+.site-header .desktop-nav .nav-link.active,
+.site-header .desktop-nav>details[open]>summary {
+    outline: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+
+/* Remover linhas decorativas dos links */
+.site-header .header-inner>a.nav-link::before,
+.site-header .header-inner>a.nav-link::after,
+.site-header .desktop-nav .nav-link::before,
+.site-header .desktop-nav .nav-link::after {
+    content: none !important;
+    display: none !important;
+    box-shadow: none !important;
+}
+
+/* NAVBAR ISPM — REMOVER SOMBRA E REALCE AO PASSAR O CURSOR */
+.site-header .header-inner>a.nav-link:hover,
+.site-header .desktop-nav .nav-link:hover,
+.site-header .desktop-nav>details>summary:hover,
+.site-header .header-notification-link:hover,
+.site-header .header-user-trigger:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+    outline: none !important;
+    border-color: transparent !important;
+}
+
+.site-header .nav-link:hover::before,
+.site-header .nav-link:hover::after,
+.site-header .header-notification-link:hover::before,
+.site-header .header-notification-link:hover::after,
+.site-header .header-user-trigger:hover::before,
+.site-header .header-user-trigger:hover::after {
+    box-shadow: none !important;
+    filter: none !important;
+    background: transparent !important;
+    border: 0 !important;
+    content: none !important;
+}
+
+/* NAVBAR ISPM — ELEMENTOS TOTALMENTE TRANSPARENTES */
+.site-header .nav-link,
+.site-header .nav-link *,
+.site-header .header-notification-link,
+.site-header .header-notification-link *,
+.site-header .header-user-trigger,
+.site-header .header-user-trigger *,
+.site-header .header-datetime,
+.site-header .header-datetime * {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    border-color: transparent !important;
+}
+
+/* Estados normal, hover, activo, foco e menu aberto */
+.site-header .nav-link:hover,
+.site-header .nav-link:active,
+.site-header .nav-link.active,
+.site-header .nav-link:focus,
+.site-header .nav-link:focus-visible,
+.site-header .desktop-nav details[open]>summary,
+.site-header .header-notification-link:hover,
+.site-header .header-user-trigger:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    border: 0 !important;
+    outline: none !important;
+}
+
+/* Remover efeitos decorativos dos elementos */
+.site-header .nav-link::before,
+.site-header .nav-link::after,
+.site-header .header-notification-link::before,
+.site-header .header-notification-link::after,
+.site-header .header-user-trigger::before,
+.site-header .header-user-trigger::after {
+    display: none !important;
+    content: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+
+/* CORREÇÃO DEFINITIVA — SEM FUNDOS OU SOMBRAS NOS ITENS DA NAVBAR */
+
+.site-header a.nav-link,
+.site-header a.nav-link *,
+.site-header summary.nav-link,
+.site-header summary.nav-link *,
+.site-header .header-notification-link,
+.site-header .header-notification-link *,
+.site-header .header-user-trigger,
+.site-header .header-user-trigger *,
+.site-header .header-datetime,
+.site-header .header-datetime * {
+    background: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+.site-header a.nav-link:hover,
+.site-header a.nav-link:focus,
+.site-header a.nav-link:active,
+.site-header a.nav-link.active,
+.site-header summary.nav-link:hover,
+.site-header summary.nav-link:focus,
+.site-header summary.nav-link:active,
+.site-header .header-notification-link:hover,
+.site-header .header-user-trigger:hover {
+    background: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    outline: none !important;
+    border-color: transparent !important;
+}
+
+.site-header a.nav-link::before,
+.site-header a.nav-link::after,
+.site-header summary.nav-link::before,
+.site-header summary.nav-link::after,
+.site-header .header-notification-link::before,
+.site-header .header-notification-link::after,
+.site-header .header-user-trigger::before,
+.site-header .header-user-trigger::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+/* ==========================================================
+   ISPM — NORMALIZAÇÃO VISUAL FINAL DA NAVBAR
+   ========================================================== */
+
+/* Remover fundos, sombras e efeitos dos elementos */
+body .site-header .header-inner>a.nav-link,
+body .site-header .desktop-nav>a.nav-link,
+body .site-header .desktop-nav>details>summary.nav-link,
+body .site-header .header-notification-link,
+body .site-header .header-user-trigger {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    border-color: transparent !important;
+}
+
+/* Estado normal, hover, activo e menu aberto */
+body .site-header .header-inner>a.nav-link:hover,
+body .site-header .header-inner>a.nav-link.active,
+body .site-header .desktop-nav>a.nav-link:hover,
+body .site-header .desktop-nav>a.nav-link.active,
+body .site-header .desktop-nav>details>summary.nav-link:hover,
+body .site-header .desktop-nav>details[open]>summary.nav-link,
+body .site-header .header-notification-link:hover,
+body .site-header .header-user-trigger:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    border: 0 !important;
+}
+
+/* Remover sombras individuais dos ícones e textos */
+body .site-header .nav-link *,
+body .site-header .header-notification-link *,
+body .site-header .header-user-trigger *,
+body .site-header .header-datetime * {
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+/* Remover efeitos decorativos */
+body .site-header .nav-link::before,
+body .site-header .nav-link::after,
+body .site-header .header-notification-link::before,
+body .site-header .header-notification-link::after,
+body .site-header .header-user-trigger::before,
+body .site-header .header-user-trigger::after {
+    box-shadow: none !important;
+    background: none !important;
+    border: 0 !important;
+}
+
+/* =====================================================
+   BIBLIOTECA DIGITAL — NAVBAR SOBRE A HERO
+   ===================================================== */
+
+body:has(.digital-page) > .site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 68px !important;
+    z-index: 1200 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body:has(.digital-page) > main#conteudo {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body:has(.digital-page) .digital-page {
+    margin: 0 !important;
+    padding: 0 0 55px !important;
+}
+
+body:has(.digital-page) .digital-hero {
+    margin-top: 0 !important;
+    padding-top: 104px !important;
+    box-sizing: border-box !important;
+}
+
+/* Texto e ícones claros sobre a hero */
+body:has(.digital-page) .site-header,
+body:has(.digital-page) .site-header a,
+body:has(.digital-page) .site-header button,
+body:has(.digital-page) .site-header i,
+body:has(.digital-page) .site-header .brand-text strong,
+body:has(.digital-page) .site-header .nav-link,
+body:has(.digital-page) .site-header .header-datetime,
+body:has(.digital-page) .site-header .header-user-info strong,
+body:has(.digital-page) .site-header .header-user-info small,
+body:has(.digital-page) .site-header .header-user-chevron,
+body:has(.digital-page) .site-header .menu-toggle {
+    color: #fff !important;
+}
+
+body:has(.digital-page) .site-header .brand-institution,
+body:has(.digital-page) .site-header .nav-link.active {
+    color: #D6B477 !important;
+}
+
+/* ==========================================================
+   BIBLIOTECA DIGITAL — NAVBAR TRANSPARENTE E MENUS LEGÍVEIS
+   ========================================================== */
+
+/* Cabeçalho sobreposto à hero */
+body:has(.digital-page) > .site-header {
+    position: fixed !important;
+    inset: 0 0 auto 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 68px !important;
+    z-index: 1200 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Remover qualquer fundo do contentor interno */
+body:has(.digital-page) .site-header .header-inner {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* A hero começa no topo da página */
+body:has(.digital-page) > main#conteudo {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body:has(.digital-page) .digital-page {
+    margin: 0 !important;
+    padding: 0 0 55px !important;
+}
+
+body:has(.digital-page) .digital-hero {
+    margin-top: 0 !important;
+    padding-top: 104px !important;
+    box-sizing: border-box !important;
+}
+
+/* Identidade institucional */
+body:has(.digital-page) .site-header .brand-text strong {
+    color: #fff !important;
+}
+
+body:has(.digital-page) .site-header .brand-institution {
+    color: #D6B477 !important;
+}
+
+/* Navegação principal */
+body:has(.digital-page) .site-header .header-inner > .nav-link,
+body:has(.digital-page) .site-header .desktop-nav > .nav-link,
+body:has(.digital-page) .site-header .desktop-nav > .nav-dropdown > .nav-dropdown-trigger {
+    color: #fff !important;
+}
+
+body:has(.digital-page) .site-header .header-inner > .nav-link i,
+body:has(.digital-page) .site-header .desktop-nav > .nav-link i,
+body:has(.digital-page) .site-header .desktop-nav > .nav-dropdown > .nav-dropdown-trigger i {
+    color: inherit !important;
+}
+
+body:has(.digital-page) .site-header .nav-link.active,
+body:has(.digital-page) .site-header .nav-link.active i,
+body:has(.digital-page) .site-header .nav-link:hover {
+    color: #D6B477 !important;
+}
+
+/* Data, notificações e área do utilizador */
+body:has(.digital-page) .site-header .header-datetime,
+body:has(.digital-page) .site-header .header-datetime *,
+body:has(.digital-page) .site-header .header-notification-link,
+body:has(.digital-page) .site-header .header-notification-link i,
+body:has(.digital-page) .site-header .header-user-trigger,
+body:has(.digital-page) .site-header .header-user-trigger .header-user-info,
+body:has(.digital-page) .site-header .header-user-trigger .header-user-info *,
+body:has(.digital-page) .site-header .header-user-trigger .header-user-chevron,
+body:has(.digital-page) .site-header .menu-toggle,
+body:has(.digital-page) .site-header .menu-toggle i {
+    color: #fff !important;
+}
+
+/* Avatar */
+body:has(.digital-page) .site-header .header-user-avatar {
+    background: #70243D !important;
+    color: #fff !important;
+    border: 2px solid #D6B477 !important;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+body:has(.digital-page) .site-header .header-user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Menus suspensos: fundo claro e texto escuro */
+body:has(.digital-page) .site-header .nav-dropdown-menu,
+body:has(.digital-page) .site-header .header-user-dropdown {
+    background: #fff !important;
+    background-color: #fff !important;
+    color: #351333 !important;
+    border: 1px solid rgba(53, 19, 51, .12) !important;
+    box-shadow: 0 12px 32px rgba(20, 10, 20, .18) !important;
+}
+
+/* Todos os elementos internos dos menus */
+body:has(.digital-page) .site-header .nav-dropdown-menu a,
+body:has(.digital-page) .site-header .nav-dropdown-menu a span,
+body:has(.digital-page) .site-header .nav-dropdown-menu a i,
+body:has(.digital-page) .site-header .header-user-dropdown a,
+body:has(.digital-page) .site-header .header-user-dropdown a span,
+body:has(.digital-page) .site-header .header-user-dropdown a strong,
+body:has(.digital-page) .site-header .header-user-dropdown a small,
+body:has(.digital-page) .site-header .header-user-dropdown a i,
+body:has(.digital-page) .site-header .header-user-dropdown .dropdown-section-label,
+body:has(.digital-page) .site-header .header-user-dropdown .header-logout-button,
+body:has(.digital-page) .site-header .header-user-dropdown .header-logout-button i,
+body:has(.digital-page) .site-header .header-user-dropdown .header-logout-button span {
+    color: #351333 !important;
+}
+
+/* Realce dos itens dos menus */
+body:has(.digital-page) .site-header .nav-dropdown-menu a:hover,
+body:has(.digital-page) .site-header .header-user-dropdown a:hover,
+body:has(.digital-page) .site-header .header-user-dropdown .header-logout-button:hover {
+    background: #f7f1f4 !important;
+    color: #70243D !important;
+}
+
+body:has(.digital-page) .site-header .nav-dropdown-menu a.active,
+body:has(.digital-page) .site-header .nav-dropdown-menu a.active i {
+    color: #70243D !important;
+    font-weight: 700;
+}
+
+body:has(.digital-page) .site-header .header-user-dropdown .header-user-divider {
+    border-color: rgba(53, 19, 51, .12) !important;
+}
+
+/* Garantir que os menus ficam acima da hero */
+body:has(.digital-page) .site-header .nav-dropdown,
+body:has(.digital-page) .site-header .header-user-menu,
+body:has(.digital-page) .site-header .header-notifications {
+    position: relative;
+}
+
+body:has(.opac-home) > .site-header,
+body:has(.digital-page) > .site-header,
+body:has(.aquisicao-detail-hero) > .site-header,
+body:has(.circ-detail-hero) > .site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    width: 100% !important;
+    z-index: 1200 !important;
+}
+
+/* Esconder a navbar quando a hero terminar */
+body:has(.opac-home) > .site-header.is-hero-ended,
+body:has(.digital-page) > .site-header.is-hero-ended,
+body:has(.aquisicao-detail-hero) > .site-header.is-hero-ended,
+body:has(.circ-detail-hero) > .site-header.is-hero-ended {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* ==========================================================
+   NAVBAR ISPM — HERO DA PÁGINA DE PERFIL
+   ========================================================== */
+
+body:has(.perfil-digital-hero) > .site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    width: 100% !important;
+    z-index: 1200 !important;
+}
+
+body:has(.perfil-digital-hero) > .site-header.is-hero-ended {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* ==========================================================
+   NAVBAR — HERO DA PÁGINA DE PERFIL
+   ========================================================== */
+
+body:has(.perfil-page .perfil-profile-header) .site-header,
+body:has(.perfil-page .perfil-profile-header) .site-header.is-compact {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1050 !important;
+}
+
+body:has(.perfil-page .perfil-profile-header) .site-header.is-hero-ended {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* ==========================================================
+   EDITAR PERFIL — NAVBAR FIXA ATÉ AO FIM DA SECÇÃO
+   ========================================================== */
+
+body:has(.perfil-editor-page) .site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    width: 100% !important;
+    z-index: 1200 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+/* Esconder a navbar quando a secção de edição terminar */
+body:has(.perfil-editor-page) .site-header.is-hero-ended {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity .25s ease, visibility .25s ease !important;
+}
+
+
+/* ==========================================================
+   NAVBAR FIXA - DETALHES DO UTILIZADOR
+   Comportamento isolado desta página.
+   ========================================================== */
+
+body:has(.usuario-detalhe-page) .site-header,
+body:has(.usuario-detalhe-page) .site-header.is-compact {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1050 !important;
+}
+
+body:has(.usuario-detalhe-page) .site-header.is-hero-ended {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}

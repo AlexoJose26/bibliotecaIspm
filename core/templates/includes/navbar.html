@@ -2,7 +2,6 @@
 
 <header class="site-header">
   <div class="header-inner">
-
     <!-- IDENTIDADE INSTITUCIONAL -->
     <a href="{% url 'pagina_inicial' %}" class="brand"
       aria-label="Biblioteca do Instituto Superior Politécnico do Moxico - Página inicial">
@@ -21,35 +20,32 @@
       </span>
     </a>
 
+    <a href="{% url 'pagina_inicial' %}"
+   class="nav-link{% if request.resolver_match.url_name == 'pagina_inicial' %} active{% endif %}"
+   {% if request.resolver_match.url_name == 'pagina_inicial' %}aria-current="page"{% endif %}>
+    <i class="bi bi-house-door" aria-hidden="true"></i>
+    <span>Página inicial</span>
+</a>
+
+
 
     <!-- NAVEGAÇÃO PRINCIPAL -->
     <nav class="desktop-nav" aria-label="Navegação principal">
 
-      <!-- PÁGINA INICIAL -->
-      <a href="{% url 'pagina_inicial' %}"
-        class="nav-link {% if request.resolver_match.url_name == 'pagina_inicial' %}active{% endif %}" {% if request.resolver_match.url_name == 'pagina_inicial' %}aria-current="page" {% endif %}>
-        <i class="bi bi-house-door" aria-hidden="true"></i>
-        <span>Página inicial</span>
-      </a>
-
-
+      <!-- CATÁLOGO -->
       <!-- CATÁLOGO -->
       <a href="{% url 'livro_lista' %}"
-        class="nav-link {% if request.resolver_match.url_name == 'livro_lista' or request.resolver_match.url_name == 'livro_detalhe' %}active{% endif %}"
-        {% if request.resolver_match.url_name == 'livro_lista' or request.resolver_match.url_name == 'livro_detalhe' %}aria-current="page" {% endif %}>
+         class="nav-link{% if request.resolver_match.url_name == 'livro_lista' or request.resolver_match.url_name == 'livro_detalhe' %} active{% endif %}">
         <i class="bi bi-book" aria-hidden="true"></i>
         <span>Catálogo</span>
       </a>
 
-
       <!-- BIBLIOTECA DIGITAL -->
       <a href="{% url 'livros_digitais' %}"
-        class="nav-link {% if request.resolver_match.url_name == 'livros_digitais' or request.resolver_match.url_name == 'pesquisar_livros_digitais' %}active{% endif %}"
-        {% if request.resolver_match.url_name == 'livros_digitais' or request.resolver_match.url_name == 'pesquisar_livros_digitais' %}aria-current="page" {% endif %}>
+         class="nav-link{% if request.resolver_match.url_name == 'livros_digitais' or request.resolver_match.url_name == 'pesquisar_livros_digitais' %} active{% endif %}">
         <i class="bi bi-journal-richtext" aria-hidden="true"></i>
         <span>Biblioteca Digital</span>
       </a>
-
 
       <!-- SERVIÇOS DOS ESTUDANTES E DOCENTES -->
       {% if user.is_authenticated and user.perfil_id == 3 or user.is_authenticated and user.perfil_id == 4 %}

@@ -16,9 +16,10 @@ from .models import (
     LivroCurso,
     LivroDigital,
     Exemplar,
+    ConsultaCatalogo,
 )
 
-from reservas.models import Reserva
+from circulacao.reservas.models import Reserva
 
 
 # =========================================================
@@ -148,6 +149,12 @@ def livro_lista(request):
             | Q(cursos__nome__icontains=pesquisa)
         ).distinct()
 
+    if pesquisa and perfil_id in PERFIS_LEITORES:
+        ConsultaCatalogo.objects.create(
+            utilizador=request.user,
+            termo_pesquisa=pesquisa,
+        )
+
     contexto = {
         "livros": livros,
 
@@ -232,6 +239,13 @@ def livro_detalhe(request, pk):
         livros,
         pk=pk
     )
+
+    # Registar a consulta da ficha bibliogr?fica.
+    if perfil_id in PERFIS_LEITORES:
+        ConsultaCatalogo.objects.create(
+            utilizador=request.user,
+            livro=livro,
+        )
 
     exemplares = livro.exemplares_lista
     exemplares_disponiveis = livro.exemplares_disponiveis_lista

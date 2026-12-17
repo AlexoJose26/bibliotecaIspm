@@ -1,0 +1,355 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Editar perfil | Biblioteca ISPM{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/usuarios.css' %}?v=20261217-5">
+{% endblock %}
+
+{% block content %}
+
+<section class="perfil-page perfil-editor-page">
+
+  <div class="perfil-editor-container">
+
+    <!-- Estrutura técnica preservada para identificação da página e navbar fixa -->
+    <header class="perfil-profile-header perfil-editor-hero" aria-hidden="true"></header>
+
+    <!-- FORMULÁRIO -->
+    <form method="POST" enctype="multipart/form-data" id="formEditarPerfil" class="perfil-editor-form" novalidate>
+
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+      <div class="perfil-editor-alert" role="alert">
+        <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+        <div>
+          <strong>Não foi possível guardar as alterações.</strong>
+          {{ form.non_field_errors }}
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- FOTOGRAFIA -->
+      <section class="perfil-editor-card perfil-editor-photo-card">
+
+        <div class="perfil-editor-card-body">
+          <div class="perfil-editor-photo-layout">
+
+            <label for="fotoUpload" class="perfil-editor-avatar" title="Seleccionar fotografia">
+
+              {% if request.user.foto_url %}
+              <img id="fotoPreview" src="{{ request.user.foto_url }}" alt="Fotografia actual do utilizador">
+
+              <span id="fotoInicial" class="perfil-editor-avatar-initial" hidden>
+                {{ request.user.nome_completo|default:request.user.nome_utilizador|first|upper }}
+              </span>
+              {% else %}
+              <img id="fotoPreview" src="" alt="Pré-visualização da fotografia" hidden>
+
+              <span id="fotoInicial" class="perfil-editor-avatar-initial">
+                {{ request.user.nome_completo|default:request.user.nome_utilizador|first|upper }}
+              </span>
+              {% endif %}
+
+              <span class="perfil-editor-avatar-camera" aria-hidden="true">
+                <i class="bi bi-camera-fill"></i>
+              </span>
+            </label>
+
+            <div class="perfil-editor-photo-info">
+              <h3>Imagem de identificação</h3>
+
+              <p>
+                Escolha uma fotografia nítida para identificar
+                a sua conta na Biblioteca ISPM.
+              </p>
+
+              <label for="fotoUpload" class="perfil-editor-upload-button">
+                <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+                Escolher fotografia
+              </label>
+
+              <input type="file" name="foto_upload" id="fotoUpload" class="perfil-editor-file-input"
+                accept="image/jpeg,image/png,image/webp" aria-label="Seleccionar fotografia">
+
+              <small class="perfil-editor-file-help">
+                <i class="bi bi-file-earmark-image" aria-hidden="true"></i>
+                JPG, JPEG, PNG ou WEBP
+                <span aria-hidden="true">·</span>
+                Máximo de 5 MB
+              </small>
+
+              {% if form.foto_upload.errors %}
+              <div class="perfil-editor-field-errors">
+                {{ form.foto_upload.errors }}
+              </div>
+              {% endif %}
+
+              <label for="removerFoto" class="perfil-editor-remove-photo">
+                <input type="checkbox" name="remover_foto" value="1" id="removerFoto">
+                <i class="bi bi-trash3" aria-hidden="true"></i>
+                Remover fotografia actual
+              </label>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- INFORMAÇÕES PESSOAIS -->
+      <section class="perfil-editor-card">
+
+        <div class="perfil-editor-card-header">
+          <div class="perfil-editor-card-heading">
+            <span class="perfil-editor-card-icon">
+              <i class="bi bi-person-vcard" aria-hidden="true"></i>
+            </span>
+
+            <div>
+              <h2>Informações pessoais</h2>
+              <p>Dados de identificação e meios de contacto.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="perfil-editor-card-body">
+          <div class="perfil-editor-fields">
+
+            <!-- NOME COMPLETO -->
+            <div class="perfil-editor-field">
+              <label for="{{ form.nome_completo.id_for_label }}">
+                {{ form.nome_completo.label }}
+                {% if form.nome_completo.field.required %}
+                <span class="perfil-editor-required-mark">*</span>
+                {% endif %}
+              </label>
+
+              {{ form.nome_completo }}
+
+              {% if form.nome_completo.help_text %}
+              <small class="perfil-editor-help">
+                {{ form.nome_completo.help_text }}
+              </small>
+              {% endif %}
+
+              {% if form.nome_completo.errors %}
+              <div class="perfil-editor-field-errors">
+                {{ form.nome_completo.errors }}
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- NOME DE UTILIZADOR -->
+            <div class="perfil-editor-field">
+              <label for="{{ form.nome_utilizador.id_for_label }}">
+                {{ form.nome_utilizador.label }}
+                {% if form.nome_utilizador.field.required %}
+                <span class="perfil-editor-required-mark">*</span>
+                {% endif %}
+              </label>
+
+              {{ form.nome_utilizador }}
+
+              {% if form.nome_utilizador.help_text %}
+              <small class="perfil-editor-help">
+                {{ form.nome_utilizador.help_text }}
+              </small>
+              {% endif %}
+
+              {% if form.nome_utilizador.errors %}
+              <div class="perfil-editor-field-errors">
+                {{ form.nome_utilizador.errors }}
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- EMAIL -->
+            <div class="perfil-editor-field">
+              <label for="{{ form.email.id_for_label }}">
+                {{ form.email.label }}
+                {% if form.email.field.required %}
+                <span class="perfil-editor-required-mark">*</span>
+                {% endif %}
+              </label>
+
+              {{ form.email }}
+
+              {% if form.email.help_text %}
+              <small class="perfil-editor-help">
+                {{ form.email.help_text }}
+              </small>
+              {% endif %}
+
+              {% if form.email.errors %}
+              <div class="perfil-editor-field-errors">
+                {{ form.email.errors }}
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- TELEFONE -->
+            <div class="perfil-editor-field">
+              <label for="{{ form.telefone.id_for_label }}">
+                {{ form.telefone.label }}
+                {% if form.telefone.field.required %}
+                <span class="perfil-editor-required-mark">*</span>
+                {% endif %}
+              </label>
+
+              {{ form.telefone }}
+
+              {% if form.telefone.help_text %}
+              <small class="perfil-editor-help">
+                {{ form.telefone.help_text }}
+              </small>
+              {% endif %}
+
+              {% if form.telefone.errors %}
+              <div class="perfil-editor-field-errors">
+                {{ form.telefone.errors }}
+              </div>
+              {% endif %}
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- INFORMAÇÕES INSTITUCIONAIS -->
+      <section class="perfil-editor-card">
+
+        <div class="perfil-editor-card-header">
+          <div class="perfil-editor-card-heading">
+            <span class="perfil-editor-card-icon">
+              <i class="bi bi-mortarboard" aria-hidden="true"></i>
+            </span>
+
+            <div>
+              <h2>Informações institucionais</h2>
+              <p>Identificação académica ou profissional.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="perfil-editor-card-body">
+          <div class="perfil-editor-fields">
+
+            <!-- ESTUDANTE: NÚMERO DE ESTUDANTE E CURSO -->
+            {% if request.user.perfil_id == 4 %}
+
+            <div class="perfil-editor-field">
+              <label for="{{ form.numero_estudante.id_for_label }}">
+                {{ form.numero_estudante.label }}
+                {% if form.numero_estudante.field.required %}
+                <span class="perfil-editor-required-mark">*</span>
+                {% endif %}
+              </label>
+
+              {{ form.numero_estudante }}
+
+              {% if form.numero_estudante.help_text %}
+              <small class="perfil-editor-help">
+                {{ form.numero_estudante.help_text }}
+              </small>
+              {% endif %}
+
+              {% if form.numero_estudante.errors %}
+              <div class="perfil-editor-field-errors">
+                {{ form.numero_estudante.errors }}
+              </div>
+              {% endif %}
+            </div>
+
+            <div class="perfil-editor-field perfil-editor-course-field">
+              <label for="{{ form.curso.id_for_label }}">
+                {{ form.curso.label }}
+                {% if form.curso.field.required %}
+                <span class="perfil-editor-required-mark">*</span>
+                {% endif %}
+              </label>
+
+              {{ form.curso }}
+
+              {% if form.curso.help_text %}
+              <small class="perfil-editor-help">
+                {{ form.curso.help_text }}
+              </small>
+              {% endif %}
+
+              {% if form.curso.errors %}
+              <div class="perfil-editor-field-errors">
+                {{ form.curso.errors }}
+              </div>
+              {% endif %}
+            </div>
+
+            {% else %}
+
+            <!-- DOCENTES, ADMINISTRADORES E BIBLIOTECÁRIOS -->
+            <div class="perfil-editor-field">
+              <label for="{{ form.numero_funcionario.id_for_label }}">
+                {{ form.numero_funcionario.label }}
+                {% if form.numero_funcionario.field.required %}
+                <span class="perfil-editor-required-mark">*</span>
+                {% endif %}
+              </label>
+
+              {{ form.numero_funcionario }}
+
+              {% if form.numero_funcionario.help_text %}
+              <small class="perfil-editor-help">
+                {{ form.numero_funcionario.help_text }}
+              </small>
+              {% endif %}
+
+              {% if form.numero_funcionario.errors %}
+              <div class="perfil-editor-field-errors">
+                {{ form.numero_funcionario.errors }}
+              </div>
+              {% endif %}
+            </div>
+
+            {% endif %}
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SEGURANÇA E ACÇÕES -->
+      <footer class="perfil-editor-footer">
+
+        <div class="perfil-editor-security">
+          <span class="perfil-editor-security-icon">
+            <i class="bi bi-shield-check" aria-hidden="true"></i>
+          </span>
+
+          <div>
+            <strong>Os seus dados estão protegidos</strong>
+            <p>
+              As informações fornecidas são utilizadas na gestão
+              dos serviços da Biblioteca ISPM.
+            </p>
+          </div>
+        </div>
+
+        <div class="perfil-editor-actions">
+          <a href="{% url 'perfil' %}" class="perfil-editor-cancel">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+            Cancelar
+          </a>
+
+          <button type="submit" id="btnGuardarPerfil" class="perfil-editor-save">
+            <i class="bi bi-check2-circle" aria-hidden="true"></i>
+            Guardar alterações
+          </button>
+        </div>
+
+      </footer>
+
+    </form>
+  </div>
+</section>
+
+{% endblock %}

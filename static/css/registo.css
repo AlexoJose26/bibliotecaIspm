@@ -1,0 +1,1189 @@
+﻿/* =========================================================
+   BIBLIOTECA ISPM — PÁGINA DE REGISTO
+   Identidade institucional: Vinho, Borgonha e Dourado
+   Estrutura: Apresentação institucional + formulário centralizado
+========================================================= */
+
+
+/* =========================================================
+   01. VARIÁVEIS
+========================================================= */
+
+:root {
+  --ispm-wine: #70243d;
+  --ispm-burgundy: #4b172d;
+  --ispm-rose: #b85b78;
+  --ispm-gold: #d6b477;
+
+  --ispm-text: #35232c;
+  --ispm-muted: #82747b;
+
+  --auth-white: #ffffff;
+  --auth-surface: #fcfafb;
+  --auth-border: #e8dfe3;
+
+  --auth-danger: #b42336;
+  --auth-danger-bg: #fff4f5;
+  --auth-danger-border: #f0c9cf;
+
+  --auth-radius: 11px;
+  --auth-transition: .2s ease;
+}
+
+
+/* =========================================================
+   02. CENÁRIO PRINCIPAL
+========================================================= */
+
+.auth-scene {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  padding: 45px 24px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(120deg,
+      rgba(45, 13, 29, .88),
+      rgba(91, 26, 51, .76)),
+    url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=2000&q=85") center / cover no-repeat;
+}
+
+.auth-scene::before,
+.auth-scene::after {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  border-radius: 50%;
+  pointer-events: none;
+
+  filter: blur(2px);
+}
+
+.auth-scene::before {
+  top: -180px;
+  right: -100px;
+
+  width: 420px;
+  height: 420px;
+
+  background: rgba(184, 91, 120, .20);
+}
+
+.auth-scene::after {
+  bottom: -180px;
+  left: -100px;
+
+  width: 350px;
+  height: 350px;
+
+  background: rgba(214, 180, 119, .13);
+}
+
+
+/* =========================================================
+   03. ESTRUTURA GERAL
+========================================================= */
+
+.auth-layout {
+  display: grid;
+
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.35fr);
+
+  align-items: stretch;
+
+  width: 100%;
+  max-width: 1250px;
+
+  margin: auto;
+
+  overflow: hidden;
+
+  border-radius: 25px;
+
+  background: var(--auth-white);
+
+  box-shadow: 0 28px 90px rgba(20, 5, 13, .35);
+
+  animation: auth-appear .7s ease both;
+}
+
+
+/* =========================================================
+   PAINEL INSTITUCIONAL — IGUAL AO LOGIN
+========================================================= */
+
+.auth-intro {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-height: 620px;
+    padding: 48px;
+
+    color: var(--auth-white);
+
+    background:
+        linear-gradient(145deg,
+            rgba(72, 20, 42, .92),
+            rgba(119, 38, 66, .72));
+}
+
+.auth-intro::after {
+    content: "";
+
+    position: absolute;
+    right: -100px;
+    bottom: -100px;
+
+    width: 280px;
+    height: 280px;
+
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 35px rgba(255, 255, 255, .035),
+        0 0 0 70px rgba(255, 255, 255, .025);
+
+    pointer-events: none;
+}
+
+.auth-intro-content {
+    position: relative;
+    z-index: 1;
+
+    max-width: 440px;
+    margin: 55px 0;
+}
+
+.auth-intro h1 {
+    margin: 0 0 20px;
+
+    color: #ffffff;
+
+    font-size: clamp(2.1rem, 3.2vw, 3.1rem);
+    line-height: 1.12;
+
+    font-weight: 800;
+    letter-spacing: -.04em;
+
+    text-shadow: none;
+}
+
+.auth-intro h1 span {
+    display: block;
+    color: #edb8c9;
+}
+
+.auth-intro-content p {
+    max-width: 390px;
+    margin: 0;
+
+    color: rgba(255, 255, 255, .78);
+
+    font-size: 1rem;
+    line-height: 1.85;
+
+    text-shadow: none;
+}
+
+/* =========================================================
+   05. PAINEL DO FORMULÁRIO
+========================================================= */
+
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-width: 0;
+
+  padding: 48px 55px;
+
+  background: var(--auth-white);
+}
+
+.auth-register-panel {
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+/* Conteúdo centralizado */
+
+.auth-register-panel>* {
+  width: 100%;
+  max-width: 680px;
+}
+
+
+/* Logótipo para dispositivos móveis */
+
+.auth-mobile-brand {
+  display: none;
+
+  margin-bottom: 20px;
+
+  text-align: center;
+}
+
+.auth-mobile-brand img {
+  width: 120px;
+  height: 80px;
+
+  object-fit: contain;
+
+  border: 0;
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   06. CABEÇALHO DO REGISTO
+========================================================= */
+
+.auth-heading {
+  margin: 0 auto 25px;
+}
+
+.auth-heading .auth-small-title {
+  margin-bottom: 9px;
+
+  color: var(--ispm-rose);
+
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+
+  text-transform: uppercase;
+}
+
+.auth-heading h2 {
+  margin: 0 0 9px;
+
+  color: var(--ispm-burgundy);
+
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.auth-heading p {
+  max-width: 520px;
+
+  margin: 0;
+
+  color: var(--ispm-muted);
+
+  font-size: .91rem;
+  line-height: 1.65;
+}
+
+
+/* =========================================================
+   07. MENSAGENS E ERROS
+========================================================= */
+
+.auth-messages {
+  display: grid;
+  gap: 9px;
+
+  margin-bottom: 15px;
+}
+
+.auth-alert {
+  padding: 12px 15px;
+
+  margin-bottom: 14px;
+
+  border: 1px solid var(--auth-danger-border);
+  border-radius: 10px;
+
+  background: var(--auth-danger-bg);
+
+  color: #9e2f43;
+
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.auth-error {
+  margin-top: 6px;
+
+  color: var(--auth-danger);
+
+  font-size: .78rem;
+  line-height: 1.45;
+}
+
+
+/* =========================================================
+   08. FORMULÁRIO
+========================================================= */
+
+.auth-form {
+  width: 100%;
+  min-width: 0;
+}
+
+.auth-register-form {
+  margin: 0 auto;
+}
+
+
+/* Grupo de campos */
+
+.auth-register-fieldset {
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+}
+
+.auth-register-legend {
+  width: 100%;
+
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid #eee5e9;
+
+  color: var(--ispm-wine);
+
+  font-size: .91rem;
+  font-weight: 800;
+}
+
+
+/* Grelha organizada */
+
+.auth-register-fields {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: 19px 22px;
+
+  width: 100%;
+}
+
+
+/* Cada campo */
+
+.auth-register-field {
+  min-width: 0;
+  margin: 0;
+}
+
+.auth-form-group {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+
+/* Rótulos */
+
+.auth-form label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #4c3440;
+
+  font-size: .84rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.required-indicator {
+  margin-left: 2px;
+
+  color: var(--auth-danger);
+
+  font-weight: 800;
+}
+
+
+/* Inputs, selects e textareas */
+
+.auth-form input,
+.auth-form select,
+.auth-form textarea {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 47px;
+
+  padding: 11px 13px;
+
+  border: 1px solid var(--auth-border);
+  border-radius: 9px;
+
+  outline: none;
+
+  background: var(--auth-surface);
+  color: var(--ispm-text);
+
+  box-sizing: border-box;
+
+  font-family: inherit;
+  font-size: .87rem;
+
+  transition:
+    border-color var(--auth-transition),
+    box-shadow var(--auth-transition),
+    background var(--auth-transition);
+}
+
+.auth-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.auth-form input:focus,
+.auth-form select:focus,
+.auth-form textarea:focus {
+  border-color: var(--ispm-rose);
+
+  background: var(--auth-white);
+
+  box-shadow: 0 0 0 4px rgba(184, 91, 120, .11);
+}
+
+.auth-form input::placeholder,
+.auth-form textarea::placeholder {
+  color: #b5a8ae;
+}
+
+.auth-form input:disabled,
+.auth-form select:disabled,
+.auth-form textarea:disabled {
+  opacity: .7;
+  cursor: not-allowed;
+}
+
+
+/* Campos especiais */
+
+.auth-form input[type="checkbox"],
+.auth-form input[type="radio"] {
+  display: inline-block;
+
+  width: auto;
+  min-height: auto;
+
+  accent-color: var(--ispm-wine);
+}
+
+.auth-form input[type="file"] {
+  min-height: auto;
+
+  padding: 9px;
+
+  font-size: .8rem;
+}
+
+
+/* Texto de ajuda */
+
+.help-text {
+  display: block;
+
+  margin-top: 6px;
+
+  color: var(--ispm-muted);
+
+  font-size: .73rem;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.help-text ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+
+/* =========================================================
+   09. CAMPOS OBRIGATÓRIOS
+========================================================= */
+
+.auth-register-required {
+  margin: 17px 0 0;
+
+  color: var(--ispm-muted);
+
+  font-size: .77rem;
+  line-height: 1.5;
+}
+
+.auth-register-required .required-indicator {
+  margin-right: 4px;
+}
+
+
+/* =========================================================
+   10. BOTÃO DE REGISTO
+========================================================= */
+
+.auth-submit {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: 100%;
+  min-height: 51px;
+
+  margin-top: 22px;
+  padding: 12px 18px;
+
+  border: 0;
+  border-radius: var(--auth-radius);
+
+  background: linear-gradient(110deg,
+      #68233d,
+      #a74464);
+
+  color: var(--auth-white);
+
+  font-size: .94rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+
+  cursor: pointer;
+
+  box-shadow: 0 9px 22px rgba(112, 36, 61, .22);
+
+  transition:
+    transform var(--auth-transition),
+    box-shadow var(--auth-transition),
+    opacity var(--auth-transition);
+}
+
+.auth-submit:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 13px 26px rgba(112, 36, 61, .28);
+}
+
+.auth-submit:focus-visible {
+  outline: 3px solid rgba(184, 91, 120, .35);
+  outline-offset: 3px;
+}
+
+.auth-submit:disabled {
+  opacity: .7;
+  cursor: wait;
+  transform: none;
+}
+
+.auth-submit-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+
+/* =========================================================
+   11. LIGAÇÃO PARA LOGIN E SEGURANÇA
+========================================================= */
+
+.auth-footer {
+  margin: 22px auto 0;
+  padding-top: 19px;
+
+  border-top: 1px solid #eee6e9;
+
+  color: #887981;
+
+  text-align: center;
+  font-size: .86rem;
+}
+
+.auth-footer a {
+  color: var(--ispm-wine);
+
+  font-weight: 800;
+  text-decoration: none;
+
+  transition: color var(--auth-transition);
+}
+
+.auth-footer a:hover {
+  color: var(--ispm-rose);
+  text-decoration: underline;
+}
+
+.auth-security {
+  margin: 14px auto 0;
+
+  color: #a99da3;
+
+  text-align: center;
+
+  font-size: .74rem;
+  line-height: 1.55;
+}
+
+
+/* =========================================================
+   12. INDICADOR DE CARREGAMENTO
+========================================================= */
+
+.auth-loading {
+  position: fixed;
+  inset: 0;
+
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(31, 12, 21, .53);
+
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity .25s ease,
+    visibility .25s ease;
+}
+
+.auth-loading.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.auth-loading-card {
+  width: min(340px, 100%);
+
+  padding: 34px 28px;
+
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, .97);
+
+  box-shadow: 0 25px 80px rgba(20, 5, 13, .28);
+
+  text-align: center;
+
+  transform: translateY(15px) scale(.97);
+
+  transition: transform .3s ease;
+}
+
+.auth-loading.is-active .auth-loading-card {
+  transform: translateY(0) scale(1);
+}
+
+.auth-spinner {
+  width: 53px;
+  height: 53px;
+
+  margin: 0 auto 19px;
+
+  border: 4px solid #f0dfe5;
+
+  border-top-color: var(--ispm-wine);
+  border-right-color: var(--ispm-rose);
+
+  border-radius: 50%;
+
+  animation: auth-spin .8s linear infinite;
+}
+
+.auth-loading h3 {
+  margin: 0 0 8px;
+
+  color: var(--ispm-burgundy);
+
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.auth-loading p {
+  margin: 0;
+
+  color: var(--ispm-muted);
+
+  font-size: .88rem;
+}
+
+.auth-loading-dots::after {
+  content: "";
+
+  animation: auth-dots 1.3s steps(4, end) infinite;
+}
+
+
+/* =========================================================
+   13. ANIMAÇÕES
+========================================================= */
+
+@keyframes auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes auth-dots {
+  0% {
+    content: "";
+  }
+
+  25% {
+    content: ".";
+  }
+
+  50% {
+    content: "..";
+  }
+
+  75%,
+  100% {
+    content: "...";
+  }
+}
+
+@keyframes auth-appear {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   14. RESPONSIVIDADE — TABLETS
+========================================================= */
+
+@media (max-width: 1050px) {
+  .auth-layout {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  }
+
+  .auth-intro {
+    padding: 38px;
+  }
+
+  .auth-panel {
+    padding: 42px 35px;
+  }
+
+  .auth-register-fields {
+    gap: 17px 16px;
+  }
+}
+
+
+/* =========================================================
+   15. RESPONSIVIDADE — ECRÃS PEQUENOS
+========================================================= */
+
+@media (max-width: 800px) {
+  .auth-scene {
+    align-items: flex-start;
+    padding: 25px 18px;
+  }
+
+  .auth-layout {
+    grid-template-columns: 1fr;
+
+    max-width: 650px;
+  }
+
+  .auth-intro {
+    display: none;
+  }
+
+  .auth-panel {
+    padding: 38px 42px;
+  }
+
+  .auth-mobile-brand {
+    display: block;
+  }
+
+  .auth-register-panel>* {
+    max-width: 560px;
+  }
+}
+
+
+/* =========================================================
+   16. RESPONSIVIDADE — TELEMÓVEIS
+========================================================= */
+
+@media (max-width: 560px) {
+  .auth-scene {
+    min-height: 100svh;
+    padding: 15px 12px;
+  }
+
+  .auth-layout {
+    border-radius: 19px;
+  }
+
+  .auth-panel {
+    padding: 30px 23px;
+  }
+
+  .auth-heading {
+    margin-bottom: 22px;
+  }
+
+  .auth-heading h2 {
+    font-size: 1.7rem;
+  }
+
+  .auth-register-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+
+  .auth-register-legend {
+    margin-bottom: 17px;
+  }
+
+  .auth-register-required {
+    margin-top: 15px;
+  }
+
+  .auth-submit {
+    margin-top: 19px;
+  }
+
+  .auth-footer {
+    margin-top: 20px;
+  }
+}
+
+
+/* =========================================================
+   17. ACESSIBILIDADE
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .auth-layout,
+  .auth-spinner,
+  .auth-loading-card,
+  .auth-submit {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .auth-scene *,
+  .auth-scene *::before,
+  .auth-scene *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   18. ACABAMENTO FINAL — REGISTO ISPM
+   Painel translúcido e identidade institucional
+========================================================= */
+
+:root {
+    --ispm-wine: #70243d;
+    --ispm-burgundy: #4b172d;
+    --ispm-rose: #b85b78;
+    --ispm-gold: #d6b477;
+
+    --ispm-text: #35232c;
+    --ispm-muted: #82747b;
+}
+
+/* Fundo institucional */
+.auth-scene {
+    background:
+        linear-gradient(
+            120deg,
+            rgba(45, 13, 29, .88),
+            rgba(91, 26, 51, .76)
+        ),
+        url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=2000&q=85")
+        center / cover no-repeat;
+}
+
+/* Estrutura sem fundo branco adicional */
+.auth-layout {
+    background: transparent;
+}
+
+/* Painel institucional */
+.auth-intro {
+    position: relative;
+    color: #ffffff;
+
+    background: linear-gradient(
+        145deg,
+        rgba(72, 20, 42, .92),
+        rgba(119, 38, 66, .72)
+    );
+}
+
+/* Logótipo original do ISPM */
+.auth-logo {
+    display: block;
+    width: 100px;
+    height: 76px;
+    object-fit: contain;
+
+    border: 0;
+    outline: 0;
+    border-radius: 0;
+
+    background: transparent;
+    box-shadow: none;
+}
+
+.auth-brand-name {
+    color: #ffffff;
+}
+
+.auth-brand-name span {
+    color: #edc6d2;
+}
+
+/* Conteúdo institucional */
+.auth-eyebrow {
+    border-color: rgba(255, 255, 255, .22);
+    background: rgba(255, 255, 255, .09);
+    color: #f6dce5;
+}
+
+.auth-eyebrow::before {
+    background: var(--ispm-gold);
+    box-shadow: 0 0 12px var(--ispm-gold);
+}
+
+.auth-intro h1 {
+    color: #ffffff;
+}
+
+.auth-intro h1 span {
+    color: #edb8c9;
+}
+
+.auth-intro-content p {
+    color: rgba(255, 255, 255, .82);
+}
+
+/* Lema institucional */
+.auth-motto {
+    border-top-color: rgba(255, 255, 255, .2);
+    color: rgba(255, 255, 255, .8);
+}
+
+.auth-motto strong {
+    color: #f1c6d4;
+}
+
+/* =========================================================
+   PAINEL TRANSLÚCIDO DO FORMULÁRIO
+========================================================= */
+
+.auth-panel,
+.auth-register-panel {
+    position: relative;
+    isolation: isolate;
+
+    min-width: 0;
+
+    background: rgba(255, 255, 255, .88);
+
+    border: 1px solid rgba(255, 255, 255, .48);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .55),
+        0 12px 40px rgba(31, 12, 21, .10);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+/* Conteúdo do formulário */
+.auth-register-panel {
+    align-items: center;
+    justify-content: center;
+    padding: 42px 48px;
+}
+
+.auth-register-panel > * {
+    width: 100%;
+    max-width: 680px;
+}
+
+/* Cabeçalho */
+.auth-heading .auth-small-title {
+    color: var(--ispm-rose);
+}
+
+.auth-heading h2 {
+    color: var(--ispm-burgundy);
+}
+
+.auth-heading p {
+    color: #75656d;
+}
+
+/* Separador do formulário */
+.auth-register-legend {
+    border-bottom-color: rgba(112, 36, 61, .15);
+    color: var(--ispm-wine);
+}
+
+/* Campos com transparência subtil */
+.auth-form label {
+    color: #4c3440;
+}
+
+.auth-form input,
+.auth-form select,
+.auth-form textarea {
+    border-color: rgba(112, 36, 61, .17);
+
+    background: rgba(255, 255, 255, .72);
+
+    color: var(--ispm-text);
+}
+
+.auth-form input:focus,
+.auth-form select:focus,
+.auth-form textarea:focus {
+    border-color: var(--ispm-rose);
+
+    background: rgba(255, 255, 255, .96);
+
+    box-shadow: 0 0 0 4px rgba(184, 91, 120, .13);
+}
+
+.auth-form input::placeholder,
+.auth-form textarea::placeholder {
+    color: #a99aa1;
+}
+
+.help-text {
+    color: #82747b;
+}
+
+/* Botão institucional */
+.auth-submit {
+    background: linear-gradient(
+        110deg,
+        #68233d,
+        #a74464
+    );
+
+    color: #ffffff;
+
+    box-shadow: 0 9px 22px rgba(112, 36, 61, .22);
+}
+
+.auth-submit:hover {
+    box-shadow: 0 13px 26px rgba(112, 36, 61, .28);
+}
+
+/* Rodapé do formulário */
+.auth-footer {
+    border-top-color: rgba(112, 36, 61, .13);
+    color: #887981;
+}
+
+.auth-footer a {
+    color: var(--ispm-wine);
+}
+
+.auth-footer a:hover {
+    color: var(--ispm-rose);
+}
+
+.auth-security {
+    color: #8f8188;
+}
+
+/* Logótipo em dispositivos móveis */
+.auth-mobile-brand img {
+    width: 125px;
+    height: 85px;
+    object-fit: contain;
+
+    border: 0;
+    border-radius: 0;
+
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Mensagens */
+.auth-alert {
+    background: rgba(255, 244, 245, .94);
+}
+
+/* Responsividade */
+@media (max-width: 1050px) {
+    .auth-register-panel {
+        padding: 35px;
+    }
+}
+
+@media (max-width: 800px) {
+    .auth-register-panel {
+        padding: 38px 42px;
+    }
+}
+
+@media (max-width: 560px) {
+    .auth-register-panel {
+        padding: 30px 23px;
+    }
+}
+
+/* Acessibilidade: reduzir transparência se necessário */
+@supports not (backdrop-filter: blur(18px)) {
+    .auth-panel,
+    .auth-register-panel {
+        background: rgba(255, 255, 255, .96);
+    }
+}

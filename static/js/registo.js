@@ -178,3 +178,68 @@
         });
 
     })();
+
+
+/* =========================================
+   AUTENTICAÇÃO — INÍCIO DE SESSÃO
+========================================= */
+
+(function () {
+  "use strict";
+
+  const form = document.getElementById("loginForm");
+  const overlay = document.getElementById("authLoading");
+  const button = document.getElementById("loginSubmit");
+
+  if (!form || !overlay || !button) {
+    return;
+  }
+
+  const buttonLabel = button.querySelector(".button-label");
+
+  if (!buttonLabel) {
+    return;
+  }
+
+  let submitting = false;
+
+  function showLoading() {
+    overlay.classList.add("is-active");
+    overlay.setAttribute("aria-hidden", "false");
+
+    button.disabled = true;
+    buttonLabel.textContent = "A processar...";
+
+    form.setAttribute("aria-busy", "true");
+  }
+
+  function hideLoading() {
+    submitting = false;
+
+    overlay.classList.remove("is-active");
+    overlay.setAttribute("aria-hidden", "true");
+
+    button.disabled = false;
+    buttonLabel.textContent = "Iniciar sessão";
+
+    form.removeAttribute("aria-busy");
+  }
+
+  form.addEventListener("submit", function (event) {
+    if (!form.checkValidity()) {
+      return;
+    }
+
+    if (submitting) {
+      event.preventDefault();
+      return;
+    }
+
+    submitting = true;
+    showLoading();
+  });
+
+  window.addEventListener("pageshow", function () {
+    hideLoading();
+  });
+})();
