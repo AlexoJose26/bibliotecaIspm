@@ -1094,3 +1094,38 @@
     height: 49px;
   }
 }
+
+/* =========================================================
+   LOGÓTIPO — LOGIN
+   ========================================================= */
+
+.auth-logo {
+    width: 138px !important;
+    height: 88px !important;
+    max-width: 100%;
+    object-fit: contain !important;
+    object-position: center !important;
+    image-rendering: auto;
+}
+
+.auth-mobile-brand img {
+    display: block;
+    width: 126px !important;
+    height: 78px !important;
+    max-width: 100%;
+    margin-inline: auto;
+    object-fit: contain !important;
+    object-position: center !important;
+    image-rendering: auto;
+}
+
+@media (max-width: 850px) {
+    .auth-brand {
+        justify-content: center;
+    }
+
+    .auth-logo {
+        width: 126px !important;
+        height: 78px !important;
+    }
+}

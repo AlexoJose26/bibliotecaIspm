@@ -3459,3 +3459,51 @@ body:has(.usuario-detalhe-page) .site-header.is-hero-ended {
     visibility: hidden !important;
     pointer-events: none !important;
 }
+
+/* =========================================================
+   LOGÓTIPO DA NAVBAR — PROPORÇÃO ORIGINAL
+   ========================================================= */
+
+.site-header .brand-logo-wrapper,
+.site-header.is-compact .brand-logo-wrapper {
+    width: 58px !important;
+    height: 48px !important;
+    min-width: 58px !important;
+    flex: 0 0 58px !important;
+    overflow: visible !important;
+}
+
+.site-header .brand-logo,
+.site-header .brand-logo-wrapper img,
+.site-header.is-compact .brand-logo {
+    display: block !important;
+    width: 58px !important;
+    height: 48px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    image-rendering: auto;
+}
+
+.site-header .brand {
+    gap: 12px !important;
+}
+
+@media (max-width: 600px) {
+    .site-header .brand-logo-wrapper,
+    .site-header.is-compact .brand-logo-wrapper {
+        width: 52px !important;
+        height: 44px !important;
+        min-width: 52px !important;
+        flex-basis: 52px !important;
+    }
+
+    .site-header .brand-logo,
+    .site-header .brand-logo-wrapper img {
+        width: 52px !important;
+        height: 44px !important;
+    }
+}

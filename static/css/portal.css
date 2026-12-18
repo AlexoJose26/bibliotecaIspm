@@ -23553,3 +23553,56 @@ body.menu-open .menu-toggle {
     pointer-events: none !important;
 }
 
+
+/* =========================================================
+   IDENTIDADE ISPM — LOGÓTIPO UNIFICADO
+   ========================================================= */
+
+.brand-logo-wrapper,
+.footer-logo-wrapper {
+    width: 58px !important;
+    height: 48px !important;
+    min-width: 58px !important;
+    flex: 0 0 58px !important;
+    overflow: visible !important;
+}
+
+.brand-logo,
+.footer-logo {
+    width: 58px !important;
+    height: 48px !important;
+    min-width: 0 !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    image-rendering: auto;
+}
+
+.sidebar-logo-wrapper {
+    width: 72px !important;
+    height: 58px !important;
+    min-width: 72px !important;
+    flex: 0 0 72px !important;
+    overflow: visible !important;
+}
+
+.sidebar-logo {
+    width: 72px !important;
+    height: 58px !important;
+    min-width: 0 !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    image-rendering: auto;
+}
+
+@media (max-width: 768px) {
+    .sidebar-logo-wrapper {
+        width: 66px !important;
+        height: 54px !important;
+        flex-basis: 66px !important;
+    }
+
+    .sidebar-logo {
+        width: 66px !important;
+        height: 54px !important;
+    }
+}
