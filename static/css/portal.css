@@ -23541,3 +23541,15 @@ body:has(.opac-home) .opac-hero > * {
     outline: 3px solid #d6b477;
     outline-offset: 3px;
 }
+
+/* ==========================================================
+   ISPM - CORREÇÃO DO BOTÃO DUPLICADO NA SIDEBAR MOBILE
+   Mantém apenas o botão de fechar dentro da sidebar.
+   ========================================================== */
+
+body.menu-open .menu-toggle {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
