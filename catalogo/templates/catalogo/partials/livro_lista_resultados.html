@@ -1,29 +1,56 @@
-<div class="catalog-grid catalog-grid--compact" id="catalogGrid">
+﻿<div class="catalog-grid catalog-grid--opac" id="catalogGrid">
 
   {% for livro in lista_livros %}
 
-  <article class="catalog-book-card catalog-book-card--compact">
+  <article class="catalog-book-card catalog-book-card--opac">
 
-    <div class="catalog-book-content catalog-book-content--compact">
+    <!-- Cabeçalho do cartão -->
 
-      <div class="catalog-book-heading">
+    <div class="catalog-book-card-top">
+
+      <div class="catalog-book-category-wrapper">
 
         {% if livro.categoria %}
         <span class="catalog-book-category">
+          <i class="bi bi-bookmark" aria-hidden="true"></i>
           {{ livro.categoria.nome }}
+        </span>
+        {% else %}
+        <span class="catalog-book-category catalog-book-category--muted">
+          Categoria não indicada
         </span>
         {% endif %}
 
-        <h3 class="catalog-book-title">
-          <a href="{% url 'livro_detalhe' livro.id_livro %}">
-            {{ livro.titulo }}
-          </a>
-        </h3>
-
       </div>
 
+      <span class="catalog-book-reference">
+        <i class="bi bi-journal-text" aria-hidden="true"></i>
+        Registo bibliográfico
+      </span>
+
+    </div>
+
+
+    <!-- Conteúdo bibliográfico -->
+
+    <div class="catalog-book-content catalog-book-content--opac">
+
+      <h3 class="catalog-book-title">
+        <a href="{% url 'livro_detalhe' livro.id_livro %}">
+          {{ livro.titulo }}
+        </a>
+      </h3>
+
+
+      <!-- Autores -->
+
       <div class="catalog-book-author">
-        <span class="catalog-meta-label">Autor(es)</span>
+
+        <span class="catalog-meta-label">
+          <i class="bi bi-people" aria-hidden="true"></i>
+          Autor(es)
+        </span>
+
         <p>
           {% for autor in livro.autores.all %}
           {{ autor.nome }}{% if not forloop.last %}, {% endif %}
@@ -31,48 +58,165 @@
           Não indicado
           {% endfor %}
         </p>
+
       </div>
 
-      <div class="catalog-book-meta">
+
+      <!-- Metadados bibliográficos -->
+
+      <div class="catalog-book-meta catalog-book-meta--opac">
 
         {% if livro.editora %}
-        <span>
+        <div class="catalog-meta-item">
           <i class="bi bi-building" aria-hidden="true"></i>
-          {{ livro.editora.nome }}
-        </span>
+
+          <div>
+            <span>Editora</span>
+            <strong>{{ livro.editora.nome }}</strong>
+          </div>
+        </div>
         {% endif %}
+
 
         {% if livro.ano_publicacao %}
-        <span>
+        <div class="catalog-meta-item">
           <i class="bi bi-calendar3" aria-hidden="true"></i>
-          {{ livro.ano_publicacao }}
-        </span>
+
+          <div>
+            <span>Ano de publicação</span>
+            <strong>{{ livro.ano_publicacao }}</strong>
+          </div>
+        </div>
+        {% endif %}
+
+
+        {% if livro.isbn %}
+        <div class="catalog-meta-item">
+          <i class="bi bi-upc-scan" aria-hidden="true"></i>
+
+          <div>
+            <span>ISBN</span>
+            <strong>{{ livro.isbn }}</strong>
+          </div>
+        </div>
         {% endif %}
 
       </div>
 
-      <div class="catalog-book-card-actions">
-        <a href="{% url 'livro_detalhe' livro.id_livro %}" class="catalog-details-link">
-          Consultar ficha
-          <i class="bi bi-arrow-right" aria-hidden="true"></i>
-        </a>
+
+      <!-- Cursos associados -->
+
+      {% if livro.associacoes_cursos_lista %}
+
+      <div class="catalog-book-courses">
+
+        <span class="catalog-meta-label">
+          <i class="bi bi-mortarboard" aria-hidden="true"></i>
+          Bibliografia associada aos cursos
+        </span>
+
+        <div class="catalog-course-tags">
+
+          {% for associacao in livro.associacoes_cursos_lista %}
+
+          <span class="catalog-course-tag">
+
+            {{ associacao.curso.nome }}
+
+            {% if associacao.tipo == "basica" %}
+            <small>Básica</small>
+            {% elif associacao.tipo == "complementar" %}
+            <small>Complementar</small>
+            {% endif %}
+
+          </span>
+
+          {% endfor %}
+
+        </div>
+
       </div>
+
+      {% endif %}
+
+    </div>
+
+
+    <!-- Disponibilidade dos exemplares -->
+
+    <div class="catalog-book-availability">
+
+      <div class="catalog-availability-information">
+
+        <span class="catalog-meta-label">
+          Disponibilidade física
+        </span>
+
+        <strong class="catalog-availability-count">
+          {{ livro.total_exemplares_disponiveis|default:0 }}
+          <small>
+            {% if livro.total_exemplares_disponiveis == 1 %}
+            exemplar disponível
+            {% else %}
+            exemplares disponíveis
+            {% endif %}
+          </small>
+        </strong>
+
+        <span class="catalog-availability-total">
+          Total registado: {{ livro.total_exemplares|default:0 }}
+          {% if livro.total_exemplares == 1 %}
+          exemplar
+          {% else %}
+          exemplares
+          {% endif %}
+        </span>
+
+      </div>
+
+
+      {% if livro.total_exemplares_disponiveis > 0 %}
+
+      <span class="catalog-availability-status catalog-availability-status--available">
+        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+        Disponível
+      </span>
+
+      {% elif livro.total_exemplares > 0 %}
+
+      <span class="catalog-availability-status catalog-availability-status--unavailable">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        Sem exemplares disponíveis
+      </span>
+
+      {% else %}
+
+      <span class="catalog-availability-status catalog-availability-status--unavailable">
+        <i class="bi bi-info-circle" aria-hidden="true"></i>
+        Sem exemplares registados
+      </span>
+
+      {% endif %}
+
+    </div>
+
+
+    <!-- Acção -->
+
+    <div class="catalog-book-card-actions">
+
+      <a href="{% url 'livro_detalhe' livro.id_livro %}" class="catalog-details-link"
+        aria-label="Ver detalhes de {{ livro.titulo }}">
+        <span>Ver detalhes</span>
+
+        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </a>
 
     </div>
 
   </article>
 
-  {% empty %}
-
-  <div class="catalog-empty">
-    <div class="catalog-empty-symbol" aria-hidden="true">
-      <i class="bi bi-book"></i>
-    </div>
-
-    <h3>Nenhum livro encontrado</h3>
-    <p>Não existem obras para apresentar neste momento.</p>
-  </div>
-
   {% endfor %}
 
 </div>
+

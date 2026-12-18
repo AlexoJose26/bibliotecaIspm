@@ -1,140 +1,329 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Catálogo de Livros | Biblioteca ISPM{% endblock %}
+{% block title %}Catálogo Bibliográfico | Biblioteca ISPM{% endblock %}
 
 {% block description %}
-Catálogo bibliográfico da Biblioteca do Instituto Superior Politécnico do Moxico.
+Consulte o catálogo bibliográfico da Biblioteca Central do Instituto Superior Politécnico do Moxico. Pesquise obras por
+título, autor, ISBN, categoria e curso.
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/catalogo.css' %}?v=20261208-6">
+<link rel="stylesheet" href="{% static 'css/catalogo.css' %}?v=20261219-4">
+<link rel="stylesheet" href="{% static 'css/catalogo-opac-layout.css' %}?v=20261219-9">
+<link rel="stylesheet" href="{% static 'css/catalogo-redesign.css' %}?v=20261218-hero-uniforme-2">
 {% endblock %}
 
 {% block content %}
+<section class="catalog-page catalog-opac">
 
-<section class="catalog-page">
+
+  <section class="catalog-page-hero catalog-page-hero--listing" aria-label="Apresentação do catálogo">
+    <div class="catalog-page-hero-content">
+      <span class="catalog-page-hero-eyebrow">
+        <i class="bi bi-journal-bookmark" aria-hidden="true"></i>
+        Biblioteca Central do ISP-Moxico
+      </span>
+
+      <h1>Conhecimento, pesquisa e descoberta.</h1>
+      <p>Explore o catálogo bibliográfico e encontre obras de apoio à aprendizagem e à investigação.</p>
+    </div>
+  </section>
+
+
   <div class="catalog-container">
 
-    <!-- Cabeçalho -->
-    <header class="catalog-page-header">
-      <div>
-        <h1>Catálogo de livros</h1>
-        <p>Biblioteca do Instituto Superior Politécnico do Moxico</p>
-      </div>
-
+    <div class="catalog-toolbar">
       {% if pode_gerir_livros %}
       <a href="{% url 'livro_criar' %}" class="catalog-primary-action">
         <i class="bi bi-plus-lg" aria-hidden="true"></i>
-        Registar livro
+        <span>Registar livro</span>
       </a>
       {% endif %}
-    </header>
+    </div>
 
-    <!-- Pesquisa -->
-    <section class="catalog-search-panel" aria-label="Pesquisa no catálogo">
+    <section class="catalog-database-search-section" aria-labelledby="catalogSearchHeading">
 
-      <form method="get" action="{% url 'livro_lista' %}" class="catalog-search-form" id="catalogSearchForm">
-
-        <div class="catalog-search-field">
-          <label for="catalogSearch">Pesquisar livros</label>
-
-          <div class="catalog-input-wrapper">
-            <span class="catalog-search-icon" aria-hidden="true">
-              <i class="bi bi-search"></i>
-            </span>
-
-            <input type="search" id="catalogSearch" name="q" value="{{ pesquisa|default:'' }}"
-              placeholder="Título, autor, ISBN, editora ou categoria..." autocomplete="off">
-
-            <button type="button" id="catalogClearSearch" class="catalog-clear-search" aria-label="Limpar pesquisa" {% if not pesquisa %}hidden{% endif %}>×</button>
-          </div>
-        </div>
-
-        <button type="submit" class="catalog-search-button">
+      <div class="digital-section-heading">
+        <span class="digital-eyebrow">
           <i class="bi bi-search" aria-hidden="true"></i>
-          Pesquisar
-        </button>
-
-      </form>
-
-      {% if pesquisa %}
-      <div class="catalog-search-hint">
-        <span>
-          Resultados para: <strong>{{ pesquisa }}</strong>
+          CATÁLOGO BIBLIOGRÁFICO
         </span>
 
-        <a href="{% url 'livro_lista' %}" class="catalog-reset-link">
-          Limpar pesquisa
-        </a>
+        <h2 id="catalogSearchHeading">Encontra a tua próxima leitura</h2>
+
+        <p>Pesquisa por título, autor, ISBN, categoria ou curso.</p>
+      </div>
+
+      <form method="get" action="{% url 'livro_lista' %}" class="digital-search catalog-database-search"
+        id="catalogSearchForm" role="search">
+
+        <label class="digital-search-field" for="catalogGeneralSearch">
+          <i class="bi bi-search" aria-hidden="true"></i>
+
+          <input type="search" id="catalogGeneralSearch" name="q" value="{{ filtros.q|default:'' }}"
+            placeholder="Escreve o título, autor, ISBN ou assunto..." autocomplete="off" maxlength="150">
+        </label>
+
+        <button type="submit" id="catalogDatabaseSearchButton" class="catalog-database-search-button">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <span>Pesquisar</span>
+        </button>
+
+        <div class="catalog-database-advanced">
+          <details class="catalog-filter-disclosure" {% if filtros.categoria or filtros.curso %}open{% endif %}>
+
+            <summary>
+              <i class="bi bi-sliders" aria-hidden="true"></i>
+              Filtros
+              <i class="bi bi-chevron-down catalog-filter-chevron" aria-hidden="true"></i>
+            </summary>
+
+            <div class="catalog-advanced-filters">
+
+              <div class="catalog-filter-field">
+                <label for="catalogCategory">Categoria</label>
+
+                <select id="catalogCategory" name="categoria">
+                  <option value="">Todas as categorias</option>
+
+                  {% for categoria in categorias %}
+                  <option value="{{ categoria.id_categoria }}" {% if filtros.categoria == categoria.id_categoria|stringformat:"s" %}selected{% endif %}>
+                    {{ categoria.nome }}
+                  </option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <div class="catalog-filter-field">
+                <label for="catalogCourse">Curso</label>
+
+                <select id="catalogCourse" name="curso">
+                  <option value="">Todos os cursos</option>
+
+                  {% for curso in cursos %}
+                  <option value="{{ curso.id_curso }}" {% if filtros.curso == curso.id_curso|stringformat:"s" %}selected{% endif %}>
+                    {{ curso.nome }}
+                  </option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <div class="catalog-advanced-actions">
+                <button type="submit" class="catalog-search-button catalog-search-button--small">
+                  <i class="bi bi-funnel" aria-hidden="true"></i>
+                  Aplicar filtros
+                </button>
+
+                <a href="{% url 'livro_lista' %}" class="catalog-reset-button">
+                  <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                  Limpar pesquisa
+                </a>
+              </div>
+
+            </div>
+          </details>
+        </div>
+
+      </form>
+    </section>
+    <section class="catalog-results-section" aria-labelledby="catalogResultsTitle">
+
+      <div class="catalog-results-heading">
+        <div class="catalog-results-title">
+          <span class="catalog-section-label">Explorar biblioteca</span>
+
+          <h2 id="catalogResultsTitle">
+            {% if filtros.titulo or filtros.autor or filtros.isbn or filtros.categoria or filtros.curso or pesquisa %}
+            Resultados da pesquisa
+            {% else %}
+            Obras do catálogo
+            {% endif %}
+          </h2>
+
+          <p>Consulte os dados bibliográficos e a disponibilidade dos exemplares.</p>
+        </div>
+
+        <div class="catalog-results-counter">
+          <span class="catalog-result-total">{{ total_resultados|default:0 }}</span>
+
+          <span>
+            {% if total_resultados == 1 %}
+            obra encontrada
+            {% else %}
+            obras encontradas
+            {% endif %}
+          </span>
+        </div>
+      </div>
+
+      {% if filtros.titulo or filtros.autor or filtros.isbn or filtros.categoria or filtros.curso or pesquisa %}
+      <div class="catalog-active-filters">
+
+        <span class="catalog-active-filters-label">
+          <i class="bi bi-funnel" aria-hidden="true"></i>
+          Critérios aplicados:
+        </span>
+
+        {% if filtros.titulo %}
+        <span class="catalog-filter-tag">Título: {{ filtros.titulo }}</span>
+        {% endif %}
+
+        {% if filtros.autor %}
+        <span class="catalog-filter-tag">Autor: {{ filtros.autor }}</span>
+        {% endif %}
+
+        {% if filtros.isbn %}
+        <span class="catalog-filter-tag">ISBN: {{ filtros.isbn }}</span>
+        {% endif %}
+
+        {% if filtros.categoria %}
+        <span class="catalog-filter-tag">Categoria seleccionada</span>
+        {% endif %}
+
+        {% if filtros.curso %}
+        <span class="catalog-filter-tag">Curso seleccionado</span>
+        {% endif %}
+
+        {% if pesquisa %}
+        <span class="catalog-filter-tag">Pesquisa: {{ pesquisa }}</span>
+        {% endif %}
+
       </div>
       {% endif %}
 
-    </section>
+      {% if lista_livros %}
 
-    <!-- Resultados -->
-    <section class="catalog-results-section">
-
-      <div class="catalog-results-heading">
-        <h2>
-          {% if pesquisa %}
-          Resultados da pesquisa
-          {% else %}
-          Obras registadas
-          {% endif %}
-        </h2>
-
-        <span class="catalog-result-total" id="catalogResultTotal">
-          {{ livros|length }}
-        </span>
-      </div>
-
-      {% if livros %}
-
-      {% with lista_livros=livros %}
       {% include "catalogo/partials/livro_lista_resultados.html" %}
-      {% endwith %}
+
+      {% if is_paginated %}
+      <nav class="catalog-pagination" aria-label="Navegação das páginas do catálogo">
+
+        <div class="catalog-pagination-info">
+          Página <strong>{{ page_obj.number }}</strong>
+          de <strong>{{ paginator.num_pages }}</strong>
+        </div>
+
+        <div class="catalog-pagination-controls">
+
+          {% if page_obj.has_previous %}
+          <a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page=1"
+            class="catalog-page-link catalog-page-link--edge" aria-label="Primeira página" title="Primeira página">
+            <i class="bi bi-chevron-bar-left" aria-hidden="true"></i>
+          </a>
+
+          <a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.previous_page_number }}"
+            class="catalog-page-link" aria-label="Página anterior">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            <span>Anterior</span>
+          </a>
+          {% endif %}
+
+          {% for numero in paginator.page_range %}
+
+          {% if numero == page_obj.number %}
+          <span class="catalog-page-link is-active" aria-current="page">
+            {{ numero }}
+          </span>
+
+          {% elif numero >= page_obj.number|add:"-2" and numero <= page_obj.number|add:"2" %} <a
+            href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ numero }}" class="catalog-page-link">
+            {{ numero }}
+            </a>
+            {% endif %}
+
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+
+            <a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.next_page_number }}"
+              class="catalog-page-link" aria-label="Página seguinte">
+              <span>Seguinte</span>
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </a>
+
+            <a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ paginator.num_pages }}"
+              class="catalog-page-link catalog-page-link--edge" aria-label="Última página" title="Última página">
+              <i class="bi bi-chevron-bar-right" aria-hidden="true"></i>
+            </a>
+
+            {% endif %}
+
+        </div>
+      </nav>
+      {% endif %}
 
       {% else %}
 
       <div class="catalog-empty">
+
         <div class="catalog-empty-symbol" aria-hidden="true">
-          <i class="bi bi-book"></i>
+          <i class="bi bi-search"></i>
         </div>
 
-        {% if pesquisa %}
-        <h3>Nenhum resultado encontrado</h3>
+        <span class="catalog-empty-eyebrow">Pesquisa bibliográfica</span>
+
+        <h3>
+          {% if filtros.titulo or filtros.autor or filtros.isbn or filtros.categoria or filtros.curso or pesquisa %}
+          Não encontrámos obras correspondentes
+          {% else %}
+          O catálogo ainda não possui livros
+          {% endif %}
+        </h3>
 
         <p>
-          Não foram encontradas obras correspondentes
-          à pesquisa realizada.
+          {% if filtros.titulo or filtros.autor or filtros.isbn or filtros.categoria or filtros.curso or pesquisa %}
+          Experimente alterar os critérios de pesquisa ou remover alguns filtros.
+          {% else %}
+          Ainda não existem obras bibliográficas registadas na biblioteca.
+          {% endif %}
         </p>
 
-        <a href="{% url 'livro_lista' %}">
-          Ver catálogo completo
+        {% if filtros.titulo or filtros.autor or filtros.isbn or filtros.categoria or filtros.curso or pesquisa %}
+
+        <a href="{% url 'livro_lista' %}" class="catalog-empty-action">
+          <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+          Consultar catálogo completo
         </a>
-        {% else %}
-        <h3>Catálogo sem registos</h3>
 
-        <p>
-          Ainda não existem livros registados no catálogo.
-        </p>
+        {% elif pode_gerir_livros %}
 
-        {% if pode_gerir_livros %}
-        <a href="{% url 'livro_criar' %}">
+        <a href="{% url 'livro_criar' %}" class="catalog-empty-action">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
           Registar primeiro livro
         </a>
+
         {% endif %}
-        {% endif %}
+
       </div>
 
       {% endif %}
 
     </section>
 
+    <footer class="catalog-opac-footer">
+      <div class="catalog-opac-footer-icon" aria-hidden="true">
+        <i class="bi bi-info-circle"></i>
+      </div>
+
+      <p>
+        A consulta do catálogo é pública. Para solicitar empréstimos,
+        efectuar reservas ou aceder aos serviços pessoais da biblioteca,
+        é necessário iniciar sessão com uma conta institucional autorizada.
+      </p>
+    </footer>
+
   </div>
 </section>
 
-<script src="{% static 'js/catalogo.js' %}" defer></script>
-
+<script src="{% static 'js/catalogo.js' %}?v=20261218-5" defer></script>
 {% endblock %}
+
+
+
+
+
+
+
+
+

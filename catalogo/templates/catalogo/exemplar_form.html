@@ -4,20 +4,24 @@
 {% block title %}Registar exemplar | Biblioteca ISPM{% endblock %}
 
 {% block description %}
-Registo de exemplares físicos no acervo da Biblioteca do ISPM.
+Registo de exemplares físicos associados às obras do catálogo da Biblioteca ISPM.
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/catalogo.css' %}?v=20261120-4">
+<link rel="stylesheet" href="{% static 'css/catalogo.css' %}?v=20261218-5">
 {% endblock %}
 
 {% block content %}
 
-<section class="catalog-page">
+<section class="catalog-page catalog-exemplar-page">
   <div class="catalog-container">
 
-    <nav class="catalog-breadcrumb" aria-label="Navegação">
-      <a href="{% url 'livro_lista' %}">Catálogo</a>
+    <!-- Navegação -->
+    <nav class="catalog-breadcrumb" aria-label="Navegação estrutural">
+      <a href="{% url 'livro_lista' %}">
+        Catálogo
+      </a>
+
       <span aria-hidden="true">/</span>
 
       <a href="{% url 'livro_detalhe' livro.id_livro %}">
@@ -25,31 +29,53 @@ Registo de exemplares físicos no acervo da Biblioteca do ISPM.
       </a>
 
       <span aria-hidden="true">/</span>
-      <span>Novo exemplar</span>
+
+      <span aria-current="page">
+        Novo exemplar
+      </span>
     </nav>
 
-    <header class="catalog-form-header">
-      <span class="eyebrow">Gestão do acervo físico</span>
+    <!-- Cabeçalho -->
+    <header class="catalog-form-header catalog-exemplar-header">
 
-      <h1>Registar exemplar</h1>
+      <div class="catalog-heading-content">
+        <span class="eyebrow">
+          Gestão da colecção física
+        </span>
 
-      <p>
-        Adicione um novo exemplar físico ao acervo da Biblioteca ISPM.
-        O registo ficará associado ao livro seleccionado.
-      </p>
+        <h1>Registar novo exemplar</h1>
+
+        <p>
+          Adicione uma nova unidade física a uma obra já existente
+          no catálogo, identificando o seu código e a localização
+          na Biblioteca ISPM.
+        </p>
+      </div>
+
+      <div class="catalog-exemplar-header-icon" aria-hidden="true">
+        <i class="bi bi-journal-plus"></i>
+      </div>
+
     </header>
 
-    <section class="catalog-info-card catalog-selected-book">
+    <!-- Identificação do livro -->
+    <section class="catalog-info-card catalog-selected-book catalog-exemplar-book" aria-labelledby="selectedBookTitle">
 
       <div class="catalog-selected-book-content">
 
         <div class="catalog-selected-book-icon" aria-hidden="true">
-          <span>▤</span>
+          <i class="bi bi-book"></i>
         </div>
 
-        <div>
-          <span class="eyebrow">Livro seleccionado</span>
-          <h2>{{ livro.titulo }}</h2>
+        <div class="catalog-selected-book-information">
+
+          <span class="eyebrow">
+            Obra bibliográfica seleccionada
+          </span>
+
+          <h2 id="selectedBookTitle">
+            {{ livro.titulo }}
+          </h2>
 
           <p>
             {% for autor in livro.autores.all %}
@@ -58,55 +84,111 @@ Registo de exemplares físicos no acervo da Biblioteca do ISPM.
             Autor não indicado
             {% endfor %}
           </p>
+
+          {% if livro.isbn %}
+          <span class="catalog-exemplar-isbn">
+            <i class="bi bi-upc" aria-hidden="true"></i>
+            ISBN: {{ livro.isbn }}
+          </span>
+          {% endif %}
+
         </div>
 
       </div>
 
       <a href="{% url 'livro_detalhe' livro.id_livro %}" class="button button-outline">
-        Ver livro
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        Consultar livro
       </a>
 
     </section>
 
-    <section class="catalog-form-card">
+    <!-- Formulário -->
+    <section class="catalog-form-card catalog-exemplar-form-card" aria-labelledby="exemplarFormTitle">
 
       <div class="catalog-form-card-header">
+
         <div>
-          <span class="eyebrow">Novo registo</span>
-          <h2>Dados do exemplar</h2>
+          <span class="eyebrow">
+            Identificação e localização
+          </span>
+
+          <h2 id="exemplarFormTitle">
+            Dados do exemplar
+          </h2>
+
           <p>
-            Preencha os campos abaixo para adicionar o exemplar ao acervo.
+            Preencha os dados para identificar e registar
+            esta unidade física no sistema.
           </p>
         </div>
+
+        <span class="catalog-form-section-icon" aria-hidden="true">
+          <i class="bi bi-upc-scan"></i>
+        </span>
+
       </div>
 
       <form method="post" novalidate>
-
         {% csrf_token %}
 
+        <!-- Erros gerais -->
         {% if form.non_field_errors %}
         <div class="catalog-form-errors" role="alert">
+          <div class="catalog-form-error-heading">
+            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+            Não foi possível validar o formulário
+          </div>
+
           {{ form.non_field_errors }}
         </div>
         {% endif %}
 
+        <!-- Campos -->
         <div class="catalog-form-grid">
 
           {% for field in form %}
 
-          <div class="catalog-form-field
+          <div class="
+              catalog-form-field
               {% if field.name == 'observacoes' %}catalog-field-full{% endif %}
-              {% if field.errors %}has-error{% endif %}">
+              {% if field.errors %}has-error{% endif %}
+            ">
 
             <label for="{{ field.id_for_label }}">
               {{ field.label }}
 
               {% if field.field.required %}
-              <span class="required-mark" aria-label="Obrigatório">*</span>
+              <span class="required-mark" aria-label="Campo obrigatório">
+                *
+              </span>
               {% endif %}
             </label>
 
+            {% if field.name == 'estado' %}
+
+            <!-- Estado controlado pelo sistema -->
+            <div class="catalog-exemplar-status">
+
+              <span class="catalog-exemplar-status-icon" aria-hidden="true">
+                <i class="bi bi-check-circle-fill"></i>
+              </span>
+
+              <div>
+                <strong>Disponível</strong>
+
+                <small>
+                  Estado inicial definido automaticamente pelo sistema.
+                </small>
+              </div>
+
+            </div>
+
+            {% else %}
+
             {{ field }}
+
+            {% endif %}
 
             {% if field.help_text %}
             <small class="catalog-field-help">
@@ -114,11 +196,24 @@ Registo de exemplares físicos no acervo da Biblioteca do ISPM.
             </small>
             {% endif %}
 
-            {% if field.name == "estado" %}
+            {% if field.name == 'codigo' %}
             <small class="catalog-field-help">
-              Um exemplar novo é registado como disponível.
-              O sistema actualizará o estado quando houver uma
-              reserva aprovada ou um empréstimo confirmado.
+              Introduza um código de identificação único para
+              esta unidade física.
+            </small>
+            {% endif %}
+
+            {% if field.name == 'localizacao' %}
+            <small class="catalog-field-help">
+              Indique a localização física do exemplar,
+              respeitando a organização interna da biblioteca.
+            </small>
+            {% endif %}
+
+            {% if field.name == 'observacoes' %}
+            <small class="catalog-field-help">
+              Campo opcional para registar informações adicionais
+              relevantes sobre o exemplar.
             </small>
             {% endif %}
 
@@ -136,28 +231,38 @@ Registo de exemplares físicos no acervo da Biblioteca do ISPM.
 
         </div>
 
-        <div class="catalog-form-note">
-          <span class="catalog-form-note-icon" aria-hidden="true">i</span>
+        <!-- Estado inicial e circulação -->
+        <div class="catalog-form-note catalog-exemplar-note">
+
+          <span class="catalog-form-note-icon" aria-hidden="true">
+            <i class="bi bi-info-circle"></i>
+          </span>
 
           <div>
-            <strong>Informação sobre o registo</strong>
+            <strong>Sobre a disponibilidade do exemplar</strong>
 
             <p>
-              O exemplar será associado ao livro seleccionado.
-              O seu estado inicial será Disponível e será actualizado
-              automaticamente durante o processo de circulação.
+              O novo exemplar será registado com o estado inicial
+              Disponível. A sua utilização será posteriormente
+              acompanhada pelos módulos de empréstimos, reservas
+              e leituras presenciais, de acordo com as respectivas
+              regras de circulação.
             </p>
           </div>
+
         </div>
 
+        <!-- Acções -->
         <div class="catalog-form-actions">
 
           <a href="{% url 'livro_detalhe' livro.id_livro %}" class="button button-outline">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
             Cancelar
           </a>
 
           <button type="submit" class="button button-primary">
-            Registar exemplar
+            <i class="bi bi-check2-circle" aria-hidden="true"></i>
+            Confirmar registo
           </button>
 
         </div>

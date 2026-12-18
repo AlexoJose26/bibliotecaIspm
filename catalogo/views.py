@@ -3,13 +3,15 @@ from functools import wraps
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Q, Exists, OuterRef, Prefetch
+from django.db.models import Q, Exists, OuterRef, Prefetch, Count
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from .forms import LivroForm, ExemplarForm
+from usuarios.models import Curso
 from .models import (
     Livro,
     LivroAutor,
@@ -17,6 +19,7 @@ from .models import (
     LivroDigital,
     Exemplar,
     ConsultaCatalogo,
+    Categoria,
 )
 
 from circulacao.reservas.models import Reserva
@@ -43,6 +46,8 @@ PERFIS_LEITORES = (
 
 ESTADO_DISPONIVEL = "disponivel"
 ESTADO_RESERVA_PENDENTE = "pendente"
+
+LIVROS_POR_PAGINA = 12
 
 
 # =========================================================
@@ -80,10 +85,9 @@ def apenas_administrador_ou_bibliotecario(view_func):
 def livros_com_disponibilidade():
     """
     Devolve obras que possuem pelo menos um exemplar físico
-    disponível para empréstimo.
+    com estado disponível.
 
-    Esta consulta não determina quais as obras apresentadas
-    no catálogo geral.
+    Não limita a apresentação das obras no catálogo geral.
     """
 
     exemplar_disponivel = Exemplar.objects.filter(
@@ -101,20 +105,72 @@ def livros_com_disponibilidade():
 
 
 # =========================================================
-# LISTAGEM E PESQUISA DO CATÁLOGO
+# FUNÇÕES AUXILIARES DO CATÁLOGO
 # =========================================================
 
-@login_required
+def obter_filtros_catalogo(request):
+    """
+    Obtém e normaliza os filtros enviados pelo formulário
+    de pesquisa do catálogo.
+    """
+
+    filtros = {
+        "titulo": request.GET.get("titulo", "").strip(),
+        "autor": request.GET.get("autor", "").strip(),
+        "isbn": request.GET.get("isbn", "").strip(),
+        "categoria": request.GET.get("categoria", "").strip(),
+        "curso": request.GET.get("curso", "").strip(),
+        "q": request.GET.get("q", "").strip(),
+    }
+
+    return filtros
+
+
+def construir_termo_pesquisa(filtros):
+    """
+    Constrói um texto único para registar a pesquisa
+    no histórico de consultas do utilizador.
+    """
+
+    partes = []
+
+    for campo in ("q", "titulo", "autor", "isbn"):
+        if filtros.get(campo):
+            partes.append(filtros[campo])
+
+    if filtros.get("categoria"):
+        partes.append(f"Categoria: {filtros['categoria']}")
+
+    if filtros.get("curso"):
+        partes.append(f"Curso: {filtros['curso']}")
+
+    return " | ".join(partes)[:255]
+
+
+# =========================================================
+# LISTAGEM E PESQUISA DO CATÁLOGO PÚBLICO (OPAC)
+# =========================================================
+
 def livro_lista(request):
     """
-    Apresenta todas as obras bibliográficas registadas.
+    Catálogo público da Biblioteca ISPM.
 
-    A disponibilidade dos exemplares físicos não condiciona
-    a apresentação de uma obra no catálogo.
+    Permite:
+    - Pesquisa por título;
+    - Pesquisa por autor;
+    - Pesquisa por ISBN;
+    - Filtro por categoria;
+    - Filtro por curso;
+    - Combinação dos filtros;
+    - Paginação no servidor;
+    - Consulta da quantidade de exemplares disponíveis.
+
+    Não exige autenticação.
     """
 
-    pesquisa = request.GET.get("q", "").strip()
     perfil_id = getattr(request.user, "perfil_id", None)
+
+    filtros = obter_filtros_catalogo(request)
 
     livros = (
         Livro.objects
@@ -125,7 +181,6 @@ def livro_lista(request):
         .prefetch_related(
             "autores",
             "cursos",
-            "exemplares",
             Prefetch(
                 "relacoes_cursos",
                 queryset=LivroCurso.objects.select_related("curso"),
@@ -137,38 +192,166 @@ def livro_lista(request):
                 to_attr="recursos_digitais_activos",
             ),
         )
-        .order_by("titulo")
+        .annotate(
+            total_exemplares=Count(
+                "exemplares",
+                distinct=True
+            ),
+            total_exemplares_disponiveis=Count(
+                "exemplares",
+                filter=Q(
+                    exemplares__estado__iexact=ESTADO_DISPONIVEL
+                ),
+                distinct=True
+            ),
+        )
+        .order_by("titulo", "id_livro")
     )
 
-    if pesquisa:
-        livros = livros.filter(
-            Q(titulo__icontains=pesquisa)
-            | Q(isbn__icontains=pesquisa)
-            | Q(autores__nome__icontains=pesquisa)
-            | Q(categoria__nome__icontains=pesquisa)
-            | Q(cursos__nome__icontains=pesquisa)
-        ).distinct()
+    # -----------------------------------------------------
+    # Pesquisa geral: compatibilidade com o antigo parâmetro q
+    # -----------------------------------------------------
 
-    if pesquisa and perfil_id in PERFIS_LEITORES:
-        ConsultaCatalogo.objects.create(
-            utilizador=request.user,
-            termo_pesquisa=pesquisa,
+    if filtros["q"]:
+        termo = filtros["q"]
+
+        livros = livros.filter(
+            Q(titulo__icontains=termo)
+            | Q(isbn__icontains=termo)
+            | Q(autores__nome__icontains=termo)
+            | Q(categoria__nome__icontains=termo)
+            | Q(relacoes_cursos__curso__nome__icontains=termo)
         )
 
+    # -----------------------------------------------------
+    # Pesquisa por título
+    # -----------------------------------------------------
+
+    if filtros["titulo"]:
+        livros = livros.filter(
+            titulo__icontains=filtros["titulo"]
+        )
+
+    # -----------------------------------------------------
+    # Pesquisa por autor
+    # -----------------------------------------------------
+
+    if filtros["autor"]:
+        livros = livros.filter(
+            autores__nome__icontains=filtros["autor"]
+        )
+
+    # -----------------------------------------------------
+    # Pesquisa por ISBN
+    # -----------------------------------------------------
+
+    if filtros["isbn"]:
+        livros = livros.filter(
+            isbn__icontains=filtros["isbn"]
+        )
+
+    # -----------------------------------------------------
+    # Filtro por categoria
+    # -----------------------------------------------------
+
+    if filtros["categoria"]:
+        if filtros["categoria"].isdigit():
+            livros = livros.filter(
+                categoria_id=int(filtros["categoria"])
+            )
+        else:
+            livros = livros.filter(
+                categoria__nome__icontains=filtros["categoria"]
+            )
+
+    # -----------------------------------------------------
+    # Filtro por curso
+    # -----------------------------------------------------
+
+    if filtros["curso"]:
+        if filtros["curso"].isdigit():
+            livros = livros.filter(
+                relacoes_cursos__curso_id=int(filtros["curso"])
+            )
+        else:
+            livros = livros.filter(
+                relacoes_cursos__curso__nome__icontains=filtros["curso"]
+            )
+
+    # Evitar resultados repetidos quando existem vários autores
+    # ou associações aos cursos.
+    livros = livros.distinct()
+
+    # -----------------------------------------------------
+    # Registar o histórico de pesquisa dos leitores autenticados
+    # -----------------------------------------------------
+
+    termo_pesquisa = construir_termo_pesquisa(filtros)
+
+    if (
+        request.user.is_authenticated
+        and perfil_id in PERFIS_LEITORES
+        and termo_pesquisa
+    ):
+        ConsultaCatalogo.objects.create(
+            utilizador=request.user,
+            termo_pesquisa=termo_pesquisa,
+        )
+
+    # -----------------------------------------------------
+    # Paginação no servidor
+    # -----------------------------------------------------
+
+    paginador = Paginator(
+        livros,
+        LIVROS_POR_PAGINA
+    )
+
+    pagina_obj = paginador.get_page(
+        request.GET.get("page")
+    )
+
+    # -----------------------------------------------------
+    # Dados dos filtros
+    # -----------------------------------------------------
+
+    categorias = Categoria.objects.order_by("nome")
+
+    cursos = Curso.objects.order_by("nome")
+
+    # Preservar os filtros ao navegar entre páginas.
+    parametros = request.GET.copy()
+    parametros.pop("page", None)
+
+    query_string = parametros.urlencode()
+
     contexto = {
-        "livros": livros,
+        # Resultados da página actual.
+        "livros": pagina_obj.object_list,
+        "lista_livros": pagina_obj.object_list,
 
-        # Mantido para compatibilidade com o template existente.
-        # Esta variável representa todas as obras registadas.
-        "livros_disponiveis": livros,
+        # Compatibilidade com templates anteriores.
+        "livros_disponiveis": pagina_obj.object_list,
 
-        "pesquisa": pesquisa,
+        # Paginação.
+        "page_obj": pagina_obj,
+        "paginator": paginador,
+        "is_paginated": pagina_obj.has_other_pages(),
+        "total_resultados": paginador.count,
+        "query_string": query_string,
+
+        # Filtros.
+        "filtros": filtros,
+        "pesquisa": filtros["q"],
+        "categorias": categorias,
+        "cursos": cursos,
+
+        # Perfil e permissões.
         "perfil_id": perfil_id,
-
         "eh_estudante": perfil_id == PERFIL_ESTUDANTE,
         "eh_docente": perfil_id == PERFIL_DOCENTE,
-
         "pode_gerir_livros": perfil_id in PERFIS_GESTAO,
+        "eh_visitante": not request.user.is_authenticated,
     }
 
     return render(
@@ -182,21 +365,21 @@ def livro_lista(request):
 # DETALHES DA OBRA BIBLIOGRÁFICA
 # =========================================================
 
-@login_required
 def livro_detalhe(request, pk):
     """
     Apresenta a ficha bibliográfica de uma obra.
 
-    Separa:
-    - Dados bibliográficos;
-    - Autores;
-    - Associações aos cursos;
-    - Classificação da bibliografia;
-    - Exemplares físicos;
-    - Recursos digitais activos.
+    A consulta dos dados bibliográficos é pública.
+
+    A informação operacional dos exemplares é limitada
+    aos utilizadores autenticados com permissões adequadas.
     """
 
     perfil_id = getattr(request.user, "perfil_id", None)
+
+    eh_autenticado = request.user.is_authenticated
+    pode_gerir = perfil_id in PERFIS_GESTAO
+    pode_solicitar = perfil_id in PERFIS_LEITORES
 
     livros = (
         Livro.objects
@@ -240,8 +423,12 @@ def livro_detalhe(request, pk):
         pk=pk
     )
 
-    # Registar a consulta da ficha bibliogr?fica.
-    if perfil_id in PERFIS_LEITORES:
+    # -----------------------------------------------------
+    # Registar consulta apenas para estudantes e docentes
+    # autenticados.
+    # -----------------------------------------------------
+
+    if eh_autenticado and pode_solicitar:
         ConsultaCatalogo.objects.create(
             utilizador=request.user,
             livro=livro,
@@ -253,6 +440,22 @@ def livro_detalhe(request, pk):
     recursos_digitais = livro.recursos_digitais_activos
     associacoes_cursos = livro.associacoes_cursos_lista
 
+    # -----------------------------------------------------
+    # Restringir os dados operacionais.
+    # -----------------------------------------------------
+
+    if pode_gerir:
+        exemplares_visiveis = exemplares
+    elif pode_solicitar:
+        exemplares_visiveis = exemplares_disponiveis
+    else:
+        exemplares_visiveis = []
+
+    # Os recursos digitais não são apresentados a visitantes
+    # não autenticados.
+    if not eh_autenticado:
+        recursos_digitais = []
+
     contexto = {
         "livro": livro,
 
@@ -260,12 +463,16 @@ def livro_detalhe(request, pk):
 
         "eh_estudante": perfil_id == PERFIL_ESTUDANTE,
         "eh_docente": perfil_id == PERFIL_DOCENTE,
+        "eh_visitante": not eh_autenticado,
 
-        "pode_gerir_livros": perfil_id in PERFIS_GESTAO,
-        "pode_solicitar_reserva": perfil_id in PERFIS_LEITORES,
+        "pode_gerir_livros": pode_gerir,
+        "pode_solicitar_reserva": pode_solicitar,
+        "pode_solicitar_emprestimo": pode_solicitar,
 
-        "exemplares": exemplares,
-        "exemplares_disponiveis": exemplares_disponiveis,
+        "exemplares": exemplares_visiveis,
+        "exemplares_disponiveis": (
+            exemplares_disponiveis if pode_solicitar or pode_gerir else []
+        ),
 
         "total_exemplares": len(exemplares),
         "total_exemplares_disponiveis": len(exemplares_disponiveis),
@@ -293,10 +500,10 @@ def livro_detalhe(request, pk):
 @transaction.atomic
 def reserva_solicitar(request, pk):
     """
-    Permite que estudantes e docentes solicitem reservas
-    mesmo quando não existem exemplares físicos disponíveis.
+    Permite que estudantes e docentes solicitem reservas,
+    mesmo quando não existem exemplares disponíveis.
 
-    Uma reserva não representa a realização de um empréstimo.
+    A reserva não representa a realização de um empréstimo.
     """
 
     utilizador = request.user
@@ -311,7 +518,7 @@ def reserva_solicitar(request, pk):
         )
         return redirect("livro_lista")
 
-    # 2. Validar os dados institucionais.
+    # 2. Verificar os dados institucionais.
 
     if perfil_id == PERFIL_ESTUDANTE:
 
@@ -440,8 +647,6 @@ def actualizar_cursos_livro(
 
     Cada curso fica classificado como bibliografia básica
     ou bibliografia complementar.
-
-    A restrição única livro-curso é respeitada.
     """
 
     ids_basicos = {
@@ -478,7 +683,6 @@ def actualizar_cursos_livro(
             )
         )
 
-    # Substituir as associações anteriores.
     LivroCurso.objects.filter(
         livro=livro
     ).delete()
@@ -513,13 +717,11 @@ def livro_criar(request):
 
             livro.save()
 
-            # Guardar autores.
             actualizar_autores_livro(
                 livro,
                 form.cleaned_data["autores"]
             )
 
-            # Guardar associações aos cursos.
             actualizar_cursos_livro(
                 livro,
                 form.cleaned_data["cursos_basicos"],
@@ -563,7 +765,7 @@ def livro_criar(request):
 def livro_editar(request, pk):
     """
     Actualiza os dados bibliográficos, autores
-    e associações aos cursos de uma obra.
+    e associações aos cursos.
     """
 
     livro = get_object_or_404(
@@ -587,13 +789,11 @@ def livro_editar(request, pk):
 
             livro.save()
 
-            # Actualizar autores.
             actualizar_autores_livro(
                 livro,
                 form.cleaned_data["autores"]
             )
 
-            # Actualizar associações aos cursos.
             actualizar_cursos_livro(
                 livro,
                 form.cleaned_data["cursos_basicos"],
@@ -638,12 +838,7 @@ def livro_editar(request, pk):
 @apenas_administrador_ou_bibliotecario
 @transaction.atomic
 def exemplar_criar(request, pk):
-    """
-    Regista uma unidade física de uma obra bibliográfica.
 
-    Cada exemplar possui o seu próprio código,
-    localização e estado de circulação.
-    """
 
     livro = get_object_or_404(
         Livro,
@@ -654,31 +849,58 @@ def exemplar_criar(request, pk):
 
         form = ExemplarForm(request.POST)
 
-        if form.is_valid():
+    else:
 
-            exemplar = form.save(commit=False)
-            exemplar.livro = livro
-            exemplar.save()
+        form = ExemplarForm()
 
-            messages.success(
-                request,
+    # -----------------------------------------------------
+    # Forçar o estado inicial do exemplar
+    # -----------------------------------------------------
+
+    if "estado" in form.fields:
+        form.fields["estado"].initial = ESTADO_DISPONIVEL
+        form.fields["estado"].disabled = True
+
+    # -----------------------------------------------------
+    # Processar formulário
+    # -----------------------------------------------------
+
+    if request.method == "POST" and form.is_valid():
+
+        exemplar = form.save(commit=False)
+
+        # Garantir a associação à obra seleccionada.
+        exemplar.livro = livro
+
+        # Regra obrigatória: todos os novos exemplares
+        # começam com estado disponível.
+        exemplar.estado = ESTADO_DISPONIVEL
+
+        exemplar.save()
+
+        messages.success(
+            request,
+            (
                 f"O exemplar {exemplar.codigo} foi registado "
                 f"com sucesso para o livro {livro.titulo}."
             )
+        )
 
-            return redirect(
-                "livro_detalhe",
-                pk=livro.pk
-            )
+        return redirect(
+            "livro_detalhe",
+            pk=livro.pk
+        )
 
+    # -----------------------------------------------------
+    # Mensagem de validação
+    # -----------------------------------------------------
+
+    if request.method == "POST" and not form.is_valid():
         messages.error(
             request,
             "Não foi possível registar o exemplar. "
             "Verifique os dados introduzidos."
         )
-
-    else:
-        form = ExemplarForm()
 
     return render(
         request,

@@ -216,16 +216,7 @@ def _pdf_paragrafo(valor, estilo, substituto="NÃ£o registado"):
 
 
 def _obter_imagem_leitor(leitor):
-    """
-    Obtem a fotografia do leitor para inserir na ficha PDF.
 
-    Suporta:
-    - Caminhos relativos guardados no campo foto.
-    - Caminhos que incluem MEDIA_URL.
-    - Caminhos iniciados por barra, conforme foto_url.
-    - Campos FileField ou ImageField.
-    - Fotografias externas: nao tenta descarrega-las.
-    """
 
     from django.conf import settings
 
@@ -316,9 +307,6 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
 
     buffer = BytesIO()
 
-    # -----------------------------------------------------
-    # DIMENSÃ•ES E CORES
-    # -----------------------------------------------------
 
     margem_esquerda = 1.0 * cm
     margem_direita = 1.0 * cm
@@ -350,9 +338,6 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
 
     estilos = getSampleStyleSheet()
 
-    # -----------------------------------------------------
-    # ESTILOS TIPOGRÃFICOS
-    # -----------------------------------------------------
 
     estilo_titulo = ParagraphStyle(
         "FichaTituloISPM",

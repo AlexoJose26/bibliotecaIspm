@@ -4,117 +4,153 @@
 {% block title %}{{ livro.titulo }} | Biblioteca ISPM{% endblock %}
 
 {% block description %}
-Informações bibliográficas de {{ livro.titulo }} no catálogo da Biblioteca ISPM.
+Consulte os dados bibliográficos, autores, cursos associados e disponibilidade de {{ livro.titulo }} no catálogo da
+Biblioteca Central do ISP-Moxico.
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/catalogo.css' %}?v=20261208-7">
+<link rel="stylesheet" href="{% static 'css/catalogo.css' %}?v=20261219-3">
+<link rel="stylesheet" href="{% static 'css/catalogo-opac-layout.css' %}?v=20261219-4">
+<link rel="stylesheet" href="{% static 'css/catalogo-redesign.css' %}?v=20261219-2">
 {% endblock %}
 
 {% block content %}
-<section class="catalog-page">
+<section class="catalog-page catalog-detail-page">
+  <section class="catalog-page-hero catalog-page-hero--detail" aria-label="Apresentação da ficha bibliográfica">
+    <div class="catalog-page-hero-content">
+      <span class="catalog-page-hero-eyebrow">
+        <i class="bi bi-book-half" aria-hidden="true"></i>
+        Biblioteca Central do ISP-Moxico
+      </span>
+      <h1>Conheça melhor cada obra.</h1>
+      <p>Consulte informações bibliográficas e descubra os recursos associados à sua área de formação.</p>
+    </div>
+  </section>
   <div class="catalog-container">
 
-    <!-- NAVEGAÇÃO -->
-    <nav class="catalog-breadcrumb" aria-label="Navegação">
-      <a href="{% url 'livro_lista' %}">
-        <i class="bi bi-book" aria-hidden="true"></i>
-        Catálogo
-      </a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">Detalhes do livro</span>
-    </nav>
+    <nav class="catalog-breadcrumb catalog-breadcrumb--with-action" aria-label="Navegação">
+    <div class="catalog-breadcrumb-trail">
+        <a href="{% url 'livro_lista' %}">
+            <i class="bi bi-house-door" aria-hidden="true"></i>
+            Catálogo
+        </a>
 
-    <!-- CABEÇALHO DA PÁGINA -->
-    <header class="catalog-page-header">
-      <div>
-        <span class="catalog-page-eyebrow">Catálogo bibliográfico</span>
-        <h1>Detalhes do livro</h1>
-        <p>Consulte os dados bibliográficos e as opções disponíveis para esta obra.</p>
-      </div>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        <span aria-current="page">Ficha bibliográfica</span>
+    </div>
 
-      <a href="{% url 'livro_lista' %}" class="catalog-back-link">
+    <a href="{% url 'livro_lista' %}" class="catalog-back-link">
         <i class="bi bi-arrow-left" aria-hidden="true"></i>
         Voltar ao catálogo
-      </a>
-    </header>
+    </a>
+</nav>
 
-    <!-- IDENTIFICAÇÃO DO LIVRO -->
-    <section class="catalog-detail-header">
-      <div class="catalog-detail-intro">
 
-        {% if livro.categoria %}
-        <span class="catalog-book-category">{{ livro.categoria.nome }}</span>
-        {% endif %}
+    <section class="catalog-detail-hero">
+      <div class="catalog-detail-hero-content">
 
-        <h2>{{ livro.titulo }}</h2>
+        <div class="catalog-detail-labels">
+          {% if livro.categoria %}
+          <span class="catalog-book-category">
+            <i class="bi bi-bookmark" aria-hidden="true"></i>
+            {{ livro.categoria.nome }}
+          </span>
+          {% endif %}
 
-        <p class="catalog-detail-authors">
-          <i class="bi bi-person" aria-hidden="true"></i>
-          {% for autor in livro.autores.all %}
-          {{ autor.nome }}{% if not forloop.last %}, {% endif %}
-          {% empty %}
-          Autor não indicado
-          {% endfor %}
-        </p>
+          <span class="catalog-detail-reference">
+            <i class="bi bi-journal-text" aria-hidden="true"></i>
+            Registo bibliográfico
+          </span>
+        </div>
 
+        <h2 class="catalog-detail-title">{{ livro.titulo }}</h2>
+
+        <div class="catalog-detail-authors">
+          <i class="bi bi-people" aria-hidden="true"></i>
+          <span>
+            {% for autor in livro.autores.all %}
+            {{ autor.nome }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+            Autor não indicado
+            {% endfor %}
+          </span>
+        </div>
+
+        <div class="catalog-detail-availability">
+          <div class="catalog-detail-availability-icon" aria-hidden="true">
+            {% if total_exemplares_disponiveis > 0 %}
+            <i class="bi bi-check-circle"></i>
+            {% else %}
+            <i class="bi bi-clock-history"></i>
+            {% endif %}
+          </div>
+
+          <div class="catalog-detail-availability-content">
+            <span class="catalog-meta-label">Disponibilidade dos exemplares físicos</span>
+
+            <strong>
+              {{ total_exemplares_disponiveis|default:0 }}
+              {% if total_exemplares_disponiveis == 1 %}
+              exemplar disponível
+              {% else %}
+              exemplares disponíveis
+              {% endif %}
+            </strong>
+
+            <p>
+              Total de exemplares registados:
+              {{ total_exemplares|default:0 }}
+            </p>
+          </div>
+
+          {% if total_exemplares_disponiveis > 0 %}
+          <span class="catalog-availability-status catalog-availability-status--available">
+            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+            Disponível
+          </span>
+          {% elif total_exemplares > 0 %}
+          <span class="catalog-availability-status catalog-availability-status--unavailable">
+            <i class="bi bi-clock-history" aria-hidden="true"></i>
+            Indisponível
+          </span>
+          {% else %}
+          <span class="catalog-availability-status catalog-availability-status--unavailable">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            Sem exemplares
+          </span>
+          {% endif %}
+        </div>
+
+        {% if pode_gerir_livros %}
         <div class="catalog-detail-actions">
-          {% if user.is_authenticated %}
-          {% if user.perfil_id == 1 or user.perfil_id == 2 %}
           <a href="{% url 'livro_editar' livro.id_livro %}" class="catalog-primary-action">
             <i class="bi bi-pencil-square" aria-hidden="true"></i>
             Editar livro
           </a>
-          {% endif %}
-          {% endif %}
 
-          <a href="{% url 'livro_lista' %}" class="catalog-secondary-action">
-            <i class="bi bi-arrow-left" aria-hidden="true"></i>
-            Catálogo
+          <a href="{% url 'exemplar_criar' livro.id_livro %}" class="catalog-secondary-action">
+            <i class="bi bi-plus-circle" aria-hidden="true"></i>
+            Registar exemplar
           </a>
         </div>
-
-        <!-- DISPONIBILIDADE PARA LEITORES -->
-        {% if user.is_authenticated %}
-        {% if user.perfil_id == 3 or user.perfil_id == 4 %}
-        <div class="catalog-availability">
-          {% if total_exemplares_disponiveis > 0 %}
-          <span class="catalog-copy-status status-available">
-            <i class="bi bi-check-circle" aria-hidden="true"></i>
-            Disponível
-          </span>
-          <p>
-            {{ total_exemplares_disponiveis }}
-            exemplar(es) disponível(is) para solicitação.
-          </p>
-          {% else %}
-          <span class="catalog-copy-status status-unavailable">
-            <i class="bi bi-clock" aria-hidden="true"></i>
-            Sem exemplares disponíveis
-          </span>
-          <p>
-            Pode solicitar uma reserva desta obra.
-          </p>
-          {% endif %}
-        </div>
         {% endif %}
-        {% endif %}
-
       </div>
     </section>
 
-    <!-- INFORMAÇÕES PRINCIPAIS -->
     <div class="catalog-detail-grid">
 
-      <!-- DADOS BIBLIOGRÁFICOS -->
       <section class="catalog-info-card">
-        <h2>
-          <i class="bi bi-journal-text" aria-hidden="true"></i>
-          Informações bibliográficas
-        </h2>
+        <div class="catalog-card-heading">
+          <div class="catalog-card-heading-icon">
+            <i class="bi bi-journal-text" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h2>Informações bibliográficas</h2>
+            <p>Identificação e dados editoriais da obra.</p>
+          </div>
+        </div>
 
         <dl class="catalog-info-list">
-
           <div>
             <dt>Título</dt>
             <dd>{{ livro.titulo }}</dd>
@@ -126,7 +162,7 @@ Informações bibliográficas de {{ livro.titulo }} no catálogo da Biblioteca I
           </div>
 
           <div>
-            <dt>Autores</dt>
+            <dt>Autor(es)</dt>
             <dd>
               {% for autor in livro.autores.all %}
               {{ autor.nome }}{% if not forloop.last %}, {% endif %}
@@ -172,46 +208,39 @@ Informações bibliográficas de {{ livro.titulo }} no catálogo da Biblioteca I
             <dt>Data de registo</dt>
             <dd>
               {% if livro.data_registo %}
-              {{ livro.data_registo|date:"d/m/Y H:i" }}
+              {{ livro.data_registo|date:"d/m/Y" }}
               {% else %}
               Não informada
               {% endif %}
             </dd>
           </div>
-
-          <div>
-            <dt>Cursos associados</dt>
-            <dd>
-              {% for curso in livro.cursos.all %}
-              {{ curso.nome }}{% if not forloop.last %}, {% endif %}
-              {% empty %}
-              Não existem cursos associados.
-              {% endfor %}
-            </dd>
-          </div>
-
         </dl>
       </section>
 
-      <!-- EXEMPLARES FÍSICOS -->
       <section class="catalog-info-card">
-        <h2>
-          <i class="bi bi-bookshelf" aria-hidden="true"></i>
-          Exemplares físicos
-        </h2>
-
-        {% if user.is_authenticated %}
-
-        {% if user.perfil_id == 1 or user.perfil_id == 2 %}
-
-        <div class="catalog-detail-actions">
-          <a href="{% url 'exemplar_criar' livro.id_livro %}" class="catalog-primary-action">
-            <i class="bi bi-plus-circle" aria-hidden="true"></i>
-            Registar exemplar
-          </a>
+        <div class="catalog-card-heading">
+          <div class="catalog-card-heading-icon">
+            <i class="bi bi-bookshelf" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h2>Exemplares físicos</h2>
+            <p>Estado geral de disponibilidade da obra.</p>
+          </div>
         </div>
 
-        {% with exemplares=livro.exemplares.all %}
+        <div class="catalog-copy-summary">
+          <div class="catalog-copy-summary-item">
+            <span>Total registado</span>
+            <strong>{{ total_exemplares|default:0 }}</strong>
+          </div>
+
+          <div class="catalog-copy-summary-item">
+            <span>Disponíveis</span>
+            <strong>{{ total_exemplares_disponiveis|default:0 }}</strong>
+          </div>
+        </div>
+
+        {% if pode_gerir_livros %}
         {% if exemplares %}
         <div class="catalog-copy-list">
           {% for exemplar in exemplares %}
@@ -245,80 +274,134 @@ Informações bibliográficas de {{ livro.titulo }} no catálogo da Biblioteca I
         {% else %}
         <div class="catalog-inline-empty">
           <i class="bi bi-info-circle" aria-hidden="true"></i>
-          <p>Não existem exemplares físicos registados para este livro.</p>
+          <p>Não existem exemplares físicos registados para esta obra.</p>
         </div>
         {% endif %}
-        {% endwith %}
 
-        {% elif user.perfil_id == 3 or user.perfil_id == 4 %}
+        {% elif pode_solicitar_reserva %}
+        <div class="catalog-inline-information">
+          <i class="bi bi-shield-lock" aria-hidden="true"></i>
+          <p>
+            Os códigos e os dados individuais dos exemplares são reservados
+            aos funcionários autorizados. Pode consultar a disponibilidade
+            e utilizar os serviços de empréstimo e reserva.
+          </p>
+        </div>
 
-        <div class="catalog-inline-empty">
+        {% else %}
+        <div class="catalog-inline-information">
           <i class="bi bi-info-circle" aria-hidden="true"></i>
           <p>
-            Existem {{ total_exemplares_disponiveis }}
-            exemplar(es) disponível(is) para solicitação.
+            A consulta do catálogo é pública. Para utilizar os serviços
+            de empréstimo e reserva, é necessário iniciar sessão com
+            uma conta institucional.
           </p>
-          <p>Os dados individuais dos exemplares são reservados aos funcionários autorizados.</p>
         </div>
-
-        {% else %}
-
-        <div class="catalog-inline-empty">
-          <p>Os dados internos dos exemplares são reservados aos funcionários autorizados.</p>
-        </div>
-
-        {% endif %}
-
-        {% else %}
-
-        <div class="catalog-inline-empty">
-          <i class="bi bi-lock" aria-hidden="true"></i>
-          <p>Inicie sessão para consultar as opções de disponibilidade deste livro.</p>
-        </div>
-
         {% endif %}
       </section>
 
+      <section class="catalog-info-card catalog-detail-courses-card">
+        <div class="catalog-card-heading">
+          <div class="catalog-card-heading-icon">
+            <i class="bi bi-mortarboard" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h2>Bibliografia por curso</h2>
+            <p>Associações curriculares desta obra.</p>
+          </div>
+        </div>
+
+        {% if associacoes_cursos %}
+        <div class="catalog-detail-course-list">
+          {% for associacao in associacoes_cursos %}
+          <article class="catalog-detail-course-item">
+            <div class="catalog-detail-course-icon">
+              <i class="bi bi-book-half" aria-hidden="true"></i>
+            </div>
+
+            <div class="catalog-detail-course-information">
+              <strong>{{ associacao.curso.nome }}</strong>
+              <span>
+                {% if associacao.tipo == "basica" %}
+                Bibliografia básica
+                {% elif associacao.tipo == "complementar" %}
+                Bibliografia complementar
+                {% else %}
+                Classificação não indicada
+                {% endif %}
+              </span>
+            </div>
+
+            {% if associacao.tipo == "basica" %}
+            <span class="catalog-course-classification catalog-course-classification--basic">
+              Básica
+            </span>
+            {% elif associacao.tipo == "complementar" %}
+            <span class="catalog-course-classification catalog-course-classification--complementary">
+              Complementar
+            </span>
+            {% endif %}
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="catalog-inline-empty">
+          <i class="bi bi-mortarboard" aria-hidden="true"></i>
+          <p>Esta obra ainda não possui cursos associados.</p>
+        </div>
+        {% endif %}
+      </section>
+
+      <section class="catalog-info-card catalog-description-card">
+        <div class="catalog-card-heading">
+          <div class="catalog-card-heading-icon">
+            <i class="bi bi-file-text" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h2>Descrição da obra</h2>
+            <p>Informações complementares sobre o conteúdo.</p>
+          </div>
+        </div>
+
+        {% if livro.descricao %}
+        <div class="catalog-description-content">
+          {{ livro.descricao|linebreaksbr }}
+        </div>
+        {% else %}
+        <p class="catalog-muted">
+          Não existe uma descrição bibliográfica disponível para esta obra.
+        </p>
+        {% endif %}
+      </section>
     </div>
 
-    <!-- DESCRIÇÃO -->
-    <section class="catalog-info-card catalog-description-card">
-      <h2>
-        <i class="bi bi-file-text" aria-hidden="true"></i>
-        Descrição do livro
-      </h2>
+    {% if pode_solicitar_reserva %}
 
-      {% if livro.descricao %}
-      <p>{{ livro.descricao|linebreaksbr }}</p>
-      {% else %}
-      <p class="catalog-muted">Não existe uma descrição disponível para este livro.</p>
-      {% endif %}
-    </section>
-
-    <!-- SOLICITAÇÃO DE EMPRÉSTIMO -->
-    {% if user.is_authenticated %}
-    {% if user.perfil_id == 3 or user.perfil_id == 4 %}
-
-    <section class="catalog-info-card">
-      <h2>
-        <i class="bi bi-journal-check" aria-hidden="true"></i>
-        Solicitar empréstimo
-      </h2>
+    <section class="catalog-info-card catalog-service-card">
+      <div class="catalog-card-heading">
+        <div class="catalog-card-heading-icon">
+          <i class="bi bi-journal-check" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h2>Solicitar empréstimo</h2>
+          <p>Pedido de empréstimo de um exemplar físico.</p>
+        </div>
+      </div>
 
       {% if total_exemplares_disponiveis > 0 %}
-
       <p class="catalog-section-description">
-        Seleccione o exemplar pretendido. A solicitação será analisada por um funcionário da biblioteca.
+        Seleccione um dos exemplares disponíveis. A solicitação será
+        analisada por um funcionário da biblioteca.
       </p>
 
-      <form method="post" action="{% url 'solicitacao_emprestimo_criar' livro.id_livro %}">
+      <form method="post" action="{% url 'solicitacao_emprestimo_criar' livro.id_livro %}" class="catalog-service-form">
         {% csrf_token %}
 
-        <div class="form-group">
+        <div class="catalog-form-group">
           <label for="id_exemplar">Exemplar pretendido</label>
-          <select name="exemplar" id="id_exemplar" class="form-control" required>
+          <select name="exemplar" id="id_exemplar" required>
             <option value="">Seleccione um exemplar</option>
-            {% for exemplar in exemplares_disponiveis %}
+            {% for exemplar in exemplares_disponiveis_lista %}
             <option value="{{ exemplar.pk }}">
               {{ exemplar.codigo }}
               {% if exemplar.localizacao %} — {{ exemplar.localizacao }}{% endif %}
@@ -327,74 +410,98 @@ Informações bibliográficas de {{ livro.titulo }} no catálogo da Biblioteca I
           </select>
         </div>
 
-        <div class="form-group">
-          <label for="observacoes_emprestimo">Observações (opcional)</label>
-          <textarea id="observacoes_emprestimo" name="observacoes" maxlength="255" rows="3" class="form-control"
+        <div class="catalog-form-group">
+          <label for="observacoes_emprestimo">
+            Observações <span>(opcional)</span>
+          </label>
+          <textarea id="observacoes_emprestimo" name="observacoes" maxlength="255" rows="3"
             placeholder="Escreva uma observação, se necessário."></textarea>
         </div>
 
-        <div class="catalog-detail-actions">
+        <div class="catalog-service-actions">
           <button type="submit" class="catalog-primary-action">
             <i class="bi bi-send" aria-hidden="true"></i>
             Enviar solicitação
           </button>
         </div>
       </form>
-
       {% else %}
-
-      <div class="catalog-inline-empty">
-        <i class="bi bi-clock" aria-hidden="true"></i>
-        <p>Não existem exemplares disponíveis para empréstimo neste momento.</p>
-        <p>Pode utilizar a opção de reserva abaixo.</p>
+      <div class="catalog-service-notice">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <div>
+          <strong>Sem exemplares disponíveis</strong>
+          <p>
+            Neste momento não existem exemplares disponíveis para
+            solicitar empréstimo. Pode efectuar uma reserva desta obra.
+          </p>
+        </div>
       </div>
-
       {% endif %}
     </section>
 
-    {% endif %}
-    {% endif %}
-
-    <!-- SOLICITAÇÃO DE RESERVA -->
-    {% if user.is_authenticated %}
-    {% if user.perfil_id == 3 or user.perfil_id == 4 %}
-
-    <section class="catalog-info-card catalog-reservation-card">
-      <h2>
-        <i class="bi bi-bookmark-plus" aria-hidden="true"></i>
-        Solicitar reserva
-      </h2>
+    <section class="catalog-info-card catalog-service-card catalog-reservation-card">
+      <div class="catalog-card-heading">
+        <div class="catalog-card-heading-icon">
+          <i class="bi bi-bookmark-plus" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h2>Solicitar reserva</h2>
+          <p>Solicite à biblioteca a reserva desta obra.</p>
+        </div>
+      </div>
 
       <p class="catalog-section-description">
-        Utilize esta funcionalidade para solicitar a reserva desta obra à Biblioteca ISPM.
+        A reserva permite manifestar o interesse nesta obra, mesmo quando
+        não existem exemplares disponíveis. O pedido ficará sujeito à
+        análise da Biblioteca.
       </p>
 
-      <form method="post" action="{% url 'reserva_solicitar' livro.id_livro %}">
+      <form method="post" action="{% url 'reserva_solicitar' livro.id_livro %}" class="catalog-service-form">
         {% csrf_token %}
 
-        <div class="form-group">
-          <label for="observacoes">
-            {% if user.perfil_id == 3 %}
+        <div class="catalog-form-group">
+          <label for="observacoes_reserva">
+            {% if eh_docente %}
             Bibliografia necessária / Observações
             {% else %}
-            Observações (opcional)
+            Observações <span>(opcional)</span>
             {% endif %}
           </label>
 
-          <textarea id="observacoes" name="observacoes" maxlength="255" rows="3" class="form-control"
+          <textarea id="observacoes_reserva" name="observacoes" maxlength="255" rows="3"
             placeholder="Escreva uma observação sobre a sua solicitação, se necessário."></textarea>
         </div>
 
-        <div class="catalog-detail-actions">
+        <div class="catalog-service-actions">
           <button type="submit" class="catalog-primary-action">
-            <i class="bi bi-send" aria-hidden="true"></i>
+            <i class="bi bi-bookmark-check" aria-hidden="true"></i>
             Enviar pedido de reserva
           </button>
         </div>
       </form>
     </section>
-
     {% endif %}
+
+    {% if eh_visitante %}
+    <section class="catalog-auth-notice">
+      <div class="catalog-auth-notice-icon">
+        <i class="bi bi-person-lock" aria-hidden="true"></i>
+      </div>
+
+      <div class="catalog-auth-notice-content">
+        <h2>Serviços exclusivos da comunidade académica</h2>
+        <p>
+          A consulta deste catálogo é pública. Para solicitar empréstimos,
+          efectuar reservas e utilizar os serviços pessoais da biblioteca,
+          inicie sessão com a sua conta institucional de estudante ou docente.
+        </p>
+      </div>
+
+      <a href="{% url 'login' %}" class="catalog-primary-action">
+        <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+        Iniciar sessão
+      </a>
+    </section>
     {% endif %}
 
   </div>

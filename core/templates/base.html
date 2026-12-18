@@ -26,6 +26,7 @@
     <!-- CSS especÃƒÂ­fico de cada pÃƒÂ¡gina -->
     {% block extra_css %}{% endblock %}
     <link rel="stylesheet" href="{% static 'css/biblioteca-digital-navbar.css' %}?v=20261214-6">
+    <link rel="stylesheet" href="{% static 'css/footer-compact.css' %}?v=20261218-1">
 </head>
 
 <body class="{% if user.is_authenticated %}portal-authenticated{% else %}portal-guest{% endif %}">
@@ -52,7 +53,7 @@
 
     </main>
 
-    {% if request.resolver_match.url_name != "editar_perfil" and request.resolver_match.url_name != "lista_utilizadores" and request.resolver_match.url_name != "detalhe_utilizador" and request.resolver_match.url_name != "login" and request.resolver_match.url_name != "registo" %}
+    {% if request.resolver_match and request.resolver_match.url_name == "pagina_inicial" %}
         {% include "includes/footer.html" %}
     {% endif %}
 

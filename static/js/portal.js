@@ -1655,6 +1655,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const hero = document.querySelector(
             ".opac-home .opac-hero, " +
+            ".catalog-opac .catalog-page-hero--listing, .catalog-detail-page .catalog-page-hero--detail, " +
             ".digital-page .digital-hero, " +
             ".perfil-digital-hero, " +
             ".aquisicao-detail-hero, " +

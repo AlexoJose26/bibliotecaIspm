@@ -1,902 +1,904 @@
-/* =========================================================
-   BIBLIOTECA ISPM — CATÁLOGO DE LIVROS
-   Estrutura compacta, moderna e responsiva
-   Identidade institucional: ameixa, vinho e dourado
-   ========================================================= */
+﻿/* ==========================================================
+   BIBLIOTECA ISPM — CATÁLOGO OPAC
+   Layout, navbar, hero, pesquisa e responsividade
+   Versão consolidada
+   ========================================================== */
 
+/* ----------------------------------------------------------
+   1. VARIÁVEIS E ESTRUTURA GERAL
+   ---------------------------------------------------------- */
 
-/* =========================================================
-   1. VARIÁVEIS E CONFIGURAÇÃO GERAL
-   ========================================================= */
-
-.catalog-page {
-  --catalog-primary: #351333;
-  --catalog-primary-dark: #271027;
-  --catalog-wine: #70243d;
-  --catalog-wine-dark: #4b172d;
-  --catalog-accent: #a51546;
-  --catalog-gold: #d6b477;
-
-  --catalog-text: #302832;
-  --catalog-muted: #766d77;
-  --catalog-light-muted: #958b95;
-
-  --catalog-border: #e9e2e8;
-  --catalog-border-light: #f1edf1;
-
-  --catalog-background: #faf8fa;
-  --catalog-surface: #ffffff;
-  --catalog-soft: #f7f2f6;
-
-  width: 100%;
-  min-height: 100%;
-  padding: 15px 0 40px;
-  color: var(--catalog-text);
-  background: var(--catalog-background);
-  font-family: inherit;
+:root {
+  --opac-wine: #70243d;
+  --opac-burgundy: #4b172d;
+  --opac-plum: #351333;
+  --opac-gold: #d6b477;
+  --opac-gold-light: #e6c98f;
+  --opac-rose: #b85b78;
+  --opac-text: #35232c;
+  --opac-muted: #74666f;
+  --opac-background: #f7f5f6;
+  --opac-border: #eadfe5;
+  --opac-white: #ffffff;
 }
 
-.catalog-page,
-.catalog-page * {
+html:has(.catalog-page),
+body:has(.catalog-page) {
+  width: 100%;
+  min-width: 320px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body:has(.catalog-page) {
+  background: var(--opac-background) !important;
+  overflow-x: hidden;
+}
+
+/* Remove espaços que possam ser criados pelo layout geral */
+
+body:has(.catalog-page) #conteudo {
+  display: block !important;
+  position: relative;
+  flex: 1 0 auto;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  inset: auto;
+  background: transparent !important;
+}
+
+/* Estrutura principal do catálogo */
+
+body:has(.catalog-page) .catalog-page {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: clip;
+  background: var(--opac-background);
   box-sizing: border-box;
 }
 
-.catalog-container {
-  width: min(1280px, calc(100% - 40px));
+body:has(.catalog-page) .catalog-page *,
+body:has(.catalog-page) .catalog-page *::before,
+body:has(.catalog-page) .catalog-page *::after {
+  box-sizing: border-box;
+}
+
+/* ----------------------------------------------------------
+   2. NAVBAR TRANSPARENTE SOBRE A HERO
+   ---------------------------------------------------------- */
+
+body:has(.catalog-page)>.site-header {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: 0 !important;
+  bottom: auto !important;
+  z-index: 99999 !important;
+
+  display: block;
+  width: 100% !important;
+  min-height: 60px;
+  height: auto;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  color: var(--opac-white) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  transform: none !important;
+  transition: background .25s ease, box-shadow .25s ease;
+}
+
+/* Evita faixas criadas por pseudo-elementos do cabeçalho */
+
+body:has(.catalog-page)>.site-header::before,
+body:has(.catalog-page)>.site-header::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Interior da navbar */
+
+body:has(.catalog-page)>.site-header .header-inner {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Marca institucional */
+
+body:has(.catalog-page)>.site-header .brand,
+body:has(.catalog-page)>.site-header .brand-text strong,
+body:has(.catalog-page)>.site-header .brand-institution {
+  color: var(--opac-white) !important;
+}
+
+body:has(.catalog-page)>.site-header .brand-institution {
+  color: var(--opac-gold-light) !important;
+}
+
+/* Links e elementos da navegação */
+
+body:has(.catalog-page)>.site-header .nav-link,
+body:has(.catalog-page)>.site-header .nav-link i,
+body:has(.catalog-page)>.site-header .header-datetime,
+body:has(.catalog-page)>.site-header .header-datetime *,
+body:has(.catalog-page)>.site-header .header-notification-link,
+body:has(.catalog-page)>.site-header .header-notification-link i,
+body:has(.catalog-page)>.site-header .header-user-trigger,
+body:has(.catalog-page)>.site-header .header-user-trigger *,
+body:has(.catalog-page)>.site-header .menu-toggle,
+body:has(.catalog-page)>.site-header .menu-toggle i {
+  color: var(--opac-white) !important;
+}
+
+/* Hover e elemento ativo */
+
+body:has(.catalog-page)>.site-header .nav-link:hover,
+body:has(.catalog-page)>.site-header .nav-link.active,
+body:has(.catalog-page)>.site-header .nav-link.active i {
+  color: var(--opac-gold-light) !important;
+}
+
+/* Remove caixas e fundos dos controlos da navbar */
+
+body:has(.catalog-page)>.site-header .nav-link,
+body:has(.catalog-page)>.site-header .header-notification-link,
+body:has(.catalog-page)>.site-header .header-user-trigger,
+body:has(.catalog-page)>.site-header .menu-toggle,
+body:has(.catalog-page)>.site-header .nav-link:hover,
+body:has(.catalog-page)>.site-header .nav-link.active,
+body:has(.catalog-page)>.site-header .header-notification-link:hover,
+body:has(.catalog-page)>.site-header .header-user-trigger:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Avatar */
+
+body:has(.catalog-page)>.site-header .header-user-avatar {
+  color: var(--opac-white) !important;
+  background: var(--opac-wine) !important;
+  border: 2px solid var(--opac-gold) !important;
+}
+
+/* Menus suspensos */
+
+body:has(.catalog-page)>.site-header .nav-dropdown-menu,
+body:has(.catalog-page)>.site-header .header-user-dropdown {
+  color: var(--opac-text) !important;
+  background: var(--opac-white) !important;
+  background-color: var(--opac-white) !important;
+  border: 1px solid rgba(53, 19, 51, .12) !important;
+  box-shadow: 0 12px 32px rgba(20, 10, 20, .18) !important;
+}
+
+/* Texto dos menus */
+
+body:has(.catalog-page)>.site-header .nav-dropdown-menu a,
+body:has(.catalog-page)>.site-header .nav-dropdown-menu a span,
+body:has(.catalog-page)>.site-header .nav-dropdown-menu a i,
+body:has(.catalog-page)>.site-header .header-user-dropdown a,
+body:has(.catalog-page)>.site-header .header-user-dropdown a span,
+body:has(.catalog-page)>.site-header .header-user-dropdown a strong,
+body:has(.catalog-page)>.site-header .header-user-dropdown a small,
+body:has(.catalog-page)>.site-header .header-user-dropdown a i,
+body:has(.catalog-page)>.site-header .header-user-dropdown .dropdown-section-label,
+body:has(.catalog-page)>.site-header .header-user-dropdown .header-logout-button,
+body:has(.catalog-page)>.site-header .header-user-dropdown .header-logout-button span,
+body:has(.catalog-page)>.site-header .header-user-dropdown .header-logout-button i {
+  color: var(--opac-plum) !important;
+}
+
+/* Hover dos menus */
+
+body:has(.catalog-page)>.site-header .nav-dropdown-menu a:hover,
+body:has(.catalog-page)>.site-header .header-user-dropdown a:hover,
+body:has(.catalog-page)>.site-header .header-user-dropdown .header-logout-button:hover {
+  color: var(--opac-wine) !important;
+  background: #f7f1f4 !important;
+}
+
+body:has(.catalog-page)>.site-header .nav-dropdown-menu a.active,
+body:has(.catalog-page)>.site-header .nav-dropdown-menu a.active i {
+  color: var(--opac-wine) !important;
+}
+
+/* A navbar permanece visível após a hero */
+
+body:has(.catalog-page)>.site-header.is-hero-ended {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+/* ----------------------------------------------------------
+   3. HERO INSTITUCIONAL
+   ---------------------------------------------------------- */
+
+body:has(.catalog-page) .catalog-page-hero {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 540px;
+
+  margin: 0 !important;
+  padding: 120px 5vw 76px !important;
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  color: var(--opac-white);
+
+  background:
+    radial-gradient(circle at 82% 28%,
+      rgba(214, 180, 119, .18),
+      transparent 27%),
+    linear-gradient(115deg,
+      var(--opac-plum) 0%,
+      var(--opac-burgundy) 52%,
+      var(--opac-wine) 100%);
+}
+
+/* Elementos decorativos */
+
+body:has(.catalog-page) .catalog-page-hero::before,
+body:has(.catalog-page) .catalog-page-hero::after {
+  position: absolute;
+  z-index: -1;
+  display: block;
+
+  content: "";
+  pointer-events: none;
+
+  border: 1px solid rgba(230, 201, 143, .16);
+  border-radius: 50%;
+}
+
+body:has(.catalog-page) .catalog-page-hero::before {
+  top: -190px;
+  right: -90px;
+
+  width: 490px;
+  height: 490px;
+
+  box-shadow:
+    0 0 0 35px rgba(230, 201, 143, .035),
+    0 0 0 75px rgba(230, 201, 143, .025);
+}
+
+body:has(.catalog-page) .catalog-page-hero::after {
+  right: 22%;
+  bottom: -220px;
+
+  width: 300px;
+  height: 300px;
+
+  box-shadow: 0 0 0 35px rgba(230, 201, 143, .035);
+}
+
+/* Conteúdo da hero */
+
+body:has(.catalog-page) .catalog-page-hero-content {
+  position: relative;
+  z-index: 1;
+
+  width: min(100%, 1200px);
   margin: 0 auto;
 }
 
-
-/* =========================================================
-   2. CABEÇALHO DO CATÁLOGO
-   ========================================================= */
-
-.catalog-page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-
-  margin-bottom: 18px;
-  padding: 0 0 15px;
-
-  border-bottom: 1px solid var(--catalog-border);
-}
-
-.catalog-page-header>div {
-  min-width: 0;
-}
-
-.catalog-page-header h1 {
-  margin: 0;
-  color: var(--catalog-primary);
-
-  font-family: inherit;
-  font-size: 25px;
-  font-weight: 750;
-  line-height: 1.3;
-  letter-spacing: -0.5px;
-}
-
-.catalog-page-header p {
-  margin: 4px 0 0;
-  color: var(--catalog-muted);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-/* Botão de registo */
-
-.catalog-page .catalog-primary-action {
+body:has(.catalog-page) .catalog-page-hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-
-  flex-shrink: 0;
-  min-height: 36px;
-  padding: 8px 13px;
-
-  border: 1px solid var(--catalog-wine);
-  border-radius: 6px;
-
-  background: var(--catalog-wine);
-  color: #ffffff;
-
-  font-size: 11px;
-  font-weight: 700;
-  text-decoration: none;
-
-  transition:
-    background .2s ease,
-    border-color .2s ease,
-    transform .2s ease;
-}
-
-.catalog-page .catalog-primary-action:hover {
-  border-color: var(--catalog-primary);
-  background: var(--catalog-primary);
-  color: #ffffff;
-  transform: translateY(-1px);
-}
-
-.catalog-page .catalog-primary-action i {
-  font-size: 14px;
-}
-
-
-/* =========================================================
-   3. PAINEL DE PESQUISA
-   ========================================================= */
-
-.catalog-search-panel {
-  margin: 0 0 20px;
-  padding: 15px 17px;
-
-  border: 1px solid var(--catalog-border);
-  border-radius: 8px;
-
-  background: var(--catalog-surface);
-}
-
-.catalog-search-form {
-  display: flex;
-  align-items: flex-end;
   gap: 10px;
 
-  width: 100%;
+  margin-bottom: 22px;
+
+  color: var(--opac-gold-light);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
-.catalog-search-field {
-  flex: 1;
+body:has(.catalog-page) .catalog-page-hero-eyebrow i {
+  font-size: 1.05rem;
+}
+
+body:has(.catalog-page) .catalog-page-hero h1 {
+  max-width: 790px;
+
+  margin: 0;
+
+  color: var(--opac-white);
+  font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+  font-weight: 750;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+body:has(.catalog-page) .catalog-page-hero p {
+  max-width: 650px;
+
+  margin: 22px 0 0;
+
+  color: rgba(255, 255, 255, .82);
+  font-size: clamp(.98rem, 1.5vw, 1.12rem);
+  line-height: 1.8;
+}
+
+/* Hero da listagem */
+
+body:has(.catalog-opac) .catalog-page-hero--listing {
+  min-height: 390px;
+}
+
+/* Hero dos detalhes */
+
+body:has(.catalog-detail-page) .catalog-page-hero--detail {
+  min-height: 390px;
+}
+body:has(.catalog-opac) .catalog-page-hero--listing {
+  min-height: 390px;
+}
+
+/* ----------------------------------------------------------
+   4. CONTEÚDO E CONTENTORES
+   ---------------------------------------------------------- */
+
+body:has(.catalog-page) .catalog-container {
+  width: min(1200px, calc(100% - 48px));
+  max-width: 1200px;
+
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.catalog-page .catalog-container {
+  padding: 36px 0 64px;
+}
+
+/* Cabeçalho das páginas */
+
+.catalog-page .catalog-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+
+  margin: 38px 0 25px;
+}
+
+.catalog-page .catalog-heading-content {
   min-width: 0;
 }
 
-.catalog-search-field label {
-  display: block;
-  margin-bottom: 6px;
+.catalog-page .catalog-page-header h1 {
+  margin: 8px 0;
 
-  color: var(--catalog-text);
-  font-size: 11px;
+  color: var(--opac-plum);
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  line-height: 1.2;
+}
+
+.catalog-page .catalog-page-header p {
+  max-width: 700px;
+
+  margin: 0;
+
+  color: var(--opac-muted);
+  font-size: .9rem;
+  line-height: 1.65;
+}
+
+/* Cabeçalho da página de detalhes */
+
+.catalog-detail-page .catalog-detail-page-header {
+  align-items: center;
+  margin-top: 22px;
+}
+
+/* ----------------------------------------------------------
+   5. PAINEL DE PESQUISA
+   ---------------------------------------------------------- */
+
+.catalog-opac .catalog-search-panel {
+  display: grid;
+  grid-template-columns: minmax(190px, .7fr) minmax(0, 1.8fr);
+  align-items: start;
+  gap: 24px;
+
+  padding: 22px 24px;
+
+  border: 1px solid var(--opac-border);
+  border-radius: 15px;
+
+  background: var(--opac-white);
+  box-shadow: 0 8px 26px rgba(53, 19, 51, .055);
+}
+
+.catalog-opac .catalog-search-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding-top: 5px;
+}
+
+.catalog-opac .catalog-search-heading-icon {
+  display: grid;
+  flex: 0 0 38px;
+
+  width: 38px;
+  height: 38px;
+
+  place-items: center;
+
+  border-radius: 11px;
+
+  color: var(--opac-wine);
+  background: #f7edf1;
+
+  font-size: 1rem;
+}
+
+.catalog-opac .catalog-search-intro h2 {
+  margin: 1px 0 6px;
+
+  color: var(--opac-plum);
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.catalog-opac .catalog-search-intro p {
+  margin: 0;
+
+  color: #786d74;
+  font-size: .78rem;
+  line-height: 1.55;
+}
+
+/* Formulário */
+
+.catalog-opac .catalog-search-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 15px;
+
+  min-width: 0;
+}
+
+.catalog-opac .catalog-filter-field {
+  min-width: 0;
+}
+
+.catalog-opac .catalog-filter-field--title {
+  grid-column: 1 / -1;
+}
+
+.catalog-opac .catalog-filter-field label {
+  display: block;
+
+  margin: 0 0 6px;
+
+  color: #493744;
+  font-size: .75rem;
   font-weight: 700;
 }
 
-.catalog-input-wrapper {
+/* Campos de entrada */
+
+.catalog-opac .catalog-input-wrapper,
+.catalog-opac .catalog-select-wrapper {
   position: relative;
-  display: flex;
-  align-items: center;
-  width: 100%;
+  min-width: 0;
 }
 
-.catalog-search-icon {
+.catalog-opac .catalog-input-wrapper>i,
+.catalog-opac .catalog-select-wrapper>i {
   position: absolute;
+  top: 50%;
   left: 12px;
   z-index: 1;
 
-  display: flex;
-  align-items: center;
+  color: #987b8b;
+  font-size: .88rem;
 
-  color: var(--catalog-muted);
-  font-size: 15px;
   pointer-events: none;
+  transform: translateY(-50%);
 }
 
-.catalog-input-wrapper input {
+.catalog-opac .catalog-input-wrapper input,
+.catalog-opac .catalog-select-wrapper select {
+  display: block;
+
   width: 100%;
+  min-width: 0;
   height: 39px;
 
-  padding: 0 39px 0 36px;
+  padding: 8px 11px 8px 36px;
 
-  border: 1px solid #ded6df;
-  border-radius: 6px;
+  border: 1px solid #e6dce2;
+  border-radius: 8px;
   outline: none;
 
-  background: #ffffff;
-  color: var(--catalog-text);
+  color: var(--opac-text);
+  background: var(--opac-white);
 
-  font-family: inherit;
-  font-size: 12px;
+  font: inherit;
+  font-size: .79rem;
 
-  transition:
-    border-color .2s ease,
-    box-shadow .2s ease;
+  transition: border-color .2s ease, box-shadow .2s ease;
 }
 
-.catalog-input-wrapper input::placeholder {
-  color: #aaa1aa;
-  font-size: 11px;
-}
-
-.catalog-input-wrapper input:focus {
-  border-color: var(--catalog-wine);
+.catalog-opac .catalog-input-wrapper input:focus,
+.catalog-opac .catalog-select-wrapper select:focus {
+  border-color: #a45b76;
   box-shadow: 0 0 0 3px rgba(112, 36, 61, .09);
 }
 
-/* Botão de limpar pesquisa */
+/* Botões da pesquisa */
 
-.catalog-clear-search {
-  position: absolute;
-  right: 7px;
-
+.catalog-opac .catalog-search-actions {
   display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 25px;
-  height: 25px;
-
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-
-  background: transparent;
-  color: var(--catalog-muted);
-
-  font-size: 19px;
-  cursor: pointer;
-}
-
-.catalog-clear-search:hover {
-  background: var(--catalog-soft);
-  color: var(--catalog-wine);
-}
-
-.catalog-clear-search[hidden] {
-  display: none !important;
-}
-
-/* Botão pesquisar */
-
-.catalog-search-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-
-  flex-shrink: 0;
-  min-width: 105px;
-  height: 39px;
-  padding: 0 14px;
-
-  border: 1px solid var(--catalog-wine);
-  border-radius: 6px;
-
-  background: var(--catalog-wine);
-  color: #ffffff;
-
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 700;
-
-  cursor: pointer;
-
-  transition:
-    background .2s ease,
-    border-color .2s ease;
-}
-
-.catalog-search-button:hover {
-  border-color: var(--catalog-primary);
-  background: var(--catalog-primary);
-}
-
-.catalog-search-button i {
-  font-size: 13px;
-}
-
-/* Informação da pesquisa */
-
-.catalog-search-hint {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-
-  margin-top: 10px;
-  padding-top: 9px;
-
-  border-top: 1px solid var(--catalog-border-light);
-
-  color: var(--catalog-muted);
-  font-size: 11px;
-}
-
-.catalog-search-hint strong {
-  color: var(--catalog-primary);
-  font-weight: 700;
-}
-
-.catalog-reset-link {
-  color: var(--catalog-wine);
-  font-size: 11px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.catalog-reset-link:hover {
-  color: var(--catalog-primary);
-  text-decoration: underline;
-}
-
-
-/* =========================================================
-   4. SECÇÃO DE RESULTADOS
-   ========================================================= */
-
-.catalog-results-section {
-  width: 100%;
-  min-width: 0;
-}
-
-.catalog-results-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-
-  margin-bottom: 13px;
-}
-
-.catalog-results-heading h2 {
-  margin: 0;
-  color: var(--catalog-primary);
-
-  font-size: 15px;
-  font-weight: 750;
-  line-height: 1.4;
-}
-
-.catalog-results-heading p {
-  margin: 3px 0 0;
-  color: var(--catalog-muted);
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.catalog-result-total {
-  flex-shrink: 0;
-  padding: 5px 9px;
-
-  border: 1px solid var(--catalog-border);
-  border-radius: 5px;
-
-  background: #ffffff;
-  color: var(--catalog-wine);
-
-  font-size: 10px;
-  font-weight: 700;
-}
-
-
-/* =========================================================
-   5. GRELHA DOS LIVROS
-   ========================================================= */
-
-.catalog-grid,
-.catalog-grid.catalog-grid--compact {
-  display: grid;
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  align-items: stretch;
-  gap: 12px;
-
-  width: 100%;
-  min-width: 0;
-}
-
-/* =========================================================
-   6. CARTÃO INDIVIDUAL DO LIVRO
-   ========================================================= */
-
-.catalog-book-card,
-.catalog-book-card.catalog-book-card--compact {
-  display: flex;
-  flex-direction: column;
-
-  min-width: 0;
-  min-height: 0;
-
-  padding: 13px 14px;
-
-  overflow: hidden;
-
-  border: 1px solid var(--catalog-border);
-  border-radius: 8px;
-
-  background: var(--catalog-surface);
-
-  box-shadow: 0 1px 4px rgba(53, 19, 51, .035);
-
-  transition:
-    border-color .2s ease,
-    box-shadow .2s ease,
-    transform .2s ease;
-}
-
-.catalog-book-card:hover {
-  border-color: #d2bdcb;
-
-  box-shadow: 0 4px 12px rgba(53, 19, 51, .07);
-
-  transform: translateY(-2px);
-}
-
-/* =========================================================
-   7. CONTEÚDO DO CARTÃO
-   ========================================================= */
-
-.catalog-book-content,
-.catalog-book-content.catalog-book-content--compact {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-
-  align-items: stretch;
-  gap: 7px;
-
-  min-width: 0;
-  padding: 0;
-}
-
-.catalog-book-heading {
-  min-width: 0;
-}
-
-/* Categoria */
-
-.catalog-book-category {
-  display: inline-block;
-
-  max-width: 100%;
-  margin: 0 0 5px;
-
-  overflow: hidden;
-
-  color: var(--catalog-wine);
-
-  font-size: 9px;
-  font-weight: 800;
-  line-height: 1.4;
-  letter-spacing: .4px;
-  text-transform: uppercase;
-
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Título */
-
-.catalog-book-title,
-.catalog-book-content h3 {
-  margin: 0;
-
-  color: var(--catalog-primary);
-
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 750;
-  line-height: 1.45;
-
-  overflow-wrap: anywhere;
-}
-
-.catalog-book-title a,
-.catalog-book-content h3 a {
-  color: inherit;
-  text-decoration: none;
-
-  transition: color .2s ease;
-}
-
-.catalog-book-title a:hover,
-.catalog-book-content h3 a:hover {
-  color: var(--catalog-wine);
-}
-
-
-/* =========================================================
-   8. AUTORES
-   ========================================================= */
-
-.catalog-book-author {
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-}
-
-.catalog-meta-label {
-  display: block;
-
-  margin-bottom: 2px;
-
-  color: var(--catalog-light-muted);
-
-  font-size: 9px;
-  font-weight: 750;
-  line-height: 1.4;
-  letter-spacing: .5px;
-  text-transform: uppercase;
-}
-
-.catalog-book-author p {
-  margin: 0;
-
-  color: #645965;
-
-  font-size: 10px;
-  font-weight: 400;
-  line-height: 1.5;
-
-  overflow-wrap: anywhere;
-}
-
-
-/* =========================================================
-   9. METADADOS BIBLIOGRÁFICOS
-   ========================================================= */
-
-.catalog-book-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-
-  gap: 5px 10px;
-
-  width: 100%;
-  min-width: 0;
-
-  margin-top: 2px;
-  padding-top: 7px;
-
-  border-top: 1px solid var(--catalog-border-light);
-}
-
-.catalog-book-meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-
-  min-width: 0;
-
-  color: var(--catalog-muted);
-
-  font-size: 9px;
-  line-height: 1.5;
-
-  overflow-wrap: anywhere;
-}
-
-.catalog-book-meta i {
-  flex-shrink: 0;
-  color: var(--catalog-wine);
-  font-size: 10px;
-}
-
-
-/* =========================================================
-   10. ACÇÃO DO CARTÃO
-   ========================================================= */
-
-.catalog-book-card-actions {
-  display: flex;
-  align-items: center;
-
-  width: 100%;
-  margin-top: auto;
-  padding-top: 8px;
-
-  border-top: 1px solid var(--catalog-border-light);
-}
-
-.catalog-details-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-
-  color: var(--catalog-wine);
-
-  font-size: 10px;
-  font-weight: 750;
-  line-height: 1.4;
-
-  text-decoration: none;
-
-  transition:
-    color .2s ease,
-    gap .2s ease;
-}
-
-.catalog-details-link:hover {
-  gap: 9px;
-  color: var(--catalog-primary);
-}
-
-.catalog-details-link i {
-  font-size: 11px;
-}
-
-
-/* =========================================================
-   11. ESTADO VAZIO
-   ========================================================= */
-
-.catalog-empty {
   grid-column: 1 / -1;
 
-  display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+
+  margin-top: 2px;
+}
+
+.catalog-opac .catalog-search-actions .catalog-search-button,
+.catalog-opac .catalog-search-actions .catalog-reset-button {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 7px;
 
-  min-height: 210px;
-  padding: 30px 20px;
+  width: auto;
+  min-height: 36px;
 
-  border: 1px dashed #dcd0da;
+  padding: 8px 13px;
+
   border-radius: 8px;
 
-  background: #ffffff;
+  font-size: .76rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
 
-  text-align: center;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
 }
 
-.catalog-empty-symbol {
-  display: flex;
+.catalog-opac .catalog-search-actions .catalog-search-button {
+  color: var(--opac-white);
+  background: var(--opac-wine);
+  border: 1px solid var(--opac-wine);
+}
+
+.catalog-opac .catalog-search-actions .catalog-search-button:hover {
+  background: var(--opac-burgundy);
+  border-color: var(--opac-burgundy);
+}
+
+.catalog-opac .catalog-search-actions .catalog-reset-button {
+  color: #654252;
+  background: var(--opac-white);
+  border: 1px solid #e5d8df;
+}
+
+.catalog-opac .catalog-search-actions .catalog-reset-button:hover {
+  background: #f7f1f4;
+  border-color: #d8c3ce;
+}
+
+/* ----------------------------------------------------------
+   6. CARTÕES DOS LIVROS
+   ---------------------------------------------------------- */
+
+.catalog-opac .catalog-book-card--opac .catalog-details-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+
   align-items: center;
   justify-content: center;
+  gap: 8px;
 
-  width: 43px;
-  height: 43px;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100%;
+  min-height: 34px;
 
-  margin-bottom: 12px;
+  padding: 7px 11px;
 
-  border-radius: 50%;
+  border-radius: 8px;
 
-  background: var(--catalog-soft);
-  color: var(--catalog-wine);
-
-  font-size: 20px;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.catalog-empty h3 {
-  margin: 0 0 6px;
-
-  color: var(--catalog-primary);
-
-  font-size: 15px;
-  font-weight: 750;
+.catalog-opac .catalog-book-card--opac .catalog-book-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.catalog-empty p {
-  max-width: 380px;
-  margin: 0;
+/* ----------------------------------------------------------
+   7. BREADCRUMB E BOTÃO DE REGRESSO
+   ---------------------------------------------------------- */
 
-  color: var(--catalog-muted);
-
-  font-size: 11px;
-  line-height: 1.6;
+.catalog-detail-page .catalog-breadcrumb {
+  margin-bottom: 20px;
 }
 
+.catalog-detail-page .catalog-back-link {
+  display: inline-flex;
+  flex: 0 0 auto;
 
-/* =========================================================
-   12. ESTADOS DE INTERACÇÃO
-   ========================================================= */
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 
-.catalog-page a,
-.catalog-page button,
-.catalog-page input {
-  -webkit-tap-highlight-color: transparent;
+  min-height: 37px;
+  padding: 8px 13px;
+
+  border: 1px solid #e7d9e0;
+  border-radius: 8px;
+
+  color: var(--opac-wine);
+  background: var(--opac-white);
+
+  font-size: .78rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: background .2s ease, border-color .2s ease;
 }
 
-.catalog-page button:focus-visible,
-.catalog-page a:focus-visible,
-.catalog-page input:focus-visible {
-  outline: 3px solid rgba(112, 36, 61, .22);
-  outline-offset: 3px;
+.catalog-detail-page .catalog-back-link:hover {
+  background: #f7f1f4;
+  border-color: #d8c3ce;
 }
 
-.catalog-book-card[hidden],
-.catalog-empty[hidden],
-.catalog-clear-search[hidden] {
+/* ----------------------------------------------------------
+   8. RODAPÉ INTERNO ANTIGO
+   ---------------------------------------------------------- */
+
+.catalog-opac .catalog-opac-footer {
   display: none !important;
 }
 
+/* ----------------------------------------------------------
+   9. RESPONSIVIDADE — TABLETS
+   ---------------------------------------------------------- */
 
-/* =========================================================
-   13. TABLETS E ECRÃS INTERMÉDIOS
-   ========================================================= */
+@media (max-width: 900px) {
 
-@media (max-width: 1000px) {
-  .catalog-container {
-    width: calc(100% - 32px);
+  .catalog-opac .catalog-search-panel {
+    grid-template-columns: 1fr;
+    gap: 17px;
   }
 
-  .catalog-grid,
-  .catalog-grid.catalog-grid--compact {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
+  .catalog-opac .catalog-search-intro {
+    padding-top: 0;
   }
 
-  .catalog-book-card,
-  .catalog-book-card.catalog-book-card--compact {
-    padding: 12px;
-  }
 }
 
+/* ----------------------------------------------------------
+   10. RESPONSIVIDADE — TELEMÓVEIS
+   ---------------------------------------------------------- */
 
-/* =========================================================
-   14. TELEMÓVEIS
-   ========================================================= */
+@media (max-width: 768px) {
 
-@media (max-width: 620px) {
-  .catalog-page {
-    padding-top: 12px;
-    padding-bottom: 30px;
+  body:has(.catalog-page) .catalog-page-hero {
+    min-height: 440px;
+    padding: 105px 24px 58px !important;
   }
 
-  .catalog-container {
-    width: calc(100% - 24px);
+  body:has(.catalog-detail-page) .catalog-page-hero--detail {
+    min-height: 340px;
+  }
+body:has(.catalog-opac) .catalog-page-hero--listing {
+  min-height: 340px;
+}
+
+  body:has(.catalog-page) .catalog-page-hero h1 {
+    font-size: clamp(2.2rem, 9vw, 3.2rem);
   }
 
-  /* Cabeçalho */
+  body:has(.catalog-page) .catalog-page-hero p {
+    margin-top: 17px;
+    font-size: .96rem;
+  }
 
-  .catalog-page-header {
+  body:has(.catalog-page) .catalog-container {
+    width: min(100% - 32px, 1200px);
+  }
+
+  body:has(.catalog-page) .catalog-page-header {
     align-items: flex-start;
-    gap: 10px;
-
-    margin-bottom: 14px;
-    padding-bottom: 12px;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 28px;
   }
 
-  .catalog-page-header h1 {
-    font-size: 20px;
+  .catalog-opac .catalog-search-panel {
+    padding: 19px;
   }
 
-  .catalog-page-header p {
-    font-size: 10px;
+}
+
+/* ----------------------------------------------------------
+   11. RESPONSIVIDADE — ECRÃS PEQUENOS
+   ---------------------------------------------------------- */
+
+@media (max-width: 640px) {
+
+  body:has(.catalog-page) .catalog-page-hero {
+    min-height: 390px;
+    padding: 100px 22px 44px !important;
   }
 
-  .catalog-page .catalog-primary-action {
-    min-height: 33px;
-    padding: 7px 9px;
+  body:has(.catalog-detail-page) .catalog-page-hero--detail {
+    min-height: 320px;
+  }
+body:has(.catalog-opac) .catalog-page-hero--listing {
+  min-height: 320px;
+}
 
-    font-size: 10px;
+  body:has(.catalog-page) .catalog-page-hero h1 {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+    letter-spacing: -.035em;
   }
 
-  /* Pesquisa */
+  body:has(.catalog-page) .catalog-page-hero p {
+    font-size: .88rem;
+    line-height: 1.65;
+  }
 
-  .catalog-search-panel {
+  body:has(.catalog-page) .catalog-page-hero-eyebrow {
     margin-bottom: 16px;
-    padding: 12px;
+    font-size: .68rem;
+    letter-spacing: .09em;
   }
 
-  .catalog-search-form {
+  body:has(.catalog-page) .catalog-container {
+    width: calc(100% - 30px);
+  }
+
+  .catalog-page .catalog-container {
+    padding-top: 25px;
+    padding-bottom: 42px;
+  }
+
+  .catalog-opac .catalog-search-panel {
+    padding: 17px;
+    border-radius: 12px;
+  }
+
+  .catalog-opac .catalog-search-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .catalog-opac .catalog-filter-field--title,
+  .catalog-opac .catalog-search-actions {
+    grid-column: 1;
+  }
+
+  .catalog-opac .catalog-search-actions {
     align-items: stretch;
     flex-direction: column;
-    gap: 8px;
   }
 
-  .catalog-search-field label {
-    font-size: 10px;
-  }
-
-  .catalog-input-wrapper input {
-    height: 38px;
-  }
-
-  .catalog-search-button {
+  .catalog-opac .catalog-search-actions .catalog-search-button,
+  .catalog-opac .catalog-search-actions .catalog-reset-button {
     width: 100%;
-    height: 36px;
+    min-height: 40px;
   }
 
-  .catalog-search-hint {
+  .catalog-detail-page .catalog-detail-page-header {
     align-items: flex-start;
-    flex-direction: column;
-    gap: 6px;
   }
 
-  /* Resultados */
-
-  .catalog-results-heading {
-    align-items: flex-start;
-    margin-bottom: 10px;
+  .catalog-detail-page .catalog-back-link {
+    max-width: 100%;
   }
 
-  .catalog-results-heading h2 {
-    font-size: 14px;
-  }
-
-  /* Grelha */
-
-  .catalog-grid,
-  .catalog-grid.catalog-grid--compact {
-    grid-template-columns: 1fr;
-    gap: 9px;
-  }
-
-  /* Cartões */
-
-  .catalog-book-card,
-  .catalog-book-card.catalog-book-card--compact {
-    padding: 12px;
-  }
-
-  .catalog-book-content,
-  .catalog-book-content.catalog-book-content--compact {
-    gap: 6px;
-  }
-
-  .catalog-book-title,
-  .catalog-book-content h3 {
-    font-size: 13px;
-  }
-
-  .catalog-book-author p {
-    font-size: 10px;
-  }
-
-  .catalog-book-meta {
-    gap: 5px 10px;
-  }
-
-  .catalog-book-meta span {
-    font-size: 9px;
-  }
-
-  .catalog-book-card-actions {
-    padding-top: 7px;
-  }
 }
 
+/* ----------------------------------------------------------
+   12. RESPONSIVIDADE — TELEMÓVEIS ESTREITOS
+   ---------------------------------------------------------- */
 
-/* =========================================================
-   15. ECRÃS MUITO PEQUENOS
-   ========================================================= */
+@media (max-width: 480px) {
 
-@media (max-width: 380px) {
-  .catalog-container {
-    width: calc(100% - 18px);
+  body:has(.catalog-page) .catalog-page-hero {
+    min-height: 365px;
+    padding-right: 20px !important;
+    padding-left: 20px !important;
   }
 
-  .catalog-page-header h1 {
-    font-size: 18px;
+  body:has(.catalog-detail-page) .catalog-page-hero--detail {
+    min-height: 300px;
   }
-
-  .catalog-page-header p {
-    font-size: 9px;
-  }
-
-  .catalog-page .catalog-primary-action {
-    gap: 5px;
-    padding: 6px 7px;
-    font-size: 9px;
-  }
-
-  .catalog-book-card,
-  .catalog-book-card.catalog-book-card--compact {
-    padding: 10px;
-  }
-
-  .catalog-book-title,
-  .catalog-book-content h3 {
-    font-size: 12px;
-  }
+body:has(.catalog-opac) .catalog-page-hero--listing {
+  min-height: 300px;
 }
 
+  body:has(.catalog-page) .catalog-page-hero h1 {
+    font-size: 2.05rem;
+  }
 
-/* =========================================================
-   16. ACESSIBILIDADE — MOVIMENTO REDUZIDO
-   ========================================================= */
+  body:has(.catalog-page) .catalog-page-hero p {
+    font-size: .84rem;
+  }
+
+  body:has(.catalog-page) .catalog-container {
+    width: calc(100% - 28px);
+  }
+
+  .catalog-opac .catalog-search-panel {
+    padding: 15px;
+  }
+
+  .catalog-opac .catalog-search-intro {
+    gap: 10px;
+  }
+
+  .catalog-opac .catalog-search-heading-icon {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+  }
+
+}
+
+/* ----------------------------------------------------------
+   13. ACESSIBILIDADE
+   ---------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .catalog-page *,
-  .catalog-page *::before,
-  .catalog-page *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+  body:has(.catalog-page)>.site-header,
+  .catalog-opac .catalog-search-actions button,
+  .catalog-detail-page .catalog-back-link {
+    transition: none !important;
   }
+
 }
+

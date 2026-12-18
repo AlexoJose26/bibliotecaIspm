@@ -2,293 +2,512 @@
 (function () {
     "use strict";
 
-    function iniciarCatalogo() {
-        const grid = document.getElementById("catalogGrid");
+    const Catalogo = {
+        inicializado: false,
 
-        if (!grid || grid.dataset.initialized === "true") {
-            return;
-        }
-
-        grid.dataset.initialized = "true";
-
-        const cards = Array.from(
-            grid.querySelectorAll(".catalog-book-card")
-        );
-
-        const search = document.getElementById("catalogSearch");
-        const clearSearch = document.getElementById("catalogClearSearch");
-        const category = document.getElementById("catalogCategory");
-        const sort = document.getElementById("catalogSort");
-        const resultTotal = document.getElementById("catalogResultTotal");
-        const noResults = document.getElementById("catalogNoResults");
-        const activeFilters = document.getElementById("catalogActiveFilters");
-        const filterDescription = document.getElementById("catalogFilterDescription");
-        const resetFilters = document.getElementById("catalogResetFilters");
-        const emptyReset = document.getElementById("catalogEmptyReset");
-        const viewButtons = document.querySelectorAll(".catalog-view-button");
-
-        if (
-            !search ||
-            !category ||
-            !sort ||
-            !resultTotal
-        ) {
-            return;
-        }
-
-        function normalizar(valor) {
+        normalizar(valor) {
             return String(valor || "")
-                .toLocaleLowerCase("pt")
+                .toLocaleLowerCase("pt-PT")
                 .normalize("NFD")
                 .replace(/[\u0300-\u036f]/g, "")
+                .replace(/\s+/g, " ")
                 .trim();
-        }
+        },
 
-        /*
-         * Construção automática da lista de categorias.
-         * O texto original é mantido na apresentação,
-         * enquanto o valor normalizado é usado no filtro.
-         */
-        const categorias = new Map();
-
-        cards.forEach(function (card) {
-            const categoriaElement = card.querySelector(".catalog-book-category");
-
-            const nome = categoriaElement
-                ? categoriaElement.textContent.trim()
-                : "Sem categoria";
-
-            const chave = normalizar(nome);
-
-            if (chave && !categorias.has(chave)) {
-                categorias.set(chave, nome);
-            }
-        });
-
-        Array.from(categorias.entries())
-            .sort(function (a, b) {
-                return a[1].localeCompare(b[1], "pt");
-            })
-            .forEach(function ([chave, nome]) {
-                const option = document.createElement("option");
-
-                option.value = chave;
-                option.textContent = nome;
-
-                category.appendChild(option);
-            });
-
-        function atualizarContagem(total) {
-            resultTotal.textContent =
-                total + (total === 1 ? " livro" : " livros");
-        }
-
-        function atualizarFiltrosAtivos(termo, categoriaEscolhida) {
-            const existemFiltros = Boolean(termo || categoriaEscolhida);
-
-            if (!activeFilters || !filterDescription) {
+        iniciar() {
+            if (this.inicializado) {
                 return;
             }
 
-            activeFilters.hidden = !existemFiltros;
+            this.inicializado = true;
 
-            if (!existemFiltros) {
-                filterDescription.textContent = "";
+            this.iniciarPesquisa();
+            this.iniciarFiltros();
+            this.iniciarVisualizacao();
+            this.iniciarLimpezaPesquisa();
+            this.iniciarFormularios();
+            this.iniciarDetalhes();
+            this.iniciarConfirmacoes();
+        },
+
+        iniciarPesquisa() {
+            const search = document.getElementById("catalogSearch");
+            const grid = document.getElementById("catalogGrid");
+
+            if (!search || !grid) {
                 return;
             }
 
-            const descricoes = [];
+            const cards = Array.from(
+                grid.querySelectorAll(".catalog-book-card")
+            );
 
-            if (termo) {
-                descricoes.push(
-                    'Pesquisa: "' + search.value.trim() + '"'
-                );
+            const category = document.getElementById("catalogCategory");
+            const sort = document.getElementById("catalogSort");
+            const resultTotal = document.getElementById("catalogResultTotal");
+            const noResults = document.getElementById("catalogNoResults");
+            const activeFilters = document.getElementById("catalogActiveFilters");
+            const filterDescription = document.getElementById("catalogFilterDescription");
+            const clearSearch = document.getElementById("catalogClearSearch");
+
+            /*
+             * Não executar filtros locais se a página estiver
+             * a utilizar exclusivamente a pesquisa do servidor.
+             */
+            if (!cards.length) {
+                return;
             }
 
-            if (categoriaEscolhida) {
-                const opcao = category.options[category.selectedIndex];
-
-                descricoes.push(
-                    "Categoria: " + opcao.textContent
-                );
+            /*
+             * Evita inicializações duplicadas.
+             */
+            if (grid.dataset.searchInitialized === "true") {
+                return;
             }
 
-            filterDescription.textContent = descricoes.join(" · ");
-        }
+            grid.dataset.searchInitialized = "true";
 
-        function obterAno(card) {
-            const ano = Number.parseInt(card.dataset.year, 10);
-            return Number.isNaN(ano) ? 0 : ano;
-        }
+            /*
+             * Guarda a ordem original dos cartões.
+             */
+            const ordemOriginal = new Map(
+                cards.map((card, index) => [card, index])
+            );
 
-        function ordenarCards(lista, criterio) {
-            return lista.sort(function (a, b) {
-                const tituloA = normalizar(a.dataset.title);
-                const tituloB = normalizar(b.dataset.title);
+            /*
+             * Preenche categorias automaticamente apenas
+             * quando o select ainda não possui opções.
+             */
+            if (category && category.options.length <= 1) {
+                const categorias = new Map();
 
-                const autorA = normalizar(a.dataset.author);
-                const autorB = normalizar(b.dataset.author);
+                cards.forEach((card) => {
+                    const elemento = card.querySelector(
+                        ".catalog-book-category"
+                    );
 
-                const anoA = obterAno(a);
-                const anoB = obterAno(b);
+                    const nome = elemento
+                        ? elemento.textContent.trim()
+                        : "";
 
-                switch (criterio) {
-                    case "title-desc":
-                        return tituloB.localeCompare(tituloA, "pt");
+                    const chave = this.normalizar(nome);
 
-                    case "author":
-                        return autorA.localeCompare(autorB, "pt");
+                    if (chave && !categorias.has(chave)) {
+                        categorias.set(chave, nome);
+                    }
+                });
 
-                    case "year-desc":
-                        return (
-                            anoB - anoA ||
-                            tituloA.localeCompare(tituloB, "pt")
-                        );
+                Array.from(categorias.entries())
+                    .sort((a, b) =>
+                        a[1].localeCompare(b[1], "pt-PT")
+                    )
+                    .forEach(([chave, nome]) => {
+                        const option = document.createElement("option");
 
-                    case "year-asc":
-                        return (
-                            anoA - anoB ||
-                            tituloA.localeCompare(tituloB, "pt")
-                        );
+                        option.value = chave;
+                        option.textContent = nome;
 
-                    default:
-                        return tituloA.localeCompare(tituloB, "pt");
-                }
-            });
-        }
+                        category.appendChild(option);
+                    });
+            }
 
-        function atualizar() {
-            const termo = normalizar(search.value);
-            const categoriaEscolhida = category.value;
-            const criterio = sort.value;
+            const obterAno = (card) => {
+                const ano = Number.parseInt(card.dataset.year, 10);
 
-            const filtrados = cards.filter(function (card) {
-                const textoPesquisa = normalizar([
+                return Number.isNaN(ano) ? 0 : ano;
+            };
+
+            const obterTextoPesquisa = (card) => {
+                return this.normalizar([
                     card.dataset.title,
                     card.dataset.author,
                     card.dataset.category,
-                    card.dataset.isbn
+                    card.dataset.isbn,
+                    card.dataset.publisher,
+                    card.dataset.course,
+                    card.textContent
                 ].join(" "));
+            };
 
-                const correspondePesquisa =
-                    !termo || textoPesquisa.includes(termo);
+            const atualizarContagem = (total) => {
+                if (!resultTotal) {
+                    return;
+                }
 
-                const correspondeCategoria =
-                    !categoriaEscolhida ||
-                    normalizar(card.dataset.category) === categoriaEscolhida;
+                resultTotal.textContent =
+                    `${total} ${total === 1 ? "livro" : "livros"}`;
+            };
 
-                return correspondePesquisa && correspondeCategoria;
-            });
+            const atualizarFiltrosAtivos = (termo, categoria) => {
+                if (!activeFilters || !filterDescription) {
+                    return;
+                }
 
-            ordenarCards(filtrados, criterio);
+                const existemFiltros = Boolean(termo || categoria);
 
-            const conjuntoVisivel = new Set(filtrados);
+                activeFilters.hidden = !existemFiltros;
 
-            cards.forEach(function (card) {
-                card.hidden = !conjuntoVisivel.has(card);
-            });
+                if (!existemFiltros) {
+                    filterDescription.textContent = "";
+                    return;
+                }
 
-            /*
-             * Reorganiza os elementos no DOM segundo
-             * o critério de ordenação seleccionado.
-             */
-            filtrados.forEach(function (card) {
-                grid.appendChild(card);
-            });
+                const descricoes = [];
 
-            atualizarContagem(filtrados.length);
+                if (termo) {
+                    descricoes.push(
+                        `Pesquisa: "${search.value.trim()}"`
+                    );
+                }
 
-            if (noResults) {
-                noResults.hidden = filtrados.length !== 0;
-            }
+                if (categoria && category) {
+                    const opcao = category.options[
+                        category.selectedIndex
+                    ];
 
-            atualizarFiltrosAtivos(termo, categoriaEscolhida);
+                    descricoes.push(
+                        `Categoria: ${opcao ? opcao.textContent : categoria}`
+                    );
+                }
 
-            if (clearSearch) {
-                clearSearch.hidden = !search.value;
-            }
-        }
+                filterDescription.textContent = descricoes.join(" · ");
+            };
 
-        function limparFiltros() {
-            search.value = "";
-            category.value = "";
-            sort.value = "title";
+            const ordenarCards = (lista, criterio) => {
+                return lista.sort((a, b) => {
+                    const tituloA = this.normalizar(a.dataset.title);
+                    const tituloB = this.normalizar(b.dataset.title);
 
-            atualizar();
-            search.focus();
-        }
+                    const autorA = this.normalizar(a.dataset.author);
+                    const autorB = this.normalizar(b.dataset.author);
 
-        /*
-         * Pesquisa instantânea.
-         */
-        search.addEventListener("input", atualizar);
+                    switch (criterio) {
+                        case "title-desc":
+                            return tituloB.localeCompare(tituloA, "pt-PT");
 
-        /*
-         * Filtragem por categoria.
-         */
-        category.addEventListener("change", atualizar);
+                        case "author":
+                            return autorA.localeCompare(autorB, "pt-PT");
 
-        /*
-         * Ordenação dos resultados.
-         */
-        sort.addEventListener("change", atualizar);
+                        case "year-desc":
+                            return (
+                                obterAno(b) - obterAno(a) ||
+                                tituloA.localeCompare(tituloB, "pt-PT")
+                            );
 
-        /*
-         * Limpar apenas o campo de pesquisa.
-         */
-        if (clearSearch) {
-            clearSearch.addEventListener("click", function () {
-                search.value = "";
-                atualizar();
-                search.focus();
-            });
-        }
+                        case "year-asc":
+                            return (
+                                obterAno(a) - obterAno(b) ||
+                                tituloA.localeCompare(tituloB, "pt-PT")
+                            );
 
-        /*
-         * Remover todos os filtros.
-         */
-        if (resetFilters) {
-            resetFilters.addEventListener("click", limparFiltros);
-        }
+                        case "original":
+                            return ordemOriginal.get(a) - ordemOriginal.get(b);
 
-        if (emptyReset) {
-            emptyReset.addEventListener("click", limparFiltros);
-        }
+                        default:
+                            return tituloA.localeCompare(tituloB, "pt-PT");
+                    }
+                });
+            };
 
-        /*
-         * Alternar entre grelha e lista.
-         */
-        viewButtons.forEach(function (button) {
-            button.addEventListener("click", function () {
-                const visualizarLista = button.dataset.view === "list";
+            const atualizar = () => {
+                const termo = this.normalizar(search.value);
+                const categoriaEscolhida = category
+                    ? this.normalizar(category.value)
+                    : "";
 
-                grid.classList.toggle(
-                    "catalog-list-view",
-                    visualizarLista
+                const criterio = sort ? sort.value : "title";
+
+                const filtrados = cards.filter((card) => {
+                    const texto = obterTextoPesquisa(card);
+
+                    const correspondePesquisa =
+                        !termo || texto.includes(termo);
+
+                    const categoriaCard = this.normalizar(
+                        card.dataset.category ||
+                        card.querySelector(".catalog-book-category")?.textContent
+                    );
+
+                    const correspondeCategoria =
+                        !categoriaEscolhida ||
+                        categoriaCard === categoriaEscolhida;
+
+                    return correspondePesquisa && correspondeCategoria;
+                });
+
+                ordenarCards(filtrados, criterio);
+
+                const visiveis = new Set(filtrados);
+
+                cards.forEach((card) => {
+                    card.hidden = !visiveis.has(card);
+                });
+
+                filtrados.forEach((card) => {
+                    grid.appendChild(card);
+                });
+
+                atualizarContagem(filtrados.length);
+
+                if (noResults) {
+                    noResults.hidden = filtrados.length !== 0;
+                }
+
+                atualizarFiltrosAtivos(
+                    termo,
+                    categoriaEscolhida
                 );
 
-                viewButtons.forEach(function (item) {
-                    const ativo = item === button;
+                if (clearSearch) {
+                    clearSearch.hidden = !search.value.trim();
+                }
+            };
 
-                    item.classList.toggle("active", ativo);
-                    item.setAttribute("aria-pressed", String(ativo));
+            const limparFiltros = () => {
+                search.value = "";
+
+                if (category) {
+                    category.value = "";
+                }
+
+                if (sort) {
+                    sort.value = "title";
+                }
+
+                atualizar();
+                search.focus();
+            };
+
+            search.addEventListener("input", atualizar);
+
+            if (category) {
+                category.addEventListener("change", atualizar);
+            }
+
+            if (sort) {
+                sort.addEventListener("change", atualizar);
+            }
+
+            if (clearSearch) {
+                clearSearch.addEventListener("click", () => {
+                    search.value = "";
+                    atualizar();
+                    search.focus();
+                });
+            }
+
+            [
+                document.getElementById("catalogResetFilters"),
+                document.getElementById("catalogEmptyReset")
+            ].forEach((button) => {
+                if (button) {
+                    button.addEventListener("click", limparFiltros);
+                }
+            });
+
+            atualizar();
+        },
+
+        iniciarFiltros() {
+            /*
+             * Os filtros GET do Django são enviados normalmente
+             * para o servidor. Não são substituídos por filtros locais.
+             */
+            document.querySelectorAll(
+                "[data-catalog-filter-form]"
+            ).forEach((form) => {
+                if (form.dataset.initialized === "true") {
+                    return;
+                }
+
+                form.dataset.initialized = "true";
+
+                form.addEventListener("keydown", (event) => {
+                    if (
+                        event.key === "Enter" &&
+                        event.target.matches("input")
+                    ) {
+                        form.requestSubmit();
+                    }
                 });
             });
-        });
+        },
 
-        /*
-         * Estado inicial do catálogo.
-         */
-        atualizar();
+        iniciarVisualizacao() {
+            const grid = document.getElementById("catalogGrid");
+
+            if (!grid) {
+                return;
+            }
+
+            const botoes = document.querySelectorAll(
+                ".catalog-view-button"
+            );
+
+            botoes.forEach((button) => {
+                if (button.dataset.initialized === "true") {
+                    return;
+                }
+
+                button.dataset.initialized = "true";
+
+                button.addEventListener("click", () => {
+                    const modo = button.dataset.view;
+
+                    if (!modo) {
+                        return;
+                    }
+
+                    const lista = modo === "list";
+
+                    grid.classList.toggle(
+                        "catalog-list-view",
+                        lista
+                    );
+
+                    botoes.forEach((item) => {
+                        const ativo = item === button;
+
+                        item.classList.toggle("active", ativo);
+                        item.setAttribute(
+                            "aria-pressed",
+                            String(ativo)
+                        );
+                    });
+                });
+            });
+        },
+
+        iniciarLimpezaPesquisa() {
+            document.querySelectorAll(
+                "[data-catalog-clear]"
+            ).forEach((button) => {
+                if (button.dataset.initialized === "true") {
+                    return;
+                }
+
+                button.dataset.initialized = "true";
+
+                button.addEventListener("click", () => {
+                    const targetId = button.dataset.catalogClear;
+                    const campo = document.getElementById(targetId);
+
+                    if (!campo) {
+                        return;
+                    }
+
+                    campo.value = "";
+                    campo.focus();
+
+                    campo.dispatchEvent(
+                        new Event("input", { bubbles: true })
+                    );
+                });
+            });
+        },
+
+        iniciarFormularios() {
+            document.querySelectorAll(
+                ".catalog-form-card form, .catalog-service-form"
+            ).forEach((form) => {
+                if (form.dataset.initialized === "true") {
+                    return;
+                }
+
+                form.dataset.initialized = "true";
+
+                form.addEventListener("submit", () => {
+                    const submitButtons = form.querySelectorAll(
+                        'button[type="submit"], input[type="submit"]'
+                    );
+
+                    submitButtons.forEach((button) => {
+                        if (button.dataset.noLoading === "true") {
+                            return;
+                        }
+
+                        button.disabled = true;
+
+                        if (button.tagName === "BUTTON") {
+                            button.dataset.originalText =
+                                button.innerHTML;
+
+                            button.innerHTML =
+                                '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span> A processar...';
+                        }
+                    });
+                });
+            });
+        },
+
+        iniciarDetalhes() {
+            /*
+             * Permite expandir e recolher blocos informativos
+             * sem depender de código inline nos templates.
+             */
+            document.querySelectorAll(
+                "[data-catalog-toggle]"
+            ).forEach((button) => {
+                if (button.dataset.initialized === "true") {
+                    return;
+                }
+
+                button.dataset.initialized = "true";
+
+                button.addEventListener("click", () => {
+                    const targetId = button.dataset.catalogToggle;
+                    const target = document.getElementById(targetId);
+
+                    if (!target) {
+                        return;
+                    }
+
+                    const vaiAbrir = target.hidden;
+
+                    target.hidden = !vaiAbrir;
+
+                    button.setAttribute(
+                        "aria-expanded",
+                        String(vaiAbrir)
+                    );
+                });
+            });
+        },
+
+        iniciarConfirmacoes() {
+            document.querySelectorAll(
+                "[data-confirm]"
+            ).forEach((elemento) => {
+                if (elemento.dataset.initialized === "true") {
+                    return;
+                }
+
+                elemento.dataset.initialized = "true";
+
+                elemento.addEventListener("click", (event) => {
+                    const mensagem =
+                        elemento.dataset.confirm ||
+                        "Tem a certeza de que pretende continuar?";
+
+                    if (!window.confirm(mensagem)) {
+                        event.preventDefault();
+                    }
+                });
+            });
+        }
+    };
+
+    function iniciar() {
+        Catalogo.iniciar();
     }
 
     if (document.readyState === "loading") {
         document.addEventListener(
             "DOMContentLoaded",
-            iniciarCatalogo,
+            iniciar,
             { once: true }
         );
     } else {
-        iniciarCatalogo();
+        iniciar();
     }
 })();

@@ -23606,3 +23606,325 @@ body.menu-open .menu-toggle {
         height: 54px !important;
     }
 }
+
+
+/* ISPM DIGITAL MOBILE RESPONSIVE - START */
+
+/* Prevenir transbordamento horizontal */
+.digital-page,
+.digital-page *,
+.digital-modal,
+.digital-modal * {
+    box-sizing: border-box;
+}
+
+.digital-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.digital-container {
+    width: min(100% - 32px, 1200px);
+    min-width: 0;
+    margin-inline: auto;
+}
+
+.digital-page img {
+    max-width: 100%;
+}
+
+/* Hero */
+.digital-hero,
+.digital-hero-content,
+.digital-hero-slides,
+.digital-hero-slide {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.digital-hero h1,
+.digital-hero h2,
+.digital-hero p {
+    overflow-wrap: anywhere;
+}
+
+.digital-hero img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Pesquisa */
+.digital-search-panel,
+.digital-search-panel form,
+.digital-search-panel .digital-search,
+.digital-search-panel .digital-search-field {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.digital-search-panel input,
+.digital-search-panel button,
+.digital-search-panel select {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.digital-suggestions {
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.digital-suggestions > * {
+    max-width: 100%;
+}
+
+/* Resultados e cartões */
+.digital-results,
+#digitalResults,
+.digital-results-heading {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.digital-book {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.digital-book img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.digital-book h2,
+.digital-book h3,
+.digital-book p,
+.digital-book span {
+    overflow-wrap: anywhere;
+}
+
+.digital-book button,
+.digital-book a {
+    max-width: 100%;
+}
+
+/* Janela de leitura */
+.digital-modal {
+    max-width: 100vw;
+}
+
+.digital-modal .digital-dialog {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.digital-modal .digital-body,
+.digital-modal .digital-reader-frame {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.digital-modal iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Tablets e telemóveis */
+@media (max-width: 768px) {
+    .digital-container {
+        width: calc(100% - 28px);
+    }
+
+    .digital-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .digital-hero-content {
+        width: 100%;
+        text-align: center;
+    }
+
+    .digital-hero h1 {
+        font-size: clamp(1.65rem, 5vw, 2.25rem);
+        line-height: 1.2;
+    }
+
+    .digital-hero p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .digital-search-panel {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .digital-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .digital-modal {
+        padding: 10px;
+    }
+
+    .digital-modal .digital-dialog {
+        width: 100%;
+        max-height: 94dvh;
+        overflow-y: auto;
+    }
+}
+
+/* Telemóveis */
+@media (max-width: 540px) {
+    .digital-container {
+        width: calc(100% - 24px);
+    }
+
+    .digital-hero {
+        padding: 22px 16px;
+        border-radius: 16px;
+    }
+
+    .digital-hero h1 {
+        font-size: clamp(1.45rem, 7vw, 1.9rem);
+    }
+
+    .digital-hero p {
+        font-size: 0.88rem;
+    }
+
+    .digital-hero-controls {
+        gap: 8px;
+    }
+
+    .digital-search-panel {
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .digital-search-panel form,
+    #digitalSearchForm {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .digital-search-panel input,
+    #digitalSearchInput,
+    #digitalSearchButton {
+        width: 100%;
+        min-height: 46px;
+        font-size: 0.95rem;
+    }
+
+    .digital-suggestions {
+        gap: 7px;
+    }
+
+    .digital-suggestions > * {
+        font-size: 0.78rem;
+    }
+
+    .digital-results,
+    #digitalResults {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .digital-book {
+        width: 100%;
+        padding: 13px;
+    }
+
+    .digital-book h2,
+    .digital-book h3 {
+        font-size: 0.98rem;
+        line-height: 1.4;
+    }
+
+    .digital-book p {
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+    .digital-book button,
+    .digital-book a {
+        min-height: 40px;
+    }
+
+    .digital-results-heading {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .digital-modal {
+        padding: 6px;
+    }
+
+    .digital-modal .digital-dialog {
+        width: 100%;
+        max-height: 96dvh;
+        border-radius: 12px;
+    }
+
+    .digital-modal .digital-header,
+    .digital-modal .digital-footer {
+        padding: 12px;
+    }
+
+    .digital-modal .digital-body {
+        padding: 10px;
+    }
+
+    .digital-modal iframe {
+        min-height: 65dvh;
+    }
+}
+
+/* Ecrãs muito estreitos */
+@media (max-width: 380px) {
+    .digital-container {
+        width: calc(100% - 18px);
+    }
+
+    .digital-hero {
+        padding: 18px 12px;
+    }
+
+    .digital-search-panel {
+        padding: 11px;
+    }
+
+    .digital-book {
+        padding: 10px;
+    }
+
+    .digital-modal .digital-header {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+}
+
+/* Acessibilidade: respeitar preferência por menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    .digital-page *,
+    .digital-modal * {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ISPM DIGITAL MOBILE RESPONSIVE - END */
