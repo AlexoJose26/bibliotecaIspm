@@ -1,13 +1,21 @@
-{% load static %}
+﻿{% load static %}
 
 <footer class="site-footer site-footer--compact" id="contactos">
     <div class="footer-main">
 
         <section class="footer-brand-area">
             <a href="{% url 'pagina_inicial' %}" class="footer-brand">
-                <span class="footer-brand-mark">
-                    <i class="bi bi-book-half" aria-hidden="true"></i>
-                </span>
+                <span class="footer-logo-wrapper">
+    <img
+        src="{% static 'img/ispm-logo.png' %}"
+        alt="Logótipo do Instituto Superior Politécnico do Moxico"
+        class="footer-logo"
+        width="42"
+        height="30"
+        loading="lazy"
+        decoding="async"
+    >
+</span>
                 <span class="footer-brand-text">
                     <strong>Biblioteca ISPM</strong>
                     <span>Conhecimento e investigação</span>

@@ -2297,6 +2297,7 @@
     padding: 15px;
   }
 }
+
 /* === CATALOGO-FILTROS-DROPDOWN-ISPM === */
 
 .catalog-opac .catalog-database-search {
@@ -2343,7 +2344,7 @@
   padding: 0 !important;
 }
 
-.catalog-opac .catalog-database-advanced .catalog-filter-disclosure > summary {
+.catalog-opac .catalog-database-advanced .catalog-filter-disclosure>summary {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -2361,14 +2362,14 @@
   list-style: none !important;
 }
 
-.catalog-opac .catalog-database-advanced .catalog-filter-disclosure > summary:hover,
-.catalog-opac .catalog-database-advanced .catalog-filter-disclosure[open] > summary {
+.catalog-opac .catalog-database-advanced .catalog-filter-disclosure>summary:hover,
+.catalog-opac .catalog-database-advanced .catalog-filter-disclosure[open]>summary {
   background: #70243d !important;
   border-color: #70243d !important;
   color: #fff !important;
 }
 
-.catalog-opac .catalog-database-advanced .catalog-filter-disclosure > summary::-webkit-details-marker {
+.catalog-opac .catalog-database-advanced .catalog-filter-disclosure>summary::-webkit-details-marker {
   display: none !important;
 }
 
@@ -2377,12 +2378,12 @@
 }
 
 /* Esconder o painel quando os filtros estiverem fechados */
-.catalog-opac .catalog-database-advanced .catalog-filter-disclosure:not([open]) > .catalog-advanced-filters {
+.catalog-opac .catalog-database-advanced .catalog-filter-disclosure:not([open])>.catalog-advanced-filters {
   display: none !important;
 }
 
 /* Painel suspenso */
-.catalog-opac .catalog-database-advanced .catalog-filter-disclosure[open] > .catalog-advanced-filters {
+.catalog-opac .catalog-database-advanced .catalog-filter-disclosure[open]>.catalog-advanced-filters {
   position: absolute !important;
   top: calc(100% + 10px) !important;
   right: 0 !important;
@@ -2464,11 +2465,11 @@
   }
 
   .catalog-opac .catalog-database-advanced .catalog-filter-disclosure,
-  .catalog-opac .catalog-database-advanced .catalog-filter-disclosure > summary {
+  .catalog-opac .catalog-database-advanced .catalog-filter-disclosure>summary {
     width: 100% !important;
   }
 
-  .catalog-opac .catalog-database-advanced .catalog-filter-disclosure[open] > .catalog-advanced-filters {
+  .catalog-opac .catalog-database-advanced .catalog-filter-disclosure[open]>.catalog-advanced-filters {
     grid-template-columns: minmax(0, 1fr) !important;
     width: min(420px, calc(100vw - 28px)) !important;
     right: 0 !important;
@@ -2486,6 +2487,3 @@
     width: 100% !important;
   }
 }
-
-/* === FIM CATALOGO-FILTROS-DROPDOWN-ISPM === */
-
