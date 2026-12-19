@@ -84,8 +84,7 @@ título, autor, ISBN, categoria e curso.
                   <option value="">Todas as categorias</option>
 
                   {% for categoria in categorias %}
-                  <option value="{{ categoria.id_categoria }}" {% if
-                    filtros.categoria==categoria.id_categoria|stringformat:"s" %}selected{% endif %}>
+                  <option value="{{ categoria.id_categoria }}" {% if filtros.categoria == categoria.id_categoria|stringformat:"s" %}selected{% endif %}>
                     {{ categoria.nome }}
                   </option>
                   {% endfor %}
@@ -99,8 +98,7 @@ título, autor, ISBN, categoria e curso.
                   <option value="">Todos os cursos</option>
 
                   {% for curso in cursos %}
-                  <option value="{{ curso.id_curso }}" {% if filtros.curso==curso.id_curso|stringformat:"s" %}selected{%
-                    endif %}>
+                  <option value="{{ curso.id_curso }}" {% if filtros.curso == curso.id_curso|stringformat:"s" %}selected{% endif %}>
                     {{ curso.nome }}
                   </option>
                   {% endfor %}
