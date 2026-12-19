@@ -1,14 +1,15 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load static %}
 
 {% block title %}Multas | Biblioteca ISPM{% endblock %}
 
-{% block description %}
-Consulte as multas da Biblioteca ISPM, acompanhe os pagamentos e regularize valores pendentes.
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/multas.css' %}?v=20261219-2">
 {% endblock %}
 
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/portal.css' %}?v=20261124-3">
+
+{% block description %}
+Consulte as multas da Biblioteca ISPM, acompanhe os pagamentos e regularize valores pendentes.
 {% endblock %}
 
 {% block content %}

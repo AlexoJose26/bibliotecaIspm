@@ -1,6 +1,12 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
+{% load static %}
 
 {% block title %}Detalhes da reserva | Biblioteca ISPM{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/reservas.css' %}?v=20261219-2">
+{% endblock %}
+
 
 {% block content %}
 <section class="reservas-page reserva-detalhe-page">

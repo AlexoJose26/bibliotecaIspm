@@ -1,6 +1,12 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
+{% load static %}
 
 {% block title %}Registar Multa | Biblioteca ISPM{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/multas.css' %}?v=20261219-2">
+{% endblock %}
+
 
 {% block description %}
 Registo de uma nova multa associada a um empréstimo da Biblioteca ISPM.

@@ -92,7 +92,6 @@
 
     page.dataset.initialized = "true";
 
-    initDigitalHeroNavbar(page);
 
     const form = page.querySelector("#digitalSearchForm");
     const input = page.querySelector("#digitalSearchInput");

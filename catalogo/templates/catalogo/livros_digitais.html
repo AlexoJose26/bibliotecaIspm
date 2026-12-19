@@ -3,6 +3,11 @@
 
 {% block title %}Biblioteca Digital | Biblioteca ISPM{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/livros-digitais.css' %}?v=20261219-18">
+{% endblock %}
+
+
 {% block description %}
 Pesquisa livros, publicações académicas e recursos digitais na Biblioteca ISPM e consulta as pré-visualizações
 disponíveis directamente no portal.
@@ -11,42 +16,48 @@ disponíveis directamente no portal.
 {% block content %}
 <div class="digital-page" data-search-url="{% url 'pesquisar_livros_digitais' %}">
 
-  <section class="digital-hero" id="inicio-digital">
+  <section class="digital-hero" id="inicio-digital" aria-labelledby="digitalHeroTitle">
     <div class="digital-hero-content">
-      <div class="digital-hero-copy">
-        <h1>
-          Descobre novos conhecimentos.
-          <span>Explora novas leituras.</span>
-        </h1>
-        <p>
-          Pesquisa livros, publicações académicas e materiais
-          de diferentes áreas do conhecimento. Encontra as tuas
-          próximas leituras e consulta as pré-visualizações
-          disponíveis directamente no portal da Biblioteca ISPM.
-        </p>
-        <div class="digital-hero-actions">
-          <a href="#digitalSearchSection" class="digital-hero-button">
-            <i class="bi bi-search" aria-hidden="true"></i>
-            Pesquisar livros
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </a>
+        <div class="digital-hero-copy">
+
+            <h1 id="digitalHeroTitle">
+                O conhecimento abre novos caminhos.
+                <span>Explora novas leituras.</span>
+            </h1>
+
+            <p>
+                Descobre livros, publicações académicas e conteúdos
+                de diferentes áreas do conhecimento. Pesquisa por
+                título, autor ou assunto e consulta as pré-visualizações
+                disponíveis directamente no portal.
+            </p>
+
+            <div class="digital-hero-actions">
+                <a href="#digitalSearchSection" class="digital-hero-button">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    Explorar livros
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+
         </div>
-      </div>
+    </div>
+</section>
+
+
+  <section class="digital-intro-heading" aria-labelledby="digitalIntroTitle">
+    <div class="digital-intro-heading-inner">
+      <span class="digital-eyebrow">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        CATÁLOGO DIGITAL
+      </span>
+      <h2 id="digitalIntroTitle">Encontra a tua próxima leitura</h2>
+      <p>Pesquisa por título, autor ou assunto.</p>
     </div>
   </section>
-
-  <main class="digital-container digital-main">
+<main class="digital-container digital-main">
 
     <section class="digital-search-section" id="digitalSearchSection">
-      <div class="digital-section-heading">
-        <span class="digital-eyebrow">
-          <i class="bi bi-search" aria-hidden="true"></i>
-          CATÁLOGO DIGITAL
-        </span>
-        <h2>Encontra a tua próxima leitura</h2>
-        <p>Pesquisa por título, autor ou assunto.</p>
-      </div>
-
       <form class="digital-search" id="digitalSearchForm" role="search">
         <label class="digital-search-field" for="digitalSearchInput">
           <i class="bi bi-search" aria-hidden="true"></i>

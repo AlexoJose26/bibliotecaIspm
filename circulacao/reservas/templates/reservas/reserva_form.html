@@ -1,6 +1,12 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Registar reserva | Biblioteca ISPM{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/reservas.css' %}?v=20261219-2">
+{% endblock %}
+
 
 {% block content %}
 <section class="reservas-page reserva-form-page">

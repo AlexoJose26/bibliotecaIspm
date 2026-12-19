@@ -1,0 +1,1200 @@
+/* ==========================================================
+   CATÁLOGO ISPM — RESPONSIVIDADE MOBILE ATÉ 220px
+   Não altera o layout de desktop.
+   ========================================================== */
+
+@media (max-width: 768px) {
+
+    body:has(.catalog-page) {
+        overflow-x: hidden;
+    }
+
+    body:has(.catalog-page) .catalog-page,
+    body:has(.catalog-page) .catalog-container,
+    body:has(.catalog-page) .catalog-page-hero,
+    body:has(.catalog-page) .catalog-page-hero-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    body:has(.catalog-page) .catalog-container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    /* Navbar: preservar transparência e alinhar os elementos. */
+    body:has(.catalog-page) .site-header {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    body:has(.catalog-page) .site-header .header-container,
+    body:has(.catalog-page) .site-header .navbar-container,
+    body:has(.catalog-page) .site-header .nav-container {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    body:has(.catalog-page) .site-header .brand-logo-wrapper,
+    body:has(.catalog-page) .site-header .navbar-brand,
+    body:has(.catalog-page) .site-header .brand {
+        min-width: 0;
+        flex-shrink: 1;
+    }
+
+    body:has(.catalog-page) .site-header .brand-logo-wrapper img,
+    body:has(.catalog-page) .site-header .navbar-brand img,
+    body:has(.catalog-page) .site-header .brand img {
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    body:has(.catalog-page) .site-header .header-actions,
+    body:has(.catalog-page) .site-header .navbar-actions {
+        min-width: 0;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Hero */
+    body:has(.catalog-page) .catalog-page-hero {
+        min-height: 0;
+        padding: 32px 0 28px;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero-content {
+        padding: 0 16px;
+        text-align: center;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero h1 {
+        max-width: 100%;
+        font-size: clamp(1.55rem, 5vw, 2.2rem);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero p {
+        max-width: 100%;
+        font-size: 0.94rem;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+    }
+
+    /* Barra de ferramentas */
+    body:has(.catalog-page) .catalog-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    body:has(.catalog-page) .catalog-toolbar > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Pesquisa e filtros */
+    body:has(.catalog-page) .catalog-database-search-section {
+        width: 100%;
+        min-width: 0;
+        padding: 18px 14px;
+        box-sizing: border-box;
+    }
+
+    body:has(.catalog-page) .digital-section-heading {
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    body:has(.catalog-page) .digital-section-heading h2,
+    body:has(.catalog-page) .digital-section-heading h3 {
+        max-width: 100%;
+        font-size: 1.12rem;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.catalog-page) .digital-search,
+    body:has(.catalog-page) .catalog-database-search {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    body:has(.catalog-page) .digital-search input,
+    body:has(.catalog-page) .catalog-database-search input,
+    body:has(.catalog-page) .catalog-filter-field input,
+    body:has(.catalog-page) .catalog-filter-field select {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    body:has(.catalog-page) .catalog-database-advanced,
+    body:has(.catalog-page) .catalog-advanced-filters {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    body:has(.catalog-page) .catalog-advanced-filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    body:has(.catalog-page) .catalog-filter-field {
+        width: 100%;
+        min-width: 0;
+    }
+
+    body:has(.catalog-page) .catalog-advanced-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    body:has(.catalog-page) .catalog-advanced-actions button {
+        max-width: 100%;
+    }
+
+    /* Resultados */
+    body:has(.catalog-page) .catalog-results-section {
+        width: 100%;
+        min-width: 0;
+    }
+
+    body:has(.catalog-page) .catalog-results-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    body:has(.catalog-page) .catalog-results-title {
+        min-width: 0;
+        max-width: 100%;
+        font-size: 1.2rem;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.catalog-page) .catalog-results-counter {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.catalog-page) .catalog-active-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        min-width: 0;
+    }
+
+    /* Dois cartões em ecrãs intermédios. */
+    body:has(.catalog-page) .catalog-grid--opac {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    body:has(.catalog-page) .catalog-book-card--opac {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    body:has(.catalog-page) .catalog-book-card-top,
+    body:has(.catalog-page) .catalog-book-content--opac {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    body:has(.catalog-page) .catalog-book-title {
+        font-size: 1rem;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.catalog-page) .catalog-book-author {
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.catalog-page) .catalog-book-meta--opac,
+    body:has(.catalog-page) .catalog-book-courses {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        min-width: 0;
+    }
+
+    body:has(.catalog-page) .catalog-course-tag {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.catalog-page) .catalog-book-availability {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.catalog-page) .catalog-book-card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    body:has(.catalog-page) .catalog-details-link {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    /* Paginação */
+    body:has(.catalog-page) .catalog-pagination {
+        width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    body:has(.catalog-page) .catalog-pagination-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        max-width: 100%;
+    }
+
+    /* Estado sem resultados e rodapé do catálogo */
+    body:has(.catalog-page) .catalog-empty {
+        width: 100%;
+        min-width: 0;
+        padding: 24px 14px;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.catalog-page) .catalog-opac-footer {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
+/* Telemóveis estreitos */
+@media (max-width: 560px) {
+
+    body:has(.catalog-page) .catalog-container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    body:has(.catalog-page) .catalog-grid--opac {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero {
+        padding-top: 26px;
+        padding-bottom: 24px;
+    }
+
+    body:has(.catalog-page) .catalog-database-search-section {
+        padding: 15px 12px;
+    }
+}
+
+/* Ecrãs até 380px */
+@media (max-width: 380px) {
+
+    body:has(.catalog-page) .catalog-container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero-content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero h1 {
+        font-size: 1.45rem;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero p {
+        font-size: 0.88rem;
+    }
+
+    body:has(.catalog-page) .catalog-book-card--opac {
+        padding: 13px;
+    }
+
+    body:has(.catalog-page) .catalog-book-card-actions > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+/* Ecrãs até 320px */
+@media (max-width: 320px) {
+
+    body:has(.catalog-page) .catalog-container {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero-content {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero h1 {
+        font-size: 1.3rem;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero p {
+        font-size: 0.82rem;
+    }
+
+    body:has(.catalog-page) .catalog-database-search-section {
+        padding: 12px 9px;
+    }
+
+    body:has(.catalog-page) .catalog-results-title {
+        font-size: 1.05rem;
+    }
+
+    body:has(.catalog-page) .catalog-book-card--opac {
+        padding: 11px;
+    }
+
+    body:has(.catalog-page) .catalog-pagination-controls {
+        gap: 4px;
+    }
+}
+
+/* Ecrãs até 260px */
+@media (max-width: 260px) {
+
+    body:has(.catalog-page) .catalog-container {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero-content {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero h1 {
+        font-size: 1.15rem;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero p {
+        font-size: 0.76rem;
+    }
+
+    body:has(.catalog-page) .catalog-book-card--opac {
+        padding: 9px;
+    }
+
+    body:has(.catalog-page) .catalog-book-title {
+        font-size: 0.9rem;
+    }
+
+    body:has(.catalog-page) .catalog-book-author {
+        font-size: 0.78rem;
+    }
+
+    body:has(.catalog-page) .catalog-details-link {
+        font-size: 0.78rem;
+        padding: 8px 9px;
+    }
+}
+
+/* Ecrãs mínimos: 220px */
+@media (max-width: 220px) {
+
+    body:has(.catalog-page) .catalog-container {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero-content {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero h1 {
+        font-size: 1.02rem;
+        line-height: 1.2;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero p {
+        font-size: 0.7rem;
+        line-height: 1.4;
+    }
+
+    body:has(.catalog-page) .catalog-database-search-section {
+        padding: 9px 7px;
+    }
+
+    body:has(.catalog-page) .catalog-results-heading {
+        gap: 6px;
+    }
+
+    body:has(.catalog-page) .catalog-results-title {
+        font-size: 0.95rem;
+    }
+
+    body:has(.catalog-page) .catalog-book-card--opac {
+        padding: 8px;
+    }
+
+    body:has(.catalog-page) .catalog-book-title {
+        font-size: 0.84rem;
+    }
+
+    body:has(.catalog-page) .catalog-book-author,
+    body:has(.catalog-page) .catalog-book-meta--opac,
+    body:has(.catalog-page) .catalog-course-tag,
+    body:has(.catalog-page) .catalog-book-availability {
+        font-size: 0.7rem;
+    }
+
+    body:has(.catalog-page) .catalog-book-card-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body:has(.catalog-page) .catalog-book-card-actions > *,
+    body:has(.catalog-page) .catalog-details-link {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.catalog-page) .catalog-pagination-controls > * {
+        min-width: 0;
+        max-width: 100%;
+        padding: 5px;
+        font-size: 0.68rem;
+    }
+
+    body:has(.catalog-page) .catalog-opac-footer {
+        padding-left: 5px;
+        padding-right: 5px;
+        font-size: 0.68rem;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* ISPM-CATALOGO-NAVBAR-HOMEPAGE-MOBILE-START */
+
+/* Navbar do catálogo: mesmo comportamento da página inicial */
+@media (max-width: 768px) {
+
+    html:has(.catalog-page) {
+        scroll-padding-top: 76px !important;
+    }
+
+    body:has(.catalog-page) .site-header,
+    body:has(.catalog-page) .site-header.is-compact {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 9999 !important;
+
+        width: 100% !important;
+        min-height: 64px !important;
+        height: auto !important;
+        max-height: none !important;
+
+        margin: 0 !important;
+        padding: 6px 0 !important;
+
+        background: transparent !important;
+        background-color: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+
+        overflow: visible !important;
+        box-sizing: border-box !important;
+    }
+
+    body:has(.catalog-page) .site-header::before,
+    body:has(.catalog-page) .site-header::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    body:has(.catalog-page) .site-header *,
+    body:has(.catalog-page) .site-header *::before,
+    body:has(.catalog-page) .site-header *::after {
+        max-height: none !important;
+    }
+
+    body:has(.catalog-page) .brand-logo-wrapper {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+
+    /* A hero começa no topo e passa por trás da navbar fixa */
+    body:has(.catalog-page) .catalog-page {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero {
+        margin-top: 0 !important;
+        padding-top: 88px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Mantém o menu lateral acima do conteúdo */
+    body:has(.catalog-page) .site-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        max-height: 100dvh !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain !important;
+        z-index: 1100 !important;
+    }
+
+    body:has(.catalog-page) .sidebar-overlay {
+        z-index: 1090 !important;
+    }
+
+    /* Ao abrir a sidebar, oculta a navbar e evita botões duplicados */
+    body:has(.catalog-page).menu-open .site-header,
+    body:has(.catalog-page).menu-open .site-header #menuToggle,
+    body:has(.catalog-page).menu-open .site-header .menu-toggle {
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+}
+
+/* Telemóveis estreitos */
+@media (max-width: 480px) {
+
+    body:has(.catalog-page) .site-header,
+    body:has(.catalog-page) .site-header.is-compact {
+        min-height: 60px !important;
+        padding: 6px 0 !important;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero {
+        padding-top: 82px !important;
+    }
+}
+
+/* ISPM-CATALOGO-NAVBAR-HOMEPAGE-MOBILE-END */
+
+/* ISPM-CATALOGO-MOBILE-COMPLETO-START */
+
+/* =====================================================
+   1. ELIMINAR DESLOCAMENTO HORIZONTAL
+   ===================================================== */
+
+@media (max-width: 768px) {
+
+    html:has(.catalog-page),
+    body:has(.catalog-page) {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        overflow-x: clip !important;
+        scroll-padding-top: 76px !important;
+    }
+
+    body:has(.catalog-page) .catalog-page,
+    body:has(.catalog-page) .catalog-page * {
+        box-sizing: border-box !important;
+    }
+
+    body:has(.catalog-page) .catalog-page {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: clip !important;
+    }
+
+    body:has(.catalog-page) .catalog-container,
+    body:has(.catalog-page) .catalog-toolbar,
+    body:has(.catalog-page) .catalog-database-search-section,
+    body:has(.catalog-page) .catalog-results-section,
+    body:has(.catalog-page) .catalog-results-heading,
+    body:has(.catalog-page) .catalog-active-filters,
+    body:has(.catalog-page) .catalog-pagination,
+    body:has(.catalog-page) .catalog-opac-footer {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    body:has(.catalog-page) .catalog-page *,
+    body:has(.catalog-page) .catalog-container *,
+    body:has(.catalog-page) .catalog-results-section * {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.catalog-page) img,
+    body:has(.catalog-page) video,
+    body:has(.catalog-page) iframe {
+        max-width: 100% !important;
+    }
+
+    /* =================================================
+       2. NAVBAR RESPONSIVA
+       ================================================= */
+
+    body:has(.catalog-page) .site-header,
+    body:has(.catalog-page) .site-header.is-compact {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 9999 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 64px !important;
+        height: auto !important;
+        padding: 6px 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+    }
+
+    body:has(.catalog-page) .site-header .header-inner {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        width: calc(100% - 24px) !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        margin-inline: auto !important;
+        padding: 0 !important;
+    }
+
+    body:has(.catalog-page) .site-header .brand {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        align-items: center !important;
+        gap: 7px !important;
+        min-width: 0 !important;
+        width: auto !important;
+        margin: 0 !important;
+    }
+
+    body:has(.catalog-page) .site-header .brand-logo-wrapper {
+        display: flex !important;
+        flex: 0 0 34px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 34px !important;
+        height: 32px !important;
+        min-width: 34px !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+    }
+
+    body:has(.catalog-page) .site-header .brand-logo {
+        display: block !important;
+        width: 34px !important;
+        height: 32px !important;
+        max-width: 34px !important;
+        object-fit: contain !important;
+    }
+
+    body:has(.catalog-page) .site-header .brand-text {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    body:has(.catalog-page) .site-header .brand-text strong {
+        display: block !important;
+        font-size: 12px !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    body:has(.catalog-page) .site-header .brand-institution {
+        display: none !important;
+    }
+
+    body:has(.catalog-page) .site-header .header-actions {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 5px !important;
+        min-width: 0 !important;
+        width: auto !important;
+        margin: 0 !important;
+    }
+
+    body:has(.catalog-page) .site-header .header-notification-link,
+    body:has(.catalog-page) .site-header .header-user-trigger,
+    body:has(.catalog-page) .site-header #menuToggle,
+    body:has(.catalog-page) .site-header .menu-toggle {
+        flex: 0 0 32px !important;
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        max-width: 32px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    body:has(.catalog-page) .site-header .menu-toggle,
+    body:has(.catalog-page) .site-header .menu-toggle i,
+    body:has(.catalog-page) .site-header #menuToggle,
+    body:has(.catalog-page) .site-header #menuToggle i {
+        color: #ffffff !important;
+    }
+
+    body:has(.catalog-page) .site-header::before,
+    body:has(.catalog-page) .site-header::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* =================================================
+       3. HERO RESPONSIVA
+       ================================================= */
+
+    body:has(.catalog-page) .catalog-page-hero {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 88px 18px 30px !important;
+        overflow: hidden !important;
+        border-radius: 0 !important;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-inline: auto !important;
+        padding: 0 !important;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero h1 {
+        max-width: 100% !important;
+        font-size: clamp(1.65rem, 6vw, 2.3rem) !important;
+        line-height: 1.15 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero p {
+        max-width: 100% !important;
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    /* =================================================
+       4. PESQUISA E FILTROS
+       ================================================= */
+
+    body:has(.catalog-page) .catalog-container {
+        padding: 18px 14px !important;
+    }
+
+    body:has(.catalog-page) .catalog-toolbar {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+        padding: 0 !important;
+    }
+
+    body:has(.catalog-page) .catalog-database-search-section {
+        padding: 16px 12px !important;
+        margin: 0 0 18px !important;
+        border-radius: 12px !important;
+    }
+
+    body:has(.catalog-page) .catalog-database-search,
+    body:has(.catalog-page) .catalog-database-advanced,
+    body:has(.catalog-page) .catalog-advanced-filters,
+    body:has(.catalog-page) .catalog-advanced-actions {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.catalog-page) .catalog-database-search {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 9px !important;
+    }
+
+    body:has(.catalog-page) .catalog-advanced-filters {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    body:has(.catalog-page) .catalog-filter-field {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.catalog-page) .catalog-page input,
+    body:has(.catalog-page) .catalog-page select,
+    body:has(.catalog-page) .catalog-page textarea {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        font-size: 14px !important;
+    }
+
+    body:has(.catalog-page) .catalog-advanced-actions {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    /* =================================================
+       5. LIVROS EM COLUNA ÚNICA
+       ================================================= */
+
+    body:has(.catalog-page) .catalog-grid--opac {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-auto-flow: row !important;
+        gap: 14px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    body:has(.catalog-page) .catalog-book-card--opac {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 14px !important;
+        overflow: hidden !important;
+        border-radius: 12px !important;
+    }
+
+    body:has(.catalog-page) .catalog-book-card-top,
+    body:has(.catalog-page) .catalog-book-content--opac {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        gap: 9px !important;
+    }
+
+    body:has(.catalog-page) .catalog-book-title {
+        max-width: 100% !important;
+        font-size: 16px !important;
+        line-height: 1.35 !important;
+        overflow-wrap: anywhere !important;
+        word-break: normal !important;
+    }
+
+    body:has(.catalog-page) .catalog-book-author {
+        max-width: 100% !important;
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.catalog-page) .catalog-book-meta--opac {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: flex-start !important;
+        gap: 7px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    body:has(.catalog-page) .catalog-book-courses {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    body:has(.catalog-page) .catalog-course-tag,
+    body:has(.catalog-page) .catalog-book-availability {
+        max-width: 100% !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+    }
+
+    body:has(.catalog-page) .catalog-book-card-actions {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-top: 10px !important;
+    }
+
+    body:has(.catalog-page) .catalog-details-link {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        max-width: 100% !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    /* =================================================
+       6. TÍTULOS, CONTADORES E PAGINAÇÃO
+       ================================================= */
+
+    body:has(.catalog-page) .catalog-results-heading {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+        margin-bottom: 14px !important;
+    }
+
+    body:has(.catalog-page) .catalog-results-title {
+        max-width: 100% !important;
+        font-size: 19px !important;
+        line-height: 1.3 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.catalog-page) .catalog-results-counter {
+        max-width: 100% !important;
+        font-size: 12px !important;
+        white-space: normal !important;
+    }
+
+    body:has(.catalog-page) .catalog-active-filters {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+    }
+
+    body:has(.catalog-page) .catalog-pagination {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        padding: 12px 0 !important;
+    }
+
+    body:has(.catalog-page) .catalog-pagination-controls {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        max-width: 100% !important;
+        gap: 5px !important;
+    }
+
+    body:has(.catalog-page) .catalog-empty {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 20px 12px !important;
+        overflow-wrap: anywhere !important;
+    }
+}
+
+/* =====================================================
+   7. ECRÃS ATÉ 480 PX
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+    body:has(.catalog-page) .catalog-page-hero {
+        padding: 82px 14px 25px !important;
+    }
+
+    body:has(.catalog-page) .catalog-container {
+        padding: 14px 11px !important;
+    }
+
+    body:has(.catalog-page) .catalog-book-card--opac {
+        padding: 12px !important;
+    }
+
+    body:has(.catalog-page) .catalog-book-title {
+        font-size: 15px !important;
+    }
+
+    body:has(.catalog-page) .catalog-results-title {
+        font-size: 18px !important;
+    }
+
+    body:has(.catalog-page) .site-header .header-inner {
+        width: calc(100% - 18px) !important;
+        gap: 5px !important;
+    }
+
+    body:has(.catalog-page) .site-header .brand {
+        gap: 5px !important;
+    }
+
+    body:has(.catalog-page) .site-header .brand-logo-wrapper,
+    body:has(.catalog-page) .site-header .brand-logo {
+        width: 30px !important;
+        height: 29px !important;
+        min-width: 30px !important;
+        max-width: 30px !important;
+        flex-basis: 30px !important;
+    }
+
+    body:has(.catalog-page) .site-header .brand-text strong {
+        font-size: 11px !important;
+    }
+
+    body:has(.catalog-page) .site-header .header-actions {
+        gap: 3px !important;
+    }
+
+    body:has(.catalog-page) .site-header .header-notification-link,
+    body:has(.catalog-page) .site-header .header-user-trigger,
+    body:has(.catalog-page) .site-header #menuToggle,
+    body:has(.catalog-page) .site-header .menu-toggle {
+        width: 29px !important;
+        height: 30px !important;
+        min-width: 29px !important;
+        max-width: 29px !important;
+        flex-basis: 29px !important;
+    }
+}
+
+/* =====================================================
+   8. ECRÃS MUITO PEQUENOS: 220–360 PX
+   ===================================================== */
+
+@media (max-width: 360px) {
+
+    body:has(.catalog-page) .catalog-page-hero {
+        padding: 80px 12px 22px !important;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero h1 {
+        font-size: 1.55rem !important;
+    }
+
+    body:has(.catalog-page) .catalog-page-hero p {
+        font-size: 13px !important;
+    }
+
+    body:has(.catalog-page) .catalog-container {
+        padding: 12px 9px !important;
+    }
+
+    body:has(.catalog-page) .catalog-book-card--opac {
+        padding: 10px !important;
+    }
+
+    body:has(.catalog-page) .site-header .header-inner {
+        width: calc(100% - 12px) !important;
+        gap: 3px !important;
+    }
+
+    body:has(.catalog-page) .site-header .brand {
+        gap: 4px !important;
+    }
+
+    body:has(.catalog-page) .site-header .brand-logo-wrapper,
+    body:has(.catalog-page) .site-header .brand-logo {
+        width: 27px !important;
+        height: 27px !important;
+        min-width: 27px !important;
+        max-width: 27px !important;
+        flex-basis: 27px !important;
+    }
+
+    body:has(.catalog-page) .site-header .brand-text strong {
+        font-size: 10px !important;
+    }
+
+    body:has(.catalog-page) .site-header .header-actions {
+        gap: 2px !important;
+    }
+
+    body:has(.catalog-page) .site-header .header-notification-link,
+    body:has(.catalog-page) .site-header .header-user-trigger,
+    body:has(.catalog-page) .site-header #menuToggle,
+    body:has(.catalog-page) .site-header .menu-toggle {
+        width: 26px !important;
+        height: 28px !important;
+        min-width: 26px !important;
+        max-width: 26px !important;
+        flex-basis: 26px !important;
+    }
+}
+
+/* ISPM-CATALOGO-MOBILE-COMPLETO-END */

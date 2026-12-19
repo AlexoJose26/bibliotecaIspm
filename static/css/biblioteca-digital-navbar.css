@@ -1,5 +1,5 @@
 /* =========================================================
-   BIBLIOTECA DIGITAL — NAVBAR E HERO
+   BIBLIOTECA DIGITAL â€” NAVBAR E HERO
    Identidade visual ISPM
    ========================================================= */
 
@@ -21,7 +21,7 @@ body:has(.digital-page)>main#conteudo {
 
 body:has(.digital-page) #conteudo>.digital-page {
     position: relative !important;
-    top: -25px !important;
+    top: 0 !important;
     width: 100% !important;
     max-width: none !important;
     margin: 0 !important;
@@ -30,7 +30,7 @@ body:has(.digital-page) #conteudo>.digital-page {
 }
 
 /* ---------------------------------------------------------
-   2. NAVBAR — TRANSPARENTE SOBRE A HERO
+   2. NAVBAR â€” TRANSPARENTE SOBRE A HERO
    O JavaScript controla o limite inferior da hero.
    --------------------------------------------------------- */
 
@@ -71,7 +71,7 @@ body:has(.digital-page)>.site-header .header-inner {
 }
 
 /* ---------------------------------------------------------
-   3. TEXTOS E ÍCONES — BRANCOS, SEM DOURADO
+   3. TEXTOS E ÃCONES â€” BRANCOS, SEM DOURADO
    --------------------------------------------------------- */
 
 body:has(.digital-page)>.site-header,
@@ -150,7 +150,7 @@ body:has(.digital-page)>.site-header .header-user-avatar img {
 }
 
 /* ---------------------------------------------------------
-   6. HERO — IMAGEM DE FUNDO
+   6. HERO â€” IMAGEM DE FUNDO
    --------------------------------------------------------- */
 
 body:has(.digital-page) .digital-hero {
@@ -184,7 +184,7 @@ body:has(.digital-page) .digital-hero {
 }
 
 /* ---------------------------------------------------------
-   7. CONTEÚDO DA HERO
+   7. CONTEÃšDO DA HERO
    --------------------------------------------------------- */
 
 body:has(.digital-page) .digital-hero-content {
@@ -262,7 +262,7 @@ body:has(.digital-page) .digital-hero-content a[href="#digitalSearchSection"] {
 
 /* MARCA INSTITUCIONAL ISPM - NAVBAR */
 
-/* Marca única: imagem e identificação */
+/* Marca Ãºnica: imagem e identificaÃ§Ã£o */
 .site-header .header-inner > .brand {
     display: inline-flex !important;
     flex: 0 0 auto !important;
@@ -293,7 +293,7 @@ body:has(.digital-page) .digital-hero-content a[href="#digitalSearchSection"] {
     overflow: visible !important;
 }
 
-/* Imagem com proporção natural */
+/* Imagem com proporÃ§Ã£o natural */
 .site-header .brand .brand-logo {
     display: block !important;
     width: 100% !important;
@@ -333,7 +333,7 @@ body:has(.digital-page) .digital-hero-content a[href="#digitalSearchSection"] {
     line-height: 1.25 !important;
 }
 
-/* Versão mobile: somente a marca institucional */
+/* VersÃ£o mobile: somente a marca institucional */
 @media (max-width: 590px) {
 
     .site-header {
@@ -385,7 +385,7 @@ body:has(.digital-page) .digital-hero-content a[href="#digitalSearchSection"] {
     }
 }
 
-/* Ecrãs muito estreitos */
+/* EcrÃ£s muito estreitos */
 @media (max-width: 360px) {
     .site-header .header-inner {
         padding-left: 8px !important;
@@ -415,7 +415,7 @@ body:has(.digital-page) .digital-hero-content a[href="#digitalSearchSection"] {
 
 /* CORRECCAO FINAL MARCA NAVBAR */
 
-/* Marca institucional: alinhamento e dimensões */
+/* Marca institucional: alinhamento e dimensÃµes */
 .site-header .brand {
     display: inline-flex !important;
     flex-direction: row !important;
@@ -521,14 +521,14 @@ body:has(.digital-page) .digital-hero-content a[href="#digitalSearchSection"] {
         overflow-wrap: anywhere !important;
     }
 
-    /* Esconder apenas os elementos secundários */
+    /* Esconder apenas os elementos secundÃ¡rios */
     .site-header .desktop-nav,
     .site-header .header-datetime,
     .site-header .header-inner > .nav-link {
         display: none !important;
     }
 
-    /* Não esconder header-actions: contém o menu da sidebar */
+    /* NÃ£o esconder header-actions: contÃ©m o menu da sidebar */
     .site-header .header-actions {
         display: flex !important;
         flex: 0 0 auto !important;
@@ -547,7 +547,7 @@ body:has(.digital-page) .digital-hero-content a[href="#digitalSearchSection"] {
     }
 }
 
-/* Ecrãs de 220px a 260px */
+/* EcrÃ£s de 220px a 260px */
 @media (max-width: 260px) {
     .site-header .header-inner {
         gap: 3px !important;
@@ -647,7 +647,7 @@ body:has(.digital-page) .digital-hero-content a[href="#digitalSearchSection"] {
     margin: 0 !important;
 }
 
-/* Mobile: tudo alinhado numa única linha */
+/* Mobile: tudo alinhado numa Ãºnica linha */
 @media (max-width: 600px) {
     .site-header {
         width: 100% !important;
@@ -743,7 +743,7 @@ body:has(.digital-page) .digital-hero-content a[href="#digitalSearchSection"] {
         padding: 0 !important;
     }
 
-    /* O botão da navbar é o único botão X */
+    /* O botÃ£o da navbar Ã© o Ãºnico botÃ£o X */
     .site-header #menuToggle,
     .site-header .menu-toggle {
         display: inline-flex !important;
@@ -770,7 +770,7 @@ body:has(.digital-page) .digital-hero-content a[href="#digitalSearchSection"] {
     }
 }
 
-/* Ecrãs muito estreitos */
+/* EcrÃ£s muito estreitos */
 @media (max-width: 260px) {
     .site-header .header-inner {
         height: 52px !important;
@@ -847,7 +847,7 @@ html body .site-header .header-inner > a.brand > .brand-logo-wrapper {
     padding: 0 !important;
 }
 
-/* Dimensão efectiva da imagem */
+/* DimensÃ£o efectiva da imagem */
 html body .site-header .header-inner > a.brand > .brand-logo-wrapper > img.brand-logo {
     display: block !important;
     position: static !important;
@@ -948,7 +948,7 @@ html body .site-header .header-inner > a.brand .brand-institution {
     }
 }
 
-/* Ecrãs extremamente estreitos */
+/* EcrÃ£s extremamente estreitos */
 @media (max-width: 260px) {
     html body .site-header .header-inner > a.brand {
         gap: 4px !important;
@@ -977,8 +977,8 @@ html body .site-header .header-inner > a.brand .brand-institution {
 
 
 /* ==========================================================
-   AJUSTE FINAL MOBILE — AVATAR, NOTIFICAÇÕES E MENU
-   Mantém o layout desktop inalterado.
+   AJUSTE FINAL MOBILE â€” AVATAR, NOTIFICAÃ‡Ã•ES E MENU
+   MantÃ©m o layout desktop inalterado.
    ========================================================== */
 
 @media (max-width: 600px) {
@@ -1092,7 +1092,7 @@ html body .site-header .header-inner > a.brand .brand-institution {
     }
 }
 
-/* Telemóveis estreitos */
+/* TelemÃ³veis estreitos */
 @media (max-width: 360px) {
     .site-header .header-actions {
         gap: 4px !important;
@@ -1127,7 +1127,7 @@ html body .site-header .header-inner > a.brand .brand-institution {
     }
 }
 
-/* Ecrãs muito estreitos: conservar os três controlos */
+/* EcrÃ£s muito estreitos: conservar os trÃªs controlos */
 @media (max-width: 260px) {
     .site-header .header-actions {
         gap: 2px !important;

@@ -199,7 +199,7 @@ def livros_digitais(request):
 
     return render(
         request,
-        "core/livros_digitais.html",
+        "catalogo/livros_digitais.html",
         {
             "cursos": cursos,
         },

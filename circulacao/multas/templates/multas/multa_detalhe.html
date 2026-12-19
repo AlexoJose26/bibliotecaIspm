@@ -1,14 +1,16 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load static %}
 
 {% block title %}Detalhes da multa | Biblioteca ISPM{% endblock %}
 
-{% block description %}
-Consulte os detalhes da multa, do empréstimo associado e dos pagamentos.
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pagamentos.css' %}?v=20261219-2">
+<link rel="stylesheet" href="{% static 'css/multas.css' %}?v=20261219-2">
 {% endblock %}
 
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/portal.css' %}?v=20261124-7">
+
+{% block description %}
+Consulte os detalhes da multa, do empréstimo associado e dos pagamentos.
 {% endblock %}
 
 {% block content %}

@@ -1,4 +1,10 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
+
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pagamentos.css' %}?v=20261219-1">
+{% endblock %}
+
 
 {% block title %}Pagamentos de multas | Biblioteca ISPM{% endblock %}
 

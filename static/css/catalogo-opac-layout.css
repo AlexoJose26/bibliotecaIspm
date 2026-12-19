@@ -1,9 +1,4 @@
-﻿/* ==========================================================
-   BIBLIOTECA ISPM — CATÁLOGO OPAC
-   Layout, hero, navbar e responsividade
-   ========================================================== */
-
-:root {
+﻿:root {
   --opac-wine: #70243d;
   --opac-burgundy: #4b172d;
   --opac-plum: #351333;
@@ -380,6 +375,7 @@ body:has(.catalog-opac) .catalog-page-hero--listing {
 body:has(.catalog-detail-page) .catalog-page-hero--detail {
   min-height: 390px;
 }
+
 body:has(.catalog-opac) .catalog-page-hero--listing {
   min-height: 390px;
 }
@@ -806,9 +802,10 @@ body:has(.catalog-page) .catalog-page-header {
   body:has(.catalog-detail-page) .catalog-page-hero--detail {
     min-height: 340px;
   }
-body:has(.catalog-opac) .catalog-page-hero--listing {
-  min-height: 340px;
-}
+
+  body:has(.catalog-opac) .catalog-page-hero--listing {
+    min-height: 340px;
+  }
 
   body:has(.catalog-page) .catalog-page-hero-content {
     width: calc(100% - 36px);
@@ -895,9 +892,10 @@ body:has(.catalog-opac) .catalog-page-hero--listing {
   body:has(.catalog-detail-page) .catalog-page-hero--detail {
     min-height: 320px;
   }
-body:has(.catalog-opac) .catalog-page-hero--listing {
-  min-height: 320px;
-}
+
+  body:has(.catalog-opac) .catalog-page-hero--listing {
+    min-height: 320px;
+  }
 
   body:has(.catalog-page) .catalog-page-hero-content {
     width: calc(100% - 28px);
@@ -1002,80 +1000,80 @@ body:has(.catalog-page) .catalog-page>.catalog-container {
 
 html:has(.catalog-page),
 body:has(.catalog-page) {
-    margin: 0 !important;
-    padding: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 body:has(.catalog-page) {
-    overflow-x: hidden !important;
+  overflow-x: hidden !important;
 }
 
 body:has(.catalog-page) #conteudo {
-    display: block !important;
-    position: relative !important;
-    top: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    transform: none !important;
+  display: block !important;
+  position: relative !important;
+  top: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
 }
 
 /* A página não pode empurrar a hero para baixo */
-body:has(.catalog-page) #conteudo > .catalog-page {
-    position: relative !important;
-    top: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 0 55px !important;
-    transform: none !important;
+body:has(.catalog-page) #conteudo>.catalog-page {
+  position: relative !important;
+  top: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 0 55px !important;
+  transform: none !important;
 }
 
 /* Navbar sobreposta à hero, como na página de detalhes */
 body:has(.catalog-page) .site-header {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    z-index: 99999 !important;
-    width: 100% !important;
-    margin: 0 !important;
-    background: transparent !important;
-    background-color: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 99999 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 body:has(.catalog-page) .site-header .header-inner {
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 /* Mesma posição superior da hero de detalhes */
 body:has(.catalog-page) .catalog-page-hero--listing {
-    position: relative !important;
-    top: 0 !important;
-    margin-top: 0 !important;
-    border-top: 0 !important;
-    transform: none !important;
+  position: relative !important;
+  top: 0 !important;
+  margin-top: 0 !important;
+  border-top: 0 !important;
+  transform: none !important;
 }
 
 /* A hero conserva o fundo e os estilos definidos no catálogo */
 body:has(.catalog-page) .catalog-page-hero--listing {
-    padding-top: 112px !important;
-    padding-bottom: 64px !important;
-    min-height: clamp(390px, 58vh, 540px) !important;
-    box-sizing: border-box !important;
+  padding-top: 112px !important;
+  padding-bottom: 64px !important;
+  min-height: clamp(390px, 58vh, 540px) !important;
+  box-sizing: border-box !important;
 }
 
 @media (max-width: 768px) {
-    body:has(.catalog-page) .catalog-page-hero--listing {
-        padding-top: 100px !important;
-    }
+  body:has(.catalog-page) .catalog-page-hero--listing {
+    padding-top: 100px !important;
+  }
 }
 
 /* FIM — HERO DA LISTAGEM IGUAL À HERO DE DETALHES */
@@ -1085,67 +1083,58 @@ body:has(.catalog-page) .catalog-page-hero--listing {
 /* ISPM_LISTING_HERO_MATCH_DETAIL_START */
 
 body:has(.catalog-opac) .catalog-page .catalog-page-hero--listing {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    min-height: 390px;
-    margin: 0;
-    padding: 112px 0 64px;
-    box-sizing: border-box;
-    overflow: hidden;
-    color: #fff;
-    background-color: #351333;
-    background-image:
-        radial-gradient(
-            circle at 82% 28%,
-            rgba(214, 180, 119, .18),
-            transparent 27%
-        ),
-        linear-gradient(
-            115deg,
-            #351333 0%,
-            #4b172d 52%,
-            #70243d 100%
-        );
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    transform: none;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 390px;
+  margin: 0;
+  padding: 112px 0 64px;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: #fff;
+  background-color: #351333;
+  background-image:
+    radial-gradient(circle at 82% 28%,
+      rgba(214, 180, 119, .18),
+      transparent 27%),
+    linear-gradient(115deg,
+      #351333 0%,
+      #4b172d 52%,
+      #70243d 100%);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
 }
 
-body:has(.catalog-opac) .catalog-page .catalog-page-hero--listing
-.catalog-page-hero-content {
-    position: relative;
-    z-index: 2;
-    width: min(1120px, calc(100% - 48px));
-    margin-inline: auto;
+body:has(.catalog-opac) .catalog-page .catalog-page-hero--listing .catalog-page-hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
 }
 
 body:has(.catalog-opac) .catalog-page .catalog-page-hero--listing h1,
 body:has(.catalog-opac) .catalog-page .catalog-page-hero--listing p {
-    color: #fff;
+  color: #fff;
 }
 
 @media (max-width: 768px) {
-    body:has(.catalog-opac) .catalog-page .catalog-page-hero--listing {
-        min-height: 340px;
-        padding: 96px 0 48px;
-    }
+  body:has(.catalog-opac) .catalog-page .catalog-page-hero--listing {
+    min-height: 340px;
+    padding: 96px 0 48px;
+  }
 }
 
 @media (max-width: 480px) {
-    body:has(.catalog-opac) .catalog-page .catalog-page-hero--listing {
-        min-height: 320px;
-        padding: 82px 0 40px;
-    }
+  body:has(.catalog-opac) .catalog-page .catalog-page-hero--listing {
+    min-height: 320px;
+    padding: 82px 0 40px;
+  }
 
-    body:has(.catalog-opac) .catalog-page .catalog-page-hero--listing
-    .catalog-page-hero-content {
-        width: calc(100% - 28px);
-    }
+  body:has(.catalog-opac) .catalog-page .catalog-page-hero--listing .catalog-page-hero-content {
+    width: calc(100% - 28px);
+  }
 }
-
-/* ISPM_LISTING_HERO_MATCH_DETAIL_END */
-

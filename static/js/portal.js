@@ -1755,9 +1755,9 @@ document.addEventListener("DOMContentLoaded", () => {
             NOS FORMULÃRIOS ADMINISTRATIVOS
     ====================================================== */
 
-    const fotoAdminInput = $("#id_foto_upload");
-    const fotoAdminPreview = $("#fotoAdminPreview");
-    const fotoAdminInicial = $("#fotoAdminInicial");
+    const fotoAdminInput = document.querySelector("#id_foto_upload");
+    const fotoAdminPreview = document.querySelector("#fotoAdminPreview");
+    const fotoAdminInicial = document.querySelector("#fotoAdminInicial");
 
     let fotoAdminTemporaria = null;
 
