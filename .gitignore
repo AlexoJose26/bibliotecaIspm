@@ -1,4 +1,4 @@
-.env
+﻿.env
 .venv/
 __pycache__/
 *.py[cod]
@@ -18,10 +18,14 @@ media/
 !certs/
 certs/*
 !certs/tidb-ca.pem
-# Certificado CA público necessário para a ligação TLS ao TiDB
+# Certificado CA pÃºblico necessÃ¡rio para a ligaÃ§Ã£o TLS ao TiDB
 !certs/
 certs/*
 !certs/tidb-ca.pem
 
 # Backups locais
 backup_media_cloudinary.zip
+
+# Backups temporários dos templates
+core/templates/*.bak-*
+
