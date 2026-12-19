@@ -12,7 +12,7 @@ título, autor, ISBN, categoria e curso.
 <link rel="stylesheet" href="{% static 'css/catalogo.css' %}?v=20261219-4">
 <link rel="stylesheet" href="{% static 'css/catalogo-opac-layout.css' %}?v=20261219-9">
 <link rel="stylesheet" href="{% static 'css/catalogo-redesign.css' %}?v=20261219-recuperado-2">
-  <link rel="stylesheet" href="{% static 'css/catalogo-mobile-220.css' %}?v=20261219-mobile-stack-2">
+<link rel="stylesheet" href="{% static 'css/catalogo-mobile-220.css' %}?v=20261219-mobile-stack-2">
 {% endblock %}
 
 {% block content %}
@@ -21,11 +21,6 @@ título, autor, ISBN, categoria e curso.
 
   <section class="catalog-page-hero catalog-page-hero--listing" aria-label="Apresentação do catálogo">
     <div class="catalog-page-hero-content">
-      <span class="catalog-page-hero-eyebrow">
-        <i class="bi bi-journal-bookmark" aria-hidden="true"></i>
-        Biblioteca Central do ISP-Moxico
-      </span>
-
       <h1>Conhecimento, pesquisa e descoberta.</h1>
       <p>Explore o catálogo bibliográfico e encontre obras de apoio à aprendizagem e à investigação.</p>
     </div>
@@ -89,7 +84,8 @@ título, autor, ISBN, categoria e curso.
                   <option value="">Todas as categorias</option>
 
                   {% for categoria in categorias %}
-                  <option value="{{ categoria.id_categoria }}" {% if filtros.categoria == categoria.id_categoria|stringformat:"s" %}selected{% endif %}>
+                  <option value="{{ categoria.id_categoria }}" {% if
+                    filtros.categoria==categoria.id_categoria|stringformat:"s" %}selected{% endif %}>
                     {{ categoria.nome }}
                   </option>
                   {% endfor %}
@@ -103,7 +99,8 @@ título, autor, ISBN, categoria e curso.
                   <option value="">Todos os cursos</option>
 
                   {% for curso in cursos %}
-                  <option value="{{ curso.id_curso }}" {% if filtros.curso == curso.id_curso|stringformat:"s" %}selected{% endif %}>
+                  <option value="{{ curso.id_curso }}" {% if filtros.curso==curso.id_curso|stringformat:"s" %}selected{%
+                    endif %}>
                     {{ curso.nome }}
                   </option>
                   {% endfor %}
@@ -319,12 +316,3 @@ título, autor, ISBN, categoria e curso.
 
 <script src="{% static 'js/catalogo.js' %}?v=20261218-5" defer></script>
 {% endblock %}
-
-
-
-
-
-
-
-
-
