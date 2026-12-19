@@ -1,0 +1,357 @@
+﻿/* =====================================================
+   RESPONSIVIDADE GLOBAL ISPM
+   Suporte de 1000px até 220px
+   A versão desktop permanece inalterada.
+   ===================================================== */
+
+@media (max-width: 1000px) {
+    html, body {
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    img, picture, video, canvas, iframe, svg {
+        max-width: 100%;
+    }
+
+    #conteudo, main, .main-content, .content-wrapper,
+    .page-content, .container, .container-fluid {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .site-header, .site-header *, #siteSidebar,
+    #siteSidebar *, .site-footer, .site-footer * {
+        min-width: 0;
+    }
+
+    .site-header,
+    .site-header .header-inner {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .site-header .header-inner {
+        flex-wrap: wrap;
+    }
+
+    .site-header .brand,
+    .site-header .brand-text,
+    .site-header .header-actions {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .site-header .header-actions {
+        flex-wrap: wrap;
+    }
+
+    #siteSidebar {
+        width: min(280px, calc(100vw - 16px));
+        max-width: calc(100vw - 16px);
+        overflow-x: hidden;
+    }
+
+    .site-footer {
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .hero, .hero-section, .home-hero, .hero-banner,
+    .hero-inner, .hero-content, .hero-container,
+    .section, .content-section, .info-section,
+    .services-section, .features-section, .catalog-section {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .card, .service-card, .feature-card, .info-card,
+    .book-card, .stat-card, .dashboard-card,
+    .profile-card, .content-card, .panel {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    button, input, select, textarea {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .table-responsive, .table-wrapper, .table-container {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        max-width: 100%;
+    }
+}
+
+/* Tablets e telemóveis */
+
+@media (max-width: 760px) {
+    .hero-grid, .services-grid, .features-grid,
+    .cards-grid, .catalog-grid, .dashboard-grid,
+    .stats-grid, .books-grid, .info-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .site-footer .footer-main {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .section, .content-section, .info-section,
+    .services-section, .features-section, .catalog-section {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+/* Telemóveis */
+
+@media (max-width: 560px) {
+    .site-header {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .site-header .brand img,
+    .site-header .brand-logo,
+    .site-header .brand-logo-wrapper img {
+        max-width: 58px;
+        max-height: 48px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .site-header .brand-text strong {
+        font-size: clamp(11px, 3.5vw, 15px);
+    }
+
+    .site-header .brand-text span {
+        font-size: clamp(9px, 2.8vw, 12px);
+    }
+
+    .hero h1, .hero-section h1, .home-hero h1 {
+        font-size: clamp(22px, 6vw, 34px);
+    }
+
+    .service-card, .feature-card, .info-card,
+    .book-card, .stat-card, .dashboard-card, .card {
+        padding: 12px;
+    }
+}
+
+/* Ecrãs pequenos */
+
+@media (max-width: 400px) {
+    .site-header .brand img,
+    .site-header .brand-logo,
+    .site-header .brand-logo-wrapper img {
+        max-width: 48px;
+        max-height: 42px;
+    }
+
+    .site-header .brand-text strong {
+        font-size: 11px;
+    }
+
+    .site-header .brand-text span {
+        font-size: 9px;
+    }
+
+    .hero h1, .hero-section h1, .home-hero h1 {
+        font-size: 23px;
+    }
+
+    .container, .container-fluid {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .card, .service-card, .feature-card, .info-card,
+    .book-card, .stat-card, .dashboard-card {
+        padding: 10px;
+    }
+}
+
+/* Ecrãs muito pequenos */
+
+@media (max-width: 300px) {
+    .site-header .brand img,
+    .site-header .brand-logo,
+    .site-header .brand-logo-wrapper img {
+        max-width: 38px;
+        max-height: 36px;
+    }
+
+    .site-header .brand-text strong {
+        font-size: 10px;
+    }
+
+    .site-header .brand-text span {
+        font-size: 8px;
+    }
+
+    .site-header .header-actions {
+        gap: 3px;
+    }
+
+    .hero h1, .hero-section h1, .home-hero h1 {
+        font-size: 20px;
+    }
+
+    .container, .container-fluid {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+}
+
+/* Ecrãs até 240px */
+
+@media (max-width: 240px) {
+    .site-header .header-inner {
+        flex-wrap: wrap;
+    }
+
+    .site-header .brand {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+
+    .site-header .header-actions {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .site-header .brand img,
+    .site-header .brand-logo,
+    .site-header .brand-logo-wrapper img {
+        max-width: 34px;
+        max-height: 32px;
+    }
+
+    .hero h1, .hero-section h1, .home-hero h1 {
+        font-size: 18px;
+    }
+
+    .container, .container-fluid {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+}
+
+/* Largura mínima suportada: 220px */
+
+@media (max-width: 220px) {
+    .site-header {
+        padding: 5px 4px;
+    }
+
+    .site-header .header-inner {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .site-header .brand {
+        width: 100%;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .site-header .brand img,
+    .site-header .brand-logo,
+    .site-header .brand-logo-wrapper img {
+        max-width: 30px;
+        max-height: 29px;
+    }
+
+    .site-header .brand-text strong {
+        font-size: 9px;
+    }
+
+    .site-header .brand-text span {
+        font-size: 7px;
+    }
+
+    .site-header .header-actions {
+        width: 100%;
+        justify-content: center;
+    }
+
+    #siteSidebar {
+        width: calc(100vw - 8px);
+        max-width: calc(100vw - 8px);
+        padding: 8px;
+    }
+
+    #conteudo, main, .main-content, .content-wrapper,
+    .page-content, .container, .container-fluid {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    .hero-grid, .services-grid, .features-grid,
+    .cards-grid, .catalog-grid, .dashboard-grid,
+    .stats-grid, .books-grid, .info-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero h1, .hero-section h1, .home-hero h1 {
+        font-size: 17px;
+    }
+
+    .hero p, .hero-section p, .home-hero p {
+        font-size: 11px;
+    }
+
+    .card, .service-card, .feature-card, .info-card,
+    .book-card, .stat-card, .dashboard-card {
+        padding: 7px;
+    }
+
+    button, .btn {
+        font-size: 10px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        font-size: 11px;
+    }
+
+    .site-footer .footer-main {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .site-footer .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* =====================================================
+   NAVBAR DESKTOP
+   Ocultar o botão de menu apenas em ecrãs desktop.
+   ===================================================== */
+
+@media (min-width: 761px) {
+    .site-header #menuToggle,
+    .site-header .menu-toggle {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+}

@@ -3145,7 +3145,7 @@ body .site-header .header-user-trigger::after {
    BIBLIOTECA DIGITAL — NAVBAR SOBRE A HERO
    ===================================================== */
 
-body:has(.digital-page) > .site-header {
+body:has(.digital-page)>.site-header {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
@@ -3161,7 +3161,7 @@ body:has(.digital-page) > .site-header {
     -webkit-backdrop-filter: none !important;
 }
 
-body:has(.digital-page) > main#conteudo {
+body:has(.digital-page)>main#conteudo {
     margin: 0 !important;
     padding: 0 !important;
 }
@@ -3202,7 +3202,7 @@ body:has(.digital-page) .site-header .nav-link.active {
    ========================================================== */
 
 /* Cabeçalho sobreposto à hero */
-body:has(.digital-page) > .site-header {
+body:has(.digital-page)>.site-header {
     position: fixed !important;
     inset: 0 0 auto 0 !important;
     width: 100% !important;
@@ -3225,7 +3225,7 @@ body:has(.digital-page) .site-header .header-inner {
 }
 
 /* A hero começa no topo da página */
-body:has(.digital-page) > main#conteudo {
+body:has(.digital-page)>main#conteudo {
     margin: 0 !important;
     padding: 0 !important;
 }
@@ -3251,15 +3251,15 @@ body:has(.digital-page) .site-header .brand-institution {
 }
 
 /* Navegação principal */
-body:has(.digital-page) .site-header .header-inner > .nav-link,
-body:has(.digital-page) .site-header .desktop-nav > .nav-link,
-body:has(.digital-page) .site-header .desktop-nav > .nav-dropdown > .nav-dropdown-trigger {
+body:has(.digital-page) .site-header .header-inner>.nav-link,
+body:has(.digital-page) .site-header .desktop-nav>.nav-link,
+body:has(.digital-page) .site-header .desktop-nav>.nav-dropdown>.nav-dropdown-trigger {
     color: #fff !important;
 }
 
-body:has(.digital-page) .site-header .header-inner > .nav-link i,
-body:has(.digital-page) .site-header .desktop-nav > .nav-link i,
-body:has(.digital-page) .site-header .desktop-nav > .nav-dropdown > .nav-dropdown-trigger i {
+body:has(.digital-page) .site-header .header-inner>.nav-link i,
+body:has(.digital-page) .site-header .desktop-nav>.nav-link i,
+body:has(.digital-page) .site-header .desktop-nav>.nav-dropdown>.nav-dropdown-trigger i {
     color: inherit !important;
 }
 
@@ -3350,13 +3350,13 @@ body:has(.digital-page) .site-header .header-notifications {
     position: relative;
 }
 
-body:has(.opac-home) > .site-header,
-body:has(.catalog-opac) > .site-header,
-body:has(.catalog-detail-page) > .site-header,
-body:has(.catalog-detail-header) > .site-header,
-body:has(.digital-page) > .site-header,
-body:has(.aquisicao-detail-hero) > .site-header,
-body:has(.circ-detail-hero) > .site-header {
+body:has(.opac-home)>.site-header,
+body:has(.catalog-opac)>.site-header,
+body:has(.catalog-detail-page)>.site-header,
+body:has(.catalog-detail-header)>.site-header,
+body:has(.digital-page)>.site-header,
+body:has(.aquisicao-detail-hero)>.site-header,
+body:has(.circ-detail-hero)>.site-header {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
@@ -3367,12 +3367,12 @@ body:has(.circ-detail-hero) > .site-header {
 }
 
 /* Esconder a navbar quando a hero terminar */
-body:has(.opac-home) > .site-header.is-hero-ended,
-body:has(.catalog-opac) > .site-header.is-hero-ended,
-body:has(.catalog-detail-header) > .site-header.is-hero-ended,
-body:has(.digital-page) > .site-header.is-hero-ended,
-body:has(.aquisicao-detail-hero) > .site-header.is-hero-ended,
-body:has(.circ-detail-hero) > .site-header.is-hero-ended {
+body:has(.opac-home)>.site-header.is-hero-ended,
+body:has(.catalog-opac)>.site-header.is-hero-ended,
+body:has(.catalog-detail-header)>.site-header.is-hero-ended,
+body:has(.digital-page)>.site-header.is-hero-ended,
+body:has(.aquisicao-detail-hero)>.site-header.is-hero-ended,
+body:has(.circ-detail-hero)>.site-header.is-hero-ended {
     opacity: 0 !important;
     visibility: hidden !important;
     pointer-events: none !important;
@@ -3382,7 +3382,7 @@ body:has(.circ-detail-hero) > .site-header.is-hero-ended {
    NAVBAR ISPM — HERO DA PÁGINA DE PERFIL
    ========================================================== */
 
-body:has(.perfil-digital-hero) > .site-header {
+body:has(.perfil-digital-hero)>.site-header {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
@@ -3392,7 +3392,7 @@ body:has(.perfil-digital-hero) > .site-header {
     z-index: 1200 !important;
 }
 
-body:has(.perfil-digital-hero) > .site-header.is-hero-ended {
+body:has(.perfil-digital-hero)>.site-header.is-hero-ended {
     opacity: 0 !important;
     visibility: hidden !important;
     pointer-events: none !important;
@@ -3498,6 +3498,7 @@ body:has(.usuario-detalhe-page) .site-header.is-hero-ended {
 }
 
 @media (max-width: 600px) {
+
     .site-header .brand-logo-wrapper,
     .site-header.is-compact .brand-logo-wrapper {
         width: 52px !important;
@@ -3753,8 +3754,8 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
         box-sizing: border-box;
     }
 
-    .site-header .desktop-nav > .nav-link,
-    .site-header .desktop-nav > details > summary,
+    .site-header .desktop-nav>.nav-link,
+    .site-header .desktop-nav>details>summary,
     .site-header .desktop-nav .header-notification-link,
     .site-header .desktop-nav .header-user-trigger {
         min-width: 0;
@@ -3769,7 +3770,7 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
         box-sizing: border-box;
     }
 
-    .site-header .desktop-nav > details {
+    .site-header .desktop-nav>details {
         min-width: 0;
         max-width: 100%;
     }
@@ -3826,8 +3827,8 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
         gap: 4px;
     }
 
-    .site-header .desktop-nav > .nav-link,
-    .site-header .desktop-nav > details > summary,
+    .site-header .desktop-nav>.nav-link,
+    .site-header .desktop-nav>details>summary,
     .site-header .desktop-nav .header-notification-link,
     .site-header .desktop-nav .header-user-trigger {
         min-height: 32px;
@@ -3875,8 +3876,8 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
         gap: 3px;
     }
 
-    .site-header .desktop-nav > .nav-link,
-    .site-header .desktop-nav > details > summary,
+    .site-header .desktop-nav>.nav-link,
+    .site-header .desktop-nav>details>summary,
     .site-header .desktop-nav .header-notification-link,
     .site-header .desktop-nav .header-user-trigger {
         min-height: 30px;
@@ -3900,8 +3901,8 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
         gap: 2px;
     }
 
-    .site-header .desktop-nav > .nav-link,
-    .site-header .desktop-nav > details > summary,
+    .site-header .desktop-nav>.nav-link,
+    .site-header .desktop-nav>details>summary,
     .site-header .desktop-nav .header-notification-link,
     .site-header .desktop-nav .header-user-trigger {
         padding: 5px;
@@ -3915,6 +3916,7 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
 
 /* Impede que os elementos internos provoquem overflow horizontal */
 @media (max-width: 760px) {
+
     .site-header,
     .site-header *,
     .site-header *::before,
@@ -3922,7 +3924,7 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
         box-sizing: border-box;
     }
 
-    .site-header .desktop-nav > *,
+    .site-header .desktop-nav>*,
     .site-header .brand {
         max-width: 100%;
     }
@@ -4431,7 +4433,7 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
 /* MARCA INSTITUCIONAL ISPM - NAVBAR */
 
 /* Marca única: imagem e identificação */
-.site-header .header-inner > .brand {
+.site-header .header-inner>.brand {
     display: inline-flex !important;
     flex: 0 0 auto !important;
     flex-direction: row !important;
@@ -4520,7 +4522,7 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
         gap: 0 !important;
     }
 
-    .site-header .header-inner > .brand {
+    .site-header .header-inner>.brand {
         display: inline-flex !important;
         flex: 0 1 auto !important;
         max-width: 100% !important;
@@ -4545,7 +4547,7 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
         font-size: 10px !important;
     }
 
-    .site-header .header-inner > .nav-link,
+    .site-header .header-inner>.nav-link,
     .site-header .desktop-nav,
     .site-header .header-datetime,
     .site-header .header-actions {
@@ -4560,7 +4562,7 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
         padding-right: 8px !important;
     }
 
-    .site-header .header-inner > .brand {
+    .site-header .header-inner>.brand {
         gap: 5px !important;
     }
 
@@ -4585,7 +4587,7 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
 /* CORRECCAO NAVBAR MOBILE 220PX - 20261219_112211 */
 
 /* Marca compacta: desktop */
-.site-header .header-inner > .brand {
+.site-header .header-inner>.brand {
     display: inline-flex !important;
     flex-direction: row !important;
     align-items: center !important;
@@ -4653,7 +4655,7 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
         box-sizing: border-box !important;
     }
 
-    .site-header .header-inner > .brand {
+    .site-header .header-inner>.brand {
         display: inline-flex !important;
         flex: 1 1 auto !important;
         flex-direction: row !important;
@@ -4695,7 +4697,7 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
     }
 
     /* Esconder navegação e controlos secundários, não o menu */
-    .site-header .header-inner > .nav-link,
+    .site-header .header-inner>.nav-link,
     .site-header .desktop-nav,
     .site-header .header-datetime,
     .site-header .header-notifications,
@@ -4738,7 +4740,7 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
         padding-right: 5px !important;
     }
 
-    .site-header .header-inner > .brand {
+    .site-header .header-inner>.brand {
         gap: 4px !important;
         max-width: calc(100% - 30px) !important;
     }
@@ -4767,3 +4769,335 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
         height: 30px !important;
     }
 }
+
+
+/* ==========================================================
+   AJUSTE FINAL MOBILE — AVATAR, NOTIFICAÇÕES E MENU
+   Mantém o layout desktop inalterado.
+   ========================================================== */
+
+@media (max-width: 600px) {
+    .site-header .header-actions {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 6px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .site-header .header-notifications,
+    .site-header .header-user-menu {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        align-items: center !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .site-header .header-user-trigger {
+        display: inline-flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .site-header .header-user-avatar {
+        display: flex !important;
+        flex: 0 0 38px !important;
+        width: 38px !important;
+        min-width: 38px !important;
+        height: 38px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+        border-radius: 50% !important;
+    }
+
+    .site-header .header-user-avatar img {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        border-radius: 50% !important;
+    }
+
+    .site-header .header-notification-link {
+        display: inline-flex !important;
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 40px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        padding: 0 !important;
+    }
+
+    .site-header .header-notification-link>i {
+        display: inline-block !important;
+        font-size: 20px !important;
+        line-height: 1 !important;
+    }
+
+    .site-header #menuToggle,
+    .site-header .menu-toggle {
+        display: inline-flex !important;
+        flex: 0 0 42px !important;
+        width: 42px !important;
+        min-width: 42px !important;
+        height: 42px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative !important;
+        z-index: 1205 !important;
+        border-radius: 10px !important;
+    }
+
+    .site-header #menuToggle .menu-icon,
+    .site-header .menu-toggle .menu-icon {
+        display: block !important;
+        width: 26px !important;
+        height: 26px !important;
+        min-width: 26px !important;
+        min-height: 26px !important;
+    }
+
+    .site-header #menuToggle .menu-icon path,
+    .site-header .menu-toggle .menu-icon path {
+        fill: none !important;
+        stroke: currentColor !important;
+        stroke-width: 2.3 !important;
+        stroke-linecap: round !important;
+        stroke-linejoin: round !important;
+    }
+}
+
+/* Telemóveis estreitos */
+@media (max-width: 360px) {
+    .site-header .header-actions {
+        gap: 4px !important;
+    }
+
+    .site-header .header-user-avatar {
+        flex-basis: 34px !important;
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 34px !important;
+    }
+
+    .site-header .header-notification-link {
+        flex-basis: 36px !important;
+        width: 36px !important;
+        min-width: 36px !important;
+        height: 36px !important;
+    }
+
+    .site-header #menuToggle,
+    .site-header .menu-toggle {
+        flex-basis: 38px !important;
+        width: 38px !important;
+        min-width: 38px !important;
+        height: 38px !important;
+    }
+
+    .site-header #menuToggle .menu-icon,
+    .site-header .menu-toggle .menu-icon {
+        width: 24px !important;
+        height: 24px !important;
+    }
+}
+
+/* Ecrãs muito estreitos: conservar os três controlos */
+@media (max-width: 260px) {
+    .site-header .header-actions {
+        gap: 2px !important;
+    }
+
+    .site-header .header-user-avatar {
+        flex-basis: 30px !important;
+        width: 30px !important;
+        min-width: 30px !important;
+        height: 30px !important;
+    }
+
+    .site-header .header-notification-link {
+        flex-basis: 32px !important;
+        width: 32px !important;
+        min-width: 32px !important;
+        height: 32px !important;
+    }
+
+    .site-header #menuToggle,
+    .site-header .menu-toggle {
+        flex-basis: 34px !important;
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 34px !important;
+    }
+
+    .site-header #menuToggle .menu-icon,
+    .site-header .menu-toggle .menu-icon {
+        width: 21px !important;
+        height: 21px !important;
+    }
+}
+
+/* ==========================================================
+   AJUSTE FINO DE ESPACAMENTO DA NAVBAR ISPM
+   ========================================================== */
+
+/* Marca: aproximar a logo do texto */
+.site-header .brand,
+.site-header .brand-logo-wrapper,
+.site-header .brand-text {
+    min-width: 0;
+}
+
+.site-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 0;
+}
+
+.site-header .brand-logo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+.site-header .brand-logo-wrapper img,
+.site-header .brand img {
+    display: block;
+    margin: 0;
+}
+
+/* Texto da marca */
+.site-header .brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    line-height: 1.2;
+}
+
+/* Área dos ícones e acções à direita */
+.site-header .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    margin-left: auto;
+}
+
+/* Aproximar ícones dos respectivos textos */
+.site-header .header-actions > a,
+.site-header .header-actions > button,
+.site-header .header-actions .nav-link,
+.site-header .header-actions .header-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 0;
+}
+
+/* Evitar margens desnecessárias nos ícones */
+.site-header .header-actions i,
+.site-header .header-actions svg,
+.site-header .header-actions .bi {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+/* Evitar que os textos afastem os ícones */
+.site-header .header-actions span,
+.site-header .header-actions .action-text {
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+    .site-header .brand {
+        gap: 5px;
+    }
+
+    .site-header .header-actions {
+        gap: 6px;
+    }
+
+    .site-header .header-actions > a,
+    .site-header .header-actions > button,
+    .site-header .header-actions .nav-link,
+    .site-header .header-actions .header-action {
+        gap: 4px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+    .site-header .brand {
+        gap: 4px;
+    }
+
+    .site-header .header-actions {
+        gap: 5px;
+    }
+}
+
+/* Ecrãs muito pequenos */
+@media (max-width: 400px) {
+    .site-header .brand {
+        gap: 3px;
+    }
+
+    .site-header .header-actions {
+        gap: 4px;
+    }
+
+    .site-header .header-actions > a,
+    .site-header .header-actions > button,
+    .site-header .header-actions .nav-link,
+    .site-header .header-actions .header-action {
+        gap: 3px;
+    }
+}
+
+/* Até 220px */
+@media (max-width: 220px) {
+    .site-header .brand {
+        gap: 3px;
+    }
+
+    .site-header .header-actions {
+        gap: 3px;
+    }
+
+    .site-header .header-actions > a,
+    .site-header .header-actions > button,
+    .site-header .header-actions .nav-link,
+    .site-header .header-actions .header-action {
+        gap: 2px;
+    }
+}
+
+/* FIM DO AJUSTE FINO DE ESPACAMENTO DA NAVBAR ISPM */

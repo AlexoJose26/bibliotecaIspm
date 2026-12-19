@@ -974,3 +974,499 @@ html body .site-header .header-inner > a.brand .brand-institution {
         font-size: 7px !important;
     }
 }
+
+
+/* ==========================================================
+   AJUSTE FINAL MOBILE — AVATAR, NOTIFICAÇÕES E MENU
+   Mantém o layout desktop inalterado.
+   ========================================================== */
+
+@media (max-width: 600px) {
+    .site-header .header-actions {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 6px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .site-header .header-notifications,
+    .site-header .header-user-menu {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        align-items: center !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .site-header .header-user-trigger {
+        display: inline-flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .site-header .header-user-avatar {
+        display: flex !important;
+        flex: 0 0 38px !important;
+        width: 38px !important;
+        min-width: 38px !important;
+        height: 38px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+        border-radius: 50% !important;
+    }
+
+    .site-header .header-user-avatar img {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        border-radius: 50% !important;
+    }
+
+    .site-header .header-notification-link {
+        display: inline-flex !important;
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 40px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        padding: 0 !important;
+    }
+
+    .site-header .header-notification-link > i {
+        display: inline-block !important;
+        font-size: 20px !important;
+        line-height: 1 !important;
+    }
+
+    .site-header #menuToggle,
+    .site-header .menu-toggle {
+        display: inline-flex !important;
+        flex: 0 0 42px !important;
+        width: 42px !important;
+        min-width: 42px !important;
+        height: 42px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative !important;
+        z-index: 1205 !important;
+        border-radius: 10px !important;
+    }
+
+    .site-header #menuToggle .menu-icon,
+    .site-header .menu-toggle .menu-icon {
+        display: block !important;
+        width: 26px !important;
+        height: 26px !important;
+        min-width: 26px !important;
+        min-height: 26px !important;
+    }
+
+    .site-header #menuToggle .menu-icon path,
+    .site-header .menu-toggle .menu-icon path {
+        fill: none !important;
+        stroke: currentColor !important;
+        stroke-width: 2.3 !important;
+        stroke-linecap: round !important;
+        stroke-linejoin: round !important;
+    }
+}
+
+/* Telemóveis estreitos */
+@media (max-width: 360px) {
+    .site-header .header-actions {
+        gap: 4px !important;
+    }
+
+    .site-header .header-user-avatar {
+        flex-basis: 34px !important;
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 34px !important;
+    }
+
+    .site-header .header-notification-link {
+        flex-basis: 36px !important;
+        width: 36px !important;
+        min-width: 36px !important;
+        height: 36px !important;
+    }
+
+    .site-header #menuToggle,
+    .site-header .menu-toggle {
+        flex-basis: 38px !important;
+        width: 38px !important;
+        min-width: 38px !important;
+        height: 38px !important;
+    }
+
+    .site-header #menuToggle .menu-icon,
+    .site-header .menu-toggle .menu-icon {
+        width: 24px !important;
+        height: 24px !important;
+    }
+}
+
+/* Ecrãs muito estreitos: conservar os três controlos */
+@media (max-width: 260px) {
+    .site-header .header-actions {
+        gap: 2px !important;
+    }
+
+    .site-header .header-user-avatar {
+        flex-basis: 30px !important;
+        width: 30px !important;
+        min-width: 30px !important;
+        height: 30px !important;
+    }
+
+    .site-header .header-notification-link {
+        flex-basis: 32px !important;
+        width: 32px !important;
+        min-width: 32px !important;
+        height: 32px !important;
+    }
+
+    .site-header #menuToggle,
+    .site-header .menu-toggle {
+        flex-basis: 34px !important;
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 34px !important;
+    }
+
+    .site-header #menuToggle .menu-icon,
+    .site-header .menu-toggle .menu-icon {
+        width: 21px !important;
+        height: 21px !important;
+    }
+}
+
+
+/* ==========================================================
+   CORRECAO DEFINITIVA NAVBAR E SIDEBAR MOBILE
+   Avatar + notificacoes + menu + fecho da sidebar.
+   Desktop permanece inalterado.
+   ========================================================== */
+
+@media (max-width: 767px) {
+
+    /* Manter os tres controlos visiveis na navbar */
+    html body .site-header .header-actions {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 6px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    html body .site-header .header-notifications,
+    html body .site-header .header-user-menu {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        align-items: center !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    /* Avatar do utilizador */
+    html body .site-header .header-user-trigger {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    html body .site-header .header-user-avatar {
+        display: flex !important;
+        flex: 0 0 38px !important;
+        width: 38px !important;
+        min-width: 38px !important;
+        height: 38px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+        border-radius: 50% !important;
+    }
+
+    html body .site-header .header-user-avatar img {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        border-radius: 50% !important;
+    }
+
+    /* Icone de notificacoes */
+    html body .site-header .header-notification-link {
+        display: inline-flex !important;
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 40px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    html body .site-header .header-notification-link > i {
+        display: inline-block !important;
+        font-size: 20px !important;
+        line-height: 1 !important;
+    }
+
+    /* Botao de menu mais visivel e com melhor resolucao */
+    html body .site-header #menuToggle,
+    html body .site-header .menu-toggle {
+        display: inline-flex !important;
+        flex: 0 0 42px !important;
+        width: 42px !important;
+        min-width: 42px !important;
+        height: 42px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        position: relative !important;
+        z-index: 1205 !important;
+        border-radius: 10px !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    html body .site-header #menuToggle .menu-icon,
+    html body .site-header .menu-toggle .menu-icon {
+        display: block !important;
+        width: 26px !important;
+        height: 26px !important;
+        min-width: 26px !important;
+        min-height: 26px !important;
+    }
+
+    html body .site-header #menuToggle .menu-icon path,
+    html body .site-header .menu-toggle .menu-icon path {
+        fill: none !important;
+        stroke: currentColor !important;
+        stroke-width: 2.4 !important;
+        stroke-linecap: round !important;
+        stroke-linejoin: round !important;
+    }
+
+    /* O botao de fechar deve existir dentro da sidebar.
+       O menu da navbar continua a ser ocultado pelo JS
+       enquanto a sidebar estiver aberta. */
+    html body #siteSidebar .sidebar-close,
+    html body #siteSidebar #sidebarClose {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        cursor: pointer !important;
+    }
+}
+
+/* Telemoveis estreitos */
+@media (max-width: 360px) {
+
+    html body .site-header .header-actions {
+        gap: 4px !important;
+    }
+
+    html body .site-header .header-user-avatar {
+        flex-basis: 34px !important;
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 34px !important;
+    }
+
+    html body .site-header .header-notification-link {
+        flex-basis: 36px !important;
+        width: 36px !important;
+        min-width: 36px !important;
+        height: 36px !important;
+    }
+
+    html body .site-header #menuToggle,
+    html body .site-header .menu-toggle {
+        flex-basis: 38px !important;
+        width: 38px !important;
+        min-width: 38px !important;
+        height: 38px !important;
+    }
+
+    html body .site-header #menuToggle .menu-icon,
+    html body .site-header .menu-toggle .menu-icon {
+        width: 24px !important;
+        height: 24px !important;
+    }
+}
+
+/* Ecras extremamente estreitos */
+@media (max-width: 260px) {
+
+    html body .site-header .header-actions {
+        gap: 2px !important;
+    }
+
+    html body .site-header .header-user-avatar {
+        flex-basis: 30px !important;
+        width: 30px !important;
+        min-width: 30px !important;
+        height: 30px !important;
+    }
+
+    html body .site-header .header-notification-link {
+        flex-basis: 32px !important;
+        width: 32px !important;
+        min-width: 32px !important;
+        height: 32px !important;
+    }
+
+    html body .site-header #menuToggle,
+    html body .site-header .menu-toggle {
+        flex-basis: 34px !important;
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 34px !important;
+    }
+
+    html body .site-header #menuToggle .menu-icon,
+    html body .site-header .menu-toggle .menu-icon {
+        width: 21px !important;
+        height: 21px !important;
+    }
+}
+
+/* FIM DA CORRECAO DEFINITIVA NAVBAR E SIDEBAR MOBILE */
+
+
+/* CORRECAO FINAL MENU MOBILE SIDEBAR */
+@media (max-width: 767px) {
+
+    /* Icone do menu: branco e claramente visivel */
+    html body .site-header #menuToggle,
+    html body .site-header .menu-toggle {
+        color: #ffffff !important;
+    }
+
+    html body .site-header #menuToggle .menu-icon path,
+    html body .site-header .menu-toggle .menu-icon path {
+        stroke: #ffffff !important;
+        stroke-width: 2.6 !important;
+    }
+
+    /* Com a sidebar aberta, retirar a navbar completamente */
+    html body.menu-open .site-header {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    /* Manter apenas o botao cinzento dentro da sidebar */
+    html body #siteSidebar #sidebarClose,
+    html body #siteSidebar .sidebar-close {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #888888 !important;
+        background: #f1f1f1 !important;
+        border: 1px solid #dddddd !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+    }
+
+    html body #siteSidebar #sidebarClose i,
+    html body #siteSidebar .sidebar-close i {
+        color: #888888 !important;
+    }
+}
+/* FIM CORRECAO FINAL MENU MOBILE SIDEBAR */
+
+/* AJUSTE FINAL BOTAO FECHAR SIDEBAR MOBILE */
+@media (max-width: 767px) {
+
+    html body #siteSidebar #sidebarClose,
+    html body #siteSidebar .sidebar-close {
+        display: inline-flex !important;
+        flex: 0 0 32px !important;
+        width: 32px !important;
+        min-width: 32px !important;
+        height: 32px !important;
+        min-height: 32px !important;
+
+        align-items: center !important;
+        justify-content: center !important;
+        align-self: flex-start !important;
+
+        margin-top: -4px !important;
+        padding: 0 !important;
+
+        color: #858585 !important;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 8px !important;
+
+        box-shadow: none !important;
+        text-shadow: none !important;
+        filter: none !important;
+
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+        transform: none !important;
+    }
+
+    html body #siteSidebar #sidebarClose i,
+    html body #siteSidebar .sidebar-close i {
+        color: #858585 !important;
+        font-size: 15px !important;
+        line-height: 1 !important;
+        text-shadow: none !important;
+    }
+
+    html body #siteSidebar #sidebarClose:hover,
+    html body #siteSidebar .sidebar-close:hover,
+    html body #siteSidebar #sidebarClose:focus,
+    html body #siteSidebar .sidebar-close:focus {
+        background: transparent !important;
+        box-shadow: none !important;
+        outline-offset: 2px;
+    }
+}
+/* FIM AJUSTE FINAL BOTAO FECHAR SIDEBAR MOBILE */
