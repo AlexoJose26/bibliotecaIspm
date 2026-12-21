@@ -103,11 +103,6 @@
     const searchUrl = page.dataset.searchUrl;
 
     const readerModal = page.querySelector("#digitalReaderModal");
-
-    // Evita que contentores com transform/overflow limitem a modal.
-    if (readerModal && readerModal.parentElement !== document.body) {
-      document.body.appendChild(readerModal);
-    }
     const readerTitle = page.querySelector("#digitalReaderTitle");
     const readerFrame = page.querySelector("#digitalReaderFrame");
     const readerLoading = page.querySelector("#digitalReaderLoading");
