@@ -5904,3 +5904,139 @@ body:has(.digital-page):not(.menu-open) .site-header {
 }
 
 /* ISPM-MOBILE-NAVBAR-ICONS-RESTORE-20261219-END */
+
+
+/* ISPM-RESPONSIVE-FIX-20261221 */
+@media (max-width: 768px) {
+    body:has(.digital-page) .site-header .header-inner,
+    body:has(.catalog-page) .site-header .header-inner {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        gap: 5px !important;
+        box-sizing: border-box !important;
+    }
+
+    body:has(.digital-page) .site-header .brand,
+    body:has(.catalog-page) .site-header .brand {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+    }
+
+    body:has(.digital-page) .site-header .header-actions,
+    body:has(.catalog-page) .site-header .header-actions {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 5px !important;
+        min-width: max-content !important;
+        margin-left: auto !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    body:has(.digital-page) .site-header .header-notification-link,
+    body:has(.catalog-page) .site-header .header-notification-link,
+    body:has(.digital-page) .site-header .header-user-trigger,
+    body:has(.catalog-page) .site-header .header-user-trigger,
+    body:has(.digital-page) .site-header .menu-toggle,
+    body:has(.catalog-page) .site-header .menu-toggle {
+        display: inline-flex !important;
+        flex: 0 0 auto !important;
+        align-items: center !important;
+        justify-content: center !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    body:has(.digital-page) .site-header .header-user-avatar,
+    body:has(.catalog-page) .site-header .header-user-avatar {
+        display: grid !important;
+        flex: 0 0 31px !important;
+        width: 31px !important;
+        height: 31px !important;
+        min-width: 31px !important;
+        min-height: 31px !important;
+        overflow: hidden !important;
+        border-radius: 50% !important;
+    }
+
+    body:has(.digital-page) .site-header .header-user-avatar img,
+    body:has(.catalog-page) .site-header .header-user-avatar img {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        border-radius: 50% !important;
+    }
+
+    body:has(.digital-page) .site-header .header-notification-link i,
+    body:has(.catalog-page) .site-header .header-notification-link i {
+        display: inline-block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        color: #ffffff !important;
+    }
+
+    body:has(.digital-page) .site-header .menu-toggle,
+    body:has(.catalog-page) .site-header .menu-toggle {
+        color: #ffffff !important;
+    }
+
+    body:has(.digital-page) .site-header .menu-toggle svg,
+    body:has(.catalog-page) .site-header .menu-toggle svg {
+        stroke: #ffffff !important;
+    }
+}
+
+@media (max-width: 380px) {
+    body:has(.digital-page) .site-header .header-inner,
+    body:has(.catalog-page) .site-header .header-inner {
+        padding-left: 7px !important;
+        padding-right: 7px !important;
+        gap: 3px !important;
+    }
+
+    body:has(.digital-page) .site-header .brand,
+    body:has(.catalog-page) .site-header .brand {
+        gap: 4px !important;
+    }
+
+    body:has(.digital-page) .site-header .brand-institution,
+    body:has(.catalog-page) .site-header .brand-institution {
+        display: none !important;
+    }
+
+    body:has(.digital-page) .site-header .brand-text strong,
+    body:has(.catalog-page) .site-header .brand-text strong {
+        font-size: 10px !important;
+    }
+
+    body:has(.digital-page) .site-header .header-actions,
+    body:has(.catalog-page) .site-header .header-actions {
+        gap: 2px !important;
+    }
+
+    body:has(.digital-page) .site-header .header-notification-link,
+    body:has(.catalog-page) .site-header .header-notification-link,
+    body:has(.digital-page) .site-header .menu-toggle,
+    body:has(.catalog-page) .site-header .menu-toggle {
+        width: 29px !important;
+        height: 32px !important;
+        min-width: 29px !important;
+    }
+}
+
+/* ISPM-RESPONSIVE-FIX-20261221-END */

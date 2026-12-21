@@ -2872,3 +2872,31 @@
         min-width: 25px !important;
     }
 }
+
+
+/* ISPM-RESPONSIVE-FIX-20261221 */
+@media (max-width: 768px) {
+    body:has(.catalog-page) > .site-header .header-inner {
+        flex-wrap: nowrap !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+
+    body:has(.catalog-page) > .site-header .header-actions {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        flex: 0 0 auto !important;
+        align-items: center !important;
+        margin-left: auto !important;
+    }
+
+    body:has(.catalog-page) > .site-header .header-notification-link,
+    body:has(.catalog-page) > .site-header .header-user-trigger,
+    body:has(.catalog-page) > .site-header .header-user-avatar,
+    body:has(.catalog-page) > .site-header .menu-toggle {
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+}
+/* ISPM-RESPONSIVE-FIX-20261221-END */
