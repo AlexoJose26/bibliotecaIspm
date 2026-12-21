@@ -1,4 +1,4 @@
-﻿/* =====================================================
+/* =====================================================
    RESPONSIVIDADE GLOBAL ISPM
    Suporte de 1000px até 220px
    A versão desktop permanece inalterada.
@@ -2595,5 +2595,31 @@
         pointer-events: auto !important;
         height: 100vh !important;
         height: 100dvh !important;
+    }
+}
+
+/* ISPM-MOBILE-SIDEBAR-LAYER-PERMANENT-20261221 */
+
+/* Quando a sidebar abre, a navbar deixa de participar na sobreposicao. */
+@media (max-width: 991px) {
+    html body.menu-open .site-header,
+    html body.menu-open header.site-header {
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        z-index: -1 !important;
+    }
+
+    html body.menu-open #siteSidebar,
+    html body.menu-open .site-sidebar {
+        position: fixed !important;
+        z-index: 1100 !important;
+        isolation: isolate !important;
+        pointer-events: auto !important;
+    }
+
+    html body.menu-open #sidebarOverlay,
+    html body.menu-open .sidebar-overlay {
+        z-index: 1090 !important;
     }
 }
