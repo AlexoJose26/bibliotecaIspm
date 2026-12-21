@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   "use strict";
 
 
@@ -133,7 +133,7 @@
       !externalPreview ||
       !closeReaderButton
     ) {
-      console.error("Biblioteca Digital: faltam elementos necessÃƒÂ¡rios.");
+      console.error("Biblioteca Digital: faltam elementos necessários.");
       page.dataset.initialized = "false";
       page.digitalNavbarCleanup?.();
       return;
@@ -231,8 +231,8 @@
         pdfUrl,
         externalUrl: readerUrl || pdfUrl,
         label: isPdf
-          ? "PDF disponÃƒÂ­vel"
-          : "PrÃƒÂ©-visualizaÃƒÂ§ÃƒÂ£o online",
+          ? "PDF disponível"
+          : "Pré-visualização online",
         icon: isPdf
           ? "bi bi-file-earmark-pdf"
           : "bi bi-book-half"
@@ -356,13 +356,13 @@
         createElement(
           "h3",
           "",
-          info.title || "TÃƒÂ­tulo nÃƒÂ£o disponÃƒÂ­vel"
+          info.title || "Título não disponível"
         )
       );
 
       const authors = Array.isArray(info.authors)
         ? info.authors.join(", ")
-        : "Autor nÃƒÂ£o identificado";
+        : "Autor não identificado";
 
       content.appendChild(
         createElement("p", "digital-book-authors", authors)
@@ -474,8 +474,8 @@
         clearTimeout(readerTimer);
 
         showReaderMessage(
-          "NÃƒÂ£o foi possÃƒÂ­vel carregar o livro",
-          "O visualizador do Google Books nÃƒÂ£o conseguiu carregar esta publicaÃƒÂ§ÃƒÂ£o. Podes tentar novamente mais tarde."
+          "Não foi possível carregar o livro",
+          "O visualizador do Google Books não conseguiu carregar esta publicação. Podes tentar novamente mais tarde."
         );
       };
 
@@ -484,8 +484,8 @@
       readerTimer = setTimeout(() => {
         if (!readerLoading.hidden) {
           showReaderMessage(
-            "O livro estÃƒÂ¡ a demorar a carregar",
-            "O Google Books nÃƒÂ£o respondeu dentro do tempo esperado. Verifica a ligaÃƒÂ§ÃƒÂ£o ou utiliza a opÃƒÂ§ÃƒÂ£o de consulta alternativa."
+            "O livro está a demorar a carregar",
+            "O Google Books não respondeu dentro do tempo esperado. Verifica a ligação ou utiliza a opção de consulta alternativa."
           );
         }
       }, 15000);
@@ -550,7 +550,7 @@
       if (cleaned.length > 150) {
         showStatus(
           "Pesquisa demasiado longa",
-          "A pesquisa nÃƒÂ£o pode ultrapassar 150 caracteres.",
+          "A pesquisa não pode ultrapassar 150 caracteres.",
           "error"
         );
 
@@ -571,7 +571,7 @@
 
       showStatus(
         "A pesquisar livros",
-        "A procurar publicaÃƒÂ§ÃƒÂµes disponÃƒÂ­veis no Google Books...",
+        "A procurar publicações disponíveis no Google Books...",
         "loading"
       );
 
@@ -600,7 +600,7 @@
           data = await response.json();
         } catch {
           throw new Error(
-            "O servidor devolveu uma resposta invÃƒÂ¡lida."
+            "O servidor devolveu uma resposta inválida."
           );
         }
 
@@ -610,7 +610,7 @@
 
         if (!response.ok || !data.success) {
           throw new Error(
-            data.error || "NÃƒÂ£o foi possÃƒÂ­vel efectuar a pesquisa."
+            data.error || "Não foi possível efectuar a pesquisa."
           );
         }
 
@@ -624,8 +624,8 @@
 
         if (!readableBooks.length) {
           showStatus(
-            "Nenhuma publicaÃƒÂ§ÃƒÂ£o disponÃƒÂ­vel",
-            "NÃƒÂ£o foram encontrados livros com possibilidade de leitura online. Experimenta outro tÃƒÂ­tulo, autor ou assunto."
+            "Nenhuma publicação disponível",
+            "Não foram encontrados livros com possibilidade de leitura online. Experimenta outro título, autor ou assunto."
           );
 
           return;
@@ -644,8 +644,8 @@
 
         if (!displayed) {
           showStatus(
-            "Nenhum livro disponÃƒÂ­vel",
-            "NÃƒÂ£o foi possÃƒÂ­vel apresentar publicaÃƒÂ§ÃƒÂµes nesta pesquisa."
+            "Nenhum livro disponível",
+            "Não foi possível apresentar publicações nesta pesquisa."
           );
 
           return;
@@ -672,8 +672,8 @@
         );
 
         showStatus(
-          "NÃƒÂ£o foi possÃƒÂ­vel pesquisar",
-          error.message || "Verifica a ligaÃƒÂ§ÃƒÂ£o e tenta novamente.",
+          "Não foi possível pesquisar",
+          error.message || "Verifica a ligação e tenta novamente.",
           "error"
         );
 

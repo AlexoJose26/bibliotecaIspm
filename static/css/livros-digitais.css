@@ -4894,3 +4894,137 @@ body:has(.digital-page) .digital-book-description {
     max-height: 100px !important;
   }
 }
+
+
+/* ISPM-DIGITAL-TYPOGRAPHY-AND-READER-FIX-20261221 */
+body:has(.digital-page) .digital-page {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif !important;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #35232c;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body:has(.digital-page) .digital-page :is(
+    h1, h2, h3, h4, p, span, label, button, input,
+    a, strong, small, li, div
+):not(.bi):not([class*="icon"]) {
+    font-family: inherit;
+    overflow-wrap: anywhere;
+}
+
+body:has(.digital-page) .digital-page h1,
+body:has(.digital-page) .digital-page h2,
+body:has(.digital-page) .digital-page h3 {
+    line-height: 1.3;
+    letter-spacing: normal;
+    text-wrap: pretty;
+}
+
+body:has(.digital-page) .digital-page p {
+    font-size: .95rem;
+    line-height: 1.65;
+}
+
+body:has(.digital-page) .digital-page :is(
+    input, button, .digital-course-chip, .digital-hero-button
+) {
+    font-size: .9rem;
+    line-height: 1.4;
+}
+
+body:has(.digital-page) .digital-page .digital-eyebrow {
+    font-size: .75rem;
+    line-height: 1.5;
+    letter-spacing: .07em;
+}
+
+body:has(.digital-page) .digital-page .digital-book-info h3 {
+    font-size: .95rem !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere;
+}
+
+body:has(.digital-page) .digital-page .digital-book-info p,
+body:has(.digital-page) .digital-page .digital-book-description {
+    font-size: .84rem !important;
+    line-height: 1.55 !important;
+}
+
+body:has(.digital-page) .digital-reader-modal {
+    box-sizing: border-box;
+}
+
+body:has(.digital-page) .digital-reader-modal .digital-reader-dialog {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+}
+
+body:has(.digital-page) .digital-reader-modal .digital-reader-body {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: hidden !important;
+}
+
+body:has(.digital-page) .digital-reader-modal .digital-reader-frame {
+    display: block !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 240px !important;
+    border: 0 !important;
+}
+
+@media (max-width: 600px) {
+    body:has(.digital-page) .digital-page {
+        font-size: 15px;
+    }
+
+    body:has(.digital-page) .digital-page p {
+        font-size: .9rem;
+        line-height: 1.6;
+    }
+
+    body:has(.digital-page) .digital-page h1 {
+        font-size: clamp(1.65rem, 7vw, 2.2rem);
+    }
+
+    body:has(.digital-page) .digital-page h2 {
+        font-size: clamp(1.2rem, 5vw, 1.55rem);
+    }
+
+    body:has(.digital-page) .digital-page .digital-book-info h3 {
+        font-size: .9rem !important;
+    }
+
+    body:has(.digital-page) .digital-page .digital-book-info p,
+    body:has(.digital-page) .digital-page .digital-book-description {
+        font-size: .8rem !important;
+        line-height: 1.5 !important;
+    }
+
+    body:has(.digital-page) .digital-reader-modal {
+        padding: 4px !important;
+    }
+
+    body:has(.digital-page) .digital-reader-modal .digital-reader-dialog {
+        width: calc(100vw - 8px) !important;
+        height: calc(100dvh - 8px) !important;
+        max-height: calc(100dvh - 8px) !important;
+    }
+
+    body:has(.digital-page) .digital-reader-modal .digital-reader-body {
+        min-height: 0 !important;
+    }
+
+    body:has(.digital-page) .digital-reader-modal .digital-reader-frame {
+        min-height: 200px !important;
+    }
+}
+/* FIM ISPM-DIGITAL-TYPOGRAPHY-AND-READER-FIX-20261221 */
