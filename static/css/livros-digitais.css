@@ -1,4 +1,4 @@
-﻿.digital-page {
+.digital-page {
   --digital-primary: #642d48;
   --digital-primary-dark: #452034;
   --digital-primary-light: #8c526d;
@@ -4760,3 +4760,137 @@ body:has(.digital-page) > .digital-reader-modal .digital-reader-dialog {width:10
     }
 }
 /* FIM ISPM-PRODUCTION-READER-FIX-20261221 */
+
+/* ISPM-DIGITAL-CARDS-COMPACT-20261221 */
+body:has(.digital-page) .digital-results {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    gap: 14px;
+}
+
+body:has(.digital-page) .digital-book-card {
+    display: flex;
+    flex-direction: column;
+    padding: 11px;
+    gap: 8px;
+    border-radius: 13px;
+}
+
+body:has(.digital-page) .digital-book-cover,
+body:has(.digital-page) .digital-book-cover-placeholder {
+    width: 100%;
+    max-width: 105px;
+    height: 135px;
+    flex: 0 0 auto;
+    align-self: center;
+}
+
+body:has(.digital-page) .digital-book-info {
+    width: 100%;
+    padding: 5px 2px 2px !important;
+    gap: 6px;
+}
+
+body:has(.digital-page) .digital-book-info h3 {
+    font-size: .9rem !important;
+    line-height: 1.35;
+}
+
+body:has(.digital-page) .digital-book-description {
+    font-size: .78rem !important;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media (max-width: 520px) {
+    body:has(.digital-page) .digital-results {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    body:has(.digital-page) .digital-book-card {
+        flex-direction: row !important;
+        align-items: flex-start;
+        padding: 10px;
+        gap: 10px;
+    }
+
+    body:has(.digital-page) .digital-book-cover,
+    body:has(.digital-page) .digital-book-cover-placeholder {
+        width: 66px;
+        max-width: 66px;
+        height: 96px;
+        flex: 0 0 66px;
+    }
+
+    body:has(.digital-page) .digital-book-info {
+        padding: 0 !important;
+        min-width: 0;
+    }
+
+    body:has(.digital-page) .digital-book-info h3 {
+        font-size: .85rem !important;
+    }
+
+    body:has(.digital-page) .digital-book-description {
+        -webkit-line-clamp: 2;
+    }
+}
+/* ISPM-DIGITAL-CARDS-COMPACT-FINAL-20261221 */
+.digital-results {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)) !important;
+  gap: 14px !important;
+  align-items: stretch !important;
+}
+.digital-book-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+  padding: 12px !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+.digital-book-cover {
+  flex: 0 0 76px !important;
+  width: 76px !important;
+  min-width: 76px !important;
+  height: 112px !important;
+  max-height: 112px !important;
+  object-fit: cover !important;
+}
+.digital-book-info {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+}
+.digital-book-info h3,
+.digital-book-title {
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+}
+.digital-book-info p {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+@media (max-width: 480px) {
+  .digital-results {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+  .digital-book-card {
+    padding: 10px !important;
+    gap: 10px !important;
+  }
+  .digital-book-cover {
+    flex-basis: 68px !important;
+    width: 68px !important;
+    min-width: 68px !important;
+    height: 100px !important;
+    max-height: 100px !important;
+  }
+}

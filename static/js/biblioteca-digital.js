@@ -168,17 +168,14 @@
     }
 
     function safeUrl(value) {
-      if (!value || typeof value !== "string") {
-        return "";
-      }
-
+      if (!value || typeof value !== "string") return "";
       try {
-        const url = new URL(value.trim());
-
-        if (url.protocol !== "https:") {
-          return "";
-        }
-
+        const normalized = value.trim().replace(
+          /^http:\/\/(books\.google\.com|play\.google\.com)\//i,
+          "https://$1/"
+        );
+        const url = new URL(normalized);
+        if (url.protocol !== "https:") return "";
         return url.href;
       } catch {
         return "";
