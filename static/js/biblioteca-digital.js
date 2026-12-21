@@ -469,25 +469,6 @@
       externalPreview.href = externalUrl || "#";
       externalPreview.hidden = !externalUrl;
 
-      readerFrame.onload = null;
-      readerFrame.onerror = null;
-      readerFrame.removeAttribute("src");
-
-      previousBodyOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-
-      readerModal.classList.add("is-open");
-      readerModal.setAttribute("aria-hidden", "false");
-
-      if (window.matchMedia("(max-width: 700px)").matches) {
-        showReaderMessage(
-          "Leitura disponível no Google Books",
-          "Para uma melhor experiência neste dispositivo, consulta esta publicação directamente no Google Books. A possibilidade de ler páginas depende da disponibilidade definida pelo Google e pelo editor."
-        );
-        closeReaderButton.focus();
-        return;
-      }
-
       readerFrame.onload = () => {
         clearTimeout(readerTimer);
         readerLoading.hidden = true;
@@ -501,6 +482,14 @@
         );
       };
 
+      readerFrame.removeAttribute("src");
+
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+
+      readerModal.classList.add("is-open");
+      readerModal.setAttribute("aria-hidden", "false");
+
       readerFrame.src = reading.embeddedUrl;
 
       readerTimer = setTimeout(() => {
@@ -510,7 +499,7 @@
             "O Google Books não respondeu dentro do tempo esperado. Podes consultar a publicação através da ligação alternativa."
           );
         }
-      }, 15000);
+      }, 20000);
 
       closeReaderButton.focus();
     }
