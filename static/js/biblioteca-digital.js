@@ -469,6 +469,16 @@
       externalPreview.href = externalUrl || "#";
       externalPreview.hidden = !externalUrl;
 
+      readerFrame.onload = null;
+      readerFrame.onerror = null;
+      readerFrame.removeAttribute("src");
+
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+
+      readerModal.classList.add("is-open");
+      readerModal.setAttribute("aria-hidden", "false");
+
       readerFrame.onload = () => {
         clearTimeout(readerTimer);
         readerLoading.hidden = true;
@@ -478,17 +488,9 @@
         clearTimeout(readerTimer);
         showReaderMessage(
           "Pré-visualização indisponível",
-          "Não foi possível carregar o visualizador incorporado. Consulta a publicação directamente no Google Books."
+          "Não foi possível carregar o visualizador incorporado. Consulta a publicação através da ligação alternativa."
         );
       };
-
-      readerFrame.removeAttribute("src");
-
-      previousBodyOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-
-      readerModal.classList.add("is-open");
-      readerModal.setAttribute("aria-hidden", "false");
 
       readerFrame.src = reading.embeddedUrl;
 
