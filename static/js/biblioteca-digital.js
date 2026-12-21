@@ -229,7 +229,7 @@
         embeddedUrl,
         readerUrl,
         pdfUrl,
-        externalUrl: readerUrl || pdfUrl,
+        externalUrl: readerUrl || pdfUrl || (bookId ? `https://books.google.com/books?id=${encodeURIComponent(bookId)}` : ""),
         label: isPdf
           ? "PDF disponível"
           : "Pré-visualização online",
@@ -458,16 +458,16 @@
       }
 
       clearTimeout(readerTimer);
-
       lastFocusedElement = document.activeElement;
       readerTitle.textContent = title;
 
       readerMessage.classList.remove("is-visible");
       readerLoading.hidden = false;
 
-      readerFallbackLink.href = reading.externalUrl || "#";
-      externalPreview.href = reading.externalUrl || "#";
-      externalPreview.hidden = !reading.externalUrl;
+      const externalUrl = reading.externalUrl || "";
+      readerFallbackLink.href = externalUrl || "#";
+      externalPreview.href = externalUrl || "#";
+      externalPreview.hidden = !externalUrl;
 
       readerFrame.onload = null;
       readerFrame.onerror = null;
@@ -479,6 +479,15 @@
       readerModal.classList.add("is-open");
       readerModal.setAttribute("aria-hidden", "false");
 
+      if (window.matchMedia("(max-width: 700px)").matches) {
+        showReaderMessage(
+          "Leitura disponível no Google Books",
+          "Para uma melhor experiência neste dispositivo, consulta esta publicação directamente no Google Books. A possibilidade de ler páginas depende da disponibilidade definida pelo Google e pelo editor."
+        );
+        closeReaderButton.focus();
+        return;
+      }
+
       readerFrame.onload = () => {
         clearTimeout(readerTimer);
         readerLoading.hidden = true;
@@ -486,10 +495,9 @@
 
       readerFrame.onerror = () => {
         clearTimeout(readerTimer);
-
         showReaderMessage(
-          "Não foi possível carregar o livro",
-          "O visualizador do Google Books não conseguiu carregar esta publicação. Podes tentar novamente mais tarde."
+          "Pré-visualização indisponível",
+          "Não foi possível carregar o visualizador incorporado. Consulta a publicação directamente no Google Books."
         );
       };
 
@@ -499,7 +507,7 @@
         if (!readerLoading.hidden) {
           showReaderMessage(
             "O livro está a demorar a carregar",
-            "O Google Books não respondeu dentro do tempo esperado. Verifica a ligação ou utiliza a opção de consulta alternativa."
+            "O Google Books não respondeu dentro do tempo esperado. Podes consultar a publicação através da ligação alternativa."
           );
         }
       }, 15000);
