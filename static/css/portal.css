@@ -7736,7 +7736,7 @@ tbody tr:hover {
 
 /* =========================================================
    BIBLIOTECA ISPM
-   FICHA DIGITAL E DETALHES DE SOLICITAÇÃO
+   FICHA DIGITAL E DETALHES DE SOLICITAÃ‡ÃƒO
    Identidade visual oficial do ISPM
    ========================================================= */
 
@@ -7840,7 +7840,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   BOTÕES
+   BOTÃ•ES
    ========================================================= */
 
 .ficha-btn,
@@ -7962,7 +7962,7 @@ tbody tr:hover {
   box-shadow: var(--ispm-shadow);
 }
 
-/* Cabeçalho institucional */
+/* CabeÃ§alho institucional */
 
 .ficha-header {
   position: relative;
@@ -8068,7 +8068,7 @@ tbody tr:hover {
   letter-spacing: 1.1px;
 }
 
-/* Conteúdo da ficha */
+/* ConteÃºdo da ficha */
 
 .ficha-body {
   padding: 36px 42px;
@@ -8299,7 +8299,7 @@ tbody tr:hover {
   margin: 5px 0;
 }
 
-/* Rodapé da ficha */
+/* RodapÃ© da ficha */
 
 .ficha-footer {
   display: flex;
@@ -8325,7 +8325,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   DETALHES DA SOLICITAÇÃO
+   DETALHES DA SOLICITAÃ‡ÃƒO
    ========================================================= */
 
 .sol-detail-page {
@@ -8336,7 +8336,7 @@ tbody tr:hover {
   margin-bottom: 25px;
 }
 
-/* Navegação */
+/* NavegaÃ§Ã£o */
 
 .sol-breadcrumb {
   display: flex;
@@ -8364,7 +8364,7 @@ tbody tr:hover {
   font-weight: 700;
 }
 
-/* Título */
+/* TÃ­tulo */
 
 .sol-detail-heading {
   display: flex;
@@ -8508,7 +8508,7 @@ tbody tr:hover {
   min-width: 0;
 }
 
-/* Cartões */
+/* CartÃµes */
 
 .sol-card {
   min-width: 0;
@@ -8530,7 +8530,7 @@ tbody tr:hover {
   box-shadow: 0 8px 25px rgba(48, 40, 50, .065);
 }
 
-/* Cabeçalho dos cartões */
+/* CabeÃ§alho dos cartÃµes */
 
 .sol-card-heading {
   display: flex;
@@ -8637,7 +8637,7 @@ tbody tr:hover {
   font-weight: 800;
 }
 
-/* Dados da solicitação */
+/* Dados da solicitaÃ§Ã£o */
 
 .sol-info-grid {
   display: grid;
@@ -8706,7 +8706,7 @@ tbody tr:hover {
   overflow-wrap: anywhere;
 }
 
-/* Histórico */
+/* HistÃ³rico */
 
 .sol-timeline {
   display: flex;
@@ -8770,7 +8770,7 @@ tbody tr:hover {
   margin-top: 13px;
 }
 
-/* Observações */
+/* ObservaÃ§Ãµes */
 
 .sol-text-note {
   margin-top: 16px;
@@ -8798,7 +8798,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   ÁREA DE GESTÃO
+   ÃREA DE GESTÃƒO
    ========================================================= */
 
 .sol-management-card {
@@ -8949,7 +8949,7 @@ tbody tr:hover {
   color: var(--ispm-neutral);
 }
 
-/* Rodapé da gestão */
+/* RodapÃ© da gestÃ£o */
 
 .sol-management-footer {
   margin-top: 21px;
@@ -8973,7 +8973,7 @@ tbody tr:hover {
   line-height: 1.75;
 }
 
-/* Rodapé dos detalhes */
+/* RodapÃ© dos detalhes */
 
 .sol-detail-footer {
   display: flex;
@@ -9224,7 +9224,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   IMPRESSÃO DA FICHA DIGITAL
+   IMPRESSÃƒO DA FICHA DIGITAL
    ========================================================= */
 
 @media print {
@@ -9304,7 +9304,7 @@ tbody tr:hover {
 }
 
 /* ==========================================================
-   BIBLIOTECA ISPM — CORRECÇÕES FINAIS DA FICHA
+   BIBLIOTECA ISPM â€” CORRECÃ‡Ã•ES FINAIS DA FICHA
    Compatibilidade com emprestimo_ficha.html
    ========================================================== */
 
@@ -9445,7 +9445,7 @@ tbody tr:hover {
   overflow-wrap: anywhere;
 }
 
-/* Impressão A4 */
+/* ImpressÃ£o A4 */
 
 @page {
   size: A4 portrait;
@@ -9546,7 +9546,7 @@ tbody tr:hover {
   }
 }
 
-/* Telemóveis */
+/* TelemÃ³veis */
 
 @media (max-width: 600px) {
   .circ-modern .circ-reader-panel {
@@ -9572,7 +9572,7 @@ tbody tr:hover {
 }
 
 /* ==========================================================
-   FICHA DIGITAL DE SOLICITAÇÃO — BIBLIOTECA ISPM
+   FICHA DIGITAL DE SOLICITAÃ‡ÃƒO â€” BIBLIOTECA ISPM
    ========================================================== */
 
 .ficha-page {
@@ -10232,7 +10232,7 @@ tbody tr:hover {
   }
 }
 
-/* Impressão da ficha HTML */
+/* ImpressÃ£o da ficha HTML */
 @media print {
   @page {
     size: A4;
@@ -10284,9 +10284,9 @@ tbody tr:hover {
 
 
 /* =========================================================
-   FICHA DE EMPRÉSTIMO — BIBLIOTECA ISPM
-   Identidade institucional: bordô
-   Layout: ecrã, tablet, telemóvel e impressão A4
+   FICHA DE EMPRÃ‰STIMO â€” BIBLIOTECA ISPM
+   Identidade institucional: bordÃ´
+   Layout: ecrÃ£, tablet, telemÃ³vel e impressÃ£o A4
    ========================================================= */
 
 .circ-print-page {
@@ -10315,7 +10315,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   BARRA DE ACÇÕES
+   BARRA DE ACÃ‡Ã•ES
    ========================================================= */
 
 .circ-print-page .circ-print-toolbar {
@@ -10404,7 +10404,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   CABEÇALHO INSTITUCIONAL
+   CABEÃ‡ALHO INSTITUCIONAL
    ========================================================= */
 
 .circ-print-page .circ-receipt-header {
@@ -10506,7 +10506,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   RESUMO DO EMPRÉSTIMO
+   RESUMO DO EMPRÃ‰STIMO
    ========================================================= */
 
 .circ-print-page .circ-receipt-summary {
@@ -10565,7 +10565,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   SECÇÕES
+   SECÃ‡Ã•ES
    ========================================================= */
 
 .circ-print-page .circ-receipt-section {
@@ -10602,7 +10602,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   IDENTIFICAÇÃO DO LEITOR
+   IDENTIFICAÃ‡ÃƒO DO LEITOR
    ========================================================= */
 
 .circ-print-page .circ-reader-panel {
@@ -10651,7 +10651,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   CAMPOS DE INFORMAÇÃO
+   CAMPOS DE INFORMAÃ‡ÃƒO
    ========================================================= */
 
 .circ-print-page .circ-receipt-field {
@@ -10701,7 +10701,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   OBSERVAÇÕES
+   OBSERVAÃ‡Ã•ES
    ========================================================= */
 
 .circ-print-page .circ-receipt-observations {
@@ -10770,7 +10770,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   DECLARAÇÃO
+   DECLARAÃ‡ÃƒO
    ========================================================= */
 
 .circ-print-page .circ-receipt-declaration {
@@ -10794,7 +10794,7 @@ tbody tr:hover {
 
 /* =========================================================
    ASSINATURAS
-   Mantêm-se na parte inferior disponível da folha.
+   MantÃªm-se na parte inferior disponÃ­vel da folha.
    ========================================================= */
 
 .circ-print-page .circ-receipt-signatures {
@@ -10847,7 +10847,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   RODAPÉ INSTITUCIONAL
+   RODAPÃ‰ INSTITUCIONAL
    Separado das assinaturas.
    ========================================================= */
 
@@ -10888,7 +10888,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   RESPONSIVIDADE — TABLET E TELEMÓVEL
+   RESPONSIVIDADE â€” TABLET E TELEMÃ“VEL
    ========================================================= */
 
 @media screen and (max-width: 700px) {
@@ -11001,7 +11001,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   IMPRESSÃO — FORMATO A4
+   IMPRESSÃƒO â€” FORMATO A4
    ========================================================= */
 
 @page {
@@ -11243,7 +11243,7 @@ tbody tr:hover {
     line-height: 1.4 !important;
   }
 
-  /* Assinaturas posicionadas na parte inferior disponível. */
+  /* Assinaturas posicionadas na parte inferior disponÃ­vel. */
 
   .circ-print-page .circ-receipt-signatures {
     display: grid !important;
@@ -11274,7 +11274,7 @@ tbody tr:hover {
     font-size: 9px !important;
   }
 
-  /* Rodapé com espaço próprio depois das assinaturas. */
+  /* RodapÃ© com espaÃ§o prÃ³prio depois das assinaturas. */
 
   .circ-print-page .circ-receipt-footer {
     display: flex !important;
@@ -11311,7 +11311,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   BIBLIOTECA ISPM — EMPRÉSTIMOS
+   BIBLIOTECA ISPM â€” EMPRÃ‰STIMOS
    Identidade visual oficial do ISPM
    ========================================================= */
 
@@ -11382,7 +11382,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   CABEÇALHO
+   CABEÃ‡ALHO
    ========================================================= */
 
 .circ-modern .circ-heading {
@@ -11420,7 +11420,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   BOTÕES
+   BOTÃ•ES
    ========================================================= */
 
 .circ-modern .circ-btn {
@@ -11491,7 +11491,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   INDICADORES ESTATÍSTICOS
+   INDICADORES ESTATÃSTICOS
    ========================================================= */
 
 .circ-modern .circ-stats-modern {
@@ -11580,7 +11580,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   PAINÉIS
+   PAINÃ‰IS
    ========================================================= */
 
 .circ-modern .circ-panel {
@@ -11726,7 +11726,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   TABELA DE EMPRÉSTIMOS
+   TABELA DE EMPRÃ‰STIMOS
    ========================================================= */
 
 .circ-modern .circ-table-wrap {
@@ -11815,7 +11815,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   ESTADOS DOS EMPRÉSTIMOS
+   ESTADOS DOS EMPRÃ‰STIMOS
    ========================================================= */
 
 .circ-modern .circ-status {
@@ -11880,7 +11880,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   ACÇÕES DA TABELA
+   ACÃ‡Ã•ES DA TABELA
    ========================================================= */
 
 .circ-modern .circ-row-actions {
@@ -11960,7 +11960,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   DETALHES DO EMPRÉSTIMO
+   DETALHES DO EMPRÃ‰STIMO
    ========================================================= */
 
 .circ-modern .circ-detail-heading {
@@ -12087,7 +12087,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   INFORMAÇÕES DO LIVRO
+   INFORMAÃ‡Ã•ES DO LIVRO
    ========================================================= */
 
 .circ-modern .circ-book-detail {
@@ -12220,7 +12220,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   PAINEL LATERAL DE ACÇÕES
+   PAINEL LATERAL DE ACÃ‡Ã•ES
    ========================================================= */
 
 .circ-modern .circ-detail-sidebar {
@@ -12277,7 +12277,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   FICHA DE IMPRESSÃO
+   FICHA DE IMPRESSÃƒO
    ========================================================= */
 
 .circ-modern .circ-print-toolbar {
@@ -12303,7 +12303,7 @@ tbody tr:hover {
   box-shadow: var(--circ-shadow);
 }
 
-/* Cabeçalho da ficha */
+/* CabeÃ§alho da ficha */
 
 .circ-modern .circ-receipt-header {
   display: flex;
@@ -12447,7 +12447,7 @@ tbody tr:hover {
   color: var(--circ-warning) !important;
 }
 
-/* Secções */
+/* SecÃ§Ãµes */
 
 .circ-modern .circ-receipt-section {
   margin-top: 25px;
@@ -12510,7 +12510,7 @@ tbody tr:hover {
   grid-column: 1 / -1;
 }
 
-/* Observações */
+/* ObservaÃ§Ãµes */
 
 .circ-modern .circ-receipt-observations {
   margin-top: 17px;
@@ -12567,7 +12567,7 @@ tbody tr:hover {
   font-weight: 700;
 }
 
-/* Declaração */
+/* DeclaraÃ§Ã£o */
 
 .circ-modern .circ-receipt-declaration {
   margin-top: 25px;
@@ -12618,7 +12618,7 @@ tbody tr:hover {
   font-size: .68rem;
 }
 
-/* Rodapé da ficha */
+/* RodapÃ© da ficha */
 
 .circ-modern .circ-receipt-footer {
   display: flex;
@@ -12645,7 +12645,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   RESPONSIVIDADE — TABLETS
+   RESPONSIVIDADE â€” TABLETS
    ========================================================= */
 
 @media (max-width: 1050px) {
@@ -12718,7 +12718,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   RESPONSIVIDADE — TELEMÓVEIS
+   RESPONSIVIDADE â€” TELEMÃ“VEIS
    ========================================================= */
 
 @media (max-width: 480px) {
@@ -12866,7 +12866,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   IMPRESSÃO DA FICHA DE EMPRÉSTIMO
+   IMPRESSÃƒO DA FICHA DE EMPRÃ‰STIMO
    ========================================================= */
 
 @media print {
@@ -12942,7 +12942,7 @@ tbody tr:hover {
 }
 
 /* ==========================================================
-   REGISTO DE EMPRÉSTIMO — DETALHES E IDENTIFICAÇÃO DO LEITOR
+   REGISTO DE EMPRÃ‰STIMO â€” DETALHES E IDENTIFICAÃ‡ÃƒO DO LEITOR
    Identidade visual oficial da Biblioteca ISPM
    ========================================================== */
 
@@ -12989,7 +12989,7 @@ tbody tr:hover {
   border-radius: 50%;
 }
 
-/* Informações do leitor */
+/* InformaÃ§Ãµes do leitor */
 .circ-detail-hero .circ-loan-user-info {
   display: flex;
   flex-direction: column;
@@ -13005,7 +13005,7 @@ tbody tr:hover {
   margin: 0 0 5px;
 }
 
-/* Nome completo — branco e totalmente visível */
+/* Nome completo â€” branco e totalmente visÃ­vel */
 .circ-detail-hero .circ-loan-user-info .circ-loan-reader-name {
   display: block;
   width: 100%;
@@ -13035,7 +13035,7 @@ tbody tr:hover {
   line-height: 1.5;
 }
 
-/* Dados do empréstimo à direita */
+/* Dados do emprÃ©stimo Ã  direita */
 .circ-detail-hero .circ-loan-record-data {
   display: flex;
   flex-direction: column;
@@ -13050,7 +13050,7 @@ tbody tr:hover {
   border-left: 1px solid #ece4e9;
 }
 
-/* Cada informação do registo */
+/* Cada informaÃ§Ã£o do registo */
 .circ-detail-hero .circ-loan-record-data>div {
   display: flex;
   flex-direction: column;
@@ -13065,7 +13065,7 @@ tbody tr:hover {
   line-height: 1.4;
 }
 
-/* Referência */
+/* ReferÃªncia */
 .circ-detail-hero .circ-loan-reference strong {
   color: #642d48;
   font-size: 16px;
@@ -13080,13 +13080,13 @@ tbody tr:hover {
   line-height: 1.5;
 }
 
-/* Estado do empréstimo */
+/* Estado do emprÃ©stimo */
 .circ-detail-hero .circ-loan-current-status {
   gap: 7px;
 }
 
 /* ==========================================================
-   ECRÃS MÉDIOS
+   ECRÃƒS MÃ‰DIOS
    ========================================================== */
 
 @media (max-width: 900px) {
@@ -13108,7 +13108,7 @@ tbody tr:hover {
 }
 
 /* ==========================================================
-   TELEMÓVEIS
+   TELEMÃ“VEIS
    ========================================================== */
 
 @media (max-width: 600px) {
@@ -13148,7 +13148,7 @@ tbody tr:hover {
 }
 
 /* ==========================================================
-   FICHA DE EMPRÉSTIMO — CABEÇALHO E FOTOGRAFIA DO LEITOR
+   FICHA DE EMPRÃ‰STIMO â€” CABEÃ‡ALHO E FOTOGRAFIA DO LEITOR
 ========================================================== */
 
 .circ-receipt-brand {
@@ -13208,7 +13208,7 @@ tbody tr:hover {
 }
 
 /* ==========================================================
-   EXPORTAÇÃO PDF — DOCUMENTO COMPACTO
+   EXPORTAÃ‡ÃƒO PDF â€” DOCUMENTO COMPACTO
 ========================================================== */
 
 .circ-receipt-pdf-export {
@@ -13394,7 +13394,7 @@ tbody tr:hover {
   font-size: 7px !important;
 }
 
-/* O modo compacto só é aplicado durante a exportação. */
+/* O modo compacto sÃ³ Ã© aplicado durante a exportaÃ§Ã£o. */
 @media (max-width: 600px) {
   .circ-receipt-user-avatar {
     width: 56px;
@@ -13456,7 +13456,7 @@ tbody tr:hover {
   background: rgba(214, 180, 119, .13);
 }
 
-/* Cartão */
+/* CartÃ£o */
 
 .register-card {
   position: relative;
@@ -13469,7 +13469,7 @@ tbody tr:hover {
   animation: register-appear .7s ease both;
 }
 
-/* Cabeçalho */
+/* CabeÃ§alho */
 
 .register-header {
   position: relative;
@@ -13526,7 +13526,7 @@ tbody tr:hover {
   font-size: .86rem;
 }
 
-/* Conteúdo */
+/* ConteÃºdo */
 
 .register-content {
   padding: 37px 42px 40px;
@@ -13572,7 +13572,7 @@ tbody tr:hover {
   font-size: .87rem;
 }
 
-/* Formulário */
+/* FormulÃ¡rio */
 
 .register-form {
   display: grid;
@@ -13650,7 +13650,7 @@ tbody tr:hover {
   font-size: .8rem;
 }
 
-/* Botão de registo */
+/* BotÃ£o de registo */
 
 .register-submit {
   display: flex;
@@ -13682,7 +13682,7 @@ tbody tr:hover {
   transform: none;
 }
 
-/* Rodapé */
+/* RodapÃ© */
 
 .register-footer {
   margin-top: 25px;
@@ -13779,7 +13779,7 @@ tbody tr:hover {
   animation: register-dots 1.3s steps(4, end) infinite;
 }
 
-/* Animações */
+/* AnimaÃ§Ãµes */
 
 @keyframes register-spin {
   to {
@@ -13819,8 +13819,8 @@ tbody tr:hover {
 }
 
 /* ==========================================================
-   BIBLIOTECA ISPM — SUBMISSÃO DE COMPROVATIVO
-   Identidade visual bordô
+   BIBLIOTECA ISPM â€” SUBMISSÃƒO DE COMPROVATIVO
+   Identidade visual bordÃ´
    ========================================================== */
 
 .pagamento-envio-page {
@@ -13834,7 +13834,7 @@ tbody tr:hover {
   padding-bottom: 45px;
 }
 
-/* Cabeçalho */
+/* CabeÃ§alho */
 
 .pagamento-envio-page .multa-heading {
   display: flex;
@@ -13881,7 +13881,7 @@ tbody tr:hover {
   line-height: 1.8;
 }
 
-/* Painéis */
+/* PainÃ©is */
 
 .pagamento-envio-panel {
   margin-bottom: 23px;
@@ -13966,7 +13966,7 @@ tbody tr:hover {
   color: var(--pe-primary) !important;
 }
 
-/* Dados bancários */
+/* Dados bancÃ¡rios */
 
 .pagamento-envio-bank-grid {
   display: grid;
@@ -14049,7 +14049,7 @@ tbody tr:hover {
   color: #fff;
 }
 
-/* Instruções */
+/* InstruÃ§Ãµes */
 
 .pagamento-envio-instructions {
   display: flex;
@@ -14114,7 +14114,7 @@ tbody tr:hover {
   line-height: 1.7;
 }
 
-/* Informações do ficheiro */
+/* InformaÃ§Ãµes do ficheiro */
 
 .pagamento-envio-upload-info {
   display: flex;
@@ -14153,7 +14153,7 @@ tbody tr:hover {
   line-height: 1.6;
 }
 
-/* Formulário */
+/* FormulÃ¡rio */
 
 .pagamento-envio-form {
   display: flex;
@@ -14259,7 +14259,7 @@ tbody tr:hover {
   margin-bottom: 0;
 }
 
-/* Aviso de validação */
+/* Aviso de validaÃ§Ã£o */
 
 .pagamento-envio-validation-notice {
   display: flex;
@@ -14342,7 +14342,7 @@ tbody tr:hover {
   color: #795C2E;
 }
 
-/* Botões */
+/* BotÃµes */
 
 .pagamento-envio-actions {
   display: flex;
@@ -14401,7 +14401,7 @@ tbody tr:hover {
 }
 
 /* ==========================================================
-   MODAL PERSONALIZADO DE CONFIRMAÇÃO
+   MODAL PERSONALIZADO DE CONFIRMAÃ‡ÃƒO
    ========================================================== */
 
 .pagamento-modal-open {
@@ -14675,7 +14675,7 @@ tbody tr:hover {
 }
 
 
-/* PAINEL LATERAL — ACÇÕES DOS VISITANTES */
+/* PAINEL LATERAL â€” ACÃ‡Ã•ES DOS VISITANTES */
 .sidebar-visitor-content {
   padding: 22px 0;
 }
@@ -14823,32 +14823,17 @@ tbody tr:hover {
   line-height: 1.45;
 }
 
-/* NAVBAR OCULTA COM SIDEBAR ABERTA - MOBILE */
-@media (max-width: 768px) {
 
-  body.menu-open .site-header {
-    visibility: hidden !important;
-  }
-
-  /* O botão permanece visível para permitir fechar o menu */
-  body.menu-open .site-header .menu-toggle {
-    visibility: visible !important;
-    position: fixed !important;
-    top: max(12px, env(safe-area-inset-top)) !important;
-    right: max(12px, env(safe-area-inset-right)) !important;
-    z-index: 1205 !important;
-  }
-}
 
 /* ==========================================================
-   BIBLIOTECA ISPM — PÁGINA INICIAL
+   BIBLIOTECA ISPM â€” PÃGINA INICIAL
    Identidade visual institucional
-   Vinho: #351333 | Bordô: #70243D
+   Vinho: #351333 | BordÃ´: #70243D
    Ameixa: #4B172D | Dourado: #D6B477
    ========================================================== */
 
 /* ----------------------------------------------------------
-   1. VARIÁVEIS E CONFIGURAÇÃO GERAL
+   1. VARIÃVEIS E CONFIGURAÃ‡ÃƒO GERAL
    ---------------------------------------------------------- */
 
 .opac-home {
@@ -14976,7 +14961,7 @@ tbody tr:hover {
 }
 
 /* ----------------------------------------------------------
-   3. BOTÕES DO HERO
+   3. BOTÃ•ES DO HERO
    ---------------------------------------------------------- */
 
 .opac-home .opac-hero-actions {
@@ -15034,7 +15019,7 @@ tbody tr:hover {
 }
 
 /* ----------------------------------------------------------
-   4. TÍTULOS DAS SECÇÕES
+   4. TÃTULOS DAS SECÃ‡Ã•ES
    ---------------------------------------------------------- */
 
 .opac-home .opac-section-label {
@@ -15074,7 +15059,7 @@ tbody tr:hover {
 }
 
 /* ----------------------------------------------------------
-   5. PESQUISA DO CATÁLOGO
+   5. PESQUISA DO CATÃLOGO
    ---------------------------------------------------------- */
 
 .opac-home .opac-search-section {
@@ -15203,7 +15188,7 @@ tbody tr:hover {
 }
 
 /* ----------------------------------------------------------
-   6. SERVIÇOS — ACESSO RÁPIDO
+   6. SERVIÃ‡OS â€” ACESSO RÃPIDO
    ---------------------------------------------------------- */
 
 .opac-home .opac-quick-section {
@@ -15241,9 +15226,9 @@ tbody tr:hover {
 }
 
 /*
-   Os cartões ficam centralizados automaticamente.
-   Quando existe espaço, aparecem lado a lado.
-   Quando não existe espaço suficiente, passam para
+   Os cartÃµes ficam centralizados automaticamente.
+   Quando existe espaÃ§o, aparecem lado a lado.
+   Quando nÃ£o existe espaÃ§o suficiente, passam para
    a linha seguinte sem ficarem desalinhados.
 */
 
@@ -15294,7 +15279,7 @@ tbody tr:hover {
   transform: translateY(-4px);
 }
 
-/* Ícones sem caixas, círculos ou fundos decorativos */
+/* Ãcones sem caixas, cÃ­rculos ou fundos decorativos */
 
 .opac-home .opac-quick-icon {
   display: inline-flex;
@@ -15470,7 +15455,7 @@ tbody tr:hover {
 }
 
 /* ----------------------------------------------------------
-   9. ÁREA DE GESTÃO
+   9. ÃREA DE GESTÃƒO
    ---------------------------------------------------------- */
 
 .opac-home .opac-management-section {
@@ -15557,7 +15542,7 @@ tbody tr:hover {
 }
 
 /* ----------------------------------------------------------
-   10. ACESSIBILIDADE E INTERAÇÃO
+   10. ACESSIBILIDADE E INTERAÃ‡ÃƒO
    ---------------------------------------------------------- */
 
 .opac-home a:focus-visible,
@@ -15584,7 +15569,7 @@ tbody tr:hover {
 }
 
 /* ----------------------------------------------------------
-   11. TABLETS E ECRÃS INTERMÉDIOS
+   11. TABLETS E ECRÃƒS INTERMÃ‰DIOS
    ---------------------------------------------------------- */
 
 @media (max-width: 992px) {
@@ -15603,7 +15588,7 @@ tbody tr:hover {
 }
 
 /* ----------------------------------------------------------
-   12. TELEMÓVEIS
+   12. TELEMÃ“VEIS
    ---------------------------------------------------------- */
 
 @media (max-width: 680px) {
@@ -15658,7 +15643,7 @@ tbody tr:hover {
     font-size: 11px;
   }
 
-  /* Serviços */
+  /* ServiÃ§os */
 
   .opac-home .opac-quick-section {
     padding: 54px 0 60px;
@@ -15740,7 +15725,7 @@ tbody tr:hover {
     font-size: 13px;
   }
 
-  /* Gestão */
+  /* GestÃ£o */
 
   .opac-home .opac-management-section {
     padding-bottom: 52px;
@@ -15758,7 +15743,7 @@ tbody tr:hover {
 }
 
 /* ----------------------------------------------------------
-   13. ECRÃS MUITO PEQUENOS
+   13. ECRÃƒS MUITO PEQUENOS
    ---------------------------------------------------------- */
 
 @media (max-width: 380px) {
@@ -15802,7 +15787,7 @@ tbody tr:hover {
   }
 }
 
-/* Identificação institucional no hero */
+/* IdentificaÃ§Ã£o institucional no hero */
 
 .opac-home .opac-hero-label {
   display: inline-block;
@@ -15814,7 +15799,7 @@ tbody tr:hover {
   line-height: 1.6;
 }
 
-/* Cartões de serviços centralizados */
+/* CartÃµes de serviÃ§os centralizados */
 
 .opac-home .opac-quick-grid {
   display: grid;
@@ -15827,7 +15812,7 @@ tbody tr:hover {
   margin-inline: auto;
 }
 
-/* Melhor leitura em dispositivos móveis */
+/* Melhor leitura em dispositivos mÃ³veis */
 
 @media (max-width: 680px) {
   .opac-home .opac-hero-label {
@@ -15850,8 +15835,8 @@ tbody tr:hover {
 }
 
 /* ==========================================================
-   CORREÇÃO — CONTINUIDADE VISUAL DA NAVBAR COM A HERO
-   Página inicial da Biblioteca ISPM
+   CORREÃ‡ÃƒO â€” CONTINUIDADE VISUAL DA NAVBAR COM A HERO
+   PÃ¡gina inicial da Biblioteca ISPM
    ========================================================== */
 
 .opac-home {
@@ -15865,7 +15850,7 @@ tbody tr:hover {
     border-top: 0 !important;
 }
 
-/* Evita espaços brancos causados pelo contentor da página */
+/* Evita espaÃ§os brancos causados pelo contentor da pÃ¡gina */
 body:has(.opac-home) {
     background: #351333 !important;
 }
@@ -15880,7 +15865,7 @@ body:has(.opac-home) .site-header.is-compact {
 /* ========================================================== */
 
 /* ==========================================================
-   HERO COMPACTA — PÁGINA INICIAL
+   HERO COMPACTA â€” PÃGINA INICIAL
    ========================================================== */
 
 .opac-home {
@@ -15922,10 +15907,10 @@ body:has(.opac-home) .site-header.is-compact {
 }
 
 /* ==========================================================
-   REESTRUTURAÇÃO VISUAL — NAVBAR E HERO DA PÁGINA INICIAL
+   REESTRUTURAÃ‡ÃƒO VISUAL â€” NAVBAR E HERO DA PÃGINA INICIAL
    ========================================================== */
 
-/* Fundo geral: evita a faixa roxa nos espaços entre elementos */
+/* Fundo geral: evita a faixa roxa nos espaÃ§os entre elementos */
 html:has(.opac-home),
 body:has(.opac-home) {
     background: #FAF7F1 !important;
@@ -15935,7 +15920,7 @@ body:has(.opac-home) {
     margin: 0 !important;
 }
 
-/* Navbar: altura flexível e conteúdo sem cortes */
+/* Navbar: altura flexÃ­vel e conteÃºdo sem cortes */
 body:has(.opac-home) .site-header,
 body:has(.opac-home) .site-header.is-compact {
     position: sticky !important;
@@ -15952,7 +15937,7 @@ body:has(.opac-home) .site-header.is-compact {
     box-shadow: none !important;
 }
 
-/* Evita que o conteúdo interno da navbar seja cortado */
+/* Evita que o conteÃºdo interno da navbar seja cortado */
 body:has(.opac-home) .site-header *,
 body:has(.opac-home) .site-header *::before,
 body:has(.opac-home) .site-header *::after {
@@ -15969,7 +15954,7 @@ body:has(.opac-home) .brand-logo-wrapper {
     box-shadow: none !important;
 }
 
-/* Página inicial sem margens ou fundos desnecessários */
+/* PÃ¡gina inicial sem margens ou fundos desnecessÃ¡rios */
 .opac-home {
     margin: 0 !important;
     padding: 0 !important;
@@ -15991,7 +15976,7 @@ body:has(.opac-home) .brand-logo-wrapper {
     overflow: hidden;
 }
 
-/* Conteúdo centralizado e com largura controlada */
+/* ConteÃºdo centralizado e com largura controlada */
 .opac-home .opac-hero-content {
     width: min(1160px, calc(100% - 48px)) !important;
     max-width: 1160px !important;
@@ -16025,13 +16010,13 @@ body:has(.opac-home) .brand-logo-wrapper {
     line-height: 1.7;
 }
 
-/* Botões com espaçamento equilibrado */
+/* BotÃµes com espaÃ§amento equilibrado */
 .opac-home .opac-hero .opac-btn,
 .opac-home .opac-hero a {
     max-width: 100%;
 }
 
-/* Ecrãs médios */
+/* EcrÃ£s mÃ©dios */
 @media (max-width: 768px) {
     body:has(.opac-home) .site-header,
     body:has(.opac-home) .site-header.is-compact {
@@ -16053,7 +16038,7 @@ body:has(.opac-home) .brand-logo-wrapper {
     }
 }
 
-/* Telemóveis */
+/* TelemÃ³veis */
 @media (max-width: 480px) {
     body:has(.opac-home) .site-header,
     body:has(.opac-home) .site-header.is-compact {
@@ -16074,8 +16059,8 @@ body:has(.opac-home) .brand-logo-wrapper {
 }
 
 /* ==========================================================
-   NAVBAR FIXA E ELIMINAÇÃO DA FAIXA SUPERIOR
-   BIBLIOTECA ISPM — PÁGINA INICIAL
+   NAVBAR FIXA E ELIMINAÃ‡ÃƒO DA FAIXA SUPERIOR
+   BIBLIOTECA ISPM â€” PÃGINA INICIAL
    ========================================================== */
 
 html:has(.opac-home) {
@@ -16117,15 +16102,15 @@ body:has(.opac-home) .site-header.is-compact {
     overflow: visible !important;
 }
 
-/* Remove eventuais espaços criados pelos pseudo-elementos */
+/* Remove eventuais espaÃ§os criados pelos pseudo-elementos */
 body:has(.opac-home) .site-header::before,
 body:has(.opac-home) .site-header::after {
     content: none !important;
     display: none !important;
 }
 
-/* Hero começa no topo e passa visualmente por trás da navbar.
-   O conteúdo textual fica abaixo da área ocupada pela navbar. */
+/* Hero comeÃ§a no topo e passa visualmente por trÃ¡s da navbar.
+   O conteÃºdo textual fica abaixo da Ã¡rea ocupada pela navbar. */
 body:has(.opac-home) .opac-home {
     margin: 0 !important;
     padding: 0 !important;
@@ -16138,12 +16123,12 @@ body:has(.opac-home) .opac-home .opac-hero {
     box-sizing: border-box;
 }
 
-/* Rolagem com compensação para a navbar fixa */
+/* Rolagem com compensaÃ§Ã£o para a navbar fixa */
 body:has(.opac-home) {
     scroll-padding-top: 80px;
 }
 
-/* Telemóveis */
+/* TelemÃ³veis */
 @media (max-width: 768px) {
     body:has(.opac-home) .site-header,
     body:has(.opac-home) .site-header.is-compact {
@@ -16168,7 +16153,7 @@ body:has(.opac-home) {
 }
 
 /* ==========================================================
-   HOMEPAGE ISPM — FUNDO CONTÍNUO E HERO COM IMAGEM
+   HOMEPAGE ISPM â€” FUNDO CONTÃNUO E HERO COM IMAGEM
    ========================================================== */
 
 html:has(.opac-home),
@@ -16240,7 +16225,7 @@ body:has(.opac-home) .opac-hero > * {
 
 
 /* ==========================================================
-   SIDEBAR — BOTÃO DE FECHAR MOBILE
+   SIDEBAR â€” BOTÃƒO DE FECHAR MOBILE
    ========================================================== */
 
 .site-sidebar .sidebar-header {
@@ -16283,8 +16268,8 @@ body:has(.opac-home) .opac-hero > * {
 }
 
 /* ==========================================================
-   ISPM - CORREÇÃO DO BOTÃO DUPLICADO NA SIDEBAR MOBILE
-   Mantém apenas o botão de fechar dentro da sidebar.
+   ISPM - CORREÃ‡ÃƒO DO BOTÃƒO DUPLICADO NA SIDEBAR MOBILE
+   MantÃ©m apenas o botÃ£o de fechar dentro da sidebar.
    ========================================================== */
 
 body.menu-open .menu-toggle {
@@ -16294,7 +16279,7 @@ body.menu-open .menu-toggle {
 }
 
 /* =========================================================
-   IDENTIDADE ISPM — LOGÓTIPO UNIFICADO
+   IDENTIDADE ISPM â€” LOGÃ“TIPO UNIFICADO
    ========================================================= */
 
 .brand-logo-wrapper,
@@ -16336,7 +16321,7 @@ body.menu-open .menu-toggle {
 
 
 /* =========================================================
-   LOGÓTIPO INSTITUCIONAL — SIDEBAR
+   LOGÃ“TIPO INSTITUCIONAL â€” SIDEBAR
    ========================================================= */
 
 .sidebar-logo-wrapper {
@@ -16369,7 +16354,7 @@ body.menu-open .menu-toggle {
 
 
 /* ==========================================================
-   IDENTIDADE ISPM — MARCA COMPACTA DA SIDEBAR
+   IDENTIDADE ISPM â€” MARCA COMPACTA DA SIDEBAR
    ========================================================== */
 
 .sidebar-header {
@@ -16501,7 +16486,7 @@ body.menu-open .menu-toggle {
 }
 
 /* ==========================================================
-   CORRECCAO FINAL ISPM — MARCA HORIZONTAL DA SIDEBAR
+   CORRECCAO FINAL ISPM â€” MARCA HORIZONTAL DA SIDEBAR
    ========================================================== */
 
 .site-sidebar .sidebar-header {
@@ -16613,7 +16598,7 @@ body.menu-open .menu-toggle {
 }
 
 
-/* IDENTIDADE ISPM — SIDEBAR DESKTOP E MOBILE */
+/* IDENTIDADE ISPM â€” SIDEBAR DESKTOP E MOBILE */
 .site-sidebar .sidebar-header {
     display: flex;
     align-items: center;
@@ -16729,7 +16714,7 @@ body.menu-open .menu-toggle {
         height: 36px;
     }
 
-    /* O botão da navbar não deve duplicar o botão fechar da sidebar. */
+    /* O botÃ£o da navbar nÃ£o deve duplicar o botÃ£o fechar da sidebar. */
     body.menu-open .site-header .menu-toggle {
         visibility: hidden !important;
         opacity: 0 !important;
@@ -16813,7 +16798,7 @@ body.menu-open .menu-toggle {
         line-height: 1 !important;
     }
 
-    /* O botão da navbar não duplica o botão de fechar da sidebar. */
+    /* O botÃ£o da navbar nÃ£o duplica o botÃ£o de fechar da sidebar. */
     body.menu-open .site-header #menuToggle,
     body.menu-open .site-header .menu-toggle {
         visibility: hidden !important;
@@ -16825,7 +16810,7 @@ body.menu-open .menu-toggle {
 
 /* ISPM-SIDEBAR-MOBILE-BRAND-20261219-START */
 
-/* Identidade da sidebar: logótipo e texto na mesma linha */
+/* Identidade da sidebar: logÃ³tipo e texto na mesma linha */
 @media (max-width: 768px) {
 
     .site-sidebar .sidebar-header {
@@ -16905,7 +16890,7 @@ body.menu-open .menu-toggle {
     }
 }
 
-/* Ecrãs estreitos */
+/* EcrÃ£s estreitos */
 @media (max-width: 380px) {
     .site-sidebar .sidebar-header {
         gap: 7px !important;
@@ -16935,3 +16920,4 @@ body.menu-open .menu-toggle {
 }
 
 /* ISPM-SIDEBAR-MOBILE-BRAND-20261219-END */
+

@@ -1,4 +1,4 @@
-{% load static %}
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="pt-AO">
 
@@ -10,29 +10,29 @@
     <title>{% block title %}Biblioteca ISPM{% endblock %}</title>
 
     <meta name="description"
-        content="{% block description %}Portal da Biblioteca do Instituto Superior PolitÃƒÆ’Ã‚Â©cnico do Moxico.{% endblock %}">
+        content="{% block description %}Portal da Biblioteca do Instituto Superior PolitÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â©cnico do Moxico.{% endblock %}">
 
     <link rel="icon" type="image/png" href="{% static 'img/ispm-logo.png' %}">
 
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
 
-    <!-- ÃƒÆ’Ã‚Âcones utilizados globalmente -->
+    <!-- ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âcones utilizados globalmente -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet" href="{% static 'css/portal.css' %}?v=20261219-3">
     <link rel="stylesheet" href="{% static 'css/navbar.css' %}?v=20261221-2">
 
-    <!-- CSS especÃƒÆ’Ã‚Â­fico de cada pÃƒÆ’Ã‚Â¡gina -->
+    <!-- CSS especÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­fico de cada pÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡gina -->
     {% block extra_css %}{% endblock %}
 <link rel="stylesheet" href="{% static 'css/footer.css' %}?v=20261219-11">
-    <link rel="stylesheet" href="{% static 'css/portal-responsive-220.css' %}?v=20261221-4">
+    <link rel="stylesheet" href="{% static 'css/portal-responsive-220.css' %}?v=20261221-5">
 </head>
 
 <body class="{% if user.is_authenticated %}portal-authenticated{% else %}portal-guest{% endif %}">
 
     <a class="skip-link" href="#conteudo">
-        Saltar para o conteÃƒÆ’Ã‚Âºdo
+        Saltar para o conteÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âºdo
     </a>
 
     {% if request.resolver_match.url_name != "login" and request.resolver_match.url_name != "registo" %}
@@ -64,6 +64,7 @@
 </body>
 
 </html>
+
 
 
 

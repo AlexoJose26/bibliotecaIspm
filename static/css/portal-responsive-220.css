@@ -2565,11 +2565,35 @@
     }
 }
 /* ISPM-NAVBAR-ICONS-FINAL-END */
-/* ISPM-PRODUCTION-MENU-FIX-20261221 */
+
+/* ISPM-MOBILE-SIDEBAR-LAYER-FINAL-20261221 */
 @media (max-width: 768px) {
-    body.menu-open .site-header {
+    body.menu-open > .site-header {
         visibility: hidden !important;
         opacity: 0 !important;
         pointer-events: none !important;
+        z-index: -1 !important;
+    }
+
+    body.menu-open .sidebar-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 1090 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+
+    body.menu-open .site-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        z-index: 1100 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        height: 100vh !important;
+        height: 100dvh !important;
     }
 }
