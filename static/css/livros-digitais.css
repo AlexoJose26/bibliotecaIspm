@@ -20,8 +20,8 @@
 }
 
 /* ======================================================
-   HERO — BIBLIOTECA DIGITAL
-   Identidade visual da página inicial ISPM
+   HERO â€” BIBLIOTECA DIGITAL
+   Identidade visual da pÃ¡gina inicial ISPM
 ====================================================== */
 
 .digital-hero {
@@ -154,7 +154,7 @@
 }
 
 /* ======================================================
-   CONTEÚDO
+   CONTEÃšDO
 ====================================================== */
 
 .digital-main {
@@ -734,7 +734,7 @@
   text-decoration: none;
 }
 
-/* ANIMAÇÕES */
+/* ANIMAÃ‡Ã•ES */
 
 @keyframes digitalSpin {
   to {
@@ -835,7 +835,7 @@
 }
 
 /* ======================================================
-   BIBLIOTECA DIGITAL — RESPONSIVIDADE
+   BIBLIOTECA DIGITAL â€” RESPONSIVIDADE
    Identidade visual alinhada com a homepage ISPM
 ====================================================== */
 
@@ -1034,7 +1034,7 @@
     }
 }
 
-/* TELEMÓVEIS */
+/* TELEMÃ“VEIS */
 @media (max-width: 600px) {
     .digital-hero {
         min-height: 0;
@@ -1135,7 +1135,7 @@
     }
 }
 
-/* ECRÃS PEQUENOS */
+/* ECRÃƒS PEQUENOS */
 @media (max-width: 380px) {
     .digital-page .digital-main {
         width: calc(100% - 26px);
@@ -1184,10 +1184,10 @@
 
 
 /* =========================================================
-   BIBLIOTECA DIGITAL — HARMONIZAÇÃO FINAL COM A HOMEPAGE
+   BIBLIOTECA DIGITAL â€” HARMONIZAÃ‡ÃƒO FINAL COM A HOMEPAGE
    ========================================================= */
 
-/* Remover o espaço branco antes da hero */
+/* Remover o espaÃ§o branco antes da hero */
 body:has(.digital-page) {
     margin: 0;
 }
@@ -1202,7 +1202,7 @@ body:has(.digital-page) .digital-page {
     padding-top: 0;
 }
 
-/* Navbar — mesma identidade visual do portal */
+/* Navbar â€” mesma identidade visual do portal */
 body:has(.digital-page) .site-header {
     background: linear-gradient(110deg, #351333 0%, #4b172d 58%, #70243d 100%);
     border: 0;
@@ -1223,7 +1223,7 @@ body:has(.digital-page) .site-header button:hover {
     color: #d6b477;
 }
 
-/* Hero — dimensão e expansão equivalentes à homepage */
+/* Hero â€” dimensÃ£o e expansÃ£o equivalentes Ã  homepage */
 body:has(.digital-page) .digital-hero {
     position: relative;
     width: 100%;
@@ -1316,7 +1316,7 @@ body:has(.digital-page) .digital-hero-button:hover {
     transform: translateY(-2px);
 }
 
-/* Conteúdo e títulos das secções */
+/* ConteÃºdo e tÃ­tulos das secÃ§Ãµes */
 body:has(.digital-page) .digital-main {
     width: min(1180px, calc(100% - 48px));
     max-width: 1180px;
@@ -1451,10 +1451,10 @@ body:has(.digital-page) .digital-course-chip.active {
 
 
 /* ==========================================================
-   BIBLIOTECA DIGITAL — LAYOUT FINAL BASEADO NA HOMEPAGE
+   BIBLIOTECA DIGITAL â€” LAYOUT FINAL BASEADO NA HOMEPAGE
    ========================================================== */
 
-/* Remover margens e espaços do contentor global nesta página. */
+/* Remover margens e espaÃ§os do contentor global nesta pÃ¡gina. */
 body:has(.digital-page) #conteudo {
     width: 100%;
     max-width: none;
@@ -1494,7 +1494,7 @@ body:has(.digital-page) .site-header button:hover {
     color: #d6b477;
 }
 
-/* Hero em largura total, imediatamente após a navbar. */
+/* Hero em largura total, imediatamente apÃ³s a navbar. */
 body:has(.digital-page) .digital-hero {
     position: relative;
     display: flex;
@@ -1593,7 +1593,7 @@ body:has(.digital-page) .digital-hero-button:hover {
     transform: translateY(-2px);
 }
 
-/* Secções com a mesma largura e hierarquia da homepage. */
+/* SecÃ§Ãµes com a mesma largura e hierarquia da homepage. */
 body:has(.digital-page) .digital-main {
     width: min(1180px, calc(100% - 48px));
     max-width: 1180px;
@@ -1678,7 +1678,7 @@ body:has(.digital-page) .digital-course-chip.active {
     color: #fff;
 }
 
-/* Tablets e telemóveis. */
+/* Tablets e telemÃ³veis. */
 @media (max-width: 900px) {
     body:has(.digital-page) .digital-hero {
         min-height: 410px;
@@ -1762,7 +1762,7 @@ body:has(.digital-page) > .site-header .brand-institution {
     color: #d6b477 !important;
 }
 
-/* Retirar compensações artificiais do conteúdo */
+/* Retirar compensaÃ§Ãµes artificiais do conteÃºdo */
 body:has(.digital-page) > main#conteudo {
     margin: 0 !important;
     padding: 0 !important;
@@ -1782,7 +1782,7 @@ body:has(.digital-page) .digital-page {
     box-sizing: border-box;
 }
 
-/* Hero: começa naturalmente depois da navbar */
+/* Hero: comeÃ§a naturalmente depois da navbar */
 body:has(.digital-page) .digital-hero {
     position: relative;
     display: flex;
@@ -1839,7 +1839,7 @@ body:has(.digital-page) .digital-hero-actions {
     margin-top: 28px;
 }
 
-/* Conteúdo centralizado e hierarquia tipográfica */
+/* ConteÃºdo centralizado e hierarquia tipogrÃ¡fica */
 body:has(.digital-page) .digital-container {
     width: min(1180px, calc(100% - 48px));
     margin-left: auto !important;
@@ -2246,11 +2246,11 @@ body:has(.digital-page) .digital-reader-body {
 
 /*
    BIBLIOTECA DIGITAL ISPM
-   Navbar sobreposta à hero, como na página inicial.
+   Navbar sobreposta Ã  hero, como na pÃ¡gina inicial.
    A zona superior usa a mesma cor institucional.
 */
 
-/* Eliminar qualquer espaço antes do conteúdo */
+/* Eliminar qualquer espaÃ§o antes do conteÃºdo */
 html:has(.digital-page),
 body:has(.digital-page) {
     margin: 0 !important;
@@ -2262,7 +2262,7 @@ body:has(.digital-page) {
     overflow-x: hidden;
 }
 
-/* Navbar sobre a hero — não ocupa espaço no documento */
+/* Navbar sobre a hero â€” nÃ£o ocupa espaÃ§o no documento */
 body:has(.digital-page) .site-header,
 body:has(.digital-page) .site-header.is-compact {
     position: fixed !important;
@@ -2302,7 +2302,7 @@ body:has(.digital-page) .site-header .header-inner {
     box-shadow: none !important;
 }
 
-/* O main começa exactamente no topo */
+/* O main comeÃ§a exactamente no topo */
 body:has(.digital-page) main#conteudo {
     position: relative !important;
     top: 0 !important;
@@ -2313,7 +2313,7 @@ body:has(.digital-page) main#conteudo {
     transform: none !important;
 }
 
-/* A página não cria espaço acima da hero */
+/* A pÃ¡gina nÃ£o cria espaÃ§o acima da hero */
 body:has(.digital-page) .digital-page {
     position: relative !important;
 
@@ -2332,8 +2332,8 @@ body:has(.digital-page) .digital-page {
 
 /*
    HERO:
-   começa no topo do documento e prolonga-se por trás
-   da navbar. Não existe divisão nem faixa branca.
+   comeÃ§a no topo do documento e prolonga-se por trÃ¡s
+   da navbar. NÃ£o existe divisÃ£o nem faixa branca.
 */
 body:has(.digital-page) .digital-hero {
     position: relative !important;
@@ -2376,7 +2376,7 @@ body:has(.digital-page) .digital-hero::after {
     pointer-events: none;
 }
 
-/* Conteúdo alinhado e com largura institucional */
+/* ConteÃºdo alinhado e com largura institucional */
 body:has(.digital-page) .digital-hero-content {
     position: relative;
     z-index: 1;
@@ -2426,7 +2426,7 @@ body:has(.digital-page) .digital-hero-actions {
     margin-top: 28px;
 }
 
-/* O conteúdo seguinte começa depois da hero */
+/* O conteÃºdo seguinte comeÃ§a depois da hero */
 body:has(.digital-page) .digital-main {
     position: relative;
 
@@ -2476,7 +2476,7 @@ body:has(.digital-page) .digital-main {
 
 /* DIGITAL-HERO-NAVBAR-FIX-START */
 
-/* A página não deve introduzir espaços antes da hero */
+/* A pÃ¡gina nÃ£o deve introduzir espaÃ§os antes da hero */
 html:has(.digital-page),
 body:has(.digital-page) {
     margin: 0 !important;
@@ -2515,7 +2515,7 @@ body:has(.digital-page) .site-header.is-compact {
     z-index: 99999 !important;
 }
 
-/* Interior da navbar também transparente */
+/* Interior da navbar tambÃ©m transparente */
 body:has(.digital-page) .site-header .header-inner,
 body:has(.digital-page) .site-header.is-compact .header-inner {
     background: transparent !important;
@@ -2525,7 +2525,7 @@ body:has(.digital-page) .site-header.is-compact .header-inner {
     box-shadow: none !important;
 }
 
-/* Remover qualquer deslocamento do conteúdo principal */
+/* Remover qualquer deslocamento do conteÃºdo principal */
 body:has(.digital-page) main#conteudo {
     position: relative !important;
     top: 0 !important;
@@ -2534,7 +2534,7 @@ body:has(.digital-page) main#conteudo {
     transform: none !important;
 }
 
-/* A página começa no topo */
+/* A pÃ¡gina comeÃ§a no topo */
 body:has(.digital-page) .digital-page {
     position: relative !important;
     top: 0 !important;
@@ -2544,7 +2544,7 @@ body:has(.digital-page) .digital-page {
     background: #f7f4f5 !important;
 }
 
-/* A hero ocupa a região superior, incluindo a área atrás da navbar */
+/* A hero ocupa a regiÃ£o superior, incluindo a Ã¡rea atrÃ¡s da navbar */
 body:has(.digital-page) .digital-hero {
     position: relative !important;
     top: 0 !important;
@@ -2573,7 +2573,7 @@ body:has(.digital-page) .digital-hero {
     overflow: hidden !important;
 }
 
-/* Conteúdo da hero */
+/* ConteÃºdo da hero */
 body:has(.digital-page) .digital-hero-content {
     position: relative !important;
     width: 100% !important;
@@ -2597,7 +2597,7 @@ body:has(.digital-page) .digital-hero-copy p {
     color: rgba(255, 255, 255, .88) !important;
 }
 
-/* Área dos livros e restantes cards */
+/* Ãrea dos livros e restantes cards */
 body:has(.digital-page) .digital-main {
     width: 100% !important;
     max-width: 1180px !important;
@@ -2625,7 +2625,7 @@ body:has(.digital-page) .digital-main {
 
 /* DIGITAL-TOP-GAP-FINAL-START */
 
-/* Eliminar o espaço superior, incluindo regras antigas da navbar */
+/* Eliminar o espaÃ§o superior, incluindo regras antigas da navbar */
 html body:has(.digital-page),
 html body:has(.digital-page).portal-authenticated,
 html body:has(.digital-page).portal-guest {
@@ -2634,7 +2634,7 @@ html body:has(.digital-page).portal-guest {
     background-color: #351333 !important;
 }
 
-/* Neutralizar espaçamentos dos contentores ancestrais */
+/* Neutralizar espaÃ§amentos dos contentores ancestrais */
 html body:has(.digital-page) #conteudo,
 html body:has(.digital-page) main,
 html body:has(.digital-page) main#conteudo,
@@ -2646,7 +2646,7 @@ html body:has(.digital-page) .digital-page {
     transform: none !important;
 }
 
-/* A navbar fica transparente e sobreposta à hero */
+/* A navbar fica transparente e sobreposta Ã  hero */
 html body:has(.digital-page) .site-header,
 html body:has(.digital-page) .site-header.is-compact {
     position: fixed !important;
@@ -2666,7 +2666,7 @@ html body:has(.digital-page) .site-header.is-compact {
     z-index: 99999 !important;
 }
 
-/* Não permitir fundos brancos nos elementos internos da navbar */
+/* NÃ£o permitir fundos brancos nos elementos internos da navbar */
 html body:has(.digital-page) .site-header *,
 html body:has(.digital-page) .site-header .header-inner {
     border-top-color: transparent;
@@ -2679,7 +2679,7 @@ html body:has(.digital-page) .site-header .header-inner {
     box-shadow: none !important;
 }
 
-/* A hero começa no primeiro pixel da página */
+/* A hero comeÃ§a no primeiro pixel da pÃ¡gina */
 html body:has(.digital-page) .digital-page .digital-hero {
     position: relative !important;
     top: 0 !important;
@@ -2699,7 +2699,7 @@ html body:has(.digital-page) .digital-page .digital-hero {
     box-shadow: none !important;
 }
 
-/* Garantir que os elementos anteriores não criam uma faixa branca */
+/* Garantir que os elementos anteriores nÃ£o criam uma faixa branca */
 html body:has(.digital-page) .digital-page::before,
 html body:has(.digital-page) .digital-page::after {
     content: none !important;
@@ -2726,9 +2726,9 @@ html body:has(.digital-page) .digital-page::after {
 /* DIGITAL-WHITE-GAP-CORRECTION-START */
 
 /*
-   Corrigir a área superior da página.
-   A cor vinho cobre também qualquer espaço entre o topo
-   do documento e o início efectivo da hero.
+   Corrigir a Ã¡rea superior da pÃ¡gina.
+   A cor vinho cobre tambÃ©m qualquer espaÃ§o entre o topo
+   do documento e o inÃ­cio efectivo da hero.
 */
 
 html:has(body .digital-page),
@@ -2754,7 +2754,7 @@ body:has(.digital-page) main#conteudo {
     ) !important;
 }
 
-/* Página digital */
+/* PÃ¡gina digital */
 body:has(.digital-page) .digital-page {
     margin-top: 0 !important;
     padding-top: 0 !important;
@@ -2778,7 +2778,7 @@ body:has(.digital-page) .site-header.is-compact {
     -webkit-backdrop-filter: none !important;
 }
 
-/* A hero mantém o fundo vinho desde o seu início */
+/* A hero mantÃ©m o fundo vinho desde o seu inÃ­cio */
 body:has(.digital-page) .digital-hero {
     margin-top: 0 !important;
     background: linear-gradient(
@@ -2792,7 +2792,7 @@ body:has(.digital-page) .digital-hero {
     box-shadow: none !important;
 }
 
-/* Não deixar o conteúdo da navbar criar uma superfície branca */
+/* NÃ£o deixar o conteÃºdo da navbar criar uma superfÃ­cie branca */
 body:has(.digital-page) .site-header .header-inner {
     background: transparent !important;
     background-color: transparent !important;
@@ -2806,7 +2806,7 @@ body:has(.digital-page) .site-header .header-inner {
 
 /* ==========================================================
    DIGITAL-TYPOGRAPHY-FINAL-START
-   SISTEMA TIPOGRÁFICO UNIFICADO — BIBLIOTECA DIGITAL ISPM
+   SISTEMA TIPOGRÃFICO UNIFICADO â€” BIBLIOTECA DIGITAL ISPM
    ========================================================== */
 
 /* Tipografia geral */
@@ -2818,7 +2818,7 @@ body:has(.digital-page) .digital-reader-modal {
     text-rendering: optimizeLegibility;
 }
 
-/* Hierarquia geral dos títulos */
+/* Hierarquia geral dos tÃ­tulos */
 body:has(.digital-page) .digital-page h1,
 body:has(.digital-page) .digital-page h2,
 body:has(.digital-page) .digital-page h3,
@@ -2828,7 +2828,7 @@ body:has(.digital-page) .digital-page h4 {
     text-wrap: balance;
 }
 
-/* Título principal da hero — preservar cores e alinhamento */
+/* TÃ­tulo principal da hero â€” preservar cores e alinhamento */
 body:has(.digital-page) .digital-hero h1,
 body:has(.digital-page) .digital-hero-copy h1 {
     font-size: clamp(2.35rem, 4.5vw, 3.65rem) !important;
@@ -2849,7 +2849,7 @@ body:has(.digital-page) .digital-hero p {
     margin: 0 0 25px !important;
 }
 
-/* Cabeçalhos das secções */
+/* CabeÃ§alhos das secÃ§Ãµes */
 body:has(.digital-page) .digital-section-heading h2,
 body:has(.digital-page) .digital-results-heading h2 {
     font-size: clamp(1.55rem, 2.5vw, 2rem) !important;
@@ -2860,7 +2860,7 @@ body:has(.digital-page) .digital-results-heading h2 {
     color: #351333 !important;
 }
 
-/* Descrições das secções */
+/* DescriÃ§Ãµes das secÃ§Ãµes */
 body:has(.digital-page) .digital-section-heading p,
 body:has(.digital-page) .digital-results-heading p {
     font-size: 0.96rem !important;
@@ -2920,7 +2920,7 @@ body:has(.digital-page) .digital-course-chip span {
     font: inherit !important;
 }
 
-/* Textos auxiliares e informação da pesquisa */
+/* Textos auxiliares e informaÃ§Ã£o da pesquisa */
 body:has(.digital-page) .digital-search-footer,
 body:has(.digital-page) .digital-search-footer span,
 body:has(.digital-page) .digital-status,
@@ -2996,7 +2996,7 @@ body:has(.digital-page) .digital-reader-message p {
     line-height: 1.75 !important;
 }
 
-/* Botões e ligações de acção */
+/* BotÃµes e ligaÃ§Ãµes de acÃ§Ã£o */
 body:has(.digital-page) .digital-page button,
 body:has(.digital-page) .digital-page a.digital-hero-button,
 body:has(.digital-page) .digital-reader-modal button,
@@ -3005,7 +3005,7 @@ body:has(.digital-page) .digital-reader-modal a {
     letter-spacing: 0 !important;
 }
 
-/* Evitar títulos e parágrafos com margens inconsistentes */
+/* Evitar tÃ­tulos e parÃ¡grafos com margens inconsistentes */
 body:has(.digital-page) .digital-page p {
     text-wrap: pretty;
 }
@@ -3016,7 +3016,7 @@ body:has(.digital-page) .digital-page h3 {
     overflow-wrap: break-word;
 }
 
-/* Ajustes para dispositivos móveis */
+/* Ajustes para dispositivos mÃ³veis */
 @media (max-width: 768px) {
     body:has(.digital-page) .digital-hero h1,
     body:has(.digital-page) .digital-hero-copy h1 {
@@ -3702,7 +3702,7 @@ body:has(.digital-page) .digital-hero p {
 
 /* ISPM-HERO-MOBILE-REFINADO-20261219-START */
 
-/* Hero compacto, com hierarquia visual e separação entre textos */
+/* Hero compacto, com hierarquia visual e separaÃ§Ã£o entre textos */
 @media (max-width: 768px) {
 
     body:has(.digital-page) .digital-hero {
@@ -3737,7 +3737,7 @@ body:has(.digital-page) .digital-hero p {
         gap: 0 !important;
     }
 
-    /* Etiqueta CATÁLOGO DIGITAL */
+    /* Etiqueta CATÃLOGO DIGITAL */
     body:has(.digital-page) .digital-hero-copy > :first-child {
         margin-bottom: 13px !important;
     }
@@ -3796,7 +3796,7 @@ body:has(.digital-page) .digital-hero p {
     }
 }
 
-/* Telemóveis pequenos: 260 px e inferiores */
+/* TelemÃ³veis pequenos: 260 px e inferiores */
 @media (max-width: 380px) {
 
     body:has(.digital-page) .digital-hero {
@@ -3820,7 +3820,7 @@ body:has(.digital-page) .digital-hero p {
     }
 }
 
-/* Ecrãs de 260 px a 220 px */
+/* EcrÃ£s de 260 px a 220 px */
 @media (max-width: 260px) {
 
     body:has(.digital-page) .digital-hero {
@@ -3880,7 +3880,7 @@ body:has(.digital-page) .digital-hero p {
 
 /* ISPM-HERO-FINAL-220-20261219-START */
 
-/* A hero mantém-se independente do título do catálogo. */
+/* A hero mantÃ©m-se independente do tÃ­tulo do catÃ¡logo. */
 body:has(.digital-page) .digital-hero {
     height: auto !important;
     min-height: 0 !important;
@@ -3913,7 +3913,7 @@ body:has(.digital-page) .digital-hero p {
     overflow-wrap: anywhere !important;
 }
 
-/* Cabeçalho do catálogo, fora da hero. */
+/* CabeÃ§alho do catÃ¡logo, fora da hero. */
 body:has(.digital-page) .digital-intro-heading {
     display: block !important;
     position: relative !important;
@@ -3958,13 +3958,13 @@ body:has(.digital-page) .digital-intro-heading p {
     line-height: 1.6 !important;
 }
 
-/* A pesquisa começa depois do cabeçalho independente. */
+/* A pesquisa comeÃ§a depois do cabeÃ§alho independente. */
 body:has(.digital-page) .digital-search-section {
     margin-top: 0 !important;
     padding-top: 14px !important;
 }
 
-/* Ecrãs pequenos. */
+/* EcrÃ£s pequenos. */
 @media (max-width: 768px) {
     body:has(.digital-page) .digital-hero {
         height: auto !important;
@@ -4022,7 +4022,7 @@ body:has(.digital-page) .digital-search-section {
     }
 }
 
-/* Adaptação específica até 380 px. */
+/* AdaptaÃ§Ã£o especÃ­fica atÃ© 380 px. */
 @media (max-width: 380px) {
     body:has(.digital-page) .digital-hero {
         padding: 80px 15px 23px !important;
@@ -4223,7 +4223,7 @@ body:has(.digital-page) .digital-search-section {
     padding-top: 12px !important;
 }
 
-/* A navbar mantém os controlos visíveis também nesta página. */
+/* A navbar mantÃ©m os controlos visÃ­veis tambÃ©m nesta pÃ¡gina. */
 @media (max-width: 768px) {
     body:has(.digital-page) .site-header .header-actions {
         display: flex !important;
@@ -4277,7 +4277,7 @@ body:has(.digital-page) .digital-search-section {
 
 /* ==========================================================
    ISPM-CATALOGO-MOBILE-FORA-HERO-20261219
-   Catálogo independente da hero
+   CatÃ¡logo independente da hero
    ========================================================== */
 
 .digital-hero {
@@ -4371,7 +4371,7 @@ body:has(.digital-page) .digital-search-section {
 
 /* ==========================================================
    ISPM-CATALOGO-SECCAO-INDEPENDENTE-20261219
-   Secção do catálogo visualmente independente da hero
+   SecÃ§Ã£o do catÃ¡logo visualmente independente da hero
    ========================================================== */
 
 body:has(.digital-page) .digital-intro-heading {
@@ -4443,7 +4443,7 @@ body:has(.digital-page) .digital-main {
 
 /* ISPM-RESPONSIVE-FIX-20261221 */
 
-/* Estrutura estável do leitor */
+/* Estrutura estÃ¡vel do leitor */
 body:has(.digital-page) > .digital-reader-modal {
     position: fixed !important;
     inset: 0 !important;
@@ -4521,7 +4521,7 @@ body:has(.digital-page) .digital-reader-frame {
     border: 0 !important;
 }
 
-/* Telemóveis */
+/* TelemÃ³veis */
 @media (max-width: 700px) {
     body:has(.digital-page) > .digital-reader-modal {
         padding: 0 !important;
@@ -4573,7 +4573,7 @@ body:has(.digital-page) .digital-reader-frame {
     }
 }
 
-/* Ecrãs baixos ou em orientação horizontal */
+/* EcrÃ£s baixos ou em orientaÃ§Ã£o horizontal */
 @media (max-width: 700px) and (max-height: 500px) {
     body:has(.digital-page) .digital-reader-header {
         min-height: 44px !important;
@@ -4635,3 +4635,11 @@ body:has(.digital-page) > .digital-reader-modal .digital-reader-frame {
     }
 }
 /* FIM ISPM-READER-FLEX-FINAL-20261221 */
+/* ISPM-READER-MOBILE-FIX */
+body:has(.digital-page) > .digital-reader-modal .digital-reader-dialog {min-height:0!important;min-width:0!important}
+body:has(.digital-page) > .digital-reader-modal .digital-reader-body {flex:1 1 0%!important;height:0!important;min-height:0!important;overflow:hidden!important}
+body:has(.digital-page) > .digital-reader-modal .digital-reader-frame {flex:1 1 0%!important;width:100%!important;height:0!important;min-height:0!important}
+@media(max-width:700px) {
+body:has(.digital-page) > .digital-reader-modal {position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;padding:0!important}
+body:has(.digital-page) > .digital-reader-modal .digital-reader-dialog {width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important}
+}

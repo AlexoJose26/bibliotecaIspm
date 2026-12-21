@@ -103,6 +103,7 @@
     const searchUrl = page.dataset.searchUrl;
 
     const readerModal = page.querySelector("#digitalReaderModal");
+    if (readerModal && readerModal.parentElement !== document.body) document.body.appendChild(readerModal);
     const readerTitle = page.querySelector("#digitalReaderTitle");
     const readerFrame = page.querySelector("#digitalReaderFrame");
     const readerLoading = page.querySelector("#digitalReaderLoading");
@@ -132,7 +133,7 @@
       !externalPreview ||
       !closeReaderButton
     ) {
-      console.error("Biblioteca Digital: faltam elementos necessários.");
+      console.error("Biblioteca Digital: faltam elementos necessÃ¡rios.");
       page.dataset.initialized = "false";
       page.digitalNavbarCleanup?.();
       return;
@@ -233,8 +234,8 @@
         pdfUrl,
         externalUrl: readerUrl || pdfUrl,
         label: isPdf
-          ? "PDF disponível"
-          : "Pré-visualização online",
+          ? "PDF disponÃ­vel"
+          : "PrÃ©-visualizaÃ§Ã£o online",
         icon: isPdf
           ? "bi bi-file-earmark-pdf"
           : "bi bi-book-half"
@@ -358,13 +359,13 @@
         createElement(
           "h3",
           "",
-          info.title || "Título não disponível"
+          info.title || "TÃ­tulo nÃ£o disponÃ­vel"
         )
       );
 
       const authors = Array.isArray(info.authors)
         ? info.authors.join(", ")
-        : "Autor não identificado";
+        : "Autor nÃ£o identificado";
 
       content.appendChild(
         createElement("p", "digital-book-authors", authors)
@@ -385,7 +386,7 @@
           createElement(
             "p",
             "digital-book-meta",
-            metadata.join(" · ")
+            metadata.join(" Â· ")
           )
         );
       }
@@ -476,8 +477,8 @@
         clearTimeout(readerTimer);
 
         showReaderMessage(
-          "Não foi possível carregar o livro",
-          "O visualizador do Google Books não conseguiu carregar esta publicação. Podes tentar novamente mais tarde."
+          "NÃ£o foi possÃ­vel carregar o livro",
+          "O visualizador do Google Books nÃ£o conseguiu carregar esta publicaÃ§Ã£o. Podes tentar novamente mais tarde."
         );
       };
 
@@ -486,8 +487,8 @@
       readerTimer = setTimeout(() => {
         if (!readerLoading.hidden) {
           showReaderMessage(
-            "O livro está a demorar a carregar",
-            "O Google Books não respondeu dentro do tempo esperado. Verifica a ligação ou utiliza a opção de consulta alternativa."
+            "O livro estÃ¡ a demorar a carregar",
+            "O Google Books nÃ£o respondeu dentro do tempo esperado. Verifica a ligaÃ§Ã£o ou utiliza a opÃ§Ã£o de consulta alternativa."
           );
         }
       }, 15000);
@@ -552,7 +553,7 @@
       if (cleaned.length > 150) {
         showStatus(
           "Pesquisa demasiado longa",
-          "A pesquisa não pode ultrapassar 150 caracteres.",
+          "A pesquisa nÃ£o pode ultrapassar 150 caracteres.",
           "error"
         );
 
@@ -573,7 +574,7 @@
 
       showStatus(
         "A pesquisar livros",
-        "A procurar publicações disponíveis no Google Books...",
+        "A procurar publicaÃ§Ãµes disponÃ­veis no Google Books...",
         "loading"
       );
 
@@ -602,7 +603,7 @@
           data = await response.json();
         } catch {
           throw new Error(
-            "O servidor devolveu uma resposta inválida."
+            "O servidor devolveu uma resposta invÃ¡lida."
           );
         }
 
@@ -612,7 +613,7 @@
 
         if (!response.ok || !data.success) {
           throw new Error(
-            data.error || "Não foi possível efectuar a pesquisa."
+            data.error || "NÃ£o foi possÃ­vel efectuar a pesquisa."
           );
         }
 
@@ -626,8 +627,8 @@
 
         if (!readableBooks.length) {
           showStatus(
-            "Nenhuma publicação disponível",
-            "Não foram encontrados livros com possibilidade de leitura online. Experimenta outro título, autor ou assunto."
+            "Nenhuma publicaÃ§Ã£o disponÃ­vel",
+            "NÃ£o foram encontrados livros com possibilidade de leitura online. Experimenta outro tÃ­tulo, autor ou assunto."
           );
 
           return;
@@ -646,8 +647,8 @@
 
         if (!displayed) {
           showStatus(
-            "Nenhum livro disponível",
-            "Não foi possível apresentar publicações nesta pesquisa."
+            "Nenhum livro disponÃ­vel",
+            "NÃ£o foi possÃ­vel apresentar publicaÃ§Ãµes nesta pesquisa."
           );
 
           return;
@@ -674,8 +675,8 @@
         );
 
         showStatus(
-          "Não foi possível pesquisar",
-          error.message || "Verifica a ligação e tenta novamente.",
+          "NÃ£o foi possÃ­vel pesquisar",
+          error.message || "Verifica a ligaÃ§Ã£o e tenta novamente.",
           "error"
         );
 
