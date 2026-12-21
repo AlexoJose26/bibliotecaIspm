@@ -336,6 +336,20 @@
         button.disabled = value;
       });
     }
+// Normaliza textos recebidos do Google Books e corrige mojibake conhecido.
+    function normalizeBookText(value) {
+      const text = String(value ?? "");
+
+      if (!/[ÃÂâ]/.test(text)) {
+        return text;
+      }
+
+      try {
+        return decodeURIComponent(escape(text));
+      } catch {
+        return text;
+      }
+    }
 
 
     function createBookCard(book) {
@@ -356,13 +370,13 @@
         createElement(
           "h3",
           "",
-          info.title || "Título não disponível"
+          normalizeBookText(info.title || "T\u00EDtulo n\u00E3o dispon\u00EDvel")
         )
       );
 
       const authors = Array.isArray(info.authors)
-        ? info.authors.join(", ")
-        : "Autor não identificado";
+        ? info.authors.map(normalizeBookText).join(", ")
+        : "Autor n\u00E3o identificado";
 
       content.appendChild(
         createElement("p", "digital-book-authors", authors)
@@ -375,7 +389,7 @@
       }
 
       if (info.publisher) {
-        metadata.push(info.publisher);
+        metadata.push(normalizeBookText(info.publisher));
       }
 
       if (metadata.length) {
@@ -383,13 +397,13 @@
           createElement(
             "p",
             "digital-book-meta",
-            metadata.join(" Ã‚Â· ")
+            metadata.join(" " + String.fromCharCode(183) + " ")
           )
         );
       }
 
       if (info.description) {
-        const description = String(info.description)
+        const description = normalizeBookText(info.description)
           .replace(/<[^>]*>/g, " ")
           .replace(/\s+/g, " ")
           .trim();
@@ -422,7 +436,7 @@
       readButton.appendChild(document.createTextNode(" Ler livro"));
 
       readButton.addEventListener("click", () => {
-        openReader(info.title || "Leitura digital", reading);
+        openReader(normalizeBookText(info.title || "Leitura digital"), reading);
       });
 
       content.appendChild(readButton);
