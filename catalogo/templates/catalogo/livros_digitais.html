@@ -4,13 +4,13 @@
 {% block title %}Biblioteca Digital | Biblioteca ISPM{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/livros-digitais.css' %}?v=20261221-34">
+<link rel="stylesheet" href="{% static 'css/livros-digitais.css' %}?v=20261221-35">
 {% endblock %}
 
 
 {% block description %}
-Pesquisa livros, publicaÃ§Ãµes acadÃ©micas e recursos digitais na Biblioteca ISPM e consulta as prÃ©-visualizaÃ§Ãµes
-disponÃ­veis directamente no portal.
+Pesquisa livros, publicações académicas e recursos digitais na Biblioteca ISPM e consulta as pré-visualizações
+disponíveis directamente no portal.
 {% endblock %}
 
 {% block content %}
@@ -26,10 +26,10 @@ disponÃ­veis directamente no portal.
             </h1>
 
             <p>
-                Descobre livros, publicaÃ§Ãµes acadÃ©micas e conteÃºdos
-                de diferentes Ã¡reas do conhecimento. Pesquisa por
-                tÃ­tulo, autor ou assunto e consulta as prÃ©-visualizaÃ§Ãµes
-                disponÃ­veis directamente no portal.
+                Descobre livros, publicações académicas e conteúdos
+                de diferentes áreas do conhecimento. Pesquisa por
+                título, autor ou assunto e consulta as pré-visualizações
+                disponíveis directamente no portal.
             </p>
 
             <div class="digital-hero-actions">
@@ -49,10 +49,10 @@ disponÃ­veis directamente no portal.
     <div class="digital-intro-heading-inner">
       <span class="digital-eyebrow">
         <i class="bi bi-search" aria-hidden="true"></i>
-        CATÃLOGO DIGITAL
+        CATÁLOGO DIGITAL
       </span>
-      <h2 id="digitalIntroTitle">Encontra a tua prÃ³xima leitura</h2>
-      <p>Pesquisa por tÃ­tulo, autor ou assunto.</p>
+      <h2 id="digitalIntroTitle">Encontra a tua próxima leitura</h2>
+      <p>Pesquisa por título, autor ou assunto.</p>
     </div>
   </section>
 <main class="digital-container digital-main">
@@ -61,7 +61,7 @@ disponÃ­veis directamente no portal.
       <form class="digital-search" id="digitalSearchForm" role="search">
         <label class="digital-search-field" for="digitalSearchInput">
           <i class="bi bi-search" aria-hidden="true"></i>
-          <input type="search" id="digitalSearchInput" name="q" placeholder="Escreve o tÃ­tulo, autor ou assunto..."
+          <input type="search" id="digitalSearchInput" name="q" placeholder="Escreve o título, autor ou assunto..."
             minlength="2" maxlength="150" autocomplete="off" required>
         </label>
 
@@ -74,11 +74,11 @@ disponÃ­veis directamente no portal.
       <div class="digital-search-footer">
         <span>
           <i class="bi bi-book" aria-hidden="true"></i>
-          PublicaÃ§Ãµes com possibilidade de leitura online.
+          Publicações com possibilidade de leitura online.
         </span>
         <span>
           <i class="bi bi-globe2" aria-hidden="true"></i>
-          Pesquisa atravÃ©s do Google Books.
+          Pesquisa através do Google Books.
         </span>
       </div>
     </section>
@@ -90,7 +90,7 @@ disponÃ­veis directamente no portal.
           PESQUISA ORIENTADA
         </span>
         <h2>Explorar por curso</h2>
-        <p>Encontra publicaÃ§Ãµes relacionadas com a tua formaÃ§Ã£o.</p>
+        <p>Encontra publicações relacionadas com a tua formação.</p>
       </div>
 
       <div class="digital-course-list">
@@ -101,7 +101,7 @@ disponÃ­veis directamente no portal.
           <span>{{ curso.nome }}</span>
         </button>
         {% empty %}
-        <p>NÃ£o existem cursos disponÃ­veis para apresentar.</p>
+        <p>Não existem cursos disponíveis para apresentar.</p>
         {% endfor %}
       </div>
     </section>
@@ -113,8 +113,8 @@ disponÃ­veis directamente no portal.
       <div class="digital-status-content">
         <strong>Biblioteca Digital</strong>
         <span>
-          Introduz um tÃ­tulo, autor ou assunto para encontrar
-          publicaÃ§Ãµes com possibilidade de leitura online.
+          Introduz um título, autor ou assunto para encontrar
+          publicações com possibilidade de leitura online.
         </span>
       </div>
     </div>
@@ -123,7 +123,7 @@ disponÃ­veis directamente no portal.
       <div class="digital-results-heading" id="digitalResultsHeading" hidden>
         <div>
           <span class="digital-eyebrow">RESULTADOS DA PESQUISA</span>
-          <h2>PublicaÃ§Ãµes encontradas</h2>
+          <h2>Publicações encontradas</h2>
         </div>
         <span class="digital-results-count" id="digitalResultsCount"></span>
       </div>
@@ -132,10 +132,10 @@ disponÃ­veis directamente no portal.
 
     <div class="digital-reading-note">
       <i class="bi bi-info-circle" aria-hidden="true"></i>
-      A leitura incorporada depende das permissÃµes disponibilizadas
+      A leitura incorporada depende das permissões disponibilizadas
       pelo Google Books e pelos titulares dos direitos das obras.
-      Algumas publicaÃ§Ãµes permitem consultar apenas uma prÃ©-visualizaÃ§Ã£o,
-      enquanto outras disponibilizam mais pÃ¡ginas ou acesso completo.
+      Algumas publicações permitem consultar apenas uma pré-visualização,
+      enquanto outras disponibilizam mais páginas ou acesso completo.
     </div>
 
   </main>
@@ -182,11 +182,11 @@ disponÃ­veis directamente no portal.
         <div class="digital-reader-message" id="digitalReaderMessage">
           <i class="bi bi-book-half" aria-hidden="true"></i>
           <h3 id="digitalReaderMessageTitle">
-            NÃ£o foi possÃ­vel incorporar esta publicaÃ§Ã£o
+            Não foi possível incorporar esta publicação
           </h3>
           <p id="digitalReaderMessageText">
-            O Google Books nÃ£o disponibilizou o visualizador
-            incorporado para esta publicaÃ§Ã£o.
+            O Google Books não disponibilizou o visualizador
+            incorporado para esta publicação.
           </p>
           <a href="#" id="digitalReaderFallbackLink" target="_blank" rel="noopener noreferrer">
             Consultar no Google Books
@@ -203,5 +203,5 @@ disponÃ­veis directamente no portal.
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/biblioteca-digital.js' %}?v=20261221-17" defer></script>
+<script src="{% static 'js/biblioteca-digital.js' %}?v=20261221-18" defer></script>
 {% endblock %}
