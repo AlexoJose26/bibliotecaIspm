@@ -5766,3 +5766,122 @@ body:has(.digital-page) .digital-read-button {
         font-size: 11px !important;
     }
 }
+
+/* ISPM-READER-MOBILE-UNIVERSAL-20261221 */
+@media (max-width: 700px) {
+
+    .digital-reader-modal.is-open {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 999999 !important;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: minmax(0, 1fr) !important;
+        place-items: stretch !important;
+        width: 100% !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-width: 100vw !important;
+        max-height: 100dvh !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .digital-reader-modal.is-open .digital-reader-dialog {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto auto minmax(0, 1fr) !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .digital-reader-modal.is-open .digital-reader-header {
+        grid-row: 1 !important;
+        display: flex !important;
+        flex: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 52px !important;
+        padding: 8px 12px !important;
+        box-sizing: border-box !important;
+    }
+
+    .digital-reader-modal.is-open .digital-reader-toolbar {
+        grid-row: 2 !important;
+        display: flex !important;
+        flex: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 38px !important;
+        padding: 6px 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    .digital-reader-modal.is-open .digital-reader-body {
+        grid-row: 3 !important;
+        position: relative !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .digital-reader-modal.is-open .digital-reader-frame {
+        position: absolute !important;
+        inset: 0 !important;
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        box-sizing: border-box !important;
+    }
+
+    .digital-reader-modal.is-open .digital-reader-loading,
+    .digital-reader-modal.is-open .digital-reader-message {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 5 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .digital-reader-modal.is-open .digital-reader-header {
+        min-height: 47px !important;
+        padding: 7px 9px !important;
+    }
+
+    .digital-reader-modal.is-open .digital-reader-toolbar {
+        min-height: 35px !important;
+        padding: 5px 8px !important;
+        font-size: 11px !important;
+    }
+}
+/* FIM ISPM-READER-MOBILE-UNIVERSAL-20261221 */
