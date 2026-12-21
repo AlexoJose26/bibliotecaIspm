@@ -2007,10 +2007,7 @@
         flex-shrink: 0 !important;
     }
 
-    .site-header .header-actions button,
-    .site-header .header-actions a {
-        max-width: 25px !important;
-    }
+    /* A largura dos controlos é definida individualmente no ajuste final. */
 
     .site-header #menuToggle {
         flex: 0 0 25px !important;
@@ -2386,3 +2383,185 @@
     }
 }
 /* FIM ISPM-CORRECAO-REAL-ESPACO-LOGO-TEXTO */
+
+/* ISPM-NAVBAR-ICONS-FINAL-20261221 */
+@media (max-width: 768px) {
+    body:has(.site-header) .site-header .header-inner {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+    }
+
+    body:has(.site-header) .site-header .brand {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+
+    body:has(.site-header) .site-header .header-actions {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 3px !important;
+        width: auto !important;
+        min-width: max-content !important;
+        margin-left: auto !important;
+        padding: 0 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    /* Notificações: manter o contentor e o botão visíveis. */
+    body:has(.site-header) .site-header .header-notifications {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        align-items: center !important;
+        justify-content: center !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    body:has(.site-header) .site-header .header-notification-link,
+    body:has(.site-header) .site-header #notificationsToggle {
+        display: inline-flex !important;
+        flex: 0 0 29px !important;
+        width: 29px !important;
+        min-width: 29px !important;
+        max-width: none !important;
+        height: 32px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #ffffff !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    body:has(.site-header) .site-header .header-notification-link i,
+    body:has(.site-header) .site-header #notificationsToggle i {
+        display: inline-block !important;
+        color: #ffffff !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    /* O menu do utilizador é DETAILS: não o transformar em flex. */
+    body:has(.site-header) .site-header details.header-user-menu {
+        display: block !important;
+        flex: 0 0 auto !important;
+        position: relative !important;
+        min-width: 0 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    body:has(.site-header) .site-header .header-user-trigger {
+        display: inline-flex !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 29px !important;
+        max-width: none !important;
+        min-height: 32px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #ffffff !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    body:has(.site-header) .site-header .header-user-avatar {
+        display: grid !important;
+        flex: 0 0 29px !important;
+        width: 29px !important;
+        min-width: 29px !important;
+        max-width: none !important;
+        height: 29px !important;
+        min-height: 29px !important;
+        overflow: hidden !important;
+        border-radius: 50% !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    body:has(.site-header) .site-header .header-user-avatar img {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        object-fit: cover !important;
+        border-radius: 50% !important;
+    }
+
+    body:has(.site-header) .site-header .header-user-avatar i,
+    body:has(.site-header) .site-header .header-user-avatar svg {
+        color: #ffffff !important;
+        stroke: #ffffff !important;
+    }
+
+    body:has(.site-header) .site-header .header-user-info,
+    body:has(.site-header) .site-header .header-user-chevron {
+        display: none !important;
+    }
+
+    /* Menu lateral: sempre visível e branco. */
+    body:has(.site-header) .site-header .menu-toggle,
+    body:has(.site-header) .site-header #menuToggle {
+        display: inline-flex !important;
+        flex: 0 0 29px !important;
+        width: 29px !important;
+        min-width: 29px !important;
+        max-width: none !important;
+        height: 32px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #ffffff !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    body:has(.site-header) .site-header .menu-toggle i,
+    body:has(.site-header) .site-header #menuToggle i {
+        color: #ffffff !important;
+    }
+
+    body:has(.site-header) .site-header .menu-toggle svg,
+    body:has(.site-header) .site-header #menuToggle svg {
+        stroke: #ffffff !important;
+    }
+}
+
+@media (max-width: 380px) {
+    body:has(.site-header) .site-header .header-actions {
+        gap: 2px !important;
+    }
+
+    body:has(.site-header) .site-header .header-notification-link,
+    body:has(.site-header) .site-header #notificationsToggle {
+        flex-basis: 26px !important;
+        width: 26px !important;
+        min-width: 26px !important;
+    }
+
+    body:has(.site-header) .site-header .header-user-trigger {
+        min-width: 26px !important;
+    }
+
+    body:has(.site-header) .site-header .header-user-avatar {
+        flex-basis: 26px !important;
+        width: 26px !important;
+        min-width: 26px !important;
+        height: 26px !important;
+        min-height: 26px !important;
+    }
+
+    body:has(.site-header) .site-header .menu-toggle,
+    body:has(.site-header) .site-header #menuToggle {
+        flex-basis: 26px !important;
+        width: 26px !important;
+        min-width: 26px !important;
+    }
+}
+/* ISPM-NAVBAR-ICONS-FINAL-END */

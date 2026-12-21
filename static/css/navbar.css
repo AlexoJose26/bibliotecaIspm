@@ -4699,9 +4699,7 @@ body:has(.catalog-detail-page) header.site-header.is-hero-ended {
     /* Esconder navegação e controlos secundários, não o menu */
     .site-header .header-inner>.nav-link,
     .site-header .desktop-nav,
-    .site-header .header-datetime,
-    .site-header .header-notifications,
-    .site-header .header-user-menu {
+    .site-header .header-datetime {
         display: none !important;
     }
 
