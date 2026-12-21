@@ -1,4 +1,4 @@
-/* =====================================================
+﻿/* =====================================================
    RESPONSIVIDADE GLOBAL ISPM
    Suporte de 1000px até 220px
    A versão desktop permanece inalterada.
@@ -2565,3 +2565,11 @@
     }
 }
 /* ISPM-NAVBAR-ICONS-FINAL-END */
+/* ISPM-PRODUCTION-MENU-FIX-20261221 */
+@media (max-width: 768px) {
+    body.menu-open .site-header {
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+}
