@@ -565,7 +565,6 @@ body:has(.catalog-page) .catalog-container {
   box-shadow: 0 0 0 3px rgba(112, 36, 61, .09);
 }
 
-/* Botões da pesquisa */
 
 .catalog-opac .catalog-search-actions {
   display: flex;
@@ -655,11 +654,6 @@ body:has(.catalog-page) .catalog-container {
   flex-wrap: wrap;
   gap: 8px;
 }
-
-/* ----------------------------------------------------------
-   7. BREADCRUMB E BOTÃO DE REGRESSO
-   ---------------------------------------------------------- */
-
 .catalog-detail-page .catalog-breadcrumb {
   margin-bottom: 20px;
 }
@@ -701,10 +695,6 @@ body:has(.catalog-page) .catalog-container {
   display: none !important;
 }
 
-/* ----------------------------------------------------------
-   9. RESPONSIVIDADE — TABLETS
-   ---------------------------------------------------------- */
-
 @media (max-width: 900px) {
 
   .catalog-opac .catalog-search-panel {
@@ -717,10 +707,6 @@ body:has(.catalog-page) .catalog-container {
   }
 
 }
-
-/* ----------------------------------------------------------
-   10. RESPONSIVIDADE — TELEMÓVEIS
-   ---------------------------------------------------------- */
 
 @media (max-width: 768px) {
 
@@ -761,10 +747,6 @@ body:has(.catalog-opac) .catalog-page-hero--listing {
   }
 
 }
-
-/* ----------------------------------------------------------
-   11. RESPONSIVIDADE — ECRÃS PEQUENOS
-   ---------------------------------------------------------- */
 
 @media (max-width: 640px) {
 
@@ -888,9 +870,6 @@ body:has(.catalog-opac) .catalog-page-hero--listing {
 
 }
 
-/* ----------------------------------------------------------
-   13. ACESSIBILIDADE
-   ---------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
 

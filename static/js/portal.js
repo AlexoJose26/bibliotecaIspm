@@ -1661,7 +1661,9 @@ document.addEventListener("DOMContentLoaded", () => {
             ".aquisicao-detail-hero, " +
             ".circ-detail-hero, " +
             ".perfil-page .perfil-profile-header, " +
-            ".usuario-detalhe-page .usuario-detalhe-heading"
+            ".usuario-detalhe-page .usuario-detalhe-heading, " +
+            ".catalog-exemplar-page .catalog-exemplar-header, " +
+            ".dashboard-page .dashboard-welcome"
         );
 
         let agendado = false;

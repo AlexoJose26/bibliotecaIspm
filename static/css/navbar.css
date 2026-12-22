@@ -3541,7 +3541,9 @@ body:has(.circ-detail-hero) .site-header,
 body:has(.perfil-digital-hero) .site-header,
 body:has(.perfil-page .perfil-profile-header) .site-header,
 body:has(.perfil-editor-page) .site-header,
-body:has(.usuario-detalhe-page) .site-header {
+body:has(.usuario-detalhe-page) .site-header,
+body:has(.dashboard-page) .site-header,
+body:has(.dashboard-page) .site-header.is-compact {
     background: transparent !important;
     background-color: transparent !important;
     background-image: none !important;
@@ -6038,3 +6040,80 @@ body:has(.digital-page):not(.menu-open) .site-header {
 }
 
 /* ISPM-RESPONSIVE-FIX-20261221-END */
+
+/* Dashboard — navbar acompanha o fim da hero */
+body:has(.dashboard-page) .site-header.is-hero-ended {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+/* DASHBOARD — IDENTIDADE BRANCA DA NAVBAR */
+body:has(.dashboard-page) .site-header,
+body:has(.dashboard-page) .site-header.is-compact {
+    color: #ffffff !important;
+}
+
+body:has(.dashboard-page) .site-header .brand strong,
+body:has(.dashboard-page) .site-header .desktop-nav,
+body:has(.dashboard-page) .site-header .desktop-nav *,
+body:has(.dashboard-page) .site-header .header-datetime,
+body:has(.dashboard-page) .site-header .header-datetime *,
+body:has(.dashboard-page) .site-header .header-actions,
+body:has(.dashboard-page) .site-header .header-actions *,
+body:has(.dashboard-page) .site-header .header-user-trigger,
+body:has(.dashboard-page) .site-header .header-notification-link,
+body:has(.dashboard-page) .site-header .header-notification-link i,
+body:has(.dashboard-page) .site-header #menuToggle,
+body:has(.dashboard-page) .site-header #menuToggle i,
+body:has(.dashboard-page) .site-header #menuToggle svg {
+    color: #ffffff !important;
+}
+
+body:has(.dashboard-page) .site-header .brand-institution {
+    color: #e6c58b !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    font-weight: 500 !important;
+}
+
+body:has(.dashboard-page) .site-header .header-user-avatar {
+    border: 2px solid #ffffff !important;
+}
+
+body:has(.dashboard-page) .site-header .header-notification-link:hover,
+body:has(.dashboard-page) .site-header .header-user-trigger:hover,
+body:has(.dashboard-page) .site-header #menuToggle:hover {
+    color: #ffffff !important;
+}
+
+
+/* SUBMENU GESTÃO — IDENTIDADE VISUAL ISPM */
+.site-header .nav-dropdown--staff .nav-dropdown-menu {
+    background: #F8EAF0 !important;
+    background-color: #F8EAF0 !important;
+    border: 1px solid rgba(112, 36, 61, .18) !important;
+    box-shadow: 0 12px 28px rgba(53, 19, 51, .18) !important;
+}
+
+.site-header .nav-dropdown--staff .nav-dropdown-menu a,
+.site-header .nav-dropdown--staff .nav-dropdown-menu a span {
+    color: #4B172D !important;
+}
+
+.site-header .nav-dropdown--staff .nav-dropdown-menu a > i {
+    color: #9A5369 !important;
+}
+
+.site-header .nav-dropdown--staff .nav-dropdown-menu a:hover,
+.site-header .nav-dropdown--staff .nav-dropdown-menu a:focus-visible,
+.site-header .nav-dropdown--staff .nav-dropdown-menu a.active {
+    color: #70243D !important;
+    background: #F1D5E0 !important;
+}
+
+.site-header .nav-dropdown--staff .nav-dropdown-menu a:hover > i,
+.site-header .nav-dropdown--staff .nav-dropdown-menu a:focus-visible > i,
+.site-header .nav-dropdown--staff .nav-dropdown-menu a.active > i {
+    color: #70243D !important;
+}
+

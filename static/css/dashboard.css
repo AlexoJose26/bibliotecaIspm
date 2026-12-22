@@ -1,4 +1,4 @@
-﻿/* ==========================================================
+/* ==========================================================
    BIBLIOTECA ISPM — DASHBOARD ADMINISTRATIVO
    Identidade visual: bordô, vinho, rosa suave e neutros
    Versão consolidada e responsiva
@@ -1064,4 +1064,885 @@
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
     }
+}
+
+/* ==========================================================
+   DASHBOARD-HERO-INSTITUCIONAL-20261222
+   Mesmo padrão visual da página Registar exemplar
+   ========================================================== */
+
+.dashboard-page .dashboard-welcome {
+    position: relative !important;
+    z-index: 0;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 30px;
+    box-sizing: border-box;
+    width: 100vw !important;
+    max-width: none !important;
+    min-height: 310px;
+    margin-top: -88px !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: 0 !important;
+    padding: 142px max(30px, calc((100vw - 1060px) / 2)) 42px !important;
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: linear-gradient(
+        115deg,
+        #351333 0%,
+        #4b172d 55%,
+        #70243d 100%
+    ) !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+}
+
+.dashboard-page .dashboard-welcome::before,
+.dashboard-page .dashboard-welcome::after {
+    content: none !important;
+    display: none !important;
+}
+
+.dashboard-page .dashboard-welcome-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+}
+
+.dashboard-page .dashboard-eyebrow {
+    display: inline-flex;
+    margin-bottom: 13px;
+    color: #e6c58b !important;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.dashboard-page .dashboard-welcome h1 {
+    margin: 0 0 14px !important;
+    color: #ffffff !important;
+    font-size: clamp(2rem, 4vw, 3rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.12 !important;
+}
+
+.dashboard-page .dashboard-welcome-content > p {
+    max-width: 680px;
+    margin: 0 !important;
+    color: rgba(255, 255, 255, .88) !important;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.dashboard-page .dashboard-welcome-meta {
+    margin-top: 22px;
+}
+
+.dashboard-page .dashboard-welcome-meta span {
+    color: #ffffff;
+    background: rgba(255, 255, 255, .09);
+    border: 1px solid rgba(230, 197, 139, .28);
+}
+
+.dashboard-page .dashboard-welcome-icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 0 0 82px;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    height: 82px;
+    border: 1px solid rgba(230, 197, 139, .45);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, .09);
+    color: #e6c58b !important;
+    font-size: 2.5rem;
+}
+
+@media (max-width: 768px) {
+    .dashboard-page .dashboard-welcome {
+        min-height: 275px;
+        margin-top: -82px !important;
+        padding: 125px 24px 35px !important;
+    }
+
+    .dashboard-page .dashboard-welcome h1 {
+        font-size: 2rem !important;
+    }
+
+    .dashboard-page .dashboard-welcome-content > p {
+        font-size: .88rem;
+        line-height: 1.6;
+    }
+
+    .dashboard-page .dashboard-welcome-icon {
+        flex-basis: 62px;
+        width: 62px;
+        height: 62px;
+        font-size: 1.9rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .dashboard-page .dashboard-welcome {
+        min-height: 255px;
+        padding: 116px 18px 30px !important;
+        gap: 12px;
+    }
+
+    .dashboard-page .dashboard-welcome h1 {
+        font-size: 1.7rem !important;
+    }
+
+    .dashboard-page .dashboard-welcome-icon {
+        flex-basis: 48px;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 300px) {
+    .dashboard-page .dashboard-welcome {
+        min-height: 240px;
+        margin-top: -76px !important;
+        padding: 108px 13px 25px !important;
+    }
+
+    .dashboard-page .dashboard-welcome h1 {
+        font-size: 1.45rem !important;
+    }
+
+    .dashboard-page .dashboard-welcome-icon {
+        display: none;
+    }
+
+    .dashboard-page .dashboard-welcome-content > p {
+        font-size: .8rem;
+    }
+
+    .dashboard-page .dashboard-eyebrow {
+        font-size: .65rem;
+        letter-spacing: .08em;
+    }
+}
+
+/* FIM — DASHBOARD-HERO-INSTITUCIONAL-20261222 */
+/* =========================================================
+   DASHBOARD — HERO INSTITUCIONAL E RESPONSIVIDADE
+   Correcção: 20261222-2
+   ========================================================= */
+
+/* A página começa por trás da navbar sticky. */
+html body:has(.dashboard-page) {
+    min-width: 0 !important;
+}
+
+html body:has(.dashboard-page) > main#conteudo {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+}
+
+html body:has(.dashboard-page) .dashboard-page {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin-top: -88px !important;
+    padding: 0 0 42px !important;
+    overflow: visible !important;
+}
+
+/* O conteúdo continua limitado; apenas a hero rompe os limites. */
+html body:has(.dashboard-page) .dashboard-container {
+    width: min(1440px, calc(100% - 48px));
+    max-width: 1440px;
+    min-width: 0;
+    margin-right: auto;
+    margin-left: auto;
+    overflow: visible !important;
+}
+
+html body:has(.dashboard-page) .dashboard-welcome {
+    position: relative !important;
+    z-index: 0;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    width: 100vw !important;
+    max-width: none !important;
+    min-width: 0;
+    min-height: 310px !important;
+    margin: 0 0 30px calc(50% - 50vw) !important;
+    padding: 142px max(30px, calc((100vw - 1060px) / 2)) 42px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: linear-gradient(
+        115deg,
+        #351333 0%,
+        #4b172d 55%,
+        #70243d 100%
+    ) !important;
+    box-shadow: none !important;
+    color: #fff !important;
+}
+
+html body:has(.dashboard-page) .dashboard-welcome::before,
+html body:has(.dashboard-page) .dashboard-welcome::after {
+    content: none !important;
+    display: none !important;
+}
+
+html body:has(.dashboard-page) .dashboard-welcome-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 760px;
+    min-width: 0;
+}
+
+html body:has(.dashboard-page) .dashboard-eyebrow {
+    color: #e6c58b !important;
+}
+
+html body:has(.dashboard-page) .dashboard-welcome h1 {
+    color: #fff !important;
+}
+
+html body:has(.dashboard-page) .dashboard-welcome-content > p {
+    color: rgba(255, 255, 255, .88) !important;
+}
+
+html body:has(.dashboard-page) .dashboard-welcome-meta {
+    flex-wrap: wrap;
+}
+
+html body:has(.dashboard-page) .dashboard-welcome-meta span {
+    max-width: 100%;
+    color: #fff;
+    border-color: rgba(255, 255, 255, .2);
+    background: rgba(255, 255, 255, .09);
+}
+
+html body:has(.dashboard-page) .dashboard-welcome-icon {
+    flex: 0 0 auto;
+    color: #e6c58b !important;
+    border: 1px solid rgba(230, 197, 139, .35);
+    background: rgba(255, 255, 255, .07);
+}
+
+/* Tablets e telemóveis. */
+@media (max-width: 760px) {
+    html body:has(.dashboard-page) .dashboard-page {
+        margin-top: -82px !important;
+        padding: 0 0 30px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-container {
+        width: calc(100% - 28px);
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome {
+        min-height: 275px !important;
+        margin-bottom: 24px !important;
+        padding: 125px 24px 30px !important;
+        border-radius: 0 !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome h1 {
+        font-size: 1.8rem;
+        line-height: 1.2;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome-content > p {
+        font-size: .86rem;
+        line-height: 1.55;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome-meta {
+        align-items: flex-start;
+        gap: 7px;
+        margin-top: 15px;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome-meta span {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        font-size: .68rem;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-card {
+        min-height: 120px;
+        padding: 12px;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-content {
+        margin-top: 10px;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-content strong {
+        font-size: 1.45rem;
+    }
+
+    html body:has(.dashboard-page) .dashboard-shortcuts,
+    html body:has(.dashboard-page) .dashboard-activity-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    html body:has(.dashboard-page) .dashboard-shortcut {
+        gap: 10px;
+        padding: 13px;
+    }
+
+    html body:has(.dashboard-page) .dashboard-panel-header {
+        flex-wrap: wrap;
+        gap: 9px;
+        padding: 13px;
+    }
+}
+
+/* Telemóveis estreitos. */
+@media (max-width: 420px) {
+    html body:has(.dashboard-page) .dashboard-container {
+        width: calc(100% - 20px);
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome {
+        min-height: 255px !important;
+        padding: 116px 18px 26px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome h1 {
+        font-size: 1.55rem;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome-content > p {
+        font-size: .8rem;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-card {
+        min-height: 112px;
+        padding: 10px;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-icon {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+        font-size: .95rem;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-label {
+        padding: 4px 6px;
+        font-size: .56rem;
+        white-space: normal;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-content strong {
+        font-size: 1.3rem;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-content > span {
+        font-size: .67rem;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Ecrãs até 220px: um indicador por linha e conteúdo sem cortes. */
+@media (max-width: 220px) {
+    html body:has(.dashboard-page) {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    html body:has(.dashboard-page) > main#conteudo,
+    html body:has(.dashboard-page) .dashboard-page,
+    html body:has(.dashboard-page) .dashboard-container {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-page {
+        margin-top: -76px !important;
+        padding-bottom: 22px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-container {
+        padding: 0 8px;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome {
+        min-height: 235px !important;
+        margin-bottom: 18px !important;
+        padding: 105px 12px 22px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome h1 {
+        font-size: 1.28rem;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(.dashboard-page) .dashboard-eyebrow {
+        font-size: .58rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome-content > p {
+        font-size: .72rem;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome-meta {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome-meta span {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: .62rem;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stats {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 8px;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-card {
+        min-height: 0;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-top {
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-content {
+        margin-top: 4px;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-content strong {
+        font-size: 1.25rem;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-content > span {
+        font-size: .7rem;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(.dashboard-page) .dashboard-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    html body:has(.dashboard-page) .dashboard-section-heading h2 {
+        font-size: 1rem;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(.dashboard-page) .dashboard-shortcut {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    html body:has(.dashboard-page) .dashboard-panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    html body:has(.dashboard-page) .dashboard-panel-title {
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    html body:has(.dashboard-page) .dashboard-panel-title h3 {
+        font-size: .76rem;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(.dashboard-page) .dashboard-table {
+        min-width: 440px;
+    }
+}
+
+/* DASHBOARD-TOPO-FULLBLEED-FINAL-20261222 */
+
+/* Eliminar qualquer margem ou preenchimento antes da navbar */
+html:has(.dashboard-page),
+body:has(.dashboard-page) {
+    width: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body:has(.dashboard-page) > .site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1200 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    transform: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body:has(.dashboard-page) > .site-header.is-hero-ended {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+body:has(.dashboard-page) > main#conteudo {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html body:has(.dashboard-page) .dashboard-page {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100vh;
+    margin: 0 !important;
+    padding: 0 0 42px !important;
+    overflow: visible !important;
+}
+
+html body:has(.dashboard-page) .dashboard-container {
+    width: min(1440px, calc(100% - 48px)) !important;
+    max-width: 1440px !important;
+    margin: 0 auto !important;
+    overflow: visible !important;
+}
+
+/* Hero em largura total, desde o topo e por trás da navbar */
+html body:has(.dashboard-page) .dashboard-welcome {
+    position: relative !important;
+    z-index: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    width: 100vw !important;
+    max-width: none !important;
+    min-height: 310px !important;
+    margin-top: 0 !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: 0 !important;
+    padding: 124px max(30px, calc((100vw - 1060px) / 2)) 42px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: linear-gradient(
+        115deg,
+        #351333 0%,
+        #4b172d 55%,
+        #70243d 100%
+    ) !important;
+    box-shadow: none !important;
+    color: #fff !important;
+}
+
+html body:has(.dashboard-page) .dashboard-welcome::before,
+html body:has(.dashboard-page) .dashboard-welcome::after {
+    display: none !important;
+    content: none !important;
+}
+
+html body:has(.dashboard-page) .dashboard-welcome-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 820px;
+}
+
+html body:has(.dashboard-page) .dashboard-eyebrow {
+    color: #e6c58b !important;
+}
+
+html body:has(.dashboard-page) .dashboard-welcome h1 {
+    color: #fff !important;
+}
+
+html body:has(.dashboard-page) .dashboard-welcome-content > p {
+    color: rgba(255,255,255,.88) !important;
+}
+
+html body:has(.dashboard-page) .dashboard-welcome-meta span {
+    color: rgba(255,255,255,.92) !important;
+}
+
+html body:has(.dashboard-page) .dashboard-welcome-icon {
+    flex: 0 0 auto;
+    color: #e6c58b !important;
+    background: rgba(255,255,255,.08) !important;
+    border: 1px solid rgba(230,197,139,.35) !important;
+    box-shadow: none !important;
+}
+
+/* Navbar legível sobre o fundo vinho */
+body:has(.dashboard-page) > .site-header .brand-text strong,
+body:has(.dashboard-page) > .site-header .brand-institution,
+body:has(.dashboard-page) > .site-header .nav-link,
+body:has(.dashboard-page) > .site-header .header-actions,
+body:has(.dashboard-page) > .site-header .header-actions a,
+body:has(.dashboard-page) > .site-header .header-actions button {
+    color: #fff !important;
+}
+
+/* Tablets e telemóveis */
+@media (max-width: 768px) {
+    html body:has(.dashboard-page) .dashboard-page {
+        padding-bottom: 28px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-container {
+        width: calc(100% - 28px) !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome {
+        min-height: 270px !important;
+        padding: 105px 24px 30px !important;
+        gap: 14px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome h1 {
+        font-size: clamp(1.55rem, 5vw, 2rem) !important;
+        line-height: 1.15 !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome-content > p {
+        font-size: .88rem !important;
+        line-height: 1.55 !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome-meta {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 7px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-card {
+        min-height: 112px !important;
+        padding: 12px !important;
+        border-radius: 12px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-icon {
+        width: 34px !important;
+        height: 34px !important;
+        flex: 0 0 34px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-shortcuts,
+    html body:has(.dashboard-page) .dashboard-activity-grid {
+        gap: 10px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-shortcut {
+        padding: 13px !important;
+    }
+}
+
+/* Telemóveis estreitos */
+@media (max-width: 420px) {
+    html body:has(.dashboard-page) .dashboard-container {
+        width: calc(100% - 18px) !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome {
+        min-height: 245px !important;
+        padding: 96px 16px 25px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome-icon {
+        display: none !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome h1 {
+        font-size: 1.5rem !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome-content > p {
+        font-size: .82rem !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-card {
+        min-height: 100px !important;
+        padding: 10px !important;
+    }
+}
+
+/* Ecrãs até 220 px: indicadores numa única coluna */
+@media (max-width: 220px) {
+    html body:has(.dashboard-page) .dashboard-container {
+        width: calc(100% - 12px) !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome {
+        min-height: 220px !important;
+        padding: 88px 12px 22px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome h1 {
+        font-size: 1.3rem !important;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome-content > p {
+        font-size: .76rem !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-welcome-meta {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stats {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-stat-card {
+        min-height: 82px !important;
+        padding: 9px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-shortcuts,
+    html body:has(.dashboard-page) .dashboard-activity-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-shortcut {
+        min-width: 0 !important;
+        padding: 10px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-panel {
+        min-width: 0 !important;
+        padding: 9px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-panel-header {
+        flex-wrap: wrap !important;
+        gap: 7px !important;
+    }
+
+    html body:has(.dashboard-page) .dashboard-section-heading {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+    }
+}
+
+/* CORRECAO DEFINITIVA - FAIXA BRANCA DASHBOARD */
+html body:has(.dashboard-page) > main#conteudo {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+html body:has(.dashboard-page) .dashboard-page {
+    margin-top: -25px !important;
+    padding-top: 0 !important;
+}
+
+html body:has(.dashboard-page) .dashboard-welcome {
+    margin-top: 0 !important;
+    background-color: #351333 !important;
+    background-image: linear-gradient(
+        115deg,
+        #351333 0%,
+        #4b172d 55%,
+        #70243d 100%
+    ) !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ACESSOS RÁPIDOS — CONTRASTE E HIERARQUIA VISUAL */
+body:has(.dashboard-page) .dashboard-shortcut .shortcut-icon {
+    background: #f3e8d4 !important;
+    color: #4b172d !important;
+    border: 1px solid #d6b477 !important;
+}
+
+body:has(.dashboard-page) .dashboard-shortcut .shortcut-icon i {
+    color: #4b172d !important;
+}
+
+body:has(.dashboard-page) .dashboard-shortcut .shortcut-text strong {
+    color: #351333 !important;
+    font-size: .9rem !important;
+    font-weight: 750 !important;
+    line-height: 1.35 !important;
+}
+
+body:has(.dashboard-page) .dashboard-shortcut .shortcut-text small {
+    color: #655761 !important;
+    font-size: .78rem !important;
+    line-height: 1.5 !important;
+}
+
+body:has(.dashboard-page) .dashboard-shortcut .shortcut-arrow {
+    color: #70243d !important;
+}
+
+body:has(.dashboard-page) .dashboard-shortcut .dashboard-count {
+    background: #f3e8d4 !important;
+    color: #4b172d !important;
+    border: 1px solid #d6b477 !important;
+}
+
+body:has(.dashboard-page) .dashboard-section-heading h2 {
+    color: #351333 !important;
+    font-weight: 750 !important;
+    letter-spacing: -.02em;
+}
+
+body:has(.dashboard-page) .dashboard-section-heading p {
+    color: #655761 !important;
+    line-height: 1.65 !important;
+}
+
+body:has(.dashboard-page) .dashboard-panel-title h3 {
+    color: #351333 !important;
+    font-weight: 750 !important;
+}
+
+body:has(.dashboard-page) .dashboard-panel-title p {
+    color: #655761 !important;
+    line-height: 1.5 !important;
 }

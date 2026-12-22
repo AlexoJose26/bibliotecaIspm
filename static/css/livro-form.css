@@ -1,7 +1,3 @@
-/* ==========================================================
-   HERO INSTITUCIONAL — REGISTO E EDIÇÃO DE LIVROS
-   ========================================================== */
-
 .catalog-livro-form-page {
     position: relative !important;
     isolation: isolate;
@@ -9,12 +5,8 @@
     overflow: visible !important;
 }
 
-/*
-   Navbar transparente sobre a hero.
-   Como é absoluta, acompanha a página e não fica sobre
-   o formulário depois de a hero terminar.
-*/
-body:has(.catalog-livro-form-page) > .site-header {
+
+body:has(.catalog-livro-form-page)>.site-header {
     position: absolute !important;
     top: 0 !important;
     left: 0 !important;
@@ -27,7 +19,7 @@ body:has(.catalog-livro-form-page) > .site-header {
     z-index: 3000 !important;
 }
 
-body:has(.catalog-livro-form-page) > .site-header .header-inner {
+body:has(.catalog-livro-form-page)>.site-header .header-inner {
     background: transparent !important;
     box-shadow: none !important;
 }
@@ -50,12 +42,10 @@ body:has(.catalog-livro-form-page) > .site-header .header-inner {
     padding: 142px max(30px, calc((100vw - 1060px) / 2)) 42px !important;
     border: 0 !important;
     border-radius: 0 !important;
-    background: linear-gradient(
-        115deg,
-        #351333 0%,
-        #4b172d 55%,
-        #70243d 100%
-    ) !important;
+    background: linear-gradient(115deg,
+            #351333 0%,
+            #4b172d 55%,
+            #70243d 100%) !important;
     box-shadow: none !important;
     color: #fff !important;
 }
@@ -85,7 +75,7 @@ body:has(.catalog-livro-form-page) > .site-header .header-inner {
 .catalog-livro-form-page .catalog-form-header p {
     max-width: 680px;
     margin: 0 !important;
-    color: rgba(255,255,255,.88) !important;
+    color: rgba(255, 255, 255, .88) !important;
     font-size: 1rem;
     line-height: 1.75;
     text-align: left !important;
@@ -100,9 +90,9 @@ body:has(.catalog-livro-form-page) > .site-header .header-inner {
     width: 82px;
     height: 82px;
     margin-left: auto;
-    border: 1px solid rgba(230,197,139,.45);
+    border: 1px solid rgba(230, 197, 139, .45);
     border-radius: 22px;
-    background: rgba(255,255,255,.09);
+    background: rgba(255, 255, 255, .09);
     color: #e6c58b !important;
     font-size: 2.5rem;
 }
@@ -145,7 +135,7 @@ body:has(.catalog-livro-form-page) > .site-header .header-inner {
     color: #351333 !important;
 }
 
-.catalog-livro-form-page .catalog-livro-breadcrumb-path > span:last-child {
+.catalog-livro-form-page .catalog-livro-breadcrumb-path>span:last-child {
     color: #6b5261 !important;
     font-weight: 600;
 }

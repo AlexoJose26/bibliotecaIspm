@@ -4,11 +4,11 @@
 {% block title %}Painel de controlo | Biblioteca ISPM{% endblock %}
 
 {% block description %}
-Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Superior Politécnico do Moxico.
+Plataforma de acompanhamento dos serviços, recursos e actividades da Biblioteca do Instituto Superior Politécnico do Moxico.
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=20261208-2">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=20261222-2">
 {% endblock %}
 
 {% block content %}
@@ -26,9 +26,9 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
         <h1>Painel de controlo</h1>
 
         <p>
-          Bem-vindo,
+          Bem-vindo ao painel,
           <strong>{{ request.user.nome_completo|default:request.user.nome_utilizador|default:"Utilizador" }}</strong>.
-          Consulte os indicadores, acompanhe os serviços e gira as actividades da Biblioteca ISPM.
+          Acompanhe os indicadores, consulte os serviços e coordene as actividades da Biblioteca ISPM.
         </p>
 
         <div class="dashboard-welcome-meta">
@@ -58,7 +58,7 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
         <div>
           <span class="dashboard-section-kicker">VISÃO GERAL</span>
           <h2>Indicadores da biblioteca</h2>
-          <p>Resumo dos principais registos e serviços da instituição.</p>
+          <p>Consulte o estado actual dos principais serviços e registos da biblioteca.</p>
         </div>
       </div>
 
@@ -67,56 +67,56 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
         <article class="dashboard-stat-card stat-books">
           <div class="dashboard-stat-top">
             <span class="dashboard-stat-icon"><i class="bi bi-book"></i></span>
-            <span class="dashboard-stat-label">ACERVO</span>
+            <span class="dashboard-stat-label">CATÁLOGO</span>
           </div>
           <div class="dashboard-stat-content">
             <strong>{{ total_livros|default:0 }}</strong>
-            <span>Total de livros</span>
+            <span>Títulos registados</span>
           </div>
         </article>
 
         <article class="dashboard-stat-card stat-copies">
           <div class="dashboard-stat-top">
             <span class="dashboard-stat-icon"><i class="bi bi-journals"></i></span>
-            <span class="dashboard-stat-label">COLECÇÃO</span>
+            <span class="dashboard-stat-label">EXEMPLARES</span>
           </div>
           <div class="dashboard-stat-content">
             <strong>{{ total_exemplares|default:0 }}</strong>
-            <span>Exemplares registados</span>
+            <span>Exemplares disponíveis no sistema</span>
           </div>
         </article>
 
         <article class="dashboard-stat-card stat-users">
           <div class="dashboard-stat-top">
             <span class="dashboard-stat-icon"><i class="bi bi-people"></i></span>
-            <span class="dashboard-stat-label">COMUNIDADE</span>
+            <span class="dashboard-stat-label">UTILIZADORES</span>
           </div>
           <div class="dashboard-stat-content">
             <strong>{{ total_leitores|default:0 }}</strong>
-            <span>Utilizadores registados</span>
+            <span>Contas de utilizador registadas</span>
           </div>
         </article>
 
         <article class="dashboard-stat-card stat-loans">
           <div class="dashboard-stat-top">
             <span class="dashboard-stat-icon"><i class="bi bi-arrow-left-right"></i></span>
-            <span class="dashboard-stat-label">CIRCULAÇÃO</span>
+            <span class="dashboard-stat-label">EMPRÉSTIMOS</span>
           </div>
           <div class="dashboard-stat-content">
             <strong>{{ emprestimos_ativos|default:0 }}</strong>
-            <span>Empréstimos activos</span>
+            <span>Empréstimos em curso</span>
           </div>
         </article>
 
         <article class="dashboard-stat-card stat-alert">
           <div class="dashboard-stat-top">
             <span class="dashboard-stat-icon"><i class="bi bi-exclamation-triangle"></i></span>
-            <span class="dashboard-stat-label">ATENÇÃO</span>
+            <span class="dashboard-stat-label">PRAZOS</span>
           </div>
           <div class="dashboard-stat-content">
             <strong>{{ total_emprestimos_atrasados|default:0 }}</strong>
-            <span>Empréstimos em atraso</span>
-            <small>Requerem acompanhamento</small>
+            <span>Empréstimos com prazo ultrapassado</span>
+            <small>Necessitam de acompanhamento</small>
           </div>
         </article>
 
@@ -127,19 +127,19 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
           </div>
           <div class="dashboard-stat-content">
             <strong>{{ total_reservas|default:0 }}</strong>
-            <span>Reservas registadas</span>
-            <small>{{ reservas_pendentes|default:0 }} pendentes</small>
+            <span>Total de reservas</span>
+            <small>{{ reservas_pendentes|default:0 }} por tratar</small>
           </div>
         </article>
 
         <article class="dashboard-stat-card stat-fines">
           <div class="dashboard-stat-top">
             <span class="dashboard-stat-icon"><i class="bi bi-receipt"></i></span>
-            <span class="dashboard-stat-label">FINANCEIRO</span>
+            <span class="dashboard-stat-label">MULTAS</span>
           </div>
           <div class="dashboard-stat-content">
             <strong>{{ total_multas|default:0 }}</strong>
-            <span>Multas registadas</span>
+            <span>Total de multas</span>
             <small>{{ multas_pendentes|default:0 }} por regularizar</small>
           </div>
         </article>
@@ -151,40 +151,40 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
           </div>
           <div class="dashboard-stat-content">
             <strong>{{ total_pedidos|default:0 }}</strong>
-            <span>Pedidos de aquisição</span>
+            <span>Pedidos de aquisição registados</span>
           </div>
         </article>
 
         <article class="dashboard-stat-card stat-notifications">
           <div class="dashboard-stat-top">
             <span class="dashboard-stat-icon"><i class="bi bi-bell"></i></span>
-            <span class="dashboard-stat-label">COMUNICAÇÃO</span>
+            <span class="dashboard-stat-label">NOTIFICAÇÕES</span>
           </div>
           <div class="dashboard-stat-content">
             <strong>{{ notificacoes_nao_lidas|default:0 }}</strong>
-            <span>Notificações por ler</span>
+            <span>Notificações não lidas</span>
           </div>
         </article>
 
         <article class="dashboard-stat-card stat-reading">
           <div class="dashboard-stat-top">
             <span class="dashboard-stat-icon"><i class="bi bi-book-half"></i></span>
-            <span class="dashboard-stat-label">SALA DE LEITURA</span>
+            <span class="dashboard-stat-label">LEITURA PRESENCIAL</span>
           </div>
           <div class="dashboard-stat-content">
             <strong>{{ total_leituras|default:0 }}</strong>
-            <span>Leituras presenciais</span>
+            <span>Registos de leitura presencial</span>
           </div>
         </article>
 
         <article class="dashboard-stat-card">
           <div class="dashboard-stat-top">
             <span class="dashboard-stat-icon"><i class="bi bi-clipboard-check"></i></span>
-            <span class="dashboard-stat-label">SOLICITAÇÕES</span>
+            <span class="dashboard-stat-label">PEDIDOS</span>
           </div>
           <div class="dashboard-stat-content">
             <strong>{{ solicitacoes_pendentes|default:0 }}</strong>
-            <span>Pedidos pendentes de análise</span>
+            <span>Pedidos por tratar de análise</span>
           </div>
         </article>
 
@@ -195,9 +195,9 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
     <section class="dashboard-section-block">
       <div class="dashboard-section-heading">
         <div>
-          <span class="dashboard-section-kicker">NAVEGAÇÃO</span>
+          <span class="dashboard-section-kicker">ACESSO ÀS FUNCIONALIDADES</span>
           <h2>Acessos rápidos</h2>
-          <p>Entre directamente nas principais áreas de gestão.</p>
+          <p>Aceda directamente às principais funcionalidades da biblioteca.</p>
         </div>
       </div>
 
@@ -207,7 +207,7 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
           <span class="shortcut-icon"><i class="bi bi-person-circle"></i></span>
           <span class="shortcut-text">
             <strong>Meu perfil</strong>
-            <small>Consultar os meus dados pessoais</small>
+            <small>Consultar e actualizar os meus dados</small>
           </span>
           <i class="bi bi-arrow-up-right shortcut-arrow"></i>
         </a>
@@ -216,7 +216,7 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
           <span class="shortcut-icon"><i class="bi bi-bar-chart-line"></i></span>
           <span class="shortcut-text">
             <strong>Relatórios</strong>
-            <small>Consultar indicadores e estatísticas</small>
+            <small>Analisar os dados e consultar estatísticas</small>
           </span>
           <i class="bi bi-arrow-up-right shortcut-arrow"></i>
         </a>
@@ -225,7 +225,7 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
           <span class="shortcut-icon"><i class="bi bi-arrow-left-right"></i></span>
           <span class="shortcut-text">
             <strong>Empréstimos</strong>
-            <small>Consultar os movimentos de circulação</small>
+            <small>Acompanhar os empréstimos registados</small>
           </span>
           <i class="bi bi-arrow-up-right shortcut-arrow"></i>
         </a>
@@ -234,7 +234,7 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
           <span class="shortcut-icon"><i class="bi bi-calendar-check"></i></span>
           <span class="shortcut-text">
             <strong>Reservas</strong>
-            <small>Consultar e acompanhar reservas</small>
+            <small>Consultar e acompanhar as reservas</small>
           </span>
           <i class="bi bi-arrow-up-right shortcut-arrow"></i>
         </a>
@@ -243,7 +243,7 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
           <span class="shortcut-icon"><i class="bi bi-clipboard-check"></i></span>
           <span class="shortcut-text">
             <strong>Solicitações</strong>
-            <small>Gerir pedidos de empréstimo</small>
+            <small>Analisar e acompanhar pedidos de empréstimo</small>
           </span>
           <span class="dashboard-count">{{ solicitacoes_pendentes|default:0 }}</span>
           <i class="bi bi-arrow-up-right shortcut-arrow"></i>
@@ -253,7 +253,7 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
           <span class="shortcut-icon"><i class="bi bi-receipt"></i></span>
           <span class="shortcut-text">
             <strong>Gestão de multas</strong>
-            <small>Consultar multas e pagamentos</small>
+            <small>Acompanhar multas e respectivos pagamentos</small>
           </span>
           <span class="dashboard-count">{{ multas_pendentes|default:0 }}</span>
           <i class="bi bi-arrow-up-right shortcut-arrow"></i>
@@ -264,7 +264,7 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
           <span class="shortcut-icon"><i class="bi bi-people"></i></span>
           <span class="shortcut-text">
             <strong>Utilizadores</strong>
-            <small>Gerir contas e permissões</small>
+            <small>Administrar contas e níveis de acesso</small>
           </span>
           <i class="bi bi-arrow-up-right shortcut-arrow"></i>
         </a>
@@ -277,9 +277,9 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
     <section class="dashboard-section-block">
       <div class="dashboard-section-heading">
         <div>
-          <span class="dashboard-section-kicker">ACÇÃO PRIORITÁRIA</span>
-          <h2>Empréstimos em atraso</h2>
-          <p>Empréstimos não devolvidos cuja data prevista de entrega já passou.</p>
+          <span class="dashboard-section-kicker">ACOMPANHAMENTO PRIORITÁRIO</span>
+          <h2>Empréstimos com prazo ultrapassado</h2>
+          <p>Registos de empréstimos cuja data prevista de devolução já foi ultrapassada.</p>
         </div>
 
         <span class="dashboard-panel-count">
@@ -294,13 +294,13 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
               <i class="bi bi-exclamation-triangle"></i>
             </span>
             <div>
-              <h3>Acompanhamento de atrasos</h3>
-              <p>Aplicação ou consulta de multas por empréstimo</p>
+              <h3>Controlo de empréstimos em atraso</h3>
+              <p>Consulte as multas existentes ou registe uma nova, quando aplicável.</p>
             </div>
           </div>
 
           <a href="{% url 'emprestimo_lista' %}" class="dashboard-view-all">
-            Ver empréstimos <i class="bi bi-arrow-right"></i>
+            Consultar empréstimos <i class="bi bi-arrow-right"></i>
           </a>
         </div>
 
@@ -310,10 +310,10 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
               <tr>
                 <th>Livro</th>
                 <th>Leitor</th>
-                <th>Data prevista</th>
+                <th>Data de devolução</th>
                 <th>Situação</th>
                 <th>Multa</th>
-                <th>Acção</th>
+                <th>Operações</th>
               </tr>
             </thead>
 
@@ -326,7 +326,7 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
                       <i class="bi bi-book"></i>
                     </span>
                     <strong>
-                      {{ emprestimo.exemplar.livro.titulo|default:"Livro não identificado" }}
+                      {{ emprestimo.exemplar.livro.titulo|default:"Título não identificado" }}
                     </strong>
                   </div>
                 </td>
@@ -379,8 +379,8 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
                 <td colspan="6">
                   <div class="dashboard-empty">
                     <i class="bi bi-check-circle"></i>
-                    <strong>Não existem empréstimos em atraso</strong>
-                    <span>Os empréstimos que ultrapassarem a data prevista aparecerão aqui.</span>
+                    <strong>Não existem empréstimos em atraso.</strong>
+                    <span>Quando existirem empréstimos fora do prazo, serão apresentados nesta secção.</span>
                   </div>
                 </td>
               </tr>
@@ -392,8 +392,8 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
         <div class="dashboard-alert-note">
           <i class="bi bi-info-circle"></i>
           <span>
-            A aplicação da multa deve respeitar o regulamento da biblioteca.
-            Antes de registar, confirme o valor a cobrar ao leitor.
+            A aplicação de multas deve respeitar o regulamento da biblioteca.
+            Antes de efectuar o registo, confirme o valor devido pelo leitor.
           </span>
         </div>
       </article>
@@ -403,9 +403,9 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
     <section class="dashboard-section-block">
       <div class="dashboard-section-heading">
         <div>
-          <span class="dashboard-section-kicker">ACOMPANHAMENTO</span>
+          <span class="dashboard-section-kicker">MOVIMENTOS RECENTES</span>
           <h2>Actividade recente</h2>
-          <p>Últimos movimentos registados nos serviços da biblioteca.</p>
+          <p>Consulte os movimentos mais recentes dos serviços da biblioteca.</p>
         </div>
       </div>
 
@@ -419,8 +419,8 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
                 <i class="bi bi-arrow-left-right"></i>
               </span>
               <div>
-                <h3>Empréstimos recentes</h3>
-                <p>Últimos movimentos de circulação</p>
+                <h3>Últimos empréstimos</h3>
+                <p>Movimentos de empréstimo mais recentes.</p>
               </div>
             </div>
 
@@ -444,7 +444,7 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
                   <td>
                     <div class="dashboard-book-cell">
                       <span class="table-item-icon"><i class="bi bi-book"></i></span>
-                      <strong>{{ emprestimo.exemplar.livro.titulo|default:"Livro não identificado" }}</strong>
+                      <strong>{{ emprestimo.exemplar.livro.titulo|default:"Título não identificado" }}</strong>
                     </div>
                   </td>
                   <td>{{ emprestimo.leitor.nome_completo|default:"Não identificado" }}</td>
@@ -457,8 +457,8 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
                   <td colspan="3">
                     <div class="dashboard-empty">
                       <i class="bi bi-inbox"></i>
-                      <strong>Sem empréstimos registados</strong>
-                      <span>Os movimentos recentes aparecerão aqui.</span>
+                      <strong>Ainda não existem empréstimos registados.</strong>
+                      <span>Os novos movimentos serão apresentados nesta secção.</span>
                     </div>
                   </td>
                 </tr>
@@ -476,8 +476,8 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
                 <i class="bi bi-calendar-check"></i>
               </span>
               <div>
-                <h3>Reservas recentes</h3>
-                <p>Últimas reservas submetidas</p>
+                <h3>Últimas reservas</h3>
+                <p>Reservas submetidas mais recentemente.</p>
               </div>
             </div>
 
@@ -502,7 +502,7 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
                   <td>
                     <div class="dashboard-book-cell">
                       <span class="table-item-icon"><i class="bi bi-bookmark"></i></span>
-                      <strong>{{ reserva.livro.titulo|default:"Livro não identificado" }}</strong>
+                      <strong>{{ reserva.livro.titulo|default:"Título não identificado" }}</strong>
                     </div>
                   </td>
                   <td>{{ reserva.leitor.nome_completo|default:"Não identificado" }}</td>
@@ -520,8 +520,8 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
                   <td colspan="4">
                     <div class="dashboard-empty">
                       <i class="bi bi-calendar2-x"></i>
-                      <strong>Sem reservas registadas</strong>
-                      <span>As reservas recentes aparecerão aqui.</span>
+                      <strong>Ainda não existem reservas registadas.</strong>
+                      <span>As novas reservas serão apresentadas nesta secção.</span>
                     </div>
                   </td>
                 </tr>
@@ -531,7 +531,7 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
           </div>
         </article>
 
-        <!-- SOLICITAÇÕES -->
+        <!-- PEDIDOS -->
         <article class="dashboard-panel dashboard-panel-wide">
           <div class="dashboard-panel-header">
             <div class="dashboard-panel-title">
@@ -539,8 +539,8 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
                 <i class="bi bi-clipboard-check"></i>
               </span>
               <div>
-                <h3>Solicitações de empréstimo</h3>
-                <p>Pedidos recentes submetidos pelos leitores</p>
+                <h3>Pedidos de empréstimo</h3>
+                <p>Pedidos submetidos recentemente pelos leitores.</p>
               </div>
             </div>
 
@@ -565,7 +565,7 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
                   <td>
                     <div class="dashboard-book-cell">
                       <span class="table-item-icon"><i class="bi bi-book"></i></span>
-                      <strong>{{ solicitacao.exemplar.livro.titulo|default:"Livro não identificado" }}</strong>
+                      <strong>{{ solicitacao.exemplar.livro.titulo|default:"Título não identificado" }}</strong>
                     </div>
                   </td>
                   <td>{{ solicitacao.leitor.nome_completo|default:"Não identificado" }}</td>
@@ -583,8 +583,8 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
                   <td colspan="4">
                     <div class="dashboard-empty">
                       <i class="bi bi-clipboard-x"></i>
-                      <strong>Sem solicitações registadas</strong>
-                      <span>Os pedidos de empréstimo aparecerão aqui.</span>
+                      <strong>Ainda não existem pedidos registados.</strong>
+                      <span>Os novos pedidos serão apresentados nesta secção.</span>
                     </div>
                   </td>
                 </tr>
@@ -603,9 +603,10 @@ Painel de gestão e acompanhamento das actividades da Biblioteca do Instituto Su
         <i class="bi bi-shield-check"></i>
         Biblioteca do Instituto Superior Politécnico do Moxico
       </span>
-      <span>Portal institucional de gestão</span>
+      <span>Portal institucional da Biblioteca ISPM</span>
     </footer>
 
   </div>
 </section>
 {% endblock %}
+
