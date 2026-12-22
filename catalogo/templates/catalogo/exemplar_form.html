@@ -9,31 +9,13 @@ Registo de exemplares físicos associados às obras do catálogo da Biblioteca I
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/catalogo.css' %}?v=20261218-5">
+<link rel="stylesheet" href="{% static 'css/exemplar-form.css' %}?v=20261222-7">
 {% endblock %}
 
 {% block content %}
 
 <section class="catalog-page catalog-exemplar-page">
   <div class="catalog-container">
-
-    <!-- Navegação -->
-    <nav class="catalog-breadcrumb" aria-label="Navegação estrutural">
-      <a href="{% url 'livro_lista' %}">
-        Catálogo
-      </a>
-
-      <span aria-hidden="true">/</span>
-
-      <a href="{% url 'livro_detalhe' livro.id_livro %}">
-        {{ livro.titulo }}
-      </a>
-
-      <span aria-hidden="true">/</span>
-
-      <span aria-current="page">
-        Novo exemplar
-      </span>
-    </nav>
 
     <!-- Cabeçalho -->
     <header class="catalog-form-header catalog-exemplar-header">
@@ -57,6 +39,29 @@ Registo de exemplares físicos associados às obras do catálogo da Biblioteca I
       </div>
 
     </header>
+
+    <!-- Navegação -->
+    <nav class="catalog-breadcrumb" aria-label="Navegação estrutural">
+      <a href="{% url 'livro_lista' %}">
+        Catálogo
+      </a>
+
+      <span aria-hidden="true">/</span>
+
+      <a href="{% url 'livro_detalhe' livro.id_livro %}">
+        {{ livro.titulo }}
+      </a>
+
+      <span aria-hidden="true">/</span>
+
+      <span aria-current="page">
+        Novo exemplar
+      </span>
+    </nav>
+
+
+
+
 
     <!-- Identificação do livro -->
     <section class="catalog-info-card catalog-selected-book catalog-exemplar-book" aria-labelledby="selectedBookTitle">

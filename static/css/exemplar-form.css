@@ -1,0 +1,1107 @@
+/* ==========================================================
+   BIBLIOTECA ISPM — REGISTO DE EXEMPLAR
+   Estilo isolado da página catalog-exemplar-page.
+   ========================================================== */
+
+.catalog-exemplar-page {
+    padding-top: 25px;
+    padding-bottom: 42px;
+    color: #35232c;
+}
+
+.catalog-exemplar-page,
+.catalog-exemplar-page * {
+    box-sizing: border-box;
+}
+
+.catalog-exemplar-page .catalog-container {
+    width: min(100% - 32px, 1060px);
+    margin-inline: auto;
+}
+
+.catalog-exemplar-page .catalog-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 18px;
+    color: #93838c;
+    font-size: .75rem;
+    line-height: 1.5;
+}
+
+.catalog-exemplar-page .catalog-breadcrumb a {
+    min-width: 0;
+    color: #70243d;
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.catalog-exemplar-page .catalog-breadcrumb a:hover {
+    color: #4b172d;
+    text-decoration: underline;
+}
+
+.catalog-exemplar-page .catalog-breadcrumb [aria-current="page"] {
+    color: #766571;
+    font-weight: 600;
+}
+
+/* Cabeçalho */
+
+.catalog-exemplar-page .catalog-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 0 17px;
+    padding: 21px 23px;
+    border: 1px solid #eadde3;
+    border-radius: 13px;
+    background: linear-gradient(115deg, #fff 0%, #fcf8fa 100%);
+    box-shadow: 0 4px 16px rgba(53, 19, 51, .045);
+}
+
+.catalog-exemplar-page .catalog-heading-content {
+    min-width: 0;
+}
+
+.catalog-exemplar-page .eyebrow {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: #8a536b;
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .09em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.catalog-exemplar-page .catalog-form-header h1 {
+    margin: 0;
+    color: #4b172d;
+    font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+    font-weight: 800;
+    letter-spacing: -.035em;
+    line-height: 1.2;
+}
+
+.catalog-exemplar-page .catalog-form-header p {
+    max-width: 680px;
+    margin: 7px 0 0;
+    color: #766571;
+    font-size: .79rem;
+    line-height: 1.65;
+}
+
+.catalog-exemplar-page .catalog-exemplar-header-icon {
+    display: grid;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 1px solid #ead9e1;
+    border-radius: 12px;
+    color: #70243d;
+    background: #f8eff3;
+    font-size: 1.25rem;
+}
+
+/* Obra seleccionada */
+
+.catalog-exemplar-page .catalog-selected-book {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 17px;
+    margin: 0 0 17px;
+    padding: 16px 18px;
+    border: 1px solid #eadde3;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 13px rgba(53, 19, 51, .035);
+}
+
+.catalog-exemplar-page .catalog-selected-book-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    min-width: 0;
+}
+
+.catalog-exemplar-page .catalog-selected-book-icon {
+    display: grid;
+    flex: 0 0 39px;
+    width: 39px;
+    height: 39px;
+    place-items: center;
+    border-radius: 10px;
+    color: #70243d;
+    background: #f7edf1;
+    font-size: 1rem;
+}
+
+.catalog-exemplar-page .catalog-selected-book-information {
+    min-width: 0;
+}
+
+.catalog-exemplar-page .catalog-selected-book-information .eyebrow {
+    margin-bottom: 4px;
+}
+
+.catalog-exemplar-page .catalog-selected-book-information h2 {
+    margin: 0;
+    color: #4b172d;
+    font-size: .98rem;
+    font-weight: 800;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.catalog-exemplar-page .catalog-selected-book-information p {
+    margin: 4px 0 0;
+    color: #766571;
+    font-size: .75rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.catalog-exemplar-page .catalog-exemplar-isbn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+    color: #806b78;
+    font-size: .69rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.catalog-exemplar-page .catalog-selected-book > .button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 35px;
+    padding: 8px 11px;
+    border: 1px solid #e5d5dd;
+    border-radius: 7px;
+    color: #70243d;
+    background: #fff;
+    font-size: .71rem;
+    font-weight: 750;
+    text-decoration: none;
+    transition: background .18s ease, border-color .18s ease;
+}
+
+.catalog-exemplar-page .catalog-selected-book > .button:hover {
+    border-color: #70243d;
+    background: #fbf5f8;
+}
+
+/* Cartão do formulário */
+
+.catalog-exemplar-page .catalog-form-card {
+    min-width: 0;
+    padding: 21px 23px;
+    border: 1px solid #eadde3;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 4px 17px rgba(53, 19, 51, .045);
+}
+
+.catalog-exemplar-page .catalog-form-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 19px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0e9ed;
+}
+
+.catalog-exemplar-page .catalog-form-card-header > div {
+    min-width: 0;
+}
+
+.catalog-exemplar-page .catalog-form-card-header .eyebrow {
+    margin-bottom: 4px;
+}
+
+.catalog-exemplar-page .catalog-form-card-header h2 {
+    margin: 0;
+    color: #4b172d;
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+
+.catalog-exemplar-page .catalog-form-card-header p {
+    margin: 5px 0 0;
+    color: #806f79;
+    font-size: .74rem;
+    line-height: 1.55;
+}
+
+.catalog-exemplar-page .catalog-form-section-icon {
+    display: grid;
+    flex: 0 0 39px;
+    width: 39px;
+    height: 39px;
+    place-items: center;
+    border-radius: 10px;
+    color: #70243d;
+    background: #f7edf1;
+    font-size: 1.05rem;
+}
+
+.catalog-exemplar-page .catalog-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 18px;
+}
+
+.catalog-exemplar-page .catalog-form-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    gap: 6px;
+}
+
+.catalog-exemplar-page .catalog-form-field.catalog-field-full {
+    grid-column: 1 / -1;
+}
+
+.catalog-exemplar-page .catalog-form-field > label {
+    display: block;
+    margin: 0;
+    color: #493744;
+    font-size: .75rem;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.catalog-exemplar-page .required-mark {
+    color: #a13e5c;
+    font-weight: 800;
+}
+
+.catalog-exemplar-page .catalog-form-field input:not([type="checkbox"]):not([type="radio"]),
+.catalog-exemplar-page .catalog-form-field select,
+.catalog-exemplar-page .catalog-form-field textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    margin: 0;
+    padding: 9px 11px;
+    border: 1px solid #e3d8de;
+    border-radius: 8px;
+    outline: none;
+    color: #44323e;
+    background: #fff;
+    font: inherit;
+    font-size: .78rem;
+    line-height: 1.45;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.catalog-exemplar-page .catalog-form-field textarea {
+    min-height: 88px;
+    resize: vertical;
+}
+
+.catalog-exemplar-page .catalog-form-field input:focus,
+.catalog-exemplar-page .catalog-form-field select:focus,
+.catalog-exemplar-page .catalog-form-field textarea:focus {
+    border-color: #8b405d;
+    box-shadow: 0 0 0 3px rgba(112, 36, 61, .09);
+}
+
+.catalog-exemplar-page .catalog-form-field input::placeholder,
+.catalog-exemplar-page .catalog-form-field textarea::placeholder {
+    color: #a69aa1;
+    opacity: 1;
+}
+
+.catalog-exemplar-page .catalog-field-help {
+    display: block;
+    margin: 0;
+    color: #897985;
+    font-size: .67rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.catalog-exemplar-page .catalog-form-field.has-error input,
+.catalog-exemplar-page .catalog-form-field.has-error select,
+.catalog-exemplar-page .catalog-form-field.has-error textarea {
+    border-color: #bd6b7d;
+}
+
+.catalog-exemplar-page .catalog-field-error,
+.catalog-exemplar-page .catalog-form-errors {
+    color: #8d3048;
+    font-size: .72rem;
+    line-height: 1.5;
+}
+
+.catalog-exemplar-page .catalog-field-error {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.catalog-exemplar-page .catalog-field-error ul,
+.catalog-exemplar-page .catalog-form-errors ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.catalog-exemplar-page .catalog-form-errors {
+    margin-bottom: 17px;
+    padding: 11px 13px;
+    border: 1px solid #efd5dc;
+    border-radius: 8px;
+    background: #fff7f8;
+}
+
+.catalog-exemplar-page .catalog-form-error-heading {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 5px;
+    color: #842d45;
+    font-weight: 800;
+}
+
+/* Estado inicial */
+
+.catalog-exemplar-page .catalog-exemplar-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 9px 11px;
+    border: 1px solid #dcebe1;
+    border-radius: 8px;
+    background: #f5faf6;
+}
+
+.catalog-exemplar-page .catalog-exemplar-status-icon {
+    display: grid;
+    flex: 0 0 29px;
+    width: 29px;
+    height: 29px;
+    place-items: center;
+    border-radius: 8px;
+    color: #347454;
+    background: #e5f2e9;
+    font-size: .9rem;
+}
+
+.catalog-exemplar-page .catalog-exemplar-status strong {
+    display: block;
+    color: #286344;
+    font-size: .76rem;
+    font-weight: 800;
+}
+
+.catalog-exemplar-page .catalog-exemplar-status small {
+    display: block;
+    margin-top: 2px;
+    color: #6d8777;
+    font-size: .66rem;
+    line-height: 1.4;
+}
+
+/* Nota informativa */
+
+.catalog-exemplar-page .catalog-form-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 19px;
+    padding: 13px 14px;
+    border: 1px solid #eddfc9;
+    border-radius: 9px;
+    background: #fcf8f1;
+}
+
+.catalog-exemplar-page .catalog-form-note-icon {
+    display: grid;
+    flex: 0 0 27px;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    border-radius: 7px;
+    color: #986c36;
+    background: #f5ead7;
+    font-size: .85rem;
+}
+
+.catalog-exemplar-page .catalog-form-note > div {
+    min-width: 0;
+}
+
+.catalog-exemplar-page .catalog-form-note strong {
+    display: block;
+    color: #6e4b25;
+    font-size: .75rem;
+    font-weight: 800;
+}
+
+.catalog-exemplar-page .catalog-form-note p {
+    margin: 4px 0 0;
+    color: #806d58;
+    font-size: .7rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Acções */
+
+.catalog-exemplar-page .catalog-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 19px;
+    padding-top: 15px;
+    border-top: 1px solid #f0e9ed;
+}
+
+.catalog-exemplar-page .catalog-form-actions .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: .74rem;
+    font-weight: 750;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.catalog-exemplar-page .catalog-form-actions .button-outline {
+    border-color: #e4d7de;
+    color: #70243d;
+    background: #fff;
+}
+
+.catalog-exemplar-page .catalog-form-actions .button-outline:hover {
+    border-color: #70243d;
+    background: #fbf5f8;
+}
+
+.catalog-exemplar-page .catalog-form-actions .button-primary {
+    border-color: #70243d;
+    color: #fff;
+    background: #70243d;
+}
+
+.catalog-exemplar-page .catalog-form-actions .button-primary:hover {
+    border-color: #4b172d;
+    background: #4b172d;
+}
+
+/* Tablets e telemóveis */
+
+@media (max-width: 700px) {
+    .catalog-exemplar-page {
+        padding-top: 18px;
+        padding-bottom: 28px;
+    }
+
+    .catalog-exemplar-page .catalog-container {
+        width: min(100% - 24px, 560px);
+    }
+
+    .catalog-exemplar-page .catalog-form-header {
+        padding: 17px;
+    }
+
+    .catalog-exemplar-page .catalog-selected-book {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 14px;
+    }
+
+    .catalog-exemplar-page .catalog-form-card {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 520px) {
+    .catalog-exemplar-page .catalog-container {
+        width: calc(100% - 20px);
+    }
+
+    .catalog-exemplar-page .catalog-form-header {
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .catalog-exemplar-page .catalog-exemplar-header-icon {
+        flex-basis: 39px;
+        width: 39px;
+        height: 39px;
+        font-size: 1rem;
+    }
+
+    .catalog-exemplar-page .catalog-form-header p {
+        font-size: .74rem;
+    }
+
+    .catalog-exemplar-page .catalog-selected-book {
+        gap: 12px;
+    }
+
+    .catalog-exemplar-page .catalog-selected-book > .button {
+        width: 100%;
+    }
+
+    .catalog-exemplar-page .catalog-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .catalog-exemplar-page .catalog-form-field.catalog-field-full {
+        grid-column: auto;
+    }
+
+    .catalog-exemplar-page .catalog-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .catalog-exemplar-page .catalog-form-actions .button {
+        width: 100%;
+    }
+}
+
+/* Ecrãs muito estreitos: 220 px */
+
+@media (max-width: 300px) {
+    .catalog-exemplar-page {
+        padding-top: 12px;
+        padding-bottom: 20px;
+    }
+
+    .catalog-exemplar-page .catalog-container {
+        width: calc(100% - 14px);
+    }
+
+    .catalog-exemplar-page .catalog-breadcrumb {
+        gap: 5px;
+        margin-bottom: 11px;
+        font-size: .66rem;
+    }
+
+    .catalog-exemplar-page .catalog-form-header {
+        padding: 11px;
+        border-radius: 9px;
+    }
+
+    .catalog-exemplar-page .catalog-form-header h1 {
+        font-size: 1.12rem;
+    }
+
+    .catalog-exemplar-page .catalog-form-header p {
+        font-size: .68rem;
+        line-height: 1.5;
+    }
+
+    .catalog-exemplar-page .catalog-exemplar-header-icon {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        font-size: .85rem;
+    }
+
+    .catalog-exemplar-page .catalog-selected-book {
+        padding: 11px;
+        border-radius: 9px;
+    }
+
+    .catalog-exemplar-page .catalog-selected-book-content {
+        gap: 8px;
+    }
+
+    .catalog-exemplar-page .catalog-selected-book-icon {
+        flex-basis: 30px;
+        width: 30px;
+        height: 30px;
+        font-size: .85rem;
+    }
+
+    .catalog-exemplar-page .catalog-selected-book-information h2 {
+        font-size: .82rem;
+    }
+
+    .catalog-exemplar-page .catalog-selected-book-information p {
+        font-size: .68rem;
+    }
+
+    .catalog-exemplar-page .catalog-selected-book > .button {
+        min-height: 33px;
+        padding: 7px 8px;
+        font-size: .67rem;
+    }
+
+    .catalog-exemplar-page .catalog-form-card {
+        padding: 12px 10px;
+        border-radius: 9px;
+    }
+
+    .catalog-exemplar-page .catalog-form-card-header {
+        gap: 8px;
+        margin-bottom: 13px;
+        padding-bottom: 11px;
+    }
+
+    .catalog-exemplar-page .catalog-form-card-header h2 {
+        font-size: .9rem;
+    }
+
+    .catalog-exemplar-page .catalog-form-card-header p {
+        font-size: .67rem;
+    }
+
+    .catalog-exemplar-page .catalog-form-section-icon {
+        flex-basis: 31px;
+        width: 31px;
+        height: 31px;
+        font-size: .85rem;
+    }
+
+    .catalog-exemplar-page .catalog-form-field > label {
+        font-size: .7rem;
+    }
+
+    .catalog-exemplar-page .catalog-form-field input:not([type="checkbox"]):not([type="radio"]),
+    .catalog-exemplar-page .catalog-form-field select,
+    .catalog-exemplar-page .catalog-form-field textarea {
+        min-height: 37px;
+        padding: 8px;
+        font-size: .72rem;
+    }
+
+    .catalog-exemplar-page .catalog-field-help {
+        font-size: .63rem;
+    }
+
+    .catalog-exemplar-page .catalog-exemplar-status {
+        gap: 7px;
+        padding: 8px;
+    }
+
+    .catalog-exemplar-page .catalog-exemplar-status small {
+        font-size: .62rem;
+    }
+
+    .catalog-exemplar-page .catalog-form-note {
+        gap: 7px;
+        padding: 9px;
+    }
+
+    .catalog-exemplar-page .catalog-form-note-icon {
+        flex-basis: 22px;
+        width: 22px;
+        height: 22px;
+    }
+
+    .catalog-exemplar-page .catalog-form-note strong {
+        font-size: .69rem;
+    }
+
+    .catalog-exemplar-page .catalog-form-note p {
+        font-size: .65rem;
+    }
+
+    .catalog-exemplar-page .catalog-form-actions .button {
+        min-height: 36px;
+        padding: 8px 9px;
+        font-size: .7rem;
+    }
+}
+
+/* ==========================================================
+   NAVBAR — REGISTO DE EXEMPLAR
+   Visível no início; oculta ao terminar o cabeçalho.
+   ========================================================== */
+
+body:has(.catalog-exemplar-page) > .site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    z-index: 2000 !important;
+    transform: none !important;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .25s ease, visibility .25s ease !important;
+}
+
+body:has(.catalog-exemplar-page) > .site-header.is-hero-ended {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Espaço reservado para a navbar fixa. */
+.catalog-exemplar-page {
+    padding-top: 88px !important;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .catalog-exemplar-page {
+        padding-top: 82px !important;
+    }
+}
+
+@media (max-width: 300px) {
+    .catalog-exemplar-page {
+        padding-top: 76px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body:has(.catalog-exemplar-page) > .site-header {
+        transition: none !important;
+    }
+}
+
+/* FIM — NAVBAR REGISTO DE EXEMPLAR */
+
+
+/* ==========================================================
+   FAIXA SUPERIOR ISPM — CADASTRO DE EXEMPLARES
+   Fundo contínuo por trás da navbar transparente e breadcrumb.
+   ========================================================== */
+
+.catalog-exemplar-page {
+    position: relative;
+    isolation: isolate;
+}
+
+/* A faixa começa no topo da página, por trás da navbar. */
+.catalog-exemplar-page::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -88px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 225px;
+    pointer-events: none;
+    background: linear-gradient(
+        112deg,
+        #351333 0%,
+        #4b172d 52%,
+        #70243d 100%
+    );
+    border-bottom: 3px solid #d6b477;
+}
+
+/* A navbar mantém o fundo transparente e fica sobre a faixa. */
+body:has(.catalog-exemplar-page) > .site-header {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-bottom: 0 !important;
+    z-index: 3000 !important;
+}
+
+/* Breadcrumb integrado na mesma faixa, sem caixa separada. */
+.catalog-exemplar-page .catalog-breadcrumb {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 0;
+    margin: 0 0 24px;
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #f4e8ed;
+}
+
+.catalog-exemplar-page .catalog-breadcrumb a {
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.catalog-exemplar-page .catalog-breadcrumb a:hover {
+    color: #e8c98e;
+}
+
+.catalog-exemplar-page .catalog-breadcrumb span,
+.catalog-exemplar-page .catalog-breadcrumb li {
+    color: #f4e8ed;
+}
+
+@media (max-width: 768px) {
+    .catalog-exemplar-page::before {
+        top: -82px;
+        height: 210px;
+    }
+}
+
+@media (max-width: 300px) {
+    .catalog-exemplar-page::before {
+        top: -76px;
+        height: 200px;
+    }
+
+    .catalog-exemplar-page .catalog-breadcrumb {
+        gap: 6px;
+        font-size: 11px;
+    }
+}
+
+/* FIM — FAIXA SUPERIOR ISPM */
+
+
+/* ==========================================================
+   HERO INSTITUCIONAL — REGISTO DE EXEMPLAR
+   Fundo contínuo desde o topo, incluindo a zona da navbar.
+   ========================================================== */
+
+.catalog-exemplar-page {
+    position: relative !important;
+    isolation: isolate;
+    padding-top: 0 !important;
+    overflow: visible !important;
+}
+
+/* Navbar transparente sobre o hero */
+body:has(.catalog-exemplar-page) > .site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    z-index: 3000 !important;
+}
+
+body:has(.catalog-exemplar-page) > .site-header .header-inner {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Hero */
+.catalog-exemplar-page .catalog-exemplar-header {
+    position: relative !important;
+    z-index: 0;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 30px;
+    box-sizing: border-box;
+    width: 100vw !important;
+    max-width: none !important;
+    min-height: 310px;
+    margin-top: -88px !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: 0 !important;
+    padding: 142px max(30px, calc((100vw - 1060px) / 2)) 42px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: linear-gradient(
+        115deg,
+        #351333 0%,
+        #4b172d 55%,
+        #70243d 100%
+    ) !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+}
+
+/* Remover qualquer decoração antiga sobre o topo */
+.catalog-exemplar-page::before,
+.catalog-exemplar-page .catalog-exemplar-header::before,
+.catalog-exemplar-page .catalog-exemplar-header::after {
+    content: none !important;
+    display: none !important;
+}
+
+.catalog-exemplar-page .catalog-heading-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+}
+
+.catalog-exemplar-page .catalog-exemplar-header .eyebrow {
+    display: inline-flex;
+    margin-bottom: 13px;
+    color: #e6c58b !important;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.catalog-exemplar-page .catalog-exemplar-header h1 {
+    margin: 0 0 14px !important;
+    color: #ffffff !important;
+    font-size: clamp(2rem, 4vw, 3rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.12 !important;
+}
+
+.catalog-exemplar-page .catalog-exemplar-header p {
+    max-width: 680px;
+    margin: 0 !important;
+    color: rgba(255, 255, 255, .88) !important;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.catalog-exemplar-page .catalog-exemplar-header-icon {
+    display: flex;
+    flex: 0 0 82px;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    height: 82px;
+    border: 1px solid rgba(230, 197, 139, .45);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, .09);
+    color: #e6c58b !important;
+    font-size: 2.5rem;
+}
+
+/* Breadcrumb colocado abaixo do hero */
+.catalog-exemplar-page .catalog-breadcrumb {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 11px;
+    width: 100%;
+    margin: 0 0 24px !important;
+    padding: 17px 0 15px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #eadfe5 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #765c6d !important;
+    font-size: .82rem;
+}
+
+.catalog-exemplar-page .catalog-breadcrumb a {
+    color: #70243d !important;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.catalog-exemplar-page .catalog-breadcrumb a:hover {
+    color: #351333 !important;
+}
+
+.catalog-exemplar-page .catalog-breadcrumb [aria-current="page"] {
+    color: #6b5261 !important;
+    font-weight: 600;
+}
+
+/* A identificação da obra continua como secção independente */
+.catalog-exemplar-page .catalog-exemplar-book {
+    margin-top: 0;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .catalog-exemplar-page .catalog-exemplar-header {
+        min-height: 275px;
+        margin-top: -82px !important;
+        padding: 125px 24px 35px !important;
+    }
+
+    .catalog-exemplar-page .catalog-exemplar-header h1 {
+        font-size: 2rem !important;
+    }
+
+    .catalog-exemplar-page .catalog-exemplar-header p {
+        font-size: .88rem;
+        line-height: 1.6;
+    }
+
+    .catalog-exemplar-page .catalog-exemplar-header-icon {
+        flex-basis: 62px;
+        width: 62px;
+        height: 62px;
+        font-size: 1.9rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .catalog-exemplar-page .catalog-exemplar-header {
+        min-height: 255px;
+        padding: 116px 18px 30px !important;
+        gap: 12px;
+    }
+
+    .catalog-exemplar-page .catalog-exemplar-header h1 {
+        font-size: 1.7rem !important;
+    }
+
+    .catalog-exemplar-page .catalog-exemplar-header-icon {
+        flex-basis: 48px;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        font-size: 1.5rem;
+    }
+
+    .catalog-exemplar-page .catalog-breadcrumb {
+        gap: 6px 8px;
+        padding: 13px 0 !important;
+        font-size: .75rem;
+    }
+}
+
+@media (max-width: 300px) {
+    .catalog-exemplar-page .catalog-exemplar-header {
+        min-height: 240px;
+        margin-top: -76px !important;
+        padding: 108px 13px 25px !important;
+    }
+
+    .catalog-exemplar-page .catalog-exemplar-header h1 {
+        font-size: 1.45rem !important;
+    }
+
+    .catalog-exemplar-page .catalog-exemplar-header-icon {
+        display: none;
+    }
+
+    .catalog-exemplar-page .catalog-exemplar-header p {
+        font-size: .8rem;
+    }
+}
+
+/* FIM — HERO INSTITUCIONAL REGISTO DE EXEMPLAR */
