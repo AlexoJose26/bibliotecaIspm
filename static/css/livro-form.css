@@ -1,0 +1,380 @@
+/* ==========================================================
+   HERO INSTITUCIONAL — REGISTO E EDIÇÃO DE LIVROS
+   ========================================================== */
+
+.catalog-livro-form-page {
+    position: relative !important;
+    isolation: isolate;
+    padding-top: 0 !important;
+    overflow: visible !important;
+}
+
+/*
+   Navbar transparente sobre a hero.
+   Como é absoluta, acompanha a página e não fica sobre
+   o formulário depois de a hero terminar.
+*/
+body:has(.catalog-livro-form-page) > .site-header {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    z-index: 3000 !important;
+}
+
+body:has(.catalog-livro-form-page) > .site-header .header-inner {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Hero em largura total */
+.catalog-livro-form-page .catalog-form-header {
+    position: relative !important;
+    z-index: 0;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 30px;
+    box-sizing: border-box;
+    width: 100vw !important;
+    max-width: none !important;
+    min-height: 310px;
+    margin-top: -88px !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: 0 !important;
+    padding: 142px max(30px, calc((100vw - 1060px) / 2)) 42px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: linear-gradient(
+        115deg,
+        #351333 0%,
+        #4b172d 55%,
+        #70243d 100%
+    ) !important;
+    box-shadow: none !important;
+    color: #fff !important;
+}
+
+.catalog-livro-form-page .catalog-form-header::before,
+.catalog-livro-form-page .catalog-form-header::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Conteúdo textual alinhado à esquerda */
+.catalog-livro-form-page .catalog-livro-header-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+}
+
+.catalog-livro-form-page .catalog-form-header h1 {
+    margin: 0 0 14px !important;
+    color: #fff !important;
+    font-size: clamp(2rem, 4vw, 3rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.12 !important;
+    text-align: left !important;
+}
+
+.catalog-livro-form-page .catalog-form-header p {
+    max-width: 680px;
+    margin: 0 !important;
+    color: rgba(255,255,255,.88) !important;
+    font-size: 1rem;
+    line-height: 1.75;
+    text-align: left !important;
+}
+
+/* Ícone institucional */
+.catalog-livro-form-page .catalog-livro-header-icon {
+    display: flex;
+    flex: 0 0 82px;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    height: 82px;
+    margin-left: auto;
+    border: 1px solid rgba(230,197,139,.45);
+    border-radius: 22px;
+    background: rgba(255,255,255,.09);
+    color: #e6c58b !important;
+    font-size: 2.5rem;
+}
+
+/* Breadcrumb e botão na mesma linha */
+.catalog-livro-form-page .catalog-breadcrumb {
+    position: relative;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    width: 100%;
+    margin: 0 0 24px !important;
+    padding: 17px 0 15px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #eadfe5 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #765c6d !important;
+    font-size: .82rem;
+}
+
+.catalog-livro-form-page .catalog-livro-breadcrumb-path {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 11px;
+    min-width: 0;
+}
+
+.catalog-livro-form-page .catalog-livro-breadcrumb-path a {
+    color: #70243d !important;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.catalog-livro-form-page .catalog-livro-breadcrumb-path a:hover {
+    color: #351333 !important;
+}
+
+.catalog-livro-form-page .catalog-livro-breadcrumb-path > span:last-child {
+    color: #6b5261 !important;
+    font-weight: 600;
+}
+
+/* Botão de voltar */
+.catalog-livro-form-page .catalog-livro-back-button {
+    display: inline-flex !important;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .catalog-livro-form-page .catalog-form-header {
+        min-height: 275px;
+        margin-top: -82px !important;
+        padding: 125px 24px 35px !important;
+    }
+
+    .catalog-livro-form-page .catalog-form-header h1 {
+        font-size: 2rem !important;
+    }
+
+    .catalog-livro-form-page .catalog-form-header p {
+        font-size: .88rem;
+        line-height: 1.6;
+    }
+
+    .catalog-livro-form-page .catalog-livro-header-icon {
+        flex-basis: 62px;
+        width: 62px;
+        height: 62px;
+        font-size: 1.9rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .catalog-livro-form-page .catalog-form-header {
+        min-height: 255px;
+        padding: 116px 18px 30px !important;
+        gap: 12px;
+    }
+
+    .catalog-livro-form-page .catalog-form-header h1 {
+        font-size: 1.7rem !important;
+    }
+
+    .catalog-livro-form-page .catalog-form-header p {
+        font-size: .84rem;
+    }
+
+    .catalog-livro-form-page .catalog-livro-header-icon {
+        flex-basis: 48px;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        font-size: 1.5rem;
+    }
+
+    .catalog-livro-form-page .catalog-breadcrumb {
+        align-items: flex-start !important;
+        gap: 12px;
+        padding: 13px 0 !important;
+        font-size: .75rem;
+    }
+
+    .catalog-livro-form-page .catalog-livro-back-button {
+        width: auto;
+        max-width: 100%;
+        font-size: .78rem;
+    }
+}
+
+@media (max-width: 300px) {
+    .catalog-livro-form-page .catalog-form-header {
+        min-height: 240px;
+        margin-top: -76px !important;
+        padding: 108px 13px 25px !important;
+    }
+
+    .catalog-livro-form-page .catalog-form-header h1 {
+        font-size: 1.45rem !important;
+    }
+
+    .catalog-livro-form-page .catalog-livro-header-icon {
+        display: none;
+    }
+
+    .catalog-livro-form-page .catalog-form-header p {
+        font-size: .8rem;
+    }
+
+    .catalog-livro-form-page .catalog-livro-back-button {
+        white-space: normal;
+    }
+}
+
+/* FIM — HERO INSTITUCIONAL REGISTO E EDIÇÃO DE LIVROS */
+/* ISPM-MULTI-SELECT-20261222 */
+.catalog-livro-form-page .catalog-multi-select {
+    position: relative;
+    width: 100%;
+}
+
+.catalog-livro-form-page .catalog-multi-select-source {
+    display: none !important;
+}
+
+.catalog-livro-form-page .catalog-multi-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid #d9cbd3;
+    border-radius: 9px;
+    background: #fff;
+    color: #35232c;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.catalog-livro-form-page .catalog-multi-select-trigger:hover,
+.catalog-livro-form-page .catalog-multi-select.is-open .catalog-multi-select-trigger {
+    border-color: #70243d;
+    box-shadow: 0 0 0 3px rgba(112, 36, 61, .09);
+}
+
+.catalog-livro-form-page .catalog-multi-select-trigger-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.catalog-livro-form-page .catalog-multi-select-trigger-text.is-placeholder {
+    color: #82747c;
+}
+
+.catalog-livro-form-page .catalog-multi-select-arrow {
+    flex: 0 0 auto;
+    color: #70243d;
+    font-size: 18px;
+}
+
+.catalog-livro-form-page .catalog-multi-select-panel {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    padding: 10px;
+    border: 1px solid #e2d5dc;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(53, 19, 51, .14);
+}
+
+.catalog-livro-form-page .catalog-multi-select-panel[hidden] {
+    display: none !important;
+}
+
+.catalog-livro-form-page .catalog-multi-select-search {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    margin-bottom: 8px;
+    padding: 8px 11px;
+    border: 1px solid #ded2d9;
+    border-radius: 7px;
+    background: #fff;
+    color: #35232c;
+    font: inherit;
+}
+
+.catalog-livro-form-page .catalog-multi-select-search:focus {
+    outline: none;
+    border-color: #70243d;
+    box-shadow: 0 0 0 3px rgba(112, 36, 61, .09);
+}
+
+.catalog-livro-form-page .catalog-multi-select-options {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 230px;
+    overflow-y: auto;
+}
+
+.catalog-livro-form-page .catalog-multi-select-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 8px;
+    border-radius: 6px;
+    color: #35232c;
+    cursor: pointer;
+    font-size: .94rem;
+}
+
+.catalog-livro-form-page .catalog-multi-select-option:hover {
+    background: #f8f1f4;
+}
+
+.catalog-livro-form-page .catalog-multi-select-option input {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #70243d;
+}
+
+.catalog-livro-form-page .catalog-multi-select-empty {
+    margin: 0;
+    padding: 12px 8px;
+    color: #82747c;
+    font-size: .9rem;
+}
+
+@media (max-width: 480px) {
+    .catalog-livro-form-page .catalog-multi-select-options {
+        max-height: 190px;
+    }
+}
