@@ -4,23 +4,23 @@
 {% block title %}Detalhes do utilizador | Biblioteca ISPM{% endblock %}
 
 {% block description %}
-Consulte as informações pessoais, académicas e de acesso do utilizador na Biblioteca ISPM.
+Consulte as informaÃ§Ãµes pessoais, acadÃ©micas e de acesso do utilizador na Biblioteca ISPM.
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/usuarios.css' %}?v=20261217-10">
+<link rel="stylesheet" href="{% static 'css/usuarios.css' %}?v=20261230-12">
 {% endblock %}
 
 {% block content %}
 <main class="perfil-page usuario-detalhe-page">
 
-  <!-- NAVEGAÇÃO -->
+  <!-- NAVEGAÃ‡ÃƒO -->
   <a href="{% url 'lista_utilizadores' %}" class="usuario-detalhe-back">
     <i class="bi bi-arrow-left" aria-hidden="true"></i>
-    Voltar à lista de utilizadores
+    Voltar Ã  lista de utilizadores
   </a>
 
-  <!-- CABEÇALHO DO PERFIL -->
+  <!-- CABEÃ‡ALHO DO PERFIL -->
   <section class="perfil-profile-header" aria-label="Perfil do utilizador">
 
     <div class="perfil-profile-photo-wrap">
@@ -56,11 +56,11 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
             {% if utilizador.perfil %}
             {{ utilizador.perfil.nome }}
             {% else %}
-            Perfil não atribuído
+            Perfil nÃ£o atribuÃ­do
             {% endif %}
 
             {% if utilizador.curso %}
-            <span class="perfil-profile-separator">·</span>
+            <span class="perfil-profile-separator">Â·</span>
             {{ utilizador.curso.nome }}
             {% endif %}
           </p>
@@ -79,7 +79,7 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
 
       </div>
 
-      <!-- IDENTIFICAÇÃO -->
+      <!-- IDENTIFICAÃ‡ÃƒO -->
       <div class="perfil-profile-meta">
 
         <span class="perfil-profile-meta-item">
@@ -95,7 +95,7 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
         {% if utilizador.perfil_id == 4 and utilizador.numero_estudante %}
         <span class="perfil-profile-meta-item">
           <i class="bi bi-mortarboard"></i>
-          Nº {{ utilizador.numero_estudante }}
+          NÂº {{ utilizador.numero_estudante }}
         </span>
         {% endif %}
 
@@ -103,7 +103,7 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
         {% if utilizador.numero_funcionario %}
         <span class="perfil-profile-meta-item">
           <i class="bi bi-briefcase"></i>
-          Nº {{ utilizador.numero_funcionario }}
+          NÂº {{ utilizador.numero_funcionario }}
         </span>
         {% endif %}
         {% endif %}
@@ -117,7 +117,7 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
 
       </div>
 
-      <!-- ACÇÕES -->
+      <!-- ACÃ‡Ã•ES -->
       <div class="perfil-profile-actions">
 
         <a href="{% url 'editar_utilizador' utilizador.pk %}"
@@ -137,13 +137,13 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
 
   </section>
 
-  <!-- INFORMAÇÕES DA CONTA -->
+  <!-- INFORMAÃ‡Ã•ES DA CONTA -->
   <section class="perfil-information-section">
 
     <div class="perfil-section-heading">
       <div>
         <span class="perfil-section-kicker">DADOS DA CONTA</span>
-        <h2>Informações do utilizador</h2>
+        <h2>InformaÃ§Ãµes do utilizador</h2>
       </div>
 
       <span class="perfil-section-description">
@@ -158,7 +158,7 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
 
         <div class="perfil-information-title">
           <i class="bi bi-person-vcard"></i>
-          <h3>Identificação pessoal</h3>
+          <h3>IdentificaÃ§Ã£o pessoal</h3>
         </div>
 
         <div class="perfil-information-grid">
@@ -171,14 +171,14 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
           <div class="perfil-information-item">
             <span>Nome completo</span>
             <strong>
-              {{ utilizador.nome_completo|default:"Não informado" }}
+              {{ utilizador.nome_completo|default:"NÃ£o informado" }}
             </strong>
           </div>
 
           <div class="perfil-information-item">
             <span>Nome de utilizador</span>
             <strong>
-              {{ utilizador.nome_utilizador|default:"Não informado" }}
+              {{ utilizador.nome_utilizador|default:"NÃ£o informado" }}
             </strong>
           </div>
 
@@ -188,7 +188,7 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
               {% if utilizador.data_registo %}
               {{ utilizador.data_registo|date:"d/m/Y H:i" }}
               {% else %}
-              Não disponível
+              NÃ£o disponÃ­vel
               {% endif %}
             </strong>
           </div>
@@ -210,16 +210,16 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
         <div class="perfil-information-grid">
 
           <div class="perfil-information-item">
-            <span>Endereço de e-mail</span>
+            <span>EndereÃ§o de e-mail</span>
             <strong>
-              {{ utilizador.email|default:"Não informado" }}
+              {{ utilizador.email|default:"NÃ£o informado" }}
             </strong>
           </div>
 
           <div class="perfil-information-item">
             <span>Telefone</span>
             <strong>
-              {{ utilizador.telefone|default:"Não informado" }}
+              {{ utilizador.telefone|default:"NÃ£o informado" }}
             </strong>
           </div>
 
@@ -227,7 +227,7 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
 
       </div>
 
-      <!-- INFORMAÇÕES ACADÉMICAS -->
+      <!-- INFORMAÃ‡Ã•ES ACADÃ‰MICAS -->
       {% if utilizador.perfil_id == 3 or utilizador.perfil_id == 4 %}
 
       <hr class="perfil-information-divider">
@@ -236,7 +236,7 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
 
         <div class="perfil-information-title">
           <i class="bi bi-mortarboard"></i>
-          <h3>Informações académicas</h3>
+          <h3>InformaÃ§Ãµes acadÃ©micas</h3>
         </div>
 
         <div class="perfil-information-grid">
@@ -247,25 +247,25 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
               {% if utilizador.curso %}
               {{ utilizador.curso.nome }}
               {% else %}
-              Não informado
+              NÃ£o informado
               {% endif %}
             </strong>
           </div>
 
           {% if utilizador.perfil_id == 4 %}
           <div class="perfil-information-item">
-            <span>Número de estudante</span>
+            <span>NÃºmero de estudante</span>
             <strong>
-              {{ utilizador.numero_estudante|default:"Não informado" }}
+              {{ utilizador.numero_estudante|default:"NÃ£o informado" }}
             </strong>
           </div>
           {% endif %}
 
           {% if utilizador.perfil_id == 3 %}
           <div class="perfil-information-item">
-            <span>Número de funcionário</span>
+            <span>NÃºmero de funcionÃ¡rio</span>
             <strong>
-              {{ utilizador.numero_funcionario|default:"Não informado" }}
+              {{ utilizador.numero_funcionario|default:"NÃ£o informado" }}
             </strong>
           </div>
           {% endif %}
@@ -276,7 +276,7 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
 
       {% endif %}
 
-      <!-- INFORMAÇÕES PROFISSIONAIS -->
+      <!-- INFORMAÃ‡Ã•ES PROFISSIONAIS -->
       {% if utilizador.perfil_id == 1 or utilizador.perfil_id == 2 %}
 
       <hr class="perfil-information-divider">
@@ -285,15 +285,15 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
 
         <div class="perfil-information-title">
           <i class="bi bi-building"></i>
-          <h3>Informações institucionais</h3>
+          <h3>InformaÃ§Ãµes institucionais</h3>
         </div>
 
         <div class="perfil-information-grid">
 
           <div class="perfil-information-item">
-            <span>Número de funcionário</span>
+            <span>NÃºmero de funcionÃ¡rio</span>
             <strong>
-              {{ utilizador.numero_funcionario|default:"Não informado" }}
+              {{ utilizador.numero_funcionario|default:"NÃ£o informado" }}
             </strong>
           </div>
 
@@ -305,12 +305,12 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
 
       <hr class="perfil-information-divider">
 
-      <!-- ESTADO E PERMISSÕES -->
+      <!-- ESTADO E PERMISSÃ•ES -->
       <div class="perfil-information-group">
 
         <div class="perfil-information-title">
           <i class="bi bi-shield-lock"></i>
-          <h3>Estado e permissões</h3>
+          <h3>Estado e permissÃµes</h3>
         </div>
 
         <div class="perfil-information-grid">
@@ -321,7 +321,7 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
               {% if utilizador.perfil %}
               {{ utilizador.perfil.nome }}
               {% else %}
-              Não atribuído
+              NÃ£o atribuÃ­do
               {% endif %}
             </strong>
           </div>
@@ -338,18 +338,18 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
           </div>
 
           <div class="perfil-information-item">
-            <span>Nível de acesso</span>
+            <span>NÃ­vel de acesso</span>
             <strong>
               {% if utilizador.perfil_id == 1 %}
-              Gestão e administração do sistema
+              GestÃ£o e administraÃ§Ã£o do sistema
               {% elif utilizador.perfil_id == 2 %}
-              Gestão dos serviços bibliotecários
+              GestÃ£o dos serviÃ§os bibliotecÃ¡rios
               {% elif utilizador.perfil_id == 3 %}
-              Consulta e serviços destinados a docentes
+              Consulta e serviÃ§os destinados a docentes
               {% elif utilizador.perfil_id == 4 %}
-              Consulta e serviços destinados a estudantes
+              Consulta e serviÃ§os destinados a estudantes
               {% else %}
-              Não definido
+              NÃ£o definido
               {% endif %}
             </strong>
           </div>
@@ -362,13 +362,13 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
 
   </section>
 
-  <!-- ACÇÕES FINAIS -->
+  <!-- ACÃ‡Ã•ES FINAIS -->
   <section class="perfil-shortcuts-section">
 
     <div class="perfil-section-heading">
       <div>
-        <span class="perfil-section-kicker">GESTÃO DA CONTA</span>
-        <h2>Acções disponíveis</h2>
+        <span class="perfil-section-kicker">GESTÃƒO DA CONTA</span>
+        <h2>AcÃ§Ãµes disponÃ­veis</h2>
       </div>
     </div>
 
@@ -382,7 +382,7 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
         <span class="perfil-shortcut-text">
           <strong>Editar utilizador</strong>
           <small>
-            Actualiza os dados pessoais e as informações de acesso.
+            Actualiza os dados pessoais e as informaÃ§Ãµes de acesso.
           </small>
         </span>
 
@@ -395,9 +395,9 @@ Consulte as informações pessoais, académicas e de acesso do utilizador na Bib
         </span>
 
         <span class="perfil-shortcut-text">
-          <strong>Gestão de utilizadores</strong>
+          <strong>GestÃ£o de utilizadores</strong>
           <small>
-            Regressa à listagem geral de utilizadores.
+            Regressa Ã  listagem geral de utilizadores.
           </small>
         </span>
 

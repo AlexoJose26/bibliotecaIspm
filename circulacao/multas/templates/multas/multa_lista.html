@@ -193,13 +193,13 @@ Consulte as multas da Biblioteca ISPM, acompanhe os pagamentos e regularize valo
             <option value="" {% if not filtro %}selected{% endif %}>
               Todos os estados
             </option>
-            <option value="pendente" {% if filtro == "pendente" %}selected{% endif %}>
+            <option value="pendente" {% if filtro=="pendente" %}selected{% endif %}>
               Pendentes
             </option>
-            <option value="paga" {% if filtro == "paga" %}selected{% endif %}>
+            <option value="paga" {% if filtro=="paga" %}selected{% endif %}>
               Pagas
             </option>
-            <option value="anulada" {% if filtro == "anulada" %}selected{% endif %}>
+            <option value="anulada" {% if filtro=="anulada" %}selected{% endif %}>
               Anuladas
             </option>
           </select>

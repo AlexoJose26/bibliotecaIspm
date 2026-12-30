@@ -1658,7 +1658,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ".catalog-opac .catalog-page-hero--listing, .catalog-detail-page .catalog-page-hero--detail, " +
             ".digital-page .digital-hero, " +
             ".perfil-digital-hero, " +
-            ".aquisicao-detail-hero, " +
+            ".aquisicao-detail-hero-modern, " +
             ".circ-detail-hero, " +
             ".perfil-page .perfil-profile-header, " +
             ".usuario-detalhe-page .usuario-detalhe-heading, " +
@@ -1915,5 +1915,56 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     } else {
         iniciarPrevisualizacaoPerfil();
+    }
+})();
+
+/* ==========================================================
+   FICHA DE EMPRÉSTIMO — COMPORTAMENTO DA PÁGINA
+   ISPM-FICHA-EMPRESTIMO-NAV-20261224
+   ========================================================== */
+
+(function () {
+    "use strict";
+
+    function iniciarFichaEmprestimo() {
+        const pagina = document.querySelector(".ficha-emprestimo-page");
+
+        if (!pagina) {
+            return;
+        }
+
+        document.body.classList.add("ficha-emprestimo-page");
+
+        const header = document.querySelector(".site-header");
+
+        if (!header || header.dataset.fichaEmprestimoScroll === "true") {
+            return;
+        }
+
+        header.dataset.fichaEmprestimoScroll = "true";
+
+        let previousScroll = window.scrollY;
+
+        window.addEventListener("scroll", function () {
+            const currentScroll = window.scrollY;
+
+            if (currentScroll > 130 && currentScroll > previousScroll) {
+                header.classList.add("ficha-nav-hidden");
+            } else {
+                header.classList.remove("ficha-nav-hidden");
+            }
+
+            previousScroll = currentScroll;
+        }, { passive: true });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            iniciarFichaEmprestimo,
+            { once: true }
+        );
+    } else {
+        iniciarFichaEmprestimo();
     }
 })();

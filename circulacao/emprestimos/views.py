@@ -15,7 +15,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_LEFT
+from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import cm
@@ -49,7 +49,7 @@ from circulacao.forms import (
 
 
 def funcionario_required(view_func):
-    """Permite acesso apenas a administradores e bibliotecÃ¡rios."""
+    """Permite acesso apenas a administradores e bibliotecÃƒÂ¡rios."""
 
     return login_required(
         user_passes_test(
@@ -64,7 +64,7 @@ def funcionario_required(view_func):
 
 
 def leitor_pode_solicitar(user):
-    """Apenas estudantes e docentes activos podem solicitar emprÃ©stimos."""
+    """Apenas estudantes e docentes activos podem solicitar emprÃƒÂ©stimos."""
 
     return (
         user.is_authenticated
@@ -107,7 +107,7 @@ def verificar_exemplar_disponivel(exemplar):
 
 def obter_pedidos_do_utilizador(user):
     """
-    FuncionÃ¡rios autorizados consultam todos os pedidos.
+    FuncionÃƒÂ¡rios autorizados consultam todos os pedidos.
     Estudantes e docentes consultam apenas os seus pedidos.
     """
 
@@ -118,7 +118,7 @@ def obter_pedidos_do_utilizador(user):
         return SolicitacaoEmprestimo.objects.filter(leitor=user), False
 
     raise PermissionDenied(
-        "NÃ£o tem permissÃ£o para consultar os pedidos de emprÃ©stimo."
+        "NÃƒÂ£o tem permissÃƒÂ£o para consultar os pedidos de emprÃƒÂ©stimo."
     )
 
 
@@ -146,7 +146,7 @@ def contexto_detalhe_solicitacao(
 
 
 def obter_parecer_do_post(request):
-    """Aceita os dois nomes usados no formulÃ¡rio."""
+    """Aceita os dois nomes usados no formulÃƒÂ¡rio."""
 
     return (
         request.POST.get("parecer_funcionario")
@@ -156,7 +156,7 @@ def obter_parecer_do_post(request):
 
 
 def obter_emprestimo_da_solicitacao(pedido):
-    """Localiza o emprÃ©stimo criado na confirmaÃ§Ã£o da entrega."""
+    """Localiza o emprÃƒÂ©stimo criado na confirmaÃƒÂ§ÃƒÂ£o da entrega."""
 
     if pedido.estado != "concluida" or not pedido.data_conclusao:
         return None
@@ -174,7 +174,7 @@ def obter_emprestimo_da_solicitacao(pedido):
 
 
 def obter_multa_do_emprestimo(emprestimo):
-    """ObtÃ©m a multa associada ao emprÃ©stimo, se existir."""
+    """ObtÃƒÂ©m a multa associada ao emprÃƒÂ©stimo, se existir."""
 
     try:
         return emprestimo.multa
@@ -182,7 +182,7 @@ def obter_multa_do_emprestimo(emprestimo):
         return None
 
 
-def _pdf_texto(valor, substituto="NÃ£o registado"):
+def _pdf_texto(valor, substituto="NÃƒÂ£o registado"):
     """Converte valores em texto seguro para o ReportLab."""
 
     if valor is None or valor == "":
@@ -196,10 +196,10 @@ def _pdf_texto(valor, substituto="NÃ£o registado"):
 
 
 def _pdf_data(valor, formato="%d/%m/%Y"):
-    """Formata datas sem provocar erros quando o valor Ã© None."""
+    """Formata datas sem provocar erros quando o valor ÃƒÂ© None."""
 
     if not valor:
-        return "NÃ£o registada"
+        return "NÃƒÂ£o registada"
 
     try:
         if timezone.is_aware(valor):
@@ -211,7 +211,7 @@ def _pdf_data(valor, formato="%d/%m/%Y"):
         return str(valor)
 
 
-def _pdf_paragrafo(valor, estilo, substituto="NÃ£o registado"):
+def _pdf_paragrafo(valor, estilo, substituto="NÃƒÂ£o registado"):
     return Paragraph(_pdf_texto(valor, substituto), estilo)
 
 
@@ -307,22 +307,22 @@ def _obter_imagem_leitor(leitor):
 
 def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     """
-    Gera uma ficha de emprÃ©stimo institucional em PDF A4.
+    Gera uma ficha de emprÃƒÂ©stimo institucional em PDF A4.
 
-    O conteÃºdo principal ocupa a Ã¡rea superior da pÃ¡gina.
-    As assinaturas e o rodapÃ© sÃ£o desenhados numa posiÃ§Ã£o
+    O conteÃƒÂºdo principal ocupa a ÃƒÂ¡rea superior da pÃƒÂ¡gina.
+    As assinaturas e o rodapÃƒÂ© sÃƒÂ£o desenhados numa posiÃƒÂ§ÃƒÂ£o
     fixa na parte inferior da folha.
     """
 
     buffer = BytesIO()
 
     # -----------------------------------------------------
-    # DIMENSÃ•ES E CORES
+    # DIMENSÃƒâ€¢ES E CORES
     # -----------------------------------------------------
 
-    margem_esquerda = 1.0 * cm
-    margem_direita = 1.0 * cm
-    margem_superior = 0.9 * cm
+    margem_esquerda = 0.75 * cm
+    margem_direita = 0.75 * cm
+    margem_superior = 0.75 * cm
     margem_inferior = 4.8 * cm
 
     largura_util = A4[0] - margem_esquerda - margem_direita
@@ -343,21 +343,42 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
         leftMargin=margem_esquerda,
         topMargin=margem_superior,
         bottomMargin=margem_inferior,
-        title=f"Ficha de Emprestimo {emprestimo.id_emprestimo}",
+        title=f"Ficha de Empréstimo {emprestimo.id_emprestimo}",
         author="Biblioteca ISPM",
-        subject="Ficha de circulacao bibliotecaria",
+        subject="Ficha de circulação bibliotecária",
+    )
+
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    import reportlab
+    import os
+
+    pasta_fontes_pdf = os.path.join(
+        os.path.dirname(reportlab.__file__), 'fonts'
+    )
+    if 'ISPM-Vera' not in pdfmetrics.getRegisteredFontNames():
+        pdfmetrics.registerFont(TTFont(
+            'ISPM-Vera', os.path.join(pasta_fontes_pdf, 'Vera.ttf')
+        ))
+    if 'ISPM-Vera-Bold' not in pdfmetrics.getRegisteredFontNames():
+        pdfmetrics.registerFont(TTFont(
+            'ISPM-Vera-Bold', os.path.join(pasta_fontes_pdf, 'VeraBd.ttf')
+        ))
+    pdfmetrics.registerFontFamily(
+        'ISPM-Vera', normal='ISPM-Vera', bold='ISPM-Vera-Bold',
+        italic='ISPM-Vera', boldItalic='ISPM-Vera-Bold'
     )
 
     estilos = getSampleStyleSheet()
 
     # -----------------------------------------------------
-    # ESTILOS TIPOGRÃFICOS
+    # ESTILOS TIPOGRÃƒÂFICOS
     # -----------------------------------------------------
 
     estilo_titulo = ParagraphStyle(
         "FichaTituloISPM",
         parent=estilos["Title"],
-        fontName="Helvetica-Bold",
+        fontName="ISPM-Vera-Bold",
         fontSize=15,
         leading=18,
         textColor=cor_principal,
@@ -368,7 +389,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     estilo_subtitulo = ParagraphStyle(
         "FichaSubtituloISPM",
         parent=estilos["Normal"],
-        fontName="Helvetica",
+        fontName="ISPM-Vera",
         fontSize=7.5,
         leading=10,
         textColor=cor_secundaria,
@@ -377,7 +398,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     estilo_tipo = ParagraphStyle(
         "FichaTipoISPM",
         parent=estilos["Normal"],
-        fontName="Helvetica-Bold",
+        fontName="ISPM-Vera-Bold",
         fontSize=7,
         leading=9,
         textColor=cor_principal,
@@ -387,7 +408,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     estilo_tipo_destaque = ParagraphStyle(
         "FichaTipoDestaqueISPM",
         parent=estilos["Normal"],
-        fontName="Helvetica-Bold",
+        fontName="ISPM-Vera-Bold",
         fontSize=10,
         leading=13,
         textColor=cor_escura,
@@ -397,7 +418,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     estilo_secao = ParagraphStyle(
         "FichaSecaoISPM",
         parent=estilos["Heading2"],
-        fontName="Helvetica-Bold",
+        fontName="ISPM-Vera-Bold",
         fontSize=8.5,
         leading=11,
         textColor=cor_principal,
@@ -408,7 +429,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     estilo_rotulo = ParagraphStyle(
         "FichaRotuloISPM",
         parent=estilos["Normal"],
-        fontName="Helvetica",
+        fontName="ISPM-Vera",
         fontSize=7,
         leading=9,
         textColor=cor_secundaria,
@@ -417,7 +438,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     estilo_valor = ParagraphStyle(
         "FichaValorISPM",
         parent=estilos["Normal"],
-        fontName="Helvetica-Bold",
+        fontName="ISPM-Vera-Bold",
         fontSize=7.5,
         leading=10,
         textColor=cor_texto,
@@ -426,7 +447,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     estilo_normal = ParagraphStyle(
         "FichaNormalISPM",
         parent=estilos["Normal"],
-        fontName="Helvetica",
+        fontName="ISPM-Vera",
         fontSize=7.5,
         leading=10,
         textColor=cor_texto,
@@ -435,7 +456,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     estilo_pequeno = ParagraphStyle(
         "FichaPequenoISPM",
         parent=estilos["Normal"],
-        fontName="Helvetica",
+        fontName="ISPM-Vera",
         fontSize=6.5,
         leading=8,
         textColor=cor_secundaria,
@@ -445,7 +466,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     estilo_centro = ParagraphStyle(
         "FichaCentroISPM",
         parent=estilos["Normal"],
-        fontName="Helvetica",
+        fontName="ISPM-Vera",
         fontSize=7.5,
         leading=9,
         alignment=TA_CENTER,
@@ -455,7 +476,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     elementos = []
 
     # -----------------------------------------------------
-    # DADOS DO EMPRÃ‰STIMO
+    # DADOS DO EMPRÃƒâ€°STIMO
     # -----------------------------------------------------
 
     leitor = emprestimo.leitor
@@ -466,30 +487,30 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     nome_leitor = (
         getattr(leitor, "nome_completo", None)
         or getattr(leitor, "nome_utilizador", None)
-        or "Leitor nao identificado"
+        or "Leitor não identificado"
     )
 
     nome_utilizador = (
         getattr(leitor, "nome_utilizador", None)
-        or "Nao registado"
+        or "Não registado"
     )
 
     nome_funcionario = (
         getattr(funcionario, "nome_completo", None)
         or getattr(funcionario, "nome_utilizador", None)
-        or "Funcionario nao identificado"
+        or "Funcionário não identificado"
     )
 
     titulo_livro = getattr(
         livro,
         "titulo",
-        "Livro nao identificado",
+        "Livro não identificado",
     )
 
     codigo_exemplar = getattr(
         exemplar,
         "codigo",
-        "Nao registado",
+        "Não registado",
     )
 
     if emprestimo.data_devolucao:
@@ -502,120 +523,207 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     data_emissao = timezone.localtime(timezone.now())
 
     # -----------------------------------------------------
-    # CABEÃ‡ALHO INSTITUCIONAL
+    # CABEÃƒâ€¡ALHO INSTITUCIONAL
     # -----------------------------------------------------
 
-    fotografia = _obter_imagem_leitor(leitor)
+    # ISPM-PDF-EMPRESTIMO-ESTILO-SOLICITACAO-20261224
+    # CABECALHO INSTITUCIONAL E TITULO
 
-    if fotografia:
-        celula_fotografia = fotografia
+    from pathlib import Path
+    from django.conf import settings
+
+    estilo_marca_pdf = ParagraphStyle(
+        "MarcaEmprestimoPDF",
+        parent=estilos["Normal"],
+        fontName="ISPM-Vera-Bold",
+        fontSize=12,
+        leading=15,
+        textColor=cor_branco,
+    )
+
+    estilo_marca_secundaria_pdf = ParagraphStyle(
+        "MarcaSecundariaEmprestimoPDF",
+        parent=estilos["Normal"],
+        fontName="ISPM-Vera",
+        fontSize=7,
+        leading=9,
+        textColor=cor_branco,
+    )
+
+    estilo_documento_pdf = ParagraphStyle(
+        "DocumentoEmprestimoPDF",
+        parent=estilos["Normal"],
+        fontName="ISPM-Vera-Bold",
+        fontSize=6.5,
+        leading=8,
+        alignment=TA_RIGHT,
+        textColor=cor_branco,
+    )
+
+    estilo_documento_titulo_pdf = ParagraphStyle(
+        "DocumentoTituloEmprestimoPDF",
+        parent=estilos["Normal"],
+        fontName="ISPM-Vera-Bold",
+        fontSize=10,
+        leading=13,
+        alignment=TA_RIGHT,
+        textColor=cor_branco,
+    )
+
+    estilo_documento_detalhe_pdf = ParagraphStyle(
+        "DocumentoDetalheEmprestimoPDF",
+        parent=estilos["Normal"],
+        fontName="ISPM-Vera",
+        fontSize=6.5,
+        leading=8,
+        alignment=TA_RIGHT,
+        textColor=cor_branco,
+    )
+
+    caminho_logo = (
+        Path(settings.BASE_DIR)
+        / "static"
+        / "img"
+        / "ispm-logo.png"
+    )
+
+    if caminho_logo.is_file():
+        try:
+            logo_pdf = Image(
+                str(caminho_logo),
+                width=1.65 * cm,
+                height=1.15 * cm,
+                kind="proportional",
+            )
+            logo_pdf.hAlign = "CENTER"
+            celula_logo = logo_pdf
+        except Exception:
+            celula_logo = Paragraph(
+                "ISPM",
+                estilo_marca_pdf,
+            )
     else:
-        inicial = str(nome_leitor).strip()[:1].upper() or "L"
-
-        avatar_estilo = ParagraphStyle(
-            "AvatarFichaISPM",
-            parent=estilo_tipo_destaque,
-            fontSize=19,
-            leading=23,
-            textColor=cor_branco,
-            alignment=TA_CENTER,
+        celula_logo = Paragraph(
+            "ISPM",
+            estilo_marca_pdf,
         )
 
-        celula_fotografia = Table(
-            [[Paragraph(
-                f"<b>{xml_escape(inicial)}</b>",
-                avatar_estilo,
-            )]],
-            colWidths=[1.8 * cm],
-            rowHeights=[1.8 * cm],
-        )
-
-        celula_fotografia.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, -1), cor_principal),
-                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("ALIGN", (0, 0), (-1, -1), "CENTER"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 2),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 2),
-                ("TOPPADDING", (0, 0), (-1, -1), 2),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
-            ])
-        )
-
-    bloco_marca = [
-        Paragraph("BIBLIOTECA ISPM", estilo_titulo),
+    bloco_marca_pdf = [
+        Paragraph("BIBLIOTECA ISPM", estilo_marca_pdf),
+        Spacer(1, 3),
         Paragraph(
-            "Instituto Superior Politecnico do Moxico",
-            estilo_subtitulo,
+            "Instituto Superior Politécnico do Moxico",
+            estilo_marca_secundaria_pdf,
         ),
         Paragraph(
-            "Servicos de Biblioteca e Documentacao",
-            estilo_subtitulo,
+            "Serviços de Biblioteca e Documentação",
+            estilo_marca_secundaria_pdf,
         ),
     ]
 
-    bloco_documento = [
-        Paragraph("DOCUMENTO DE CIRCULACAO", estilo_tipo),
-        Spacer(1, 3),
-        Paragraph("FICHA DE EMPRESTIMO", estilo_tipo_destaque),
+    bloco_documento_pdf = [
+        Paragraph(
+            "DOCUMENTO DE CIRCULAÇÃO",
+            estilo_documento_pdf,
+        ),
+        Spacer(1, 4),
+        Paragraph(
+            "FICHA DE EMPRÉSTIMO",
+            estilo_documento_titulo_pdf,
+        ),
         Spacer(1, 3),
         Paragraph(
-            f"Registo n.Âº {_pdf_texto(emprestimo.id_emprestimo)}",
-            estilo_tipo,
+            f"Registo n.º {xml_escape(str(emprestimo.id_emprestimo))}",
+            estilo_documento_detalhe_pdf,
         ),
     ]
 
     tabela_cabecalho = Table(
         [[
-            celula_fotografia,
-            bloco_marca,
-            bloco_documento,
+            celula_logo,
+            bloco_marca_pdf,
+            bloco_documento_pdf,
         ]],
         colWidths=[
-            2.1 * cm,
-            largura_util * 0.46,
-            largura_util - (2.1 * cm) - (largura_util * 0.46),
+            2.0 * cm,
+            largura_util * 0.48,
+            largura_util - (2.0 * cm) - (largura_util * 0.48),
         ],
     )
 
     tabela_cabecalho.setStyle(
         TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), cor_escura),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
             ("ALIGN", (0, 0), (0, 0), "CENTER"),
             ("ALIGN", (2, 0), (2, 0), "RIGHT"),
-            ("LEFTPADDING", (0, 0), (-1, -1), 3),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-            ("TOPPADDING", (0, 0), (-1, -1), 3),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+            ("LEFTPADDING", (0, 0), (-1, -1), 9),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 9),
+            ("TOPPADDING", (0, 0), (-1, -1), 9),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 9),
         ])
     )
 
     elementos.append(tabela_cabecalho)
+    elementos.append(Spacer(1, 7))
 
-    linha_cabecalho = Table(
-        [[""]],
-        colWidths=[largura_util],
-        rowHeights=[2],
+    estilo_faixa_titulo_pdf = ParagraphStyle(
+        "FaixaTituloEmprestimoPDF",
+        parent=estilos["Normal"],
+        fontName="ISPM-Vera-Bold",
+        fontSize=11,
+        leading=14,
+        textColor=cor_escura,
     )
 
-    linha_cabecalho.setStyle(
+    estilo_faixa_descricao_pdf = ParagraphStyle(
+        "FaixaDescricaoEmprestimoPDF",
+        parent=estilos["Normal"],
+        fontName="ISPM-Vera",
+        fontSize=7,
+        leading=9,
+        textColor=cor_secundaria,
+    )
+
+    faixa_titulo = Table(
+        [[
+            Paragraph(
+                "FICHA DIGITAL DE EMPRÉSTIMO",
+                estilo_faixa_titulo_pdf,
+            ),
+            Paragraph(
+                "Registo de circulacao bibliotecaria",
+                estilo_faixa_descricao_pdf,
+            ),
+        ]],
+        colWidths=[
+            largura_util * 0.62,
+            largura_util * 0.38,
+        ],
+    )
+
+    faixa_titulo.setStyle(
         TableStyle([
-            ("BACKGROUND", (0, 0), (-1, -1), cor_principal),
+            ("BACKGROUND", (0, 0), (-1, -1), cor_fundo),
+            ("BOX", (0, 0), (-1, -1), 0.6, cor_linha),
+            ("LINEBEFORE", (0, 0), (0, -1), 3, cor_principal),
+            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+            ("ALIGN", (1, 0), (1, 0), "RIGHT"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 10),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 10),
+            ("TOPPADDING", (0, 0), (-1, -1), 9),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 9),
         ])
     )
 
-    elementos.append(linha_cabecalho)
+    elementos.append(faixa_titulo)
     elementos.append(Spacer(1, 7))
-
-    # -----------------------------------------------------
-    # REFERÃŠNCIA E ESTADO
-    # -----------------------------------------------------
 
     dados_referencia = [
         [
-            _pdf_paragrafo("REFERENCIA DO EMPRESTIMO", estilo_rotulo),
+            _pdf_paragrafo("REFERÊNCIA DO EMPRÉSTIMO", estilo_rotulo),
             _pdf_paragrafo("ESTADO", estilo_rotulo),
-            _pdf_paragrafo("DATA DE EMISSAO", estilo_rotulo),
+            _pdf_paragrafo("DATA DE EMISSÃO", estilo_rotulo),
         ],
         [
             _pdf_paragrafo(
@@ -654,87 +762,227 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     )
 
     elementos.append(tabela_referencia)
-    elementos.append(Spacer(1, 5))
+    elementos.append(Spacer(1, 7))
 
     # -----------------------------------------------------
-    # FUNÃ‡ÃƒO DE CRIAÃ‡ÃƒO DAS SECÃ‡Ã•ES
+    # FUNÃƒâ€¡ÃƒÆ’O DE CRIAÃƒâ€¡ÃƒÆ’O DAS SECÃƒâ€¡Ãƒâ€¢ES
     # -----------------------------------------------------
 
-    def adicionar_secao(numero, titulo, campos):
-        elementos.append(
-            Paragraph(
+    # FUNCOES DE SECCAO E GRELHA DE CAMPOS
+
+    estilo_secao_cabecalho_pdf = ParagraphStyle(
+        "SecaoCabecalhoEmprestimoPDF",
+        parent=estilos["Normal"],
+        fontName="ISPM-Vera-Bold",
+        fontSize=8.5,
+        leading=11,
+        textColor=cor_branco,
+    )
+
+    estilo_secao_descricao_pdf = ParagraphStyle(
+        "SecaoDescricaoEmprestimoPDF",
+        parent=estilos["Normal"],
+        fontName="ISPM-Vera",
+        fontSize=6.5,
+        leading=8,
+        textColor=cor_branco,
+    )
+
+    def criar_cabecalho_secao(numero, titulo, descricao=""):
+        if numero:
+            texto_titulo = (
                 f"<b>{xml_escape(str(numero))}</b> &nbsp; "
-                f"{xml_escape(str(titulo))}",
-                estilo_secao,
+                f"{xml_escape(str(titulo))}"
             )
+        else:
+            texto_titulo = xml_escape(str(titulo))
+
+        conteudo_cabecalho = [
+            Paragraph(texto_titulo, estilo_secao_cabecalho_pdf)
+        ]
+
+        if descricao:
+            conteudo_cabecalho.append(
+                Paragraph(
+                    xml_escape(str(descricao)),
+                    estilo_secao_descricao_pdf,
+                )
+            )
+
+        cabecalho = Table(
+            [[conteudo_cabecalho]],
+            colWidths=[largura_util],
         )
 
-        linhas = []
+        cabecalho.setStyle(
+            TableStyle([
+                ("BACKGROUND", (0, 0), (-1, -1), cor_principal),
+                ("BOX", (0, 0), (-1, -1), 0.5, cor_principal),
+                ("LEFTPADDING", (0, 0), (-1, -1), 9),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 9),
+                ("TOPPADDING", (0, 0), (-1, -1), 6),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+            ])
+        )
+
+        return cabecalho
+
+    def criar_tabela_campos(campos, largura_disponivel=None):
+        largura_coluna = (largura_disponivel or largura_util) / 2
+        cartoes = []
 
         for rotulo, valor in campos:
-            linhas.append([
-                Paragraph(_pdf_texto(rotulo), estilo_rotulo),
-                Paragraph(_pdf_texto(valor), estilo_valor),
-            ])
+            cartao = Table(
+                [[Paragraph(_pdf_texto(rotulo), estilo_rotulo)],
+                 [Paragraph(_pdf_texto(valor), estilo_valor)]],
+                colWidths=[largura_coluna - 6],
+            )
+
+            cartao.setStyle(
+                TableStyle([
+                    ("BACKGROUND", (0, 0), (-1, -1), cor_branco),
+                    ("BOX", (0, 0), (-1, -1), 0.55, cor_linha),
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 7),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 7),
+                    ("TOPPADDING", (0, 0), (-1, -1), 4),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                ])
+            )
+
+            cartoes.append(cartao)
+
+        linhas_cartoes = []
+
+        for indice in range(0, len(cartoes), 2):
+            linha = cartoes[indice:indice + 2]
+
+            if len(linha) == 1:
+                linha.append("")
+
+            linhas_cartoes.append(linha)
+
+        if not linhas_cartoes:
+            return Table([[""]], colWidths=[largura_util])
 
         tabela = Table(
-            linhas,
-            colWidths=[
-                largura_util * 0.32,
-                largura_util * 0.68,
-            ],
+            linhas_cartoes,
+            colWidths=[largura_coluna, largura_coluna],
         )
 
         tabela.setStyle(
             TableStyle([
-                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("LINEBELOW", (0, 0), (-1, -2), 0.35, cor_linha),
-                ("LEFTPADDING", (0, 0), (-1, -1), 7),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 7),
-                ("TOPPADDING", (0, 0), (-1, -1), 4),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-                (
-                    "BACKGROUND",
-                    (0, 0),
-                    (0, -1),
-                    colors.HexColor("#faf8fa"),
-                ),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 2),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 2),
+                ("TOPPADDING", (0, 0), (-1, -1), 2),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
             ])
         )
 
-        elementos.append(tabela)
+        return tabela
+
+    def adicionar_secao(numero, titulo, campos):
+        descricoes = {
+            "01": "Identificação e dados de registo do leitor.",
+            "02": "Informações da obra e do exemplar associado.",
+            "03": "Datas e responsável pelo processo de circulação.",
+        }
+
+        elementos.append(
+            criar_cabecalho_secao(
+                numero,
+                titulo,
+                descricoes.get(str(numero), ""),
+            )
+        )
+
         elementos.append(Spacer(1, 3))
+        elementos.append(criar_tabela_campos(campos))
+        elementos.append(Spacer(1, 5))
 
     # -----------------------------------------------------
-    # 01 - IDENTIFICAÃ‡ÃƒO DO LEITOR
+    # 01 - IDENTIFICAÃƒâ€¡ÃƒÆ’O DO LEITOR
     # -----------------------------------------------------
 
-    adicionar_secao(
-        "01",
-        "Identificacao do leitor",
+    # -----------------------------------------------------
+    # 01 - IDENTIFICACAO DO LEITOR COM FOTOGRAFIA
+    # -----------------------------------------------------
+
+    elementos.append(
+        criar_cabecalho_secao(
+            "01",
+            "Identificação do leitor",
+            "Identificação e dados de registo do leitor.",
+        )
+    )
+
+    elementos.append(Spacer(1, 3))
+
+    fotografia_leitor = _obter_imagem_leitor(leitor)
+
+    if fotografia_leitor is None:
+        fotografia_leitor = Paragraph(
+            "Sem fotografia",
+            estilo_pequeno,
+        )
+
+    largura_fotografia = 2.35 * cm
+    largura_dados_leitor = largura_util - largura_fotografia
+
+    tabela_dados_leitor = criar_tabela_campos(
         [
             ("Nome completo", nome_leitor),
             ("Nome de utilizador", f"@{nome_utilizador}"),
-            ("Numero de identificacao interna", leitor.pk),
+            ("Número de identificação interna", leitor.pk),
+        ],
+        largura_disponivel=largura_dados_leitor,
+    )
+
+    tabela_identificacao_leitor = Table(
+        [[fotografia_leitor, tabela_dados_leitor]],
+        colWidths=[
+            largura_fotografia,
+            largura_dados_leitor,
         ],
     )
 
+    tabela_identificacao_leitor.setStyle(
+        TableStyle([
+            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+            ("ALIGN", (0, 0), (0, 0), "CENTER"),
+            ("BACKGROUND", (0, 0), (0, 0), cor_branco),
+            ("BOX", (0, 0), (0, 0), 0.55, cor_linha),
+            ("LEFTPADDING", (0, 0), (0, 0), 3),
+            ("RIGHTPADDING", (0, 0), (0, 0), 3),
+            ("TOPPADDING", (0, 0), (0, 0), 4),
+            ("BOTTOMPADDING", (0, 0), (0, 0), 4),
+            ("LEFTPADDING", (1, 0), (1, 0), 3),
+            ("RIGHTPADDING", (1, 0), (1, 0), 0),
+            ("TOPPADDING", (1, 0), (1, 0), 0),
+            ("BOTTOMPADDING", (1, 0), (1, 0), 0),
+        ])
+    )
+
+    elementos.append(tabela_identificacao_leitor)
+    elementos.append(Spacer(1, 5))
+
     # -----------------------------------------------------
-    # 02 - MATERIAL BIBLIOGRÃFICO
+    # 02 - MATERIAL BIBLIOGRÃƒÂFICO
     # -----------------------------------------------------
 
     adicionar_secao(
         "02",
-        "Identificacao do material bibliografico",
+        "Identificação do material bibliográfico",
         [
-            ("Titulo do livro", titulo_livro),
-            ("Codigo do exemplar", codigo_exemplar),
-            ("Identificacao do emprestimo", emprestimo.id_emprestimo),
+            ("Título do livro", titulo_livro),
+            ("Código do exemplar", codigo_exemplar),
+            ("Identificação do empréstimo", emprestimo.id_emprestimo),
         ],
     )
 
     # -----------------------------------------------------
-    # 03 - REGISTO DE CIRCULAÃ‡ÃƒO
+    # 03 - REGISTO DE CIRCULAÃƒâ€¡ÃƒÆ’O
     # -----------------------------------------------------
 
     adicionar_secao(
@@ -742,34 +990,34 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
         "Registo de circulacao",
         [
             (
-                "Data do emprestimo",
+                "Data do empréstimo",
                 _pdf_data(
                     emprestimo.data_emprestimo,
                     "%d/%m/%Y %H:%M",
                 ),
             ),
             (
-                "Data prevista de devolucao",
+                "Data prevista de devolução",
                 _pdf_data(emprestimo.data_prevista),
             ),
             (
-                "Data efectiva de devolucao",
+                "Data efetiva de devolução",
                 _pdf_data(
                     emprestimo.data_devolucao,
                     "%d/%m/%Y %H:%M",
                 ),
             ),
-            ("Funcionario responsavel", nome_funcionario),
+            ("Funcionário responsável", nome_funcionario),
         ],
     )
 
     # -----------------------------------------------------
-    # OBSERVAÃ‡Ã•ES
+    # OBSERVAÃƒâ€¡Ãƒâ€¢ES
     # -----------------------------------------------------
 
     if emprestimo.observacoes:
         elementos.append(
-            Paragraph("Observacoes", estilo_secao)
+            Paragraph("Observações", estilo_secao)
         )
 
         tabela_observacoes = Table(
@@ -797,21 +1045,16 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
         elementos.append(Spacer(1, 3))
 
     # -----------------------------------------------------
-    # 04 - SITUAÃ‡ÃƒO DA MULTA
+    # 04 - SITUAÃƒâ€¡ÃƒÆ’O DA MULTA
     # -----------------------------------------------------
 
-    elementos.append(
-        Paragraph(
-            "<b>04</b> &nbsp; Situacao da multa",
-            estilo_secao,
-        )
-    )
+    elementos.append(criar_cabecalho_secao("04", "Situação da multa", "Informação sobre valores, estado e pagamento."))
 
     if multa:
         estado_multa = (
             multa.get_estado_display()
             if hasattr(multa, "get_estado_display")
-            else getattr(multa, "estado", "Nao registado")
+            else getattr(multa, "estado", "Não registado")
         )
 
         valor_multa = getattr(multa, "valor", 0)
@@ -825,7 +1068,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
 
         campos_multa = [
             (
-                "Numero da multa",
+                "Número da multa",
                 getattr(multa, "id_multa", multa.pk),
             ),
             ("Valor", valor_formatado),
@@ -846,46 +1089,13 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
             ),
         ]
 
-        linhas_multa = [
-            [
-                Paragraph(_pdf_texto(rotulo), estilo_rotulo),
-                Paragraph(_pdf_texto(valor), estilo_valor),
-            ]
-            for rotulo, valor in campos_multa
-        ]
-
-        tabela_multa = Table(
-            linhas_multa,
-            colWidths=[
-                largura_util * 0.32,
-                largura_util * 0.68,
-            ],
-        )
-
-        tabela_multa.setStyle(
-            TableStyle([
-                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("LINEBELOW", (0, 0), (-1, -2), 0.35, cor_linha),
-                ("LEFTPADDING", (0, 0), (-1, -1), 7),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 7),
-                ("TOPPADDING", (0, 0), (-1, -1), 4),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-                (
-                    "BACKGROUND",
-                    (0, 0),
-                    (0, -1),
-                    colors.HexColor("#faf8fa"),
-                ),
-            ])
-        )
-
-        elementos.append(tabela_multa)
+        elementos.append(criar_tabela_campos(campos_multa))
 
     else:
         tabela_sem_multa = Table(
             [[
                 Paragraph(
-                    "Nao existe multa registada para este emprestimo.",
+                    "Não existe multa registada para este empréstimo.",
                     estilo_normal,
                 )
             ]],
@@ -908,7 +1118,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     elementos.append(Spacer(1, 5))
 
     # -----------------------------------------------------
-    # DECLARAÃ‡ÃƒO INSTITUCIONAL
+    # DECLARAÃƒâ€¡ÃƒÆ’O INSTITUCIONAL
     # -----------------------------------------------------
 
     declaracao = (
@@ -937,13 +1147,13 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     elementos.append(tabela_declaracao)
 
     # -----------------------------------------------------
-    # ASSINATURAS E RODAPÃ‰ FIXOS NA PÃGINA
+    # ASSINATURAS E RODAPÃƒâ€° FIXOS NA PÃƒÂGINA
     # -----------------------------------------------------
 
     estilo_assinatura_nome = ParagraphStyle(
         "AssinaturaNomeISPM",
         parent=estilos["Normal"],
-        fontName="Helvetica-Bold",
+        fontName="ISPM-Vera-Bold",
         fontSize=6.5,
         leading=8,
         textColor=cor_texto,
@@ -953,7 +1163,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     estilo_rodape_titulo = ParagraphStyle(
         "RodapeTituloISPM",
         parent=estilos["Normal"],
-        fontName="Helvetica-Bold",
+        fontName="ISPM-Vera-Bold",
         fontSize=8,
         leading=10,
         textColor=cor_principal,
@@ -963,7 +1173,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
     estilo_rodape_texto = ParagraphStyle(
         "RodapeTextoISPM",
         parent=estilos["Normal"],
-        fontName="Helvetica",
+        fontName="ISPM-Vera",
         fontSize=6,
         leading=8,
         textColor=cor_secundaria,
@@ -988,9 +1198,9 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
         y_linha = 2.95 * cm
         y_nome = 2.30 * cm
 
-        # RÃ³tulos das assinaturas
+        # RÃƒÂ³tulos das assinaturas
         canvas.setFillColor(cor_texto)
-        canvas.setFont("Helvetica-Bold", 7)
+        canvas.setFont("ISPM-Vera-Bold", 7)
 
         canvas.drawCentredString(
             centro_esquerdo,
@@ -1001,7 +1211,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
         canvas.drawCentredString(
             centro_direito,
             y_rotulo,
-            "O funcionario responsavel",
+            "O funcionário responsável",
         )
 
         # Linhas para assinatura
@@ -1049,7 +1259,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
             0.55 * cm,
         )
 
-        # Separador do rodapÃ©
+        # Separador do rodapÃƒÂ©
         y_separador = 1.78 * cm
 
         canvas.setStrokeColor(cor_linha)
@@ -1062,7 +1272,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
             y_separador,
         )
 
-        # RodapÃ© centralizado
+        # RodapÃƒÂ© centralizado
         desenhar_elemento(
             canvas,
             Paragraph(
@@ -1078,7 +1288,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
         desenhar_elemento(
             canvas,
             Paragraph(
-                "Documento gerado pelo sistema de gestao bibliotecaria.",
+                "Documento gerado pelo sistema de gestão bibliotecária.",
                 estilo_rodape_texto,
             ),
             margem_esquerda,
@@ -1090,7 +1300,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
         desenhar_elemento(
             canvas,
             Paragraph(
-                f"Emprestimo n.Âº {xml_escape(str(emprestimo.id_emprestimo))}",
+                f"Empréstimo n.º {xml_escape(str(emprestimo.id_emprestimo))}",
                 estilo_rodape_texto,
             ),
             margem_esquerda,
@@ -1102,7 +1312,7 @@ def gerar_pdf_ficha_emprestimo(emprestimo, multa=None):
         canvas.restoreState()
 
     # -----------------------------------------------------
-    # AJUSTE DO CONTEÃšDO Ã€ ÃREA DISPONÃVEL
+    # AJUSTE DO CONTEÃƒÅ¡DO Ãƒâ‚¬ ÃƒÂREA DISPONÃƒÂVEL
     # -----------------------------------------------------
 
     conteudo_ajustado = KeepInFrame(
@@ -1143,14 +1353,14 @@ def notificar_equipa_novo_pedido_emprestimo(pedido):
     livro = exemplar.livro
 
     return notificar_funcionarios_novo_evento(
-        titulo="Nova solicitaÃ§Ã£o de emprÃ©stimo",
+        titulo="Nova solicitaÃƒÂ§ÃƒÂ£o de emprÃƒÂ©stimo",
         descricao=(
-            f"{leitor.nome_completo} solicitou o emprÃ©stimo "
-            f"do livro Â«{livro.titulo}Â»."
+            f"{leitor.nome_completo} solicitou o emprÃƒÂ©stimo "
+            f"do livro Ã‚Â«{livro.titulo}Ã‚Â»."
         ),
         mensagem=(
-            "Foi submetida uma nova solicitaÃ§Ã£o de emprÃ©stimo "
-            f"para o livro Â«{livro.titulo}Â»."
+            "Foi submetida uma nova solicitaÃƒÂ§ÃƒÂ£o de emprÃƒÂ©stimo "
+            f"para o livro Ã‚Â«{livro.titulo}Ã‚Â»."
         ),
         evento="novo_pedido_emprestimo",
         referencia_tipo="solicitacao_emprestimo",
@@ -1187,7 +1397,7 @@ def emprestimo_lista(request):
 
     else:
         raise PermissionDenied(
-            "NÃ£o tem permissÃ£o para consultar os emprÃ©stimos."
+            "NÃƒÂ£o tem permissÃƒÂ£o para consultar os emprÃƒÂ©stimos."
         )
 
     emprestimos = (
@@ -1274,6 +1484,8 @@ def emprestimo_lista(request):
             emprestimo__in=emprestimos_base
         ).count(),
         "pode_gerir": pode_gerir,
+        "utilizador": request.user,
+        "historico_pessoal": not pode_gerir,
     }
 
     return render(
@@ -1284,56 +1496,25 @@ def emprestimo_lista(request):
 
 
 def emprestimo_criar(request):
-    if request.method == "POST":
-        form = EmprestimoForm(request.POST)
+    """
+    Impede o registo directo de empréstimos.
 
-        if form.is_valid():
-            exemplar_selecionado = form.cleaned_data["exemplar"]
+    Os empréstimos efectivos são criados exclusivamente
+    após a aprovação e confirmação da entrega do pedido.
+    """
 
-            with transaction.atomic():
-                exemplar = get_object_or_404(
-                    Exemplar.objects.select_for_update(),
-                    pk=exemplar_selecionado.pk,
-                )
-
-                if not verificar_exemplar_disponivel(exemplar):
-                    form.add_error(
-                        "exemplar",
-                        "Este exemplar jÃ¡ nÃ£o estÃ¡ disponÃ­vel para emprÃ©stimo.",
-                    )
-
-                else:
-                    emprestimo = form.save(commit=False)
-                    emprestimo.funcionario = request.user
-                    emprestimo.data_emprestimo = timezone.now()
-                    emprestimo.estado = "activo"
-                    emprestimo.save()
-
-                    exemplar.estado = "emprestado"
-                    exemplar.save(update_fields=["estado"])
-
-                    messages.success(
-                        request,
-                        "EmprÃ©stimo registado com sucesso.",
-                    )
-
-                    return redirect(
-                        "emprestimo_detalhe",
-                        pk=emprestimo.pk,
-                    )
-
-    else:
-        form = EmprestimoForm()
-
-    return render(
+    messages.info(
         request,
-        "circulacao/emprestimo_form.html",
-        {"form": form},
+        "Para obter um empréstimo, deve existir um pedido "
+        "submetido por um estudante ou docente e aprovado "
+        "por um funcionário da biblioteca.",
     )
 
+    return redirect("solicitacao_emprestimo_lista")
 
+@funcionario_required
 def emprestimo_devolver(request, pk):
-    """Regista a devolução de um empréstimo e liberta o exemplar."""
+    """Regista a devoluÃ§Ã£o de um emprÃ©stimo e liberta o exemplar."""
 
     with transaction.atomic():
         emprestimo = get_object_or_404(
@@ -1344,7 +1525,7 @@ def emprestimo_devolver(request, pk):
         if emprestimo.data_devolucao is not None:
             messages.warning(
                 request,
-                "Este empréstimo já foi devolvido.",
+                "Este emprÃ©stimo jÃ¡ foi devolvido.",
             )
             return redirect(
                 "emprestimo_detalhe",
@@ -1371,7 +1552,7 @@ def emprestimo_devolver(request, pk):
 
     messages.success(
         request,
-        "Devolução registada com sucesso.",
+        "DevoluÃ§Ã£o registada com sucesso.",
     )
 
     return redirect(
@@ -1395,7 +1576,7 @@ def emprestimo_detalhe(request, pk):
 
     else:
         raise PermissionDenied(
-            "Não tem permissão para consultar este empréstimo."
+            "NÃ£o tem permissÃ£o para consultar este emprÃ©stimo."
         )
 
     emprestimo = get_object_or_404(
@@ -1411,10 +1592,10 @@ def emprestimo_detalhe(request, pk):
 
     hoje = timezone.localdate()
 
-    # Verifica se o livro já foi devolvido.
+    # Verifica se o livro jÃ¡ foi devolvido.
     devolvido = emprestimo.data_devolucao is not None
 
-    # Verifica a situação real do prazo.
+    # Verifica a situaÃ§Ã£o real do prazo.
     atraso_real = (
         not devolvido
         and emprestimo.data_prevista < hoje
@@ -1422,14 +1603,14 @@ def emprestimo_detalhe(request, pk):
 
     multa = obter_multa_do_emprestimo(emprestimo)
 
-    # O pagamento da multa não significa que o livro foi devolvido.
+    # O pagamento da multa nÃ£o significa que o livro foi devolvido.
     multa_paga = (
         multa is not None
         and multa.estado == "paga"
     )
 
-    # Quando a multa está paga, não apresentar o aviso
-    # habitual de atraso na página de detalhes.
+    # Quando a multa estÃ¡ paga, nÃ£o apresentar o aviso
+    # habitual de atraso na pÃ¡gina de detalhes.
     atrasado = atraso_real and not multa_paga
 
     contexto = {
@@ -1465,7 +1646,7 @@ def emprestimo_estado_atual(request, pk):
 
     else:
         raise PermissionDenied(
-            "Não tem permissão para consultar este empréstimo."
+            "NÃ£o tem permissÃ£o para consultar este emprÃ©stimo."
         )
 
     emprestimo = get_object_or_404(

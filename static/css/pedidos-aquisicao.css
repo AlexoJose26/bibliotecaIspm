@@ -1,0 +1,5963 @@
+.aquisicao-ui {
+  --aquisicao-primary: #60345f;
+  --aquisicao-primary-dark: #351333;
+  --aquisicao-lavender: #f2edf5;
+  --aquisicao-border: #e9e2eb;
+  --aquisicao-text: #302936;
+  --aquisicao-muted: #817887;
+  color: var(--aquisicao-text);
+}
+
+.aquisicao-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.aquisicao-heading .circ-description {
+  max-width: 720px;
+}
+
+.aquisicao-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.aquisicao-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid var(--aquisicao-border);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.aquisicao-stat>div:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.aquisicao-stat-icon {
+  display: grid;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 12px;
+  background: #f0e9f3;
+  color: #60345f;
+  font-size: 20px;
+}
+
+.aquisicao-stat-icon.aquisicao-pendente {
+  color: #a66b16;
+  background: #fff5df;
+}
+
+.aquisicao-stat-icon.aquisicao-aprovado {
+  color: #347653;
+  background: #eaf5ed;
+}
+
+.aquisicao-stat-icon.aquisicao-adquirido {
+  color: #426b91;
+  background: #eaf1f8;
+}
+
+.aquisicao-stat .circ-stat-label {
+  display: block;
+  color: var(--aquisicao-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.aquisicao-stat .circ-stat-value {
+  display: block;
+  color: var(--aquisicao-primary-dark);
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.aquisicao-stat small {
+  color: var(--aquisicao-muted);
+  font-size: 11px;
+}
+
+.aquisicao-panel {
+  padding: 23px;
+  margin-bottom: 22px;
+  border: 1px solid var(--aquisicao-border);
+  border-radius: 15px;
+  background: #fff;
+}
+
+.aquisicao-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 21px;
+}
+
+.aquisicao-section-heading>div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.aquisicao-section-icon {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--aquisicao-primary);
+  background: var(--aquisicao-lavender);
+  font-size: 18px;
+}
+
+.aquisicao-section-heading h2,
+.aquisicao-list-heading h2 {
+  margin: 0;
+  color: var(--aquisicao-primary-dark);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.aquisicao-section-heading p,
+.aquisicao-list-heading p {
+  margin: 4px 0 0;
+  color: var(--aquisicao-muted);
+  font-size: 12px;
+}
+
+.aquisicao-filter-form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.aquisicao-search-field {
+  flex: 1 1 260px;
+}
+
+.aquisicao-status-field {
+  flex: 0 1 210px;
+}
+
+.aquisicao-filter-form label,
+.aquisicao-form-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #493e4c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.aquisicao-input-icon {
+  position: relative;
+}
+
+.aquisicao-input-icon>i {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  transform: translateY(-50%);
+  color: #958a99;
+  pointer-events: none;
+}
+
+.aquisicao-input-icon input,
+.aquisicao-status-field select,
+.aquisicao-form-field .form-control,
+.aquisicao-form-field .form-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #e4dce7;
+  border-radius: 9px;
+  background-color: #fff;
+  color: var(--aquisicao-text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.aquisicao-input-icon input {
+  padding-left: 38px;
+}
+
+.aquisicao-input-icon input:focus,
+.aquisicao-status-field select:focus,
+.aquisicao-form-field .form-control:focus,
+.aquisicao-form-field .form-select:focus {
+  border-color: #89618a;
+  box-shadow: 0 0 0 3px rgba(96, 52, 95, .09);
+}
+
+.aquisicao-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #e3dbe6;
+  background: #fff;
+  color: var(--aquisicao-primary);
+}
+
+.aquisicao-btn-light:hover {
+  background: var(--aquisicao-lavender);
+  color: var(--aquisicao-primary-dark);
+}
+
+.aquisicao-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 19px;
+}
+
+.aquisicao-total-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border-radius: 20px;
+  background: var(--aquisicao-lavender);
+  color: var(--aquisicao-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.aquisicao-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #eee8ef;
+  border-radius: 11px;
+}
+
+.aquisicao-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.aquisicao-table thead {
+  background: #f8f5f9;
+}
+
+.aquisicao-table th {
+  padding: 13px 15px;
+  color: #716779;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.aquisicao-table td {
+  padding: 14px 15px;
+  border-top: 1px solid #f0ebf1;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.aquisicao-table tbody tr {
+  transition: background .15s ease;
+}
+
+.aquisicao-table tbody tr:hover {
+  background: #fcfaff;
+}
+
+.aquisicao-book-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 180px;
+}
+
+.aquisicao-book-icon {
+  display: grid;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 40px;
+  place-items: center;
+  border-radius: 7px;
+  background: #f0e9f3;
+  color: #60345f;
+  font-size: 17px;
+}
+
+.aquisicao-book-cell>div,
+.aquisicao-user-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.aquisicao-book-cell strong,
+.aquisicao-user-cell strong {
+  color: #3c3040;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.aquisicao-book-cell small,
+.aquisicao-user-cell small,
+.aquisicao-muted {
+  color: var(--aquisicao-muted);
+  font-size: 10px;
+}
+
+.aquisicao-course {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #f4f0f6;
+  color: #64476a;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.aquisicao-date {
+  display: block;
+  color: #514655;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.aquisicao-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-pendente {
+  color: #946115;
+  background: #fff3d9;
+}
+
+.status-aprovado {
+  color: #31734d;
+  background: #e8f5eb;
+}
+
+.status-recusado {
+  color: #a34048;
+  background: #fbeaec;
+}
+
+.status-adquirido {
+  color: #3c668d;
+  background: #e9f1f9;
+}
+
+.aquisicao-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid #e7deeb;
+  border-radius: 7px;
+  color: var(--aquisicao-primary);
+  background: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.aquisicao-view-btn:hover {
+  background: var(--aquisicao-lavender);
+  color: var(--aquisicao-primary-dark);
+}
+
+.aquisicao-actions-column {
+  text-align: center;
+}
+
+.aquisicao-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 19px;
+  color: var(--aquisicao-muted);
+  font-size: 11px;
+}
+
+.aquisicao-pagination>div {
+  display: flex;
+  gap: 8px;
+}
+
+.aquisicao-page-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--aquisicao-border);
+  border-radius: 8px;
+  color: var(--aquisicao-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.aquisicao-page-link:hover {
+  background: var(--aquisicao-lavender);
+}
+
+.aquisicao-empty {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 42px 18px;
+  text-align: center;
+}
+
+.aquisicao-empty>span {
+  display: grid;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 15px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--aquisicao-lavender);
+  color: var(--aquisicao-primary);
+  font-size: 24px;
+}
+
+.aquisicao-empty h3 {
+  margin: 0 0 7px;
+  color: var(--aquisicao-primary-dark);
+  font-size: 16px;
+}
+
+.aquisicao-empty p {
+  max-width: 430px;
+  margin: 0 0 18px;
+  color: var(--aquisicao-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.aquisicao-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 22px;
+}
+
+.aquisicao-form-panel {
+  padding: 25px;
+  border: 1px solid var(--aquisicao-border);
+  border-radius: 15px;
+  background: #fff;
+}
+
+.aquisicao-form-field {
+  margin-bottom: 20px;
+}
+
+.aquisicao-form-field label span {
+  color: #bb4b59;
+}
+
+.aquisicao-form-field small {
+  display: block;
+  margin-top: 6px;
+  color: var(--aquisicao-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.aquisicao-form-field textarea.form-control {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.aquisicao-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.aquisicao-field-error {
+  display: block;
+  margin-top: 6px;
+  color: #ad3844;
+  font-size: 11px;
+}
+
+.aquisicao-form-errors {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid #f0cbd0;
+  border-radius: 9px;
+  background: #fff2f3;
+  color: #a33c48;
+  font-size: 12px;
+}
+
+.aquisicao-form-errors p {
+  margin: 0;
+}
+
+.aquisicao-form-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0;
+  padding: 14px;
+  border: 1px solid #e9dfef;
+  border-radius: 9px;
+  background: #f8f4fa;
+  color: #684c70;
+}
+
+.aquisicao-form-notice>i {
+  padding-top: 2px;
+}
+
+.aquisicao-form-notice p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.aquisicao-form-footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid #eee8ef;
+}
+
+.aquisicao-form-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.aquisicao-aside-card {
+  padding: 21px;
+  border: 1px solid var(--aquisicao-border);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.aquisicao-aside-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 13px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--aquisicao-lavender);
+  color: var(--aquisicao-primary);
+  font-size: 19px;
+}
+
+.aquisicao-aside-card h3 {
+  margin: 0 0 10px;
+  color: var(--aquisicao-primary-dark);
+  font-size: 14px;
+}
+
+.aquisicao-aside-card ol {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 16px 0 0;
+  padding-left: 20px;
+}
+
+.aquisicao-aside-card li {
+  padding-left: 4px;
+  color: var(--aquisicao-primary);
+}
+
+.aquisicao-aside-card li strong,
+.aquisicao-aside-card li span {
+  display: block;
+  font-size: 11px;
+}
+
+.aquisicao-aside-card li span {
+  margin-top: 4px;
+  color: var(--aquisicao-muted);
+  line-height: 1.6;
+}
+
+.aquisicao-aside-secondary>i {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--aquisicao-primary);
+  font-size: 22px;
+}
+
+.aquisicao-aside-secondary p {
+  margin: 0;
+  color: var(--aquisicao-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.aquisicao-detail-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+  padding: 25px;
+  border: 1px solid #e9dfed;
+  border-radius: 15px;
+  background: linear-gradient(115deg, #f7f2f8, #fff 75%);
+}
+
+.aquisicao-detail-book-icon {
+  display: grid;
+  flex: 0 0 65px;
+  width: 65px;
+  height: 65px;
+  place-items: center;
+  border-radius: 14px;
+  background: #eae0ef;
+  color: var(--aquisicao-primary);
+  font-size: 28px;
+}
+
+.aquisicao-detail-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.aquisicao-detail-main>span,
+.aquisicao-detail-status>span {
+  color: var(--aquisicao-muted);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.aquisicao-detail-main h2 {
+  margin: 6px 0;
+  color: var(--aquisicao-primary-dark);
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.aquisicao-detail-main p {
+  margin: 0;
+  color: var(--aquisicao-muted);
+  font-size: 12px;
+}
+
+.aquisicao-detail-status {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aquisicao-detail-panel {
+  padding: 24px;
+}
+
+.aquisicao-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.aquisicao-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #f0ebf1;
+}
+
+.aquisicao-detail-item>span {
+  color: var(--aquisicao-muted);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+}
+
+.aquisicao-detail-item>strong {
+  color: #493d4c;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.aquisicao-detail-item>small {
+  color: var(--aquisicao-muted);
+  font-size: 10px;
+}
+
+.aquisicao-detail-item>p {
+  margin: 0;
+  color: #5c5260;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.aquisicao-detail-full {
+  grid-column: 1 / -1;
+}
+
+.aquisicao-management-panel {
+  margin-top: 22px;
+}
+
+.aquisicao-action-notice,
+.aquisicao-final-state {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px;
+  border-radius: 9px;
+  background: #f8f4fa;
+  color: #674c6c;
+}
+
+.aquisicao-action-notice p,
+.aquisicao-final-state p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.aquisicao-action-notice>i,
+.aquisicao-final-state>i {
+  font-size: 17px;
+}
+
+.aquisicao-management-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 17px;
+}
+
+.aquisicao-management-actions form {
+  margin: 0;
+}
+
+.aquisicao-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.aquisicao-action-btn:hover {
+  transform: translateY(-1px);
+}
+
+.action-approve,
+.action-purchased {
+  background: #eaf5ed;
+  color: #31734d;
+  border-color: #d7eadc;
+}
+
+.action-approve:hover,
+.action-purchased:hover {
+  background: #dcefe1;
+}
+
+.action-reject {
+  background: #fbeaec;
+  color: #a34048;
+  border-color: #f1d5d8;
+}
+
+.action-reject:hover {
+  background: #f7dfe2;
+}
+
+.aquisicao-rejected-state {
+  background: #fff2f3;
+  color: #a34048;
+}
+
+.aquisicao-bottom-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 18px;
+}
+
+@media (max-width: 1050px) {
+  .aquisicao-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aquisicao-form-layout {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+}
+
+@media (max-width: 760px) {
+  .aquisicao-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .aquisicao-heading>a {
+    width: 100%;
+  }
+
+  .aquisicao-form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .aquisicao-form-aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aquisicao-filter-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .aquisicao-search-field,
+  .aquisicao-status-field {
+    flex-basis: auto;
+  }
+
+  .aquisicao-filter-form>.circ-btn {
+    width: 100%;
+  }
+
+  .aquisicao-detail-hero {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .aquisicao-detail-status {
+    align-items: flex-start;
+    width: 100%;
+    padding-top: 14px;
+    border-top: 1px solid #e9dfed;
+  }
+}
+
+@media (max-width: 520px) {
+  .aquisicao-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .aquisicao-form-grid,
+  .aquisicao-detail-grid,
+  .aquisicao-form-aside {
+    grid-template-columns: 1fr;
+  }
+
+  .aquisicao-detail-full {
+    grid-column: auto;
+  }
+
+  .aquisicao-panel,
+  .aquisicao-form-panel,
+  .aquisicao-detail-panel {
+    padding: 17px;
+  }
+
+  .aquisicao-form-footer {
+    flex-direction: column-reverse;
+  }
+
+  .aquisicao-form-footer .circ-btn {
+    width: 100%;
+  }
+
+  .aquisicao-management-actions {
+    flex-direction: column;
+  }
+
+  .aquisicao-management-actions form,
+  .aquisicao-management-actions button {
+    width: 100%;
+  }
+
+  .aquisicao-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .aquisicao-detail-hero {
+    padding: 18px;
+  }
+
+  .aquisicao-detail-main h2 {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .aquisicao-ui *,
+  .aquisicao-ui *::before,
+  .aquisicao-ui *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.aquisicao-ui {
+  color: #302936;
+  font-family: inherit;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.aquisicao-ui h1,
+.aquisicao-ui h2,
+.aquisicao-ui h3,
+.aquisicao-ui h4 {
+  font-family: inherit;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.aquisicao-ui p {
+  line-height: 1.75;
+}
+
+.aquisicao-ui .circ-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: #80677d;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.aquisicao-ui .circ-title {
+  margin: 0;
+  color: #351333;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.aquisicao-ui .circ-description {
+  max-width: 700px;
+  margin-top: 10px;
+  color: #817887;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.aquisicao-ui .aquisicao-form-field {
+  min-width: 0;
+  margin-bottom: 21px;
+}
+
+.aquisicao-ui .aquisicao-form-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #493e4c;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.aquisicao-ui .aquisicao-form-field input,
+.aquisicao-ui .aquisicao-form-field select,
+.aquisicao-ui .aquisicao-form-field textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid #e2d9e5;
+  border-radius: 9px;
+  background: #fff;
+  color: #302936;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: none;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.aquisicao-ui .aquisicao-form-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.aquisicao-ui .aquisicao-form-field input:focus,
+.aquisicao-ui .aquisicao-form-field select:focus,
+.aquisicao-ui .aquisicao-form-field textarea:focus {
+  border-color: #89618a;
+  box-shadow: 0 0 0 3px rgba(96, 52, 95, .10);
+}
+
+.aquisicao-ui .aquisicao-form-field input::placeholder,
+.aquisicao-ui .aquisicao-form-field textarea::placeholder {
+  color: #aaa1ad;
+  opacity: 1;
+}
+
+.aquisicao-ui .aquisicao-form-field small {
+  display: block;
+  margin-top: 7px;
+  color: #817887;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.aquisicao-ui .aquisicao-field-error {
+  display: block;
+  margin-top: 7px;
+  color: #ad3844;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.aquisicao-ui .aquisicao-form-notice {
+  align-items: flex-start;
+  padding: 15px 17px;
+  border: 1px solid #e8dced;
+  border-radius: 10px;
+  background: #f8f4fa;
+  color: #625368;
+}
+
+.aquisicao-ui .aquisicao-form-notice>i {
+  flex: 0 0 auto;
+  color: #704a72;
+  font-size: 17px;
+}
+
+.aquisicao-ui .aquisicao-form-notice p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.aquisicao-ui .aquisicao-form-notice strong {
+  color: #60345f;
+  font-weight: 750;
+}
+
+.aquisicao-ui .aquisicao-aside-card h3 {
+  margin: 0 0 12px;
+  color: #351333;
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.aquisicao-ui .aquisicao-aside-card p,
+.aquisicao-ui .aquisicao-aside-card li span {
+  color: #817887;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.aquisicao-ui .aquisicao-aside-card li strong {
+  color: #493e4c;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.aquisicao-ui .aquisicao-aside-card ol {
+  padding-left: 22px;
+}
+
+.aquisicao-ui .aquisicao-section-heading h2,
+.aquisicao-ui .aquisicao-list-heading h2 {
+  color: #351333;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.aquisicao-ui .aquisicao-section-heading p,
+.aquisicao-ui .aquisicao-list-heading p {
+  color: #817887;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.aquisicao-ui .aquisicao-table th {
+  color: #716779;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .045em;
+}
+
+.aquisicao-ui .aquisicao-table td {
+  color: #514655;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.aquisicao-ui .aquisicao-table strong {
+  color: #3c3040;
+  font-weight: 700;
+}
+
+.aquisicao-ui .circ-btn,
+.aquisicao-ui .aquisicao-view-btn,
+.aquisicao-ui .aquisicao-page-link {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .aquisicao-ui .circ-title {
+    font-size: 25px;
+  }
+
+  .aquisicao-ui .circ-description {
+    font-size: 13px;
+  }
+
+  .aquisicao-ui .aquisicao-form-field label {
+    font-size: 12px;
+  }
+
+  .aquisicao-ui .aquisicao-form-field input,
+  .aquisicao-ui .aquisicao-form-field select,
+  .aquisicao-ui .aquisicao-form-field textarea {
+    font-size: 14px;
+  }
+}
+
+
+/* ==========================================================
+   ISPM - PEDIDOS DE AQUISIÇÃO
+   Layout alinhado com as páginas de empréstimos
+   Actualização: 2026-12-24
+   ========================================================== */
+
+/* ISPM-AQUISICAO-LOAN-LAYOUT-20261224 */
+
+.aquisicao-ui {
+  --aquisicao-primary: #60345f;
+  --aquisicao-primary-dark: #351333;
+  --aquisicao-text: #302936;
+  --aquisicao-muted: #817887;
+  --aquisicao-border: #e9e2eb;
+  --aquisicao-soft: #f8f5f9;
+  color: var(--aquisicao-text);
+  width: 100%;
+  min-width: 0;
+}
+
+.aquisicao-page {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 22px;
+  padding-bottom: 45px;
+}
+
+.aquisicao-page-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+  padding: 27px 30px;
+  border: 1px solid #e9dfed;
+  border-radius: 15px;
+  background:
+    radial-gradient(circle at 95% 10%, rgba(214, 180, 119, .13), transparent 28%),
+    linear-gradient(115deg, #f7f2f8, #fff 76%);
+}
+
+.aquisicao-page-hero-copy {
+  min-width: 0;
+}
+
+.aquisicao-page-hero .circ-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: #80677d;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .1em;
+}
+
+.aquisicao-page-hero .circ-title {
+  margin: 0;
+  color: #351333;
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.aquisicao-page-hero .circ-description {
+  max-width: 700px;
+  margin: 9px 0 0;
+  color: #817887;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.aquisicao-hero-action {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Indicadores */
+
+.aquisicao-stats {
+  margin-bottom: 22px;
+}
+
+.aquisicao-stat {
+  min-width: 0;
+}
+
+.aquisicao-stat-icon {
+  display: grid;
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border-radius: 11px;
+  background: #f0e9f3;
+  color: #60345f;
+  font-size: 19px;
+}
+
+.aquisicao-pendente {
+  background: #fff3d9;
+  color: #946115;
+}
+
+.aquisicao-aprovado {
+  background: #e8f5eb;
+  color: #31734d;
+}
+
+.aquisicao-adquirido {
+  background: #e9f1f9;
+  color: #3c668d;
+}
+
+/* Painéis e cabeçalhos */
+
+.aquisicao-panel {
+  margin-bottom: 21px;
+  padding: 22px;
+  border: 1px solid var(--aquisicao-border);
+  border-radius: 13px;
+  background: #fff;
+}
+
+.aquisicao-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 21px;
+}
+
+.aquisicao-panel-heading-icon {
+  display: grid;
+  flex: 0 0 37px;
+  width: 37px;
+  height: 37px;
+  place-items: center;
+  border-radius: 9px;
+  background: #f0e9f3;
+  color: #60345f;
+  font-size: 16px;
+}
+
+.aquisicao-panel-heading h2,
+.aquisicao-panel-heading h3 {
+  margin: 0;
+  color: #351333;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.aquisicao-panel-heading p {
+  margin: 4px 0 0;
+  color: #817887;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.aquisicao-panel-number {
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #e8ddec;
+  border-radius: 9px;
+  background: #f8f4fa;
+  color: #704a72;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Pesquisa */
+
+.aquisicao-filter-form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.aquisicao-search-field {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.aquisicao-status-field {
+  flex: 0 1 210px;
+  min-width: 170px;
+}
+
+.aquisicao-search-field label,
+.aquisicao-status-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #493e4c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.aquisicao-input-icon {
+  position: relative;
+}
+
+.aquisicao-input-icon>i {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  transform: translateY(-50%);
+  color: #958a99;
+  pointer-events: none;
+}
+
+.aquisicao-input-icon input,
+.aquisicao-status-field select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #e4dce7;
+  border-radius: 8px;
+  background: #fff;
+  color: #302936;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.aquisicao-input-icon input {
+  padding-left: 37px;
+}
+
+.aquisicao-input-icon input:focus,
+.aquisicao-status-field select:focus {
+  border-color: #89618a;
+  box-shadow: 0 0 0 3px rgba(96, 52, 95, .09);
+}
+
+.aquisicao-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #e3dbe6;
+  background: #fff;
+  color: #60345f;
+}
+
+.aquisicao-btn-light:hover {
+  background: #f5eff7;
+  color: #351333;
+}
+
+/* Cabeçalho dos resultados */
+
+.aquisicao-results-section {
+  margin-top: 26px;
+}
+
+.aquisicao-results-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.aquisicao-results-heading .circ-eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: #80677d;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .1em;
+}
+
+.aquisicao-results-heading h2 {
+  margin: 0;
+  color: #351333;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.aquisicao-results-heading p {
+  margin: 5px 0 0;
+  color: #817887;
+  font-size: 11px;
+}
+
+.aquisicao-total-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid #e9dfed;
+  border-radius: 8px;
+  background: #fff;
+  color: #60345f;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Cartões da lista */
+
+.aquisicao-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aquisicao-request-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px 19px;
+  border: 1px solid #eae4ec;
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.aquisicao-request-card:hover {
+  border-color: #d9c9df;
+  box-shadow: 0 7px 22px rgba(53, 19, 51, .055);
+  transform: translateY(-1px);
+}
+
+.aquisicao-request-card-main {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  gap: 14px;
+  min-width: 0;
+}
+
+.aquisicao-request-book-icon {
+  display: grid;
+  flex: 0 0 43px;
+  width: 43px;
+  height: 48px;
+  place-items: center;
+  border-radius: 9px;
+  background: #f0e9f3;
+  color: #60345f;
+  font-size: 19px;
+}
+
+.aquisicao-request-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.aquisicao-request-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.aquisicao-request-reference {
+  color: #8a7d8d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+
+.aquisicao-request-content h3 {
+  margin: 0;
+  color: #351333;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.aquisicao-request-author {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 5px 0 0;
+  color: #817887;
+  font-size: 11px;
+}
+
+.aquisicao-request-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 17px;
+  margin-top: 12px;
+}
+
+.aquisicao-request-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #817887;
+  font-size: 10px;
+}
+
+.aquisicao-request-meta i {
+  color: #967c98;
+  font-size: 11px;
+}
+
+.aquisicao-request-card-action {
+  flex: 0 0 auto;
+}
+
+.aquisicao-view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 11px;
+  border: 1px solid #e7deeb;
+  border-radius: 8px;
+  background: #fff;
+  color: #60345f;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.aquisicao-view-btn:hover {
+  border-color: #d9c9df;
+  background: #f5eff7;
+  color: #351333;
+}
+
+/* Estados */
+
+.aquisicao-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.status-pendente {
+  color: #946115;
+  background: #fff3d9;
+}
+
+.status-aprovado {
+  color: #31734d;
+  background: #e8f5eb;
+}
+
+.status-recusado {
+  color: #a34048;
+  background: #fbeaec;
+}
+
+.status-adquirido {
+  color: #3c668d;
+  background: #e9f1f9;
+}
+
+/* Paginação e vazio */
+
+.aquisicao-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 18px;
+  color: #817887;
+  font-size: 11px;
+}
+
+.aquisicao-pagination>div {
+  display: flex;
+  gap: 8px;
+}
+
+.aquisicao-page-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid #e9e2eb;
+  border-radius: 8px;
+  color: #60345f;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.aquisicao-page-link:hover {
+  background: #f5eff7;
+}
+
+.aquisicao-empty {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 43px 18px;
+  border: 1px dashed #e5dce8;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.aquisicao-empty>span {
+  display: grid;
+  width: 55px;
+  height: 55px;
+  margin-bottom: 13px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0e9f3;
+  color: #60345f;
+  font-size: 22px;
+}
+
+.aquisicao-empty h3 {
+  margin: 0 0 7px;
+  color: #351333;
+  font-size: 15px;
+}
+
+.aquisicao-empty p {
+  max-width: 430px;
+  margin: 0 0 16px;
+  color: #817887;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* Detalhes */
+
+.aquisicao-detail-hero-modern {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  margin-bottom: 24px;
+  padding: 25px 27px;
+  border: 1px solid #e9dfed;
+  border-radius: 15px;
+  background:
+    radial-gradient(circle at 95% 10%, rgba(214, 180, 119, .13), transparent 28%),
+    linear-gradient(115deg, #f7f2f8, #fff 76%);
+}
+
+.aquisicao-detail-hero-icon {
+  display: grid;
+  flex: 0 0 62px;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  border-radius: 14px;
+  background: #eae0ef;
+  color: #60345f;
+  font-size: 26px;
+}
+
+.aquisicao-detail-hero-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.aquisicao-detail-hero-content>span,
+.aquisicao-detail-hero-state>span {
+  color: #80677d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.aquisicao-detail-hero-content h1 {
+  margin: 5px 0;
+  color: #351333;
+  font-size: clamp(19px, 2.5vw, 25px);
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.aquisicao-detail-hero-content>p {
+  margin: 0;
+  color: #817887;
+  font-size: 12px;
+}
+
+.aquisicao-detail-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 11px;
+}
+
+.aquisicao-detail-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #817887;
+  font-size: 10px;
+}
+
+.aquisicao-detail-hero-state {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.aquisicao-detail-heading {
+  margin-bottom: 20px;
+}
+
+.aquisicao-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  align-items: start;
+  gap: 21px;
+}
+
+.aquisicao-detail-main-column,
+.aquisicao-detail-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.aquisicao-detail-panel,
+.aquisicao-sidebar-panel {
+  margin: 0;
+  padding: 22px;
+  border: 1px solid #e9e2eb;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.aquisicao-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+}
+
+.aquisicao-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #f0ebf1;
+}
+
+.aquisicao-detail-item>span {
+  color: #817887;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+.aquisicao-detail-item>strong {
+  color: #493d4c;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.aquisicao-detail-item>small {
+  color: #817887;
+  font-size: 10px;
+}
+
+.aquisicao-detail-full {
+  grid-column: 1 / -1;
+}
+
+.aquisicao-justification {
+  padding: 15px 16px;
+  border: 1px solid #eee7f0;
+  border-radius: 9px;
+  background: #fcfafc;
+  color: #5c5260;
+  font-size: 12px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.aquisicao-muted {
+  color: #817887;
+  font-size: 11px;
+}
+
+/* Barra lateral de detalhes e gestão */
+
+.aquisicao-sidebar-status {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aquisicao-sidebar-status p {
+  margin: 0;
+  color: #817887;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.aquisicao-management-panel {
+  margin: 0;
+}
+
+.aquisicao-action-notice,
+.aquisicao-final-state {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #e9dfef;
+  border-radius: 9px;
+  background: #f8f4fa;
+  color: #674c6c;
+}
+
+.aquisicao-action-notice>i,
+.aquisicao-final-state>i {
+  flex: 0 0 auto;
+  padding-top: 2px;
+  font-size: 15px;
+}
+
+.aquisicao-action-notice p,
+.aquisicao-final-state p {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.75;
+}
+
+.aquisicao-management-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.aquisicao-management-actions form {
+  width: 100%;
+  margin: 0;
+}
+
+.aquisicao-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.aquisicao-action-btn:hover {
+  transform: translateY(-1px);
+}
+
+.action-approve,
+.action-purchased {
+  border-color: #d7eadc;
+  background: #eaf5ed;
+  color: #31734d;
+}
+
+.action-approve:hover,
+.action-purchased:hover {
+  background: #dcefe1;
+}
+
+.action-reject {
+  border-color: #f1d5d8;
+  background: #fbeaec;
+  color: #a34048;
+}
+
+.action-reject:hover {
+  background: #f7dfe2;
+}
+
+.aquisicao-rejected-state {
+  border-color: #f0d9dc;
+  background: #fff2f3;
+  color: #a34048;
+}
+
+.aquisicao-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #60345f;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.aquisicao-back-link:hover {
+  color: #351333;
+}
+
+/* Formulário */
+
+.aquisicao-form-layout-modern {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 21px;
+}
+
+.aquisicao-form-panel {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid #e9e2eb;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.aquisicao-form-field {
+  min-width: 0;
+  margin-bottom: 19px;
+}
+
+.aquisicao-form-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #493e4c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.aquisicao-form-field label span {
+  color: #bb4b59;
+}
+
+.aquisicao-form-field input,
+.aquisicao-form-field select,
+.aquisicao-form-field textarea,
+.aquisicao-form-field .form-control,
+.aquisicao-form-field .form-select {
+  display: block;
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #e2d9e5;
+  border-radius: 8px;
+  background: #fff;
+  color: #302936;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: none;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.aquisicao-form-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.aquisicao-form-field input:focus,
+.aquisicao-form-field select:focus,
+.aquisicao-form-field textarea:focus,
+.aquisicao-form-field .form-control:focus,
+.aquisicao-form-field .form-select:focus {
+  border-color: #89618a;
+  box-shadow: 0 0 0 3px rgba(96, 52, 95, .1);
+}
+
+.aquisicao-form-field small {
+  display: block;
+  margin-top: 6px;
+  color: #817887;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.aquisicao-field-error {
+  display: block;
+  margin-top: 6px;
+  color: #ad3844;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.aquisicao-form-errors {
+  margin-bottom: 17px;
+  padding: 12px 14px;
+  border: 1px solid #f0cbd0;
+  border-radius: 9px;
+  background: #fff2f3;
+  color: #a33c48;
+  font-size: 11px;
+}
+
+.aquisicao-form-errors p {
+  margin: 0 0 5px;
+}
+
+.aquisicao-form-errors p:last-child {
+  margin-bottom: 0;
+}
+
+.aquisicao-form-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 13px 14px;
+  border: 1px solid #e8dced;
+  border-radius: 9px;
+  background: #f8f4fa;
+  color: #625368;
+}
+
+.aquisicao-form-notice>i {
+  flex: 0 0 auto;
+  padding-top: 2px;
+  color: #704a72;
+  font-size: 16px;
+}
+
+.aquisicao-form-notice p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.aquisicao-form-notice strong {
+  color: #60345f;
+}
+
+.aquisicao-form-footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding-top: 17px;
+  border-top: 1px solid #eee8ef;
+}
+
+/* Lateral do formulário */
+
+.aquisicao-form-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.aquisicao-aside-card {
+  padding: 20px;
+  border: 1px solid #e9e2eb;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.aquisicao-aside-card h3 {
+  margin: 0 0 9px;
+  color: #351333;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.aquisicao-aside-card>p {
+  margin: 0;
+  color: #817887;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.aquisicao-aside-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  place-items: center;
+  border-radius: 10px;
+  background: #f0e9f3;
+  color: #60345f;
+  font-size: 18px;
+}
+
+.aquisicao-process-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aquisicao-process-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.aquisicao-process-number {
+  display: grid;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0e9f3;
+  color: #60345f;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.aquisicao-process-list li>div {
+  min-width: 0;
+}
+
+.aquisicao-process-list strong {
+  display: block;
+  color: #493e4c;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.aquisicao-process-list p {
+  margin: 3px 0 0;
+  color: #817887;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.aquisicao-aside-secondary>i {
+  display: block;
+  margin-bottom: 11px;
+  color: #60345f;
+  font-size: 21px;
+}
+
+/* Responsividade */
+
+@media (max-width: 1050px) {
+  .aquisicao-detail-layout {
+    grid-template-columns: minmax(0, 1fr) 275px;
+  }
+
+  .aquisicao-form-layout-modern {
+    grid-template-columns: minmax(0, 1fr) 285px;
+  }
+}
+
+@media (max-width: 760px) {
+  .aquisicao-page {
+    padding-top: 16px;
+  }
+
+  .aquisicao-page-hero {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    padding: 21px;
+  }
+
+  .aquisicao-hero-action {
+    width: 100%;
+  }
+
+  .aquisicao-filter-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .aquisicao-search-field,
+  .aquisicao-status-field {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .aquisicao-filter-form>.circ-btn {
+    width: 100%;
+  }
+
+  .aquisicao-detail-layout,
+  .aquisicao-form-layout-modern {
+    grid-template-columns: 1fr;
+  }
+
+  .aquisicao-detail-hero-modern {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 20px;
+  }
+
+  .aquisicao-detail-hero-state {
+    align-items: flex-start;
+    width: 100%;
+    padding-top: 13px;
+    border-top: 1px solid #e9dfed;
+  }
+
+  .aquisicao-request-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .aquisicao-request-card-action {
+    width: 100%;
+  }
+
+  .aquisicao-request-card-action .aquisicao-view-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .aquisicao-page-hero {
+    padding: 18px;
+  }
+
+  .aquisicao-page-hero .circ-title {
+    font-size: 23px;
+  }
+
+  .aquisicao-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aquisicao-panel,
+  .aquisicao-form-panel,
+  .aquisicao-detail-panel,
+  .aquisicao-sidebar-panel {
+    padding: 16px;
+  }
+
+  .aquisicao-results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .aquisicao-request-card {
+    padding: 14px;
+  }
+
+  .aquisicao-request-card-main {
+    gap: 10px;
+  }
+
+  .aquisicao-request-book-icon {
+    flex-basis: 37px;
+    width: 37px;
+    height: 42px;
+    font-size: 16px;
+  }
+
+  .aquisicao-request-topline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .aquisicao-request-meta {
+    gap: 8px 12px;
+  }
+
+  .aquisicao-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .aquisicao-detail-full {
+    grid-column: auto;
+  }
+
+  .aquisicao-detail-hero-modern {
+    gap: 13px;
+    padding: 17px;
+  }
+
+  .aquisicao-detail-hero-icon {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    font-size: 21px;
+  }
+
+  .aquisicao-detail-hero-content h1 {
+    font-size: 18px;
+  }
+
+  .aquisicao-form-footer {
+    flex-direction: column-reverse;
+  }
+
+  .aquisicao-form-footer .circ-btn {
+    width: 100%;
+  }
+
+  .aquisicao-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .aquisicao-pagination>div {
+    width: 100%;
+  }
+
+  .aquisicao-page-link {
+    justify-content: center;
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .aquisicao-ui *,
+  .aquisicao-ui *::before,
+  .aquisicao-ui *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+body:has(.aquisicao-page) .site-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1200 !important;
+
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+
+  box-shadow: none !important;
+}
+
+body:has(.aquisicao-page) #conteudo {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+body:has(.aquisicao-page) .site-header .brand-text strong,
+body:has(.aquisicao-page) .site-header .nav-link,
+body:has(.aquisicao-page) .site-header .nav-link *,
+body:has(.aquisicao-page) .site-header .header-datetime,
+body:has(.aquisicao-page) .site-header .header-datetime *,
+body:has(.aquisicao-page) .site-header .header-actions,
+body:has(.aquisicao-page) .site-header .header-user-trigger,
+body:has(.aquisicao-page) .site-header .header-user-trigger *,
+body:has(.aquisicao-page) .site-header .header-notification-link,
+body:has(.aquisicao-page) .site-header .header-notification-link *,
+body:has(.aquisicao-page) .site-header .menu-toggle,
+body:has(.aquisicao-page) .site-header .menu-toggle * {
+  color: #fff !important;
+}
+
+body:has(.aquisicao-page) .site-header .brand-institution {
+  color: #bdb8bd !important;
+}
+
+body:has(.aquisicao-page) .site-header .nav-link,
+body:has(.aquisicao-page) .site-header .header-notification-link,
+body:has(.aquisicao-page) .site-header .header-user-trigger,
+body:has(.aquisicao-page) .site-header .menu-toggle {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  outline: none !important;
+}
+
+body:has(.aquisicao-page) .site-header .nav-link:hover,
+body:has(.aquisicao-page) .site-header .header-notification-link:hover,
+body:has(.aquisicao-page) .site-header .header-user-trigger:hover,
+body:has(.aquisicao-page) .site-header .menu-toggle:hover {
+  color: #fff !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  filter: none !important;
+}
+
+body:has(.aquisicao-page) .site-header .menu-toggle i,
+body:has(.aquisicao-page) .site-header .menu-toggle svg {
+  color: #fff !important;
+  stroke: #fff !important;
+}
+
+body:has(.aquisicao-page) .site-header .nav-dropdown-menu {
+  background: #fff !important;
+  border: 1px solid rgba(53, 19, 51, .10) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .12) !important;
+}
+
+body:has(.aquisicao-page) .site-header .nav-dropdown-menu a,
+body:has(.aquisicao-page) .site-header .nav-dropdown-menu a span,
+body:has(.aquisicao-page) .site-header .nav-dropdown-menu a i {
+  color: #351333 !important;
+}
+
+body:has(.aquisicao-page) .site-header .nav-dropdown-menu a:hover,
+body:has(.aquisicao-page) .site-header .nav-dropdown-menu a:focus {
+  color: #70243d !important;
+  background: #f8f1f4 !important;
+}
+
+/* ----------------------------------------------------------
+   2. ESTRUTURA GERAL
+   ---------------------------------------------------------- */
+
+.aquisicao-page {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 0 55px !important;
+  box-sizing: border-box !important;
+}
+
+.aquisicao-page> :not(.aquisicao-page-hero):not(.aquisicao-detail-hero-modern) {
+  width: min(1180px, calc(100% - 48px));
+  max-width: 1180px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box;
+}
+
+/* ----------------------------------------------------------
+   3. HERO DA LISTA E DO FORMULÁRIO
+   ---------------------------------------------------------- */
+
+.aquisicao-page>.aquisicao-page-hero {
+  position: relative !important;
+  isolation: isolate;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 30px;
+
+  width: 100vw !important;
+  max-width: 100vw !important;
+  min-height: 310px;
+
+  margin: 0 0 30px !important;
+  padding: 118px max(24px, calc((100vw - 1180px) / 2)) 45px !important;
+
+  box-sizing: border-box !important;
+
+  color: #fff !important;
+
+  background:
+    radial-gradient(circle at 90% 10%,
+      rgba(214, 180, 119, .22),
+      transparent 35%),
+    linear-gradient(115deg,
+      #351333 0%,
+      #4b172d 55%,
+      #70243d 100%) !important;
+
+  border: 0 !important;
+  border-bottom: 3px solid #d6b477 !important;
+  border-radius: 0 !important;
+
+  box-shadow: 0 9px 25px rgba(53, 19, 51, .13);
+}
+
+.aquisicao-page-hero-copy {
+  min-width: 0;
+  max-width: 800px;
+}
+
+.aquisicao-page>.aquisicao-page-hero .circ-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 13px;
+
+  color: #e8ca91 !important;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+.aquisicao-page>.aquisicao-page-hero .circ-title {
+  margin: 0 0 12px !important;
+
+  color: #fff !important;
+  font-size: clamp(27px, 3.3vw, 39px);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.aquisicao-page>.aquisicao-page-hero .circ-description {
+  max-width: 720px;
+  margin: 0 !important;
+
+  color: rgba(255, 255, 255, .84) !important;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.aquisicao-page>.aquisicao-page-hero .aquisicao-hero-action {
+  flex: 0 0 auto;
+  color: #351333 !important;
+  background: #e8ca91 !important;
+  border: 1px solid #f2dba9 !important;
+  box-shadow: none !important;
+}
+
+.aquisicao-page>.aquisicao-page-hero .aquisicao-hero-action:hover {
+  color: #351333 !important;
+  background: #f3dfb5 !important;
+}
+
+/* ----------------------------------------------------------
+   4. HERO DOS DETALHES
+   ---------------------------------------------------------- */
+
+.aquisicao-page>.aquisicao-detail-hero-modern {
+  position: relative !important;
+  isolation: isolate;
+
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, .8fr);
+  align-items: center;
+  gap: 28px;
+
+  width: 100vw !important;
+  max-width: 100vw !important;
+  min-height: 300px;
+
+  margin: 0 0 30px !important;
+  padding: 118px max(24px, calc((100vw - 1180px) / 2)) 40px !important;
+
+  box-sizing: border-box !important;
+
+  color: #fff !important;
+
+  background:
+    radial-gradient(circle at 90% 10%,
+      rgba(214, 180, 119, .22),
+      transparent 35%),
+    linear-gradient(115deg,
+      #351333 0%,
+      #4b172d 55%,
+      #70243d 100%) !important;
+
+  border: 0 !important;
+  border-bottom: 3px solid #d6b477 !important;
+  border-radius: 0 !important;
+
+  box-shadow: 0 9px 25px rgba(53, 19, 51, .13);
+}
+
+.aquisicao-detail-hero-icon {
+  display: none !important;
+}
+
+.aquisicao-detail-hero-content {
+  min-width: 0;
+}
+
+.aquisicao-detail-hero-content>span {
+  display: block;
+  margin-bottom: 11px;
+
+  color: #e8ca91 !important;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+.aquisicao-detail-hero-content h1 {
+  margin: 0 0 9px !important;
+
+  color: #fff !important;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.aquisicao-detail-hero-content>p {
+  margin: 0 0 17px !important;
+  color: rgba(255, 255, 255, .85) !important;
+  font-size: 14px;
+}
+
+.aquisicao-detail-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 20px;
+}
+
+.aquisicao-detail-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: rgba(255, 255, 255, .9) !important;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.aquisicao-detail-hero-meta i {
+  color: #e8ca91 !important;
+}
+
+.aquisicao-detail-hero-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.aquisicao-detail-hero-state>span {
+  color: rgba(255, 255, 255, .78) !important;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.aquisicao-detail-hero-state .aquisicao-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 34px;
+  padding: 8px 15px;
+
+  color: #351333 !important;
+  background: #e8ca91 !important;
+  border: 1px solid #f2dba9 !important;
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* ----------------------------------------------------------
+   5. CABEÇALHO DE DETALHES
+   ---------------------------------------------------------- */
+
+.aquisicao-page>.aquisicao-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+
+  margin-top: 0 !important;
+  margin-bottom: 22px !important;
+  padding: 0 !important;
+}
+
+.aquisicao-detail-heading .circ-eyebrow {
+  color: #70243d !important;
+}
+
+.aquisicao-detail-heading .circ-title {
+  color: #351333 !important;
+}
+
+.aquisicao-detail-heading .circ-description {
+  color: #786b76 !important;
+}
+
+.aquisicao-detail-heading .aquisicao-btn-light {
+  flex: 0 0 auto;
+}
+
+/* ----------------------------------------------------------
+   6. CONTEÚDO E PAINÉIS
+   ---------------------------------------------------------- */
+
+.aquisicao-page .aquisicao-stats {
+  margin-top: 0 !important;
+  margin-bottom: 24px !important;
+}
+
+.aquisicao-page .aquisicao-search-panel {
+  margin-bottom: 30px !important;
+}
+
+.aquisicao-page .aquisicao-detail-layout,
+.aquisicao-page .aquisicao-form-layout-modern {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  align-items: start;
+  gap: 24px;
+
+  width: min(1180px, calc(100% - 48px));
+  max-width: 1180px;
+
+  margin: 25px auto 55px !important;
+  padding: 0;
+
+  box-sizing: border-box;
+}
+
+.aquisicao-page .aquisicao-detail-main-column,
+.aquisicao-page .aquisicao-detail-sidebar,
+.aquisicao-page .aquisicao-form-panel,
+.aquisicao-page .aquisicao-form-aside {
+  min-width: 0;
+}
+
+.aquisicao-page .aquisicao-detail-main-column,
+.aquisicao-page .aquisicao-detail-sidebar,
+.aquisicao-page .aquisicao-form-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.aquisicao-page .aquisicao-detail-panel,
+.aquisicao-page .aquisicao-sidebar-panel,
+.aquisicao-page .aquisicao-form-panel,
+.aquisicao-page .aquisicao-aside-card {
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 27px);
+
+  background: #fff !important;
+  border: 1px solid rgba(75, 23, 45, .12) !important;
+  border-radius: 15px !important;
+
+  box-shadow: 0 8px 26px rgba(53, 19, 51, .06) !important;
+  box-sizing: border-box;
+}
+
+.aquisicao-page .aquisicao-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+
+  border-bottom: 1px solid rgba(112, 36, 61, .13);
+}
+
+.aquisicao-page .aquisicao-panel-number {
+  flex: 0 0 35px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 35px;
+  height: 35px;
+
+  color: #fff !important;
+  background: #70243d !important;
+  border-radius: 10px;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.aquisicao-page .aquisicao-panel-heading h2 {
+  margin: 0 0 5px !important;
+  color: #351333 !important;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.aquisicao-page .aquisicao-panel-heading p {
+  margin: 0 !important;
+  color: #81717a !important;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.aquisicao-page .aquisicao-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.aquisicao-page .aquisicao-detail-item {
+  min-width: 0;
+  padding: 13px 15px;
+
+  background: #faf7f8;
+  border: 1px solid rgba(112, 36, 61, .09);
+  border-radius: 10px;
+
+  box-sizing: border-box;
+}
+
+.aquisicao-page .aquisicao-detail-item>span {
+  display: block;
+  margin-bottom: 7px;
+  color: #806b76;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.aquisicao-page .aquisicao-detail-item>strong {
+  display: block;
+  color: #351333;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.aquisicao-page .aquisicao-detail-item small {
+  display: block;
+  margin-top: 5px;
+  color: #81717a;
+}
+
+.aquisicao-page .aquisicao-detail-full {
+  grid-column: 1 / -1;
+}
+
+.aquisicao-page .aquisicao-justification {
+  color: #51434d;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.aquisicao-page .aquisicao-sidebar-status {
+  padding: 15px;
+  background: #faf7f8;
+  border: 1px solid rgba(112, 36, 61, .09);
+  border-radius: 11px;
+}
+
+.aquisicao-page .aquisicao-sidebar-status p {
+  margin: 12px 0 0;
+  color: #685b66;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.aquisicao-page .aquisicao-management-panel {
+  align-self: start;
+}
+
+.aquisicao-page .aquisicao-action-notice {
+  padding: 12px;
+  background: #faf7f8;
+  border-radius: 10px;
+}
+
+.aquisicao-page .aquisicao-action-notice p {
+  color: #685b66;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.aquisicao-page .aquisicao-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #70243d !important;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.aquisicao-page .aquisicao-back-link:hover {
+  color: #351333 !important;
+}
+
+/* ----------------------------------------------------------
+   7. FORMULÁRIO
+   ---------------------------------------------------------- */
+
+.aquisicao-page .aquisicao-form-layout-modern {
+  grid-template-columns: minmax(0, 1fr) 330px;
+}
+
+.aquisicao-page .aquisicao-form-field {
+  margin-bottom: 19px;
+}
+
+.aquisicao-page .aquisicao-form-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #351333;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.aquisicao-page .aquisicao-form-field input,
+.aquisicao-page .aquisicao-form-field select,
+.aquisicao-page .aquisicao-form-field textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.aquisicao-page .aquisicao-form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.aquisicao-page .aquisicao-process-list {
+  padding-left: 0;
+}
+
+/* ----------------------------------------------------------
+   8. PAINEL DE NOTIFICAÇÕES
+   ---------------------------------------------------------- */
+
+body:has(.aquisicao-page) .site-header .notifications-popover {
+  color: #351333 !important;
+  background: #fff !important;
+  background-color: #fff !important;
+  background-image: none !important;
+  border: 1px solid rgba(53, 19, 51, .12) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, .16) !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-popover-header,
+body:has(.aquisicao-page) .site-header .notifications-toolbar,
+body:has(.aquisicao-page) .site-header .notifications-list,
+body:has(.aquisicao-page) .site-header .notifications-popover-footer {
+  background: #fff !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-popover-header h3,
+body:has(.aquisicao-page) .site-header .notification-card-title,
+body:has(.aquisicao-page) .site-header .notifications-empty strong {
+  color: #351333 !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-popover-header p,
+body:has(.aquisicao-page) .site-header .notification-card-message,
+body:has(.aquisicao-page) .site-header .notifications-empty p {
+  color: #786b76 !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-close,
+body:has(.aquisicao-page) .site-header .notification-mark-button {
+  color: #70243d !important;
+  background: #f8f1f4 !important;
+  border: 1px solid rgba(112, 36, 61, .12) !important;
+  box-shadow: none !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-close i,
+body:has(.aquisicao-page) .site-header .notification-mark-button i {
+  color: #70243d !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-mark-all,
+body:has(.aquisicao-page) .site-header .notifications-mark-all *,
+body:has(.aquisicao-page) .site-header .notifications-popover-footer a,
+body:has(.aquisicao-page) .site-header .notifications-popover-footer a * {
+  color: #70243d !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-card {
+  color: #351333 !important;
+  background: #fff !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-card.is-unread {
+  background: #fbf6f8 !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-card-link {
+  color: #351333 !important;
+  background: transparent !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-card-icon,
+body:has(.aquisicao-page) .site-header .notifications-empty-icon {
+  color: #70243d !important;
+  background: #f8f1f4 !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-card-icon i,
+body:has(.aquisicao-page) .site-header .notifications-empty-icon i {
+  color: #70243d !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-popover * {
+  -webkit-text-fill-color: currentColor;
+}
+
+/* ----------------------------------------------------------
+   9. TABLETS
+   ---------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .aquisicao-page .aquisicao-detail-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 17px;
+  }
+
+  .aquisicao-page .aquisicao-form-layout-modern {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 17px;
+  }
+}
+
+/* ----------------------------------------------------------
+   10. TELEMÓVEIS
+   ---------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .aquisicao-page {
+    padding-bottom: 32px !important;
+  }
+
+  .aquisicao-page>.aquisicao-page-hero {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    gap: 20px;
+
+    min-height: 0;
+    margin-bottom: 23px !important;
+    padding: 105px 20px 30px !important;
+  }
+
+  .aquisicao-page>.aquisicao-detail-hero-modern {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+
+    min-height: 0;
+    margin-bottom: 24px !important;
+    padding: 105px 20px 30px !important;
+  }
+
+  .aquisicao-detail-hero-state {
+    align-items: flex-start;
+  }
+
+  .aquisicao-page> :not(.aquisicao-page-hero):not(.aquisicao-detail-hero-modern) {
+    width: calc(100% - 32px);
+  }
+
+  .aquisicao-page .aquisicao-detail-layout,
+  .aquisicao-page .aquisicao-form-layout-modern {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+    margin-top: 22px !important;
+  }
+
+  .aquisicao-page .aquisicao-detail-sidebar,
+  .aquisicao-page .aquisicao-form-aside {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .aquisicao-page .aquisicao-detail-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .aquisicao-page .aquisicao-detail-heading .circ-btn {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .aquisicao-page>.aquisicao-page-hero {
+    padding: 100px 15px 25px !important;
+  }
+
+  .aquisicao-page>.aquisicao-detail-hero-modern {
+    padding: 100px 15px 25px !important;
+  }
+
+  .aquisicao-page>.aquisicao-page-hero .circ-title {
+    font-size: 27px;
+  }
+
+  .aquisicao-detail-hero-content h1 {
+    font-size: 25px;
+  }
+
+  .aquisicao-detail-hero-meta {
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .aquisicao-page .aquisicao-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aquisicao-page .aquisicao-detail-full {
+    grid-column: auto;
+  }
+
+  .aquisicao-page .aquisicao-detail-panel,
+  .aquisicao-page .aquisicao-sidebar-panel,
+  .aquisicao-page .aquisicao-form-panel,
+  .aquisicao-page .aquisicao-aside-card {
+    padding: 16px;
+    border-radius: 12px !important;
+  }
+
+  .aquisicao-page .aquisicao-panel-heading {
+    gap: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+  }
+
+  .aquisicao-page .aquisicao-panel-heading h2 {
+    font-size: 14px;
+  }
+
+  .aquisicao-page .aquisicao-form-footer {
+    flex-direction: column-reverse;
+  }
+
+  .aquisicao-page .aquisicao-form-footer>* {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Respeitar preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+
+  body:has(.aquisicao-page) .site-header *,
+  .aquisicao-page * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* FIM — ISPM-AQUISICAO-HERO-NAVBAR-20261224 */
+
+
+/* ==========================================================
+   ISPM-PEDIDO-LISTA-REDESIGN-20261224
+   Redesign exclusivo da lista de pedidos de aquisição
+   ========================================================== */
+
+body:has(.aquisicao-page) .aquisicao-page {
+  --pedido-wine: #70243d;
+  --pedido-plum: #351333;
+  --pedido-dark: #4b172d;
+  --pedido-gold: #d6b477;
+  --pedido-soft: #faf5f7;
+  --pedido-border: #eee3e9;
+}
+
+/* ----------------------------------------------------------
+   1. BOTÃO NOVO PEDIDO — ABAIXO DAS ESTATÍSTICAS
+   ---------------------------------------------------------- */
+
+body:has(.aquisicao-page) .aquisicao-new-request-row {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  width: min(1180px, calc(100% - 48px)) !important;
+  margin: -5px auto 27px !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+body:has(.aquisicao-page) .aquisicao-new-request-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  min-height: 43px;
+  padding: 11px 19px !important;
+  color: #fff !important;
+  background: linear-gradient(120deg, #351333, #70243d) !important;
+  border: 1px solid #70243d !important;
+  border-radius: 9px !important;
+  box-shadow: 0 5px 13px rgba(53, 19, 51, .15) !important;
+  font-size: 12px !important;
+  font-weight: 750 !important;
+  text-decoration: none !important;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+body:has(.aquisicao-page) .aquisicao-new-request-btn i,
+body:has(.aquisicao-page) .aquisicao-new-request-btn svg {
+  color: #e8ca91 !important;
+  font-size: 15px;
+}
+
+body:has(.aquisicao-page) .aquisicao-new-request-btn:hover {
+  color: #fff !important;
+  background: #4b172d !important;
+  box-shadow: 0 7px 17px rgba(53, 19, 51, .21) !important;
+  transform: translateY(-2px);
+}
+
+/* ----------------------------------------------------------
+   2. ESTATÍSTICAS
+   ---------------------------------------------------------- */
+
+body:has(.aquisicao-page) .aquisicao-stats {
+  gap: 15px !important;
+  margin-bottom: 22px !important;
+}
+
+body:has(.aquisicao-page) .aquisicao-stat {
+  position: relative;
+  overflow: hidden;
+  background: #fff !important;
+  border: 1px solid var(--pedido-border) !important;
+  border-radius: 13px !important;
+  box-shadow: 0 5px 17px rgba(53, 19, 51, .045) !important;
+}
+
+body:has(.aquisicao-page) .aquisicao-stat::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--pedido-gold);
+}
+
+body:has(.aquisicao-page) .aquisicao-stat i,
+body:has(.aquisicao-page) .aquisicao-stat svg {
+  color: var(--pedido-wine) !important;
+}
+
+/* ----------------------------------------------------------
+   3. CABEÇALHO DA SECÇÃO DE REGISTOS
+   ---------------------------------------------------------- */
+
+body:has(.aquisicao-page) .aquisicao-results-section {
+  margin-top: 5px !important;
+}
+
+body:has(.aquisicao-page) .aquisicao-results-section>header,
+body:has(.aquisicao-page) .aquisicao-results-section .aquisicao-results-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 19px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--pedido-border);
+}
+
+body:has(.aquisicao-page) .aquisicao-results-section .circ-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--pedido-wine) !important;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .14em;
+}
+
+body:has(.aquisicao-page) .aquisicao-results-section h2,
+body:has(.aquisicao-page) .aquisicao-results-section .circ-title {
+  margin: 0 0 5px !important;
+  color: var(--pedido-plum) !important;
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 850;
+  line-height: 1.3;
+}
+
+body:has(.aquisicao-page) .aquisicao-results-section p {
+  color: #81717a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ----------------------------------------------------------
+   4. CARTÕES DOS PEDIDOS
+   ---------------------------------------------------------- */
+
+body:has(.aquisicao-page) .aquisicao-request-card {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  margin: 0 0 13px !important;
+  padding: 21px 23px !important;
+  background: #fff !important;
+  border: 1px solid var(--pedido-border) !important;
+  border-left: 4px solid var(--pedido-wine) !important;
+  border-radius: 13px !important;
+  box-shadow: 0 4px 16px rgba(53, 19, 51, .045) !important;
+  box-sizing: border-box;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+body:has(.aquisicao-page) .aquisicao-request-card:hover {
+  border-color: rgba(112, 36, 61, .28) !important;
+  border-left-color: var(--pedido-gold) !important;
+  box-shadow: 0 9px 24px rgba(53, 19, 51, .09) !important;
+  transform: translateY(-2px);
+}
+
+body:has(.aquisicao-page) .aquisicao-request-card h3 {
+  margin: 7px 0 8px !important;
+  color: var(--pedido-plum) !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+body:has(.aquisicao-page) .aquisicao-request-card p {
+  margin: 0;
+  color: #756874 !important;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+body:has(.aquisicao-page) .aquisicao-request-card>div {
+  min-width: 0;
+}
+
+body:has(.aquisicao-page) .aquisicao-request-card small {
+  color: #81717a !important;
+  font-size: 11px;
+}
+
+/* Identificação e estado */
+
+body:has(.aquisicao-page) .aquisicao-request-card .aquisicao-request-number,
+body:has(.aquisicao-page) .aquisicao-request-card .aquisicao-status,
+body:has(.aquisicao-page) .aquisicao-request-card .aquisicao-request-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 6px 10px;
+  color: var(--pedido-wine) !important;
+  background: #f8f1f4 !important;
+  border: 1px solid #eee0e7 !important;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* Metadados: data, hora e outras informações */
+
+body:has(.aquisicao-page) .aquisicao-request-card .aquisicao-request-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 13px;
+}
+
+body:has(.aquisicao-page) .aquisicao-request-card .aquisicao-request-meta span,
+body:has(.aquisicao-page) .aquisicao-request-card .aquisicao-request-meta time {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #81717a !important;
+  font-size: 11px;
+}
+
+body:has(.aquisicao-page) .aquisicao-request-card .aquisicao-request-meta i {
+  color: var(--pedido-wine) !important;
+}
+
+/* Acção consultar */
+
+body:has(.aquisicao-page) .aquisicao-request-card .aquisicao-view-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 112px;
+  min-height: 39px;
+  padding: 9px 14px !important;
+  color: #fff !important;
+  background: var(--pedido-wine) !important;
+  border: 1px solid var(--pedido-wine) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+body:has(.aquisicao-page) .aquisicao-request-card .aquisicao-view-btn:hover {
+  color: #fff !important;
+  background: var(--pedido-plum) !important;
+  border-color: var(--pedido-plum) !important;
+}
+
+body:has(.aquisicao-page) .aquisicao-request-card .aquisicao-view-btn i {
+  color: var(--pedido-gold) !important;
+}
+
+/* ----------------------------------------------------------
+   5. PAGINAÇÃO
+   ---------------------------------------------------------- */
+
+body:has(.aquisicao-page) .aquisicao-results-section .pagination,
+body:has(.aquisicao-page) .aquisicao-results-section .aquisicao-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 23px 0 10px;
+}
+
+body:has(.aquisicao-page) .aquisicao-results-section .pagination a,
+body:has(.aquisicao-page) .aquisicao-results-section .pagination span,
+body:has(.aquisicao-page) .aquisicao-results-section .aquisicao-pagination a,
+body:has(.aquisicao-page) .aquisicao-results-section .aquisicao-pagination span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 6px 10px;
+  color: var(--pedido-wine);
+  background: #fff;
+  border: 1px solid var(--pedido-border);
+  border-radius: 8px;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+body:has(.aquisicao-page) .aquisicao-results-section .pagination .active,
+body:has(.aquisicao-page) .aquisicao-results-section .aquisicao-pagination .active {
+  color: #fff !important;
+  background: var(--pedido-wine) !important;
+  border-color: var(--pedido-wine) !important;
+}
+
+/* ----------------------------------------------------------
+   6. RESPONSIVIDADE
+   ---------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  body:has(.aquisicao-page) .aquisicao-new-request-row {
+    width: calc(100% - 32px) !important;
+    margin-top: -2px !important;
+    margin-bottom: 22px !important;
+  }
+
+  body:has(.aquisicao-page) .aquisicao-request-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    padding: 17px !important;
+  }
+
+  body:has(.aquisicao-page) .aquisicao-request-card .aquisicao-view-btn {
+    justify-self: start;
+    width: fit-content;
+  }
+}
+
+@media (max-width: 480px) {
+  body:has(.aquisicao-page) .aquisicao-new-request-btn {
+    width: 100%;
+  }
+
+  body:has(.aquisicao-page) .aquisicao-new-request-row {
+    justify-content: stretch !important;
+  }
+
+  body:has(.aquisicao-page) .aquisicao-request-card {
+    padding: 15px !important;
+    border-radius: 11px !important;
+  }
+
+  body:has(.aquisicao-page) .aquisicao-request-card h3 {
+    font-size: 14px !important;
+  }
+}
+
+/* FIM — ISPM-PEDIDO-LISTA-REDESIGN-20261224 */
+
+
+/* ==========================================================
+   ISPM-PEDIDO-CARDS-REFINADOS-20261224
+   Redesign da lista de pedidos de aquisição
+   ========================================================== */
+
+body:has(.aquisicao-list-page) {
+  --pedido-plum: #351333;
+  --pedido-wine: #70243d;
+  --pedido-dark: #4b172d;
+  --pedido-gold: #d6b477;
+  --pedido-soft: #faf5f7;
+  --pedido-border: #eadfe6;
+}
+
+/* Navbar sobreposta à hero, sem permanecer fixa no scroll */
+
+body:has(.aquisicao-list-page) .site-header {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1200 !important;
+  background: rgba(53, 19, 51, .96) !important;
+  box-shadow: none !important;
+}
+
+/* Estatísticas */
+
+body:has(.aquisicao-list-page) .aquisicao-stats {
+  gap: 14px !important;
+  margin-bottom: 18px !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-stat {
+  background: #fff !important;
+  border: 1px solid var(--pedido-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 15px rgba(53, 19, 51, .05) !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-stat-icon {
+  color: var(--pedido-wine) !important;
+  background: #f8f0f4 !important;
+}
+
+/* Botão Novo pedido */
+
+body:has(.aquisicao-list-page) .aquisicao-new-request-row {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  width: min(1180px, calc(100% - 48px)) !important;
+  margin: 0 auto 26px !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-new-request-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 37px !important;
+  padding: 8px 15px !important;
+  color: #fff !important;
+  background: var(--pedido-wine) !important;
+  border: 1px solid var(--pedido-wine) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 3px 9px rgba(53, 19, 51, .12) !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  text-decoration: none !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-new-request-btn i {
+  color: var(--pedido-gold) !important;
+  font-size: 14px !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-new-request-btn:hover {
+  color: #fff !important;
+  background: var(--pedido-plum) !important;
+  border-color: var(--pedido-plum) !important;
+}
+
+/* Secção de registos */
+
+body:has(.aquisicao-list-page) .aquisicao-results-section {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto 40px;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 19px !important;
+  padding-bottom: 16px !important;
+  border-bottom: 1px solid var(--pedido-border) !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-results-heading h2 {
+  margin: 3px 0 5px !important;
+  color: var(--pedido-plum) !important;
+  font-size: 21px !important;
+  font-weight: 850 !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-results-heading p {
+  margin: 0 !important;
+  color: #786b76 !important;
+  font-size: 12px !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-total-badge {
+  color: var(--pedido-wine) !important;
+  background: #f8f0f4 !important;
+  border: 1px solid #ead9e2 !important;
+  border-radius: 30px !important;
+  padding: 7px 12px !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+}
+
+/* Grelha de cartões */
+
+body:has(.aquisicao-list-page) .aquisicao-card-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 17px !important;
+  align-items: stretch !important;
+}
+
+/* Cartão individual */
+
+body:has(.aquisicao-list-page) .aquisicao-request-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  min-width: 0 !important;
+  padding: 19px !important;
+  background: #fff !important;
+  border: 1px solid var(--pedido-border) !important;
+  border-top: 3px solid var(--pedido-wine) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 15px rgba(53, 19, 51, .045) !important;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-request-card:hover {
+  border-top-color: var(--pedido-gold) !important;
+  box-shadow: 0 8px 22px rgba(53, 19, 51, .09) !important;
+  transform: translateY(-2px);
+}
+
+body:has(.aquisicao-list-page) .aquisicao-request-card-main {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 13px !important;
+  min-width: 0 !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-request-book-icon {
+  display: flex !important;
+  flex: 0 0 39px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 39px !important;
+  height: 39px !important;
+  color: var(--pedido-wine) !important;
+  background: #f8f0f4 !important;
+  border: 1px solid #eddee6 !important;
+  border-radius: 10px !important;
+  font-size: 17px !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-request-content {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-request-topline {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-bottom: 10px !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-request-reference {
+  color: #857581 !important;
+  font-size: 10px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-request-content h3 {
+  margin: 0 0 7px !important;
+  color: var(--pedido-plum) !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1.45 !important;
+  overflow-wrap: anywhere;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-request-author {
+  margin: 0 0 13px !important;
+  color: #756875 !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-request-author i {
+  color: var(--pedido-wine) !important;
+  margin-right: 4px;
+}
+
+/* Metadados */
+
+body:has(.aquisicao-list-page) .aquisicao-request-meta {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px 15px !important;
+  padding-top: 11px !important;
+  border-top: 1px solid #f0e8ed !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-request-meta span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  color: #786b76 !important;
+  font-size: 10px !important;
+  line-height: 1.5 !important;
+  overflow-wrap: anywhere;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-request-meta i {
+  color: var(--pedido-wine) !important;
+  font-size: 12px !important;
+}
+
+/* Estados */
+
+body:has(.aquisicao-list-page) .aquisicao-status {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  width: fit-content !important;
+  padding: 5px 9px !important;
+  border-radius: 30px !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  white-space: nowrap;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-status.status-pendente {
+  color: #805b20 !important;
+  background: #fbf3df !important;
+  border: 1px solid #efdfb9 !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-status.status-aprovado {
+  color: #4b5d3a !important;
+  background: #f0f4e9 !important;
+  border: 1px solid #dce7ce !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-status.status-recusado {
+  color: #8b3547 !important;
+  background: #fbf0f2 !important;
+  border: 1px solid #efd8de !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-status.status-adquirido {
+  color: #351333 !important;
+  background: #f5ebf1 !important;
+  border: 1px solid #e7d5e0 !important;
+}
+
+/* Acção consultar */
+
+body:has(.aquisicao-list-page) .aquisicao-request-card-action {
+  display: flex !important;
+  justify-content: flex-end !important;
+  margin-top: 15px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid #f0e8ed !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-view-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-height: 34px !important;
+  padding: 7px 12px !important;
+  color: #fff !important;
+  background: var(--pedido-wine) !important;
+  border: 1px solid var(--pedido-wine) !important;
+  border-radius: 7px !important;
+  font-size: 10px !important;
+  font-weight: 750 !important;
+  text-decoration: none !important;
+}
+
+body:has(.aquisicao-list-page) .aquisicao-view-btn:hover {
+  color: #fff !important;
+  background: var(--pedido-plum) !important;
+  border-color: var(--pedido-plum) !important;
+}
+
+/* Paginação */
+
+body:has(.aquisicao-list-page) .aquisicao-pagination {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  margin-top: 22px !important;
+}
+
+/* Responsividade */
+
+@media (max-width: 760px) {
+  body:has(.aquisicao-list-page) .aquisicao-card-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body:has(.aquisicao-list-page) .aquisicao-results-section {
+    width: calc(100% - 32px);
+  }
+
+  body:has(.aquisicao-list-page) .aquisicao-new-request-row {
+    width: calc(100% - 32px) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body:has(.aquisicao-list-page) .aquisicao-new-request-row {
+    justify-content: stretch !important;
+  }
+
+  body:has(.aquisicao-list-page) .aquisicao-new-request-btn {
+    width: 100% !important;
+  }
+
+  body:has(.aquisicao-list-page) .aquisicao-request-card {
+    padding: 15px !important;
+  }
+
+  body:has(.aquisicao-list-page) .aquisicao-request-card-main {
+    gap: 10px !important;
+  }
+
+  body:has(.aquisicao-list-page) .aquisicao-request-content h3 {
+    font-size: 14px !important;
+  }
+}
+
+/* FIM — ISPM-PEDIDO-CARDS-REFINADOS-20261224 */
+
+
+/* ==========================================================
+   ISPM-AQUISICAO-NAVBAR-IGUAL-EMPRESTIMOS-20261224
+   Navbar sobreposta à hero, seguindo a página de empréstimos.
+   ========================================================== */
+
+body:has(.aquisicao-page-hero) .site-header {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1200 !important;
+  background: rgba(53, 19, 51, .96) !important;
+  background-color: rgba(53, 19, 51, .96) !important;
+  box-shadow: none !important;
+}
+
+/* Textos e ícones principais */
+body:has(.aquisicao-page-hero) .site-header .brand-text strong,
+body:has(.aquisicao-page-hero) .site-header .nav-link,
+body:has(.aquisicao-page-hero) .site-header .nav-link>*,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-toggle,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-toggle *,
+body:has(.aquisicao-page-hero) .site-header .header-datetime,
+body:has(.aquisicao-page-hero) .site-header .header-datetime *,
+body:has(.aquisicao-page-hero) .site-header .header-actions,
+body:has(.aquisicao-page-hero) .site-header .header-actions *,
+body:has(.aquisicao-page-hero) .site-header .header-user-trigger,
+body:has(.aquisicao-page-hero) .site-header .header-user-trigger *,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link *,
+body:has(.aquisicao-page-hero) .site-header .menu-toggle,
+body:has(.aquisicao-page-hero) .site-header .menu-toggle * {
+  color: #ffffff !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* Identificação institucional */
+body:has(.aquisicao-page-hero) .site-header .brand-institution {
+  color: #bdb8bd !important;
+}
+
+/* Ícone SVG do menu */
+body:has(.aquisicao-page-hero) .site-header .menu-toggle svg {
+  stroke: #ffffff !important;
+}
+
+/* Serviços: texto e ícones brancos */
+body:has(.aquisicao-page-hero) .site-header .desktop-nav details.nav-dropdown>summary.nav-link.nav-dropdown-trigger,
+body:has(.aquisicao-page-hero) .site-header .desktop-nav details.nav-dropdown>summary.nav-link.nav-dropdown-trigger *,
+body:has(.aquisicao-page-hero) .site-header .desktop-nav details.nav-dropdown>summary.nav-link.nav-dropdown-trigger svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Submenu de Serviços */
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1px solid #eadfe8 !important;
+  box-shadow: 0 12px 30px rgba(35, 15, 30, .16) !important;
+}
+
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a span,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a strong {
+  color: #35232c !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a i,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a .bi,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a svg {
+  color: #70243d !important;
+  fill: #70243d !important;
+  stroke: #70243d !important;
+}
+
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a:hover,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a:focus {
+  color: #70243d !important;
+  background: #f5edf3 !important;
+}
+
+/* Submenu do avatar */
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #351333 !important;
+  border: 1px solid #eadfe8 !important;
+  box-shadow: 0 12px 30px rgba(35, 15, 30, .16) !important;
+}
+
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown a,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown span,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown strong {
+  color: #4b172d !important;
+}
+
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown a i,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown a .bi {
+  color: #8a5369 !important;
+}
+
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown a:hover,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown a:focus-visible {
+  background: #f8f1f4 !important;
+  color: #70243d !important;
+}
+
+/* Realce dos elementos da navbar */
+body:has(.aquisicao-page-hero) .site-header .nav-link:hover,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-toggle:hover,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link:hover,
+body:has(.aquisicao-page-hero) .site-header .header-user-trigger:hover,
+body:has(.aquisicao-page-hero) .site-header .menu-toggle:hover {
+  color: #ffffff !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Hero: espaço para a navbar sobreposta */
+body:has(.aquisicao-page-hero) .aquisicao-page-hero {
+  position: relative;
+  z-index: 1;
+}
+
+body:has(.aquisicao-page-hero) .aquisicao-page-hero>* {
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsividade */
+@media (max-width: 760px) {
+  body:has(.aquisicao-page-hero) .site-header {
+    position: absolute !important;
+  }
+}
+
+/* FIM-ISPM-AQUISICAO-NAVBAR-IGUAL-EMPRESTIMOS-20261224 */
+/* ISPM — Navbar transparente na página de pedidos de aquisição */
+body:has(.aquisicao-page-hero) .site-header {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+
+/* ISPM-AQUISICAO-NAVBAR-TRANSPARENTE-20261224 */
+body:has(.aquisicao-page-hero) .site-header {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+/* FIM-ISPM-AQUISICAO-NAVBAR-TRANSPARENTE-20261224 */
+
+
+/* ==========================================================
+   ISPM-AQUISICAO-NAVBAR-IGUAL-EMPRESTIMOS-20261224
+   Navbar sobreposta à hero, seguindo a página de empréstimos.
+   ========================================================== */
+
+body:has(.aquisicao-page-hero) .site-header {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1200 !important;
+    background: rgba(53, 19, 51, .96) !important;
+    background-color: rgba(53, 19, 51, .96) !important;
+    box-shadow: none !important;
+}
+
+/* Textos e ícones principais */
+body:has(.aquisicao-page-hero) .site-header .brand-text strong,
+body:has(.aquisicao-page-hero) .site-header .nav-link,
+body:has(.aquisicao-page-hero) .site-header .nav-link > *,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-toggle,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-toggle *,
+body:has(.aquisicao-page-hero) .site-header .header-datetime,
+body:has(.aquisicao-page-hero) .site-header .header-datetime *,
+body:has(.aquisicao-page-hero) .site-header .header-actions,
+body:has(.aquisicao-page-hero) .site-header .header-actions *,
+body:has(.aquisicao-page-hero) .site-header .header-user-trigger,
+body:has(.aquisicao-page-hero) .site-header .header-user-trigger *,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link *,
+body:has(.aquisicao-page-hero) .site-header .menu-toggle,
+body:has(.aquisicao-page-hero) .site-header .menu-toggle * {
+    color: #ffffff !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+/* Identificação institucional */
+body:has(.aquisicao-page-hero) .site-header .brand-institution {
+    color: #bdb8bd !important;
+}
+
+/* Ícone SVG do menu */
+body:has(.aquisicao-page-hero) .site-header .menu-toggle svg {
+    stroke: #ffffff !important;
+}
+
+/* Serviços: texto e ícones brancos */
+body:has(.aquisicao-page-hero) .site-header .desktop-nav
+details.nav-dropdown > summary.nav-link.nav-dropdown-trigger,
+body:has(.aquisicao-page-hero) .site-header .desktop-nav
+details.nav-dropdown > summary.nav-link.nav-dropdown-trigger *,
+body:has(.aquisicao-page-hero) .site-header .desktop-nav
+details.nav-dropdown > summary.nav-link.nav-dropdown-trigger svg {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Submenu de Serviços */
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 1px solid #eadfe8 !important;
+    box-shadow: 0 12px 30px rgba(35, 15, 30, .16) !important;
+}
+
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a span,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a strong {
+    color: #35232c !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a i,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a .bi,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a svg {
+    color: #70243d !important;
+    fill: #70243d !important;
+    stroke: #70243d !important;
+}
+
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a:hover,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-menu a:focus {
+    color: #70243d !important;
+    background: #f5edf3 !important;
+}
+
+/* Submenu do avatar */
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #351333 !important;
+    border: 1px solid #eadfe8 !important;
+    box-shadow: 0 12px 30px rgba(35, 15, 30, .16) !important;
+}
+
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown a,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown span,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown strong {
+    color: #4b172d !important;
+}
+
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown a i,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown a .bi {
+    color: #8a5369 !important;
+}
+
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown a:hover,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown a:focus-visible {
+    background: #f8f1f4 !important;
+    color: #70243d !important;
+}
+
+/* Realce dos elementos da navbar */
+body:has(.aquisicao-page-hero) .site-header .nav-link:hover,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown-toggle:hover,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link:hover,
+body:has(.aquisicao-page-hero) .site-header .header-user-trigger:hover,
+body:has(.aquisicao-page-hero) .site-header .menu-toggle:hover {
+    color: #ffffff !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Hero: espaço para a navbar sobreposta */
+body:has(.aquisicao-page-hero) .aquisicao-page-hero {
+    position: relative;
+    z-index: 1;
+}
+
+body:has(.aquisicao-page-hero) .aquisicao-page-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Responsividade */
+@media (max-width: 760px) {
+    body:has(.aquisicao-page-hero) .site-header {
+        position: absolute !important;
+    }
+}
+
+/* FIM-ISPM-AQUISICAO-NAVBAR-IGUAL-EMPRESTIMOS-20261224 */
+
+
+/* ISPM-AQUISICAO-NAVBAR-TRANSPARENCIA-FINAL-20261224 */
+body:has(.aquisicao-page) .site-header,
+body:has(.aquisicao-page-hero) .site-header {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+/* FIM-ISPM-AQUISICAO-NAVBAR-TRANSPARENCIA-FINAL-20261224 */
+
+/* ISPM-AQUISICAO-NOTIFICACOES-NAVBAR-20261224 */
+
+/* Área do botão de notificações */
+body:has(.aquisicao-page) .site-header .header-notification-link,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    border: 1px solid rgba(214, 180, 119, .65) !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, .96) !important;
+    color: #351333 !important;
+    box-shadow: 0 3px 12px rgba(30, 12, 29, .16) !important;
+    text-decoration: none !important;
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease !important;
+}
+
+/* Ícone */
+body:has(.aquisicao-page) .site-header .header-notification-link i,
+body:has(.aquisicao-page) .site-header .header-notification-link svg,
+body:has(.aquisicao-page) .site-header .header-notification-link .bi,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link i,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link svg,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link .bi {
+    color: #351333 !important;
+    fill: #351333 !important;
+    stroke: #351333 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-size: 19px !important;
+}
+
+/* Efeito ao passar o rato */
+body:has(.aquisicao-page) .site-header .header-notification-link:hover,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link:hover {
+    background: #f7f0f4 !important;
+    border-color: #d6b477 !important;
+    color: #70243d !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 5px 15px rgba(30, 12, 29, .22) !important;
+}
+
+/* Contador de notificações */
+body:has(.aquisicao-page) .site-header .header-notification-link .badge,
+body:has(.aquisicao-page) .site-header .header-notification-link .notification-badge,
+body:has(.aquisicao-page) .site-header .header-notification-link .notification-count,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link .badge,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link .notification-badge,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link .notification-count {
+    position: absolute !important;
+    top: -3px !important;
+    right: -3px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 17px !important;
+    height: 17px !important;
+    padding: 0 4px !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 20px !important;
+    background: #70243d !important;
+    color: #ffffff !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 5 !important;
+}
+
+/* Garantir visibilidade do conteúdo interno */
+body:has(.aquisicao-page) .site-header .header-notification-link *,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link * {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* FIM-ISPM-AQUISICAO-NOTIFICACOES-NAVBAR-20261224 */
+
+/* ISPM-AQUISICAO-NOTIFICACOES-POPOVER-INICIO */
+
+/* Painel principal */
+body:has(.aquisicao-page) .notifications-popover,
+body:has(.aquisicao-page-hero) .notifications-popover {
+    background: #ffffff !important;
+    color: #35232c !important;
+    border: 1px solid #e8dce3 !important;
+    box-shadow: 0 16px 42px rgba(53, 19, 51, 0.20) !important;
+}
+
+/* Cabeçalho */
+body:has(.aquisicao-page) .notifications-popover-header,
+body:has(.aquisicao-page-hero) .notifications-popover-header {
+    background: #fbf7f9 !important;
+    border-bottom: 1px solid #eadfe5 !important;
+}
+
+body:has(.aquisicao-page) .notifications-popover-header h3,
+body:has(.aquisicao-page-hero) .notifications-popover-header h3 {
+    color: #4b172d !important;
+    font-weight: 750 !important;
+}
+
+body:has(.aquisicao-page) .notifications-popover-header p,
+body:has(.aquisicao-page-hero) .notifications-popover-header p {
+    color: #766672 !important;
+}
+
+/* Botão de fechar */
+body:has(.aquisicao-page) .notifications-close,
+body:has(.aquisicao-page-hero) .notifications-close {
+    color: #70243d !important;
+    background: #f3e9ee !important;
+    border: 1px solid #e7d6df !important;
+}
+
+body:has(.aquisicao-page) .notifications-close i,
+body:has(.aquisicao-page-hero) .notifications-close i {
+    color: #70243d !important;
+}
+
+body:has(.aquisicao-page) .notifications-close:hover,
+body:has(.aquisicao-page-hero) .notifications-close:hover {
+    color: #ffffff !important;
+    background: #70243d !important;
+}
+
+body:has(.aquisicao-page) .notifications-close:hover i,
+body:has(.aquisicao-page-hero) .notifications-close:hover i {
+    color: #ffffff !important;
+}
+
+/* Barra de ferramentas */
+body:has(.aquisicao-page) .notifications-toolbar,
+body:has(.aquisicao-page-hero) .notifications-toolbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid #eee5ea !important;
+}
+
+body:has(.aquisicao-page) .notifications-toolbar-label,
+body:has(.aquisicao-page-hero) .notifications-toolbar-label {
+    color: #4b172d !important;
+    font-weight: 700 !important;
+}
+
+body:has(.aquisicao-page) .notifications-mark-all,
+body:has(.aquisicao-page-hero) .notifications-mark-all {
+    color: #70243d !important;
+    background: #f8eff3 !important;
+    border: 1px solid #ead7e0 !important;
+}
+
+body:has(.aquisicao-page) .notifications-mark-all i,
+body:has(.aquisicao-page-hero) .notifications-mark-all i {
+    color: #70243d !important;
+}
+
+body:has(.aquisicao-page) .notifications-mark-all:hover,
+body:has(.aquisicao-page-hero) .notifications-mark-all:hover {
+    color: #ffffff !important;
+    background: #70243d !important;
+}
+
+body:has(.aquisicao-page) .notifications-mark-all:hover i,
+body:has(.aquisicao-page-hero) .notifications-mark-all:hover i {
+    color: #ffffff !important;
+}
+
+/* Lista */
+body:has(.aquisicao-page) .notifications-list,
+body:has(.aquisicao-page-hero) .notifications-list {
+    background: #ffffff !important;
+}
+
+/* Cada notificação */
+body:has(.aquisicao-page) .notification-card,
+body:has(.aquisicao-page-hero) .notification-card {
+    position: relative;
+    background: #ffffff !important;
+    border-bottom: 1px solid #eee5ea !important;
+    color: #35232c !important;
+}
+
+body:has(.aquisicao-page) .notification-card-link,
+body:has(.aquisicao-page-hero) .notification-card-link {
+    background: transparent !important;
+    color: #35232c !important;
+    text-decoration: none !important;
+}
+
+body:has(.aquisicao-page) .notification-card-link:hover,
+body:has(.aquisicao-page-hero) .notification-card-link:hover {
+    background: #fbf6f8 !important;
+}
+
+/* Notificações não lidas */
+body:has(.aquisicao-page) .notification-card.is-unread,
+body:has(.aquisicao-page-hero) .notification-card.is-unread {
+    background: #fcf6f9 !important;
+    border-left: 3px solid #70243d !important;
+}
+
+body:has(.aquisicao-page) .notification-card.is-unread .notification-card-link,
+body:has(.aquisicao-page-hero) .notification-card.is-unread .notification-card-link {
+    background: transparent !important;
+}
+
+/* Título, mensagem e data */
+body:has(.aquisicao-page) .notification-card-title,
+body:has(.aquisicao-page-hero) .notification-card-title {
+    color: #4b172d !important;
+    font-weight: 750 !important;
+}
+
+body:has(.aquisicao-page) .notification-card-message,
+body:has(.aquisicao-page-hero) .notification-card-message {
+    color: #62545f !important;
+}
+
+body:has(.aquisicao-page) .notification-card-date,
+body:has(.aquisicao-page-hero) .notification-card-date {
+    color: #887783 !important;
+}
+
+body:has(.aquisicao-page) .notification-card-date i,
+body:has(.aquisicao-page-hero) .notification-card-date i {
+    color: #9a687e !important;
+}
+
+/* Ícones das notificações */
+body:has(.aquisicao-page) .notification-card-icon,
+body:has(.aquisicao-page-hero) .notification-card-icon {
+    color: #70243d !important;
+    background: #f4e9ef !important;
+    border: 1px solid #ead9e2 !important;
+}
+
+body:has(.aquisicao-page) .notification-card-icon i,
+body:has(.aquisicao-page-hero) .notification-card-icon i {
+    color: #70243d !important;
+}
+
+/* Indicador de não lida */
+body:has(.aquisicao-page) .notification-unread-indicator,
+body:has(.aquisicao-page-hero) .notification-unread-indicator {
+    background: #a13d63 !important;
+}
+
+/* Botão individual para marcar como lida */
+body:has(.aquisicao-page) .notification-mark-button,
+body:has(.aquisicao-page-hero) .notification-mark-button {
+    color: #70243d !important;
+    background: #f5eaf0 !important;
+    border: 1px solid #e7d6df !important;
+}
+
+body:has(.aquisicao-page) .notification-mark-button i,
+body:has(.aquisicao-page-hero) .notification-mark-button i {
+    color: #70243d !important;
+}
+
+body:has(.aquisicao-page) .notification-mark-button:hover,
+body:has(.aquisicao-page-hero) .notification-mark-button:hover {
+    color: #ffffff !important;
+    background: #70243d !important;
+}
+
+body:has(.aquisicao-page) .notification-mark-button:hover i,
+body:has(.aquisicao-page-hero) .notification-mark-button:hover i {
+    color: #ffffff !important;
+}
+
+/* Estado sem notificações */
+body:has(.aquisicao-page) .notifications-empty,
+body:has(.aquisicao-page-hero) .notifications-empty {
+    background: #ffffff !important;
+    color: #62545f !important;
+}
+
+body:has(.aquisicao-page) .notifications-empty strong,
+body:has(.aquisicao-page-hero) .notifications-empty strong {
+    color: #4b172d !important;
+}
+
+body:has(.aquisicao-page) .notifications-empty p,
+body:has(.aquisicao-page-hero) .notifications-empty p {
+    color: #766672 !important;
+}
+
+body:has(.aquisicao-page) .notifications-empty-icon,
+body:has(.aquisicao-page-hero) .notifications-empty-icon {
+    color: #70243d !important;
+    background: #f4e9ef !important;
+}
+
+/* Rodapé */
+body:has(.aquisicao-page) .notifications-popover-footer,
+body:has(.aquisicao-page-hero) .notifications-popover-footer {
+    background: #fbf7f9 !important;
+    border-top: 1px solid #eadfe5 !important;
+}
+
+body:has(.aquisicao-page) .notifications-popover-footer a,
+body:has(.aquisicao-page-hero) .notifications-popover-footer a {
+    color: #70243d !important;
+    font-weight: 750 !important;
+}
+
+body:has(.aquisicao-page) .notifications-popover-footer a i,
+body:has(.aquisicao-page-hero) .notifications-popover-footer a i {
+    color: #70243d !important;
+}
+
+/* Garantir contraste dos textos e ícones internos */
+body:has(.aquisicao-page) .notifications-popover .notification-card *,
+body:has(.aquisicao-page-hero) .notifications-popover .notification-card * {
+    text-shadow: none !important;
+}
+
+/* ISPM-AQUISICAO-NOTIFICACOES-POPOVER-FIM */
+
+/* ISPM-AQUISICAO-NOTIFICACOES-POPOVER-20261224
+   Painel aberto de notificações — exclusivo da página de aquisição.
+   Não altera o botão do sino nem o comportamento JavaScript.
+*/
+
+body:has(.aquisicao-page) .site-header .notifications-popover,
+body:has(.aquisicao-page-hero) .site-header .notifications-popover {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #351333 !important;
+    border: 1px solid rgba(53, 19, 51, .12) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, .16) !important;
+}
+
+/* Cabeçalho */
+body:has(.aquisicao-page) .site-header .notifications-popover-header,
+body:has(.aquisicao-page-hero) .site-header .notifications-popover-header {
+    background: #ffffff !important;
+    border-bottom: 1px solid rgba(53, 19, 51, .10) !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-popover-header h3,
+body:has(.aquisicao-page-hero) .site-header .notifications-popover-header h3 {
+    color: #351333 !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-popover-header p,
+body:has(.aquisicao-page-hero) .site-header .notifications-popover-header p {
+    color: #786b76 !important;
+}
+
+/* Botão de fechar */
+body:has(.aquisicao-page) .site-header .notifications-popover .notifications-close,
+body:has(.aquisicao-page-hero) .site-header .notifications-popover .notifications-close {
+    color: #70243d !important;
+    background: #f8f1f4 !important;
+    border: 1px solid rgba(112, 36, 61, .12) !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-popover .notifications-close i,
+body:has(.aquisicao-page-hero) .site-header .notifications-popover .notifications-close i {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+    opacity: 1 !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-popover .notifications-close:hover,
+body:has(.aquisicao-page-hero) .site-header .notifications-popover .notifications-close:hover {
+    color: #ffffff !important;
+    background: #70243d !important;
+}
+
+/* Barra de ferramentas */
+body:has(.aquisicao-page) .site-header .notifications-toolbar,
+body:has(.aquisicao-page-hero) .site-header .notifications-toolbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid rgba(53, 19, 51, .08) !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-toolbar-label,
+body:has(.aquisicao-page-hero) .site-header .notifications-toolbar-label {
+    color: #70243d !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-mark-all,
+body:has(.aquisicao-page-hero) .site-header .notifications-mark-all {
+    color: #70243d !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-mark-all span,
+body:has(.aquisicao-page) .site-header .notifications-mark-all i,
+body:has(.aquisicao-page-hero) .site-header .notifications-mark-all span,
+body:has(.aquisicao-page-hero) .site-header .notifications-mark-all i {
+    color: #70243d !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-mark-all:hover,
+body:has(.aquisicao-page-hero) .site-header .notifications-mark-all:hover {
+    color: #351333 !important;
+    background: #f8f1f4 !important;
+}
+
+/* Lista e cartões */
+body:has(.aquisicao-page) .site-header .notifications-list,
+body:has(.aquisicao-page-hero) .site-header .notifications-list {
+    background: #ffffff !important;
+    color: #351333 !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-card,
+body:has(.aquisicao-page-hero) .site-header .notification-card {
+    position: relative;
+    background: #ffffff !important;
+    color: #351333 !important;
+    border-bottom: 1px solid rgba(53, 19, 51, .09) !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-card.is-unread,
+body:has(.aquisicao-page-hero) .site-header .notification-card.is-unread {
+    background: #fbf6f8 !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-card-link,
+body:has(.aquisicao-page-hero) .site-header .notification-card-link {
+    color: #351333 !important;
+    background: transparent !important;
+    text-decoration: none !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-card-link:hover,
+body:has(.aquisicao-page-hero) .site-header .notification-card-link:hover {
+    background: #f8f1f4 !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-card-title,
+body:has(.aquisicao-page-hero) .site-header .notification-card-title {
+    color: #351333 !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-card-message,
+body:has(.aquisicao-page-hero) .site-header .notification-card-message {
+    color: #685b66 !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-card-date,
+body:has(.aquisicao-page) .site-header .notification-card-date span,
+body:has(.aquisicao-page) .site-header .notification-card-date i,
+body:has(.aquisicao-page-hero) .site-header .notification-card-date,
+body:has(.aquisicao-page-hero) .site-header .notification-card-date span,
+body:has(.aquisicao-page-hero) .site-header .notification-card-date i {
+    color: #897c87 !important;
+}
+
+/* Ícones dos cartões */
+body:has(.aquisicao-page) .site-header .notification-card-icon,
+body:has(.aquisicao-page-hero) .site-header .notification-card-icon {
+    opacity: 1 !important;
+    background: #f8f1f4 !important;
+    color: #70243d !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-card-icon i,
+body:has(.aquisicao-page-hero) .site-header .notification-card-icon i {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+    opacity: 1 !important;
+}
+
+/* Indicador de não lida e botão de leitura */
+body:has(.aquisicao-page) .site-header .notification-unread-indicator,
+body:has(.aquisicao-page-hero) .site-header .notification-unread-indicator {
+    opacity: 1 !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-mark-button,
+body:has(.aquisicao-page-hero) .site-header .notification-mark-button {
+    color: #70243d !important;
+    background: #f8f1f4 !important;
+    border: 1px solid rgba(112, 36, 61, .12) !important;
+    opacity: 1 !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-mark-button i,
+body:has(.aquisicao-page-hero) .site-header .notification-mark-button i {
+    color: #70243d !important;
+}
+
+body:has(.aquisicao-page) .site-header .notification-mark-button:hover,
+body:has(.aquisicao-page-hero) .site-header .notification-mark-button:hover {
+    color: #ffffff !important;
+    background: #70243d !important;
+}
+
+/* Estado sem notificações */
+body:has(.aquisicao-page) .site-header .notifications-empty,
+body:has(.aquisicao-page-hero) .site-header .notifications-empty {
+    background: #ffffff !important;
+    color: #351333 !important;
+}
+
+/* Rodapé */
+body:has(.aquisicao-page) .site-header .notifications-popover-footer,
+body:has(.aquisicao-page-hero) .site-header .notifications-popover-footer {
+    background: #ffffff !important;
+    border-top: 1px solid rgba(53, 19, 51, .10) !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-popover-footer a,
+body:has(.aquisicao-page) .site-header .notifications-popover-footer a span,
+body:has(.aquisicao-page) .site-header .notifications-popover-footer a i,
+body:has(.aquisicao-page-hero) .site-header .notifications-popover-footer a,
+body:has(.aquisicao-page-hero) .site-header .notifications-popover-footer a span,
+body:has(.aquisicao-page-hero) .site-header .notifications-popover-footer a i {
+    color: #70243d !important;
+    background: transparent !important;
+}
+
+body:has(.aquisicao-page) .site-header .notifications-popover-footer a:hover,
+body:has(.aquisicao-page-hero) .site-header .notifications-popover-footer a:hover {
+    color: #351333 !important;
+    background: #f8f1f4 !important;
+}
+
+/* Impedir que textos brancos herdados tornem o painel ilegível */
+body:has(.aquisicao-page) .site-header .notifications-popover *,
+body:has(.aquisicao-page-hero) .site-header .notifications-popover * {
+    -webkit-text-fill-color: currentColor;
+}
+
+/* ISPM-AQUISICAO-NAVBAR-NOTIFICACOES-SEM-FUNDO-20261224 */
+body:has(.aquisicao-page) .site-header .header-notification-link,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+
+body:has(.aquisicao-page) .site-header .header-notification-link:hover,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link:hover,
+body:has(.aquisicao-page) .site-header .header-notification-link:focus,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link:focus {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+body:has(.aquisicao-page) .site-header .header-notification-link .bi-bell,
+body:has(.aquisicao-page-hero) .site-header .header-notification-link .bi-bell {
+    background: transparent !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ISPM-AQUISICAO-NAVBAR-UNIFORME-BRANCO-20261224 */
+
+/* Textos e elementos principais da navbar */
+body:has(.aquisicao-page) .site-header .navbar-brand,
+body:has(.aquisicao-page-hero) .site-header .navbar-brand,
+body:has(.aquisicao-page) .site-header .nav-link,
+body:has(.aquisicao-page-hero) .site-header .nav-link,
+body:has(.aquisicao-page) .site-header .header-actions a,
+body:has(.aquisicao-page-hero) .site-header .header-actions a,
+body:has(.aquisicao-page) .site-header .header-actions button,
+body:has(.aquisicao-page-hero) .site-header .header-actions button {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Ícones da navbar */
+body:has(.aquisicao-page) .site-header .navbar-brand i,
+body:has(.aquisicao-page-hero) .site-header .navbar-brand i,
+body:has(.aquisicao-page) .site-header .nav-link i,
+body:has(.aquisicao-page-hero) .site-header .nav-link i,
+body:has(.aquisicao-page) .site-header .header-actions i,
+body:has(.aquisicao-page-hero) .site-header .header-actions i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Eliminar fundos amarelos em hover, foco e clique */
+body:has(.aquisicao-page) .site-header .nav-link:hover,
+body:has(.aquisicao-page-hero) .site-header .nav-link:hover,
+body:has(.aquisicao-page) .site-header .nav-link:focus,
+body:has(.aquisicao-page-hero) .site-header .nav-link:focus,
+body:has(.aquisicao-page) .site-header .nav-link:active,
+body:has(.aquisicao-page-hero) .site-header .nav-link:active,
+body:has(.aquisicao-page) .site-header .header-actions a:hover,
+body:has(.aquisicao-page-hero) .site-header .header-actions a:hover,
+body:has(.aquisicao-page) .site-header .header-actions button:hover,
+body:has(.aquisicao-page-hero) .site-header .header-actions button:hover,
+body:has(.aquisicao-page) .site-header .header-actions button:focus,
+body:has(.aquisicao-page-hero) .site-header .header-actions button:focus,
+body:has(.aquisicao-page) .site-header .header-actions button:active,
+body:has(.aquisicao-page-hero) .site-header .header-actions button:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+    outline-color: transparent !important;
+}
+
+/* Manter os ícones brancos nos estados interactivos */
+body:has(.aquisicao-page) .site-header .nav-link:hover i,
+body:has(.aquisicao-page-hero) .site-header .nav-link:hover i,
+body:has(.aquisicao-page) .site-header .header-actions a:hover i,
+body:has(.aquisicao-page-hero) .site-header .header-actions a:hover i,
+body:has(.aquisicao-page) .site-header .header-actions button:hover i,
+body:has(.aquisicao-page-hero) .site-header .header-actions button:hover i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ISPM-AQUISICAO-SERVICOS-AVATAR-DROPDOWN-20261224 */
+
+/* SERVIÇOS — texto e ícone sempre brancos */
+body:has(.aquisicao-page) .site-header a[href*="servico"],
+body:has(.aquisicao-page-hero) .site-header a[href*="servico"] {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+body:has(.aquisicao-page) .site-header a[href*="servico"]:hover,
+body:has(.aquisicao-page) .site-header a[href*="servico"]:focus,
+body:has(.aquisicao-page) .site-header a[href*="servico"]:active,
+body:has(.aquisicao-page-hero) .site-header a[href*="servico"]:hover,
+body:has(.aquisicao-page-hero) .site-header a[href*="servico"]:focus,
+body:has(.aquisicao-page-hero) .site-header a[href*="servico"]:active {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+body:has(.aquisicao-page) .site-header a[href*="servico"] i,
+body:has(.aquisicao-page-hero) .site-header a[href*="servico"] i {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
+
+/* SUBMENU DO AVATAR — painel legível */
+body:has(.aquisicao-page) .site-header .nav-dropdown--staff,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--staff {
+    background: #fff !important;
+    background-color: #fff !important;
+    color: #35232c !important;
+    border: 1px solid #eadfe5 !important;
+    box-shadow: 0 12px 30px rgba(53, 19, 51, .18) !important;
+}
+
+/* Textos e informações do submenu */
+body:has(.aquisicao-page) .site-header .nav-dropdown--staff *,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--staff * {
+    -webkit-text-fill-color: currentColor;
+}
+
+body:has(.aquisicao-page) .site-header .nav-dropdown--staff,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--staff,
+body:has(.aquisicao-page) .site-header .nav-dropdown--staff p,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--staff p,
+body:has(.aquisicao-page) .site-header .nav-dropdown--staff span,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--staff span,
+body:has(.aquisicao-page) .site-header .nav-dropdown--staff strong,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--staff strong,
+body:has(.aquisicao-page) .site-header .nav-dropdown--staff small,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--staff small {
+    color: #35232c !important;
+    -webkit-text-fill-color: #35232c !important;
+}
+
+/* Links e opções */
+body:has(.aquisicao-page) .site-header .nav-dropdown--staff a,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--staff a {
+    color: #4b172d !important;
+    -webkit-text-fill-color: #4b172d !important;
+    background: transparent !important;
+}
+
+/* Ícones do submenu */
+body:has(.aquisicao-page) .site-header .nav-dropdown--staff i,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--staff i {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+}
+
+/* Hover sem amarelo */
+body:has(.aquisicao-page) .site-header .nav-dropdown--staff a:hover,
+body:has(.aquisicao-page) .site-header .nav-dropdown--staff a:focus,
+body:has(.aquisicao-page) .site-header .nav-dropdown--staff a:active,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--staff a:hover,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--staff a:focus,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--staff a:active {
+    color: #351333 !important;
+    -webkit-text-fill-color: #351333 !important;
+    background: #f7f0f4 !important;
+    background-color: #f7f0f4 !important;
+    box-shadow: none !important;
+}
+
+body:has(.aquisicao-page) .site-header .nav-dropdown--staff a:hover i,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--staff a:hover i {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+}
+
+/* Separadores */
+body:has(.aquisicao-page) .site-header .nav-dropdown--staff hr,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--staff hr {
+    border-color: #eadfe5 !important;
+    opacity: 1 !important;
+}
+
+/* ==========================================================
+   ISPM-AQUISICAO-NAVBAR-SERVICOS-AVATAR-20261224
+   Correcção exclusiva da página de pedidos de aquisição
+   ========================================================== */
+
+/* SERVIÇOS — summary, texto e ícones sempre brancos */
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--services > summary,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary *,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--services > summary * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary:hover,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary:focus,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary:active,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--services > summary:hover,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--services > summary:focus,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--services > summary:active,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services[open] > summary,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--services[open] > summary {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary i,
+body:has(.aquisicao-page-hero) .site-header .nav-dropdown--services > summary i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* SUBMENU DO AVATAR — painel branco e conteúdo legível */
+body:has(.aquisicao-page) .site-header .header-user-dropdown,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #35232c !important;
+    border: 1px solid #eadfe5 !important;
+    box-shadow: 0 12px 30px rgba(53, 19, 51, .18) !important;
+}
+
+/* Textos principais e informações secundárias */
+body:has(.aquisicao-page) .site-header .header-user-dropdown strong,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown strong,
+body:has(.aquisicao-page) .site-header .header-user-dropdown span,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown span {
+    color: #35232c !important;
+    -webkit-text-fill-color: #35232c !important;
+}
+
+body:has(.aquisicao-page) .site-header .header-user-dropdown small,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown small {
+    color: #77717a !important;
+    -webkit-text-fill-color: #77717a !important;
+}
+
+/* Títulos das secções: Os meus serviços, Administração e Conta */
+body:has(.aquisicao-page) .site-header .header-user-dropdown .dropdown-section-label,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown .dropdown-section-label {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+}
+
+/* Links do submenu */
+body:has(.aquisicao-page) .site-header .header-user-dropdown a,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown a {
+    color: #4b172d !important;
+    -webkit-text-fill-color: #4b172d !important;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Ícones do submenu */
+body:has(.aquisicao-page) .site-header .header-user-dropdown i,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown i {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+}
+
+/* Hover e foco dos links */
+body:has(.aquisicao-page) .site-header .header-user-dropdown a:hover,
+body:has(.aquisicao-page) .site-header .header-user-dropdown a:focus,
+body:has(.aquisicao-page) .site-header .header-user-dropdown a:active,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown a:hover,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown a:focus,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown a:active {
+    color: #351333 !important;
+    -webkit-text-fill-color: #351333 !important;
+    background: #f7f0f4 !important;
+    background-color: #f7f0f4 !important;
+    box-shadow: none !important;
+}
+
+body:has(.aquisicao-page) .site-header .header-user-dropdown a:hover *,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown a:hover * {
+    color: #351333 !important;
+    -webkit-text-fill-color: #351333 !important;
+}
+
+/* Botão terminar sessão */
+body:has(.aquisicao-page) .site-header .header-user-dropdown .header-logout-button,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown .header-logout-button {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+
+body:has(.aquisicao-page) .site-header .header-user-dropdown .header-logout-button:hover,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown .header-logout-button:hover {
+    color: #351333 !important;
+    -webkit-text-fill-color: #351333 !important;
+    background: #f7f0f4 !important;
+}
+
+/* Separadores do submenu */
+body:has(.aquisicao-page) .site-header .header-user-dropdown .header-user-divider,
+body:has(.aquisicao-page-hero) .site-header .header-user-dropdown .header-user-divider {
+    border-color: #eadfe5 !important;
+    background-color: #eadfe5 !important;
+}
+
+
+
+/* ISPM-FIX-SERVICOS-SEM-AMARELO-20261224 */
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary:hover,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary:focus,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary:focus-visible,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services[open] > summary,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary *,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary:hover *,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary:focus *,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services[open] > summary * {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary::before,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary::after,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary *::before,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary *::after {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary i,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ISPM-SERVICOS-BRANCO-SEM-EFEITOS-20261224 */
+/* Serviços: apresentação simples, sem fundo, borda ou efeitos */
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary:is(:hover, :focus, :focus-visible, :active),
+body:has(.aquisicao-page) .site-header .nav-dropdown--services[open] > summary {
+    background: none !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    appearance: none !important;
+}
+
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary *,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary *:is(:hover, :focus, :active) {
+    background: none !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
+
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary::before,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary::after,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary *::before,
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary *::after {
+    background: none !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    content: none !important;
+}
+
+body:has(.aquisicao-page) .site-header .nav-dropdown--services > summary::-webkit-details-marker {
+    display: none !important;
+}
+
+/* ISPM-PEDIDOS-NAV-SERVICOS-SEM-DESTAQUE-20261224 */
+/* Serviços: preservar ícone e texto brancos, sem destaque amarelo */
+body:has(.purchase-page) .site-header .desktop-nav
+.nav-dropdown-trigger,
+body:has(.purchase-page) .site-header .desktop-nav
+.nav-dropdown-trigger.active,
+body:has(.purchase-page) .site-header .desktop-nav
+.nav-dropdown[open] > .nav-dropdown-trigger,
+body:has(.purchase-page) .site-header .desktop-nav
+.nav-dropdown-trigger:hover,
+body:has(.purchase-page) .site-header .desktop-nav
+.nav-dropdown-trigger:focus {
+    color: #fff !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+body:has(.purchase-page) .site-header .desktop-nav
+.nav-dropdown-trigger > i,
+body:has(.purchase-page) .site-header .desktop-nav
+.nav-dropdown-trigger.active > i {
+    display: inline-block !important;
+    color: #fff !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Remover realce aplicado ao conteúdo interno */
+body:has(.purchase-page) .site-header .desktop-nav
+.nav-dropdown-trigger.active *,
+body:has(.purchase-page) .site-header .desktop-nav
+.nav-dropdown-trigger:hover * {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* ISPM-FIX-SERVICOS-NAV-BRANCO-SEM-DOURADO-20261224 */
+
+/* SERVIÇOS — eliminar definitivamente o destaque dourado */
+.site-header .desktop-nav .nav-dropdown,
+.site-header .desktop-nav .nav-dropdown[open],
+.site-header .desktop-nav .nav-dropdown:hover,
+.site-header .desktop-nav .nav-dropdown:focus-within {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+    filter: none !important;
+}
+
+.site-header .desktop-nav summary.nav-link.nav-dropdown-trigger,
+.site-header .desktop-nav summary.nav-link.nav-dropdown-trigger.active,
+.site-header .desktop-nav summary.nav-link.nav-dropdown-trigger:hover,
+.site-header .desktop-nav summary.nav-link.nav-dropdown-trigger:focus,
+.site-header .desktop-nav .nav-dropdown[open] > summary.nav-dropdown-trigger {
+    color: #ffffff !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Remover eventuais efeitos dourados de pseudo-elementos */
+.site-header .desktop-nav summary.nav-dropdown-trigger::before,
+.site-header .desktop-nav summary.nav-dropdown-trigger::after,
+.site-header .desktop-nav summary.nav-dropdown-trigger.active::before,
+.site-header .desktop-nav summary.nav-dropdown-trigger.active::after {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+    text-shadow: none !important;
+}
+
+/* Restaurar o ícone original da grelha */
+.site-header .desktop-nav summary.nav-dropdown-trigger > i.bi.bi-grid {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    width: 1.15em !important;
+    height: 1.15em !important;
+    min-width: 1.15em !important;
+    color: #ffffff !important;
+    font-family: "bootstrap-icons" !important;
+    font-style: normal !important;
+    font-weight: normal !important;
+    font-size: 1em !important;
+    line-height: 1 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+
+/* Garantir que o texto e os elementos internos não recebem amarelo */
+.site-header .desktop-nav summary.nav-dropdown-trigger,
+.site-header .desktop-nav summary.nav-dropdown-trigger > *,
+.site-header .desktop-nav summary.nav-dropdown-trigger.active,
+.site-header .desktop-nav summary.nav-dropdown-trigger.active > * {
+    color: #ffffff !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+/* FIM-ISPM-FIX-SERVICOS-NAV-BRANCO-SEM-DOURADO-20261224 */
+
+
+/* ISPM-PEDIDOS-ICONE-SERVICOS-IGUAL-EMPRESTIMOS-20261224 */
+/* Ícone Serviços igual ao da navbar de empréstimos */
+body:has(.purchase-page) .site-header .desktop-nav .nav-dropdown--services > summary.nav-dropdown-trigger > i.bi-grid {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 1.15em !important;
+    height: 1.15em !important;
+    min-width: 1.15em !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #ffffff !important;
+    font-family: "bootstrap-icons" !important;
+    font-size: 1em !important;
+    font-style: normal !important;
+    font-weight: normal !important;
+    line-height: 1 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+}
+
+body:has(.purchase-page) .site-header .desktop-nav .nav-dropdown--services > summary.nav-dropdown-trigger > span {
+    color: #ffffff !important;
+}
+
+body:has(.purchase-page) .site-header .desktop-nav .nav-dropdown--services > summary.nav-dropdown-trigger > i.bi-chevron-down {
+    display: inline-flex !important;
+    color: #ffffff !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+/* FIM-ISPM-PEDIDOS-ICONE-SERVICOS-IGUAL-EMPRESTIMOS-20261224 */
+
+/* ISPM-ICONE-SERVICOS-BRANCO-VISIVEL-20261224 */
+body:has(.purchase-page) .site-header summary.nav-dropdown-trigger > i.bi-grid,
+body:has(.purchase-page) .site-header summary.nav-dropdown-trigger.active > i.bi-grid,
+body:has(.purchase-page) .site-header summary.nav-dropdown-trigger:hover > i.bi-grid,
+body:has(.purchase-page) .site-header summary.nav-dropdown-trigger:focus > i.bi-grid {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    font-family: "bootstrap-icons" !important;
+    font-style: normal !important;
+    font-weight: normal !important;
+    font-size: 1rem !important;
+    line-height: 1 !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 1rem !important;
+    flex: 0 0 auto !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+}
+
+body:has(.purchase-page) .site-header summary.nav-dropdown-trigger > i.bi-grid::before {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+/* FIM-ISPM-ICONE-SERVICOS-BRANCO-VISIVEL-20261224 */
+
+
+/* ISPM-SERVICOS-ICONE-GRELHA-CSS-PURO-20261224 */
+
+/* Ícone de Serviços: grelha branca, independente da fonte Bootstrap */
+.site-header .nav-dropdown--services > summary.nav-dropdown-trigger {
+    display: flex !important;
+    align-items: center !important;
+}
+
+.site-header .nav-dropdown--services > summary.nav-dropdown-trigger > i.bi-grid {
+    display: inline-block !important;
+    position: relative !important;
+    flex: 0 0 16px !important;
+    width: 16px !important;
+    min-width: 16px !important;
+    height: 16px !important;
+    margin: 0 7px 0 0 !important;
+    padding: 0 !important;
+
+    font-size: 0 !important;
+    line-height: 16px !important;
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    background-color: transparent !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cg fill='%23ffffff'%3E%3Crect x='1' y='1' width='4' height='4' rx='.6'/%3E%3Crect x='6' y='1' width='4' height='4' rx='.6'/%3E%3Crect x='11' y='1' width='4' height='4' rx='.6'/%3E%3Crect x='1' y='6' width='4' height='4' rx='.6'/%3E%3Crect x='6' y='6' width='4' height='4' rx='.6'/%3E%3Crect x='11' y='6' width='4' height='4' rx='.6'/%3E%3Crect x='1' y='11' width='4' height='4' rx='.6'/%3E%3Crect x='6' y='11' width='4' height='4' rx='.6'/%3E%3Crect x='11' y='11' width='4' height='4' rx='.6'/%3E%3C/g%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 16px 16px !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+}
+
+.site-header .nav-dropdown--services > summary.nav-dropdown-trigger > span {
+    color: #ffffff !important;
+}
+
+/* FIM-ISPM-SERVICOS-ICONE-GRELHA-CSS-PURO-20261224 */
+
+
+
+
+
+
+/* ISPM-PEDIDO-DETALHE-MESMO-COMPORTAMENTO-LISTA-20261224 */
+body:has(.aquisicao-detail-page) .site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1200 !important;
+    transition: opacity .25s ease, visibility .25s ease,
+                transform .25s ease !important;
+}
+
+body:has(.aquisicao-detail-page) .site-header.is-hero-ended {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(-100%) !important;
+}
+/* FIM-ISPM-PEDIDO-DETALHE-MESMO-COMPORTAMENTO-LISTA-20261224 */
+
+/* ISPM-AQUISICAO-DETAIL-NAVBAR-FORCE-20261224 */
+body:has(main.aquisicao-detail-page) header.site-header.is-hero-ended {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(-100%) !important;
+}
+
+body:has(main.aquisicao-detail-page) header.site-header {
+    transition: opacity .25s ease, visibility .25s ease,
+                transform .25s ease !important;
+}
+/* FIM-ISPM-AQUISICAO-DETAIL-NAVBAR-FORCE-20261224 */
+
+/* ISPM-AQUISICOES-MOBILE-RESPONSIVE-20261230 */
+
+/* ==========================================
+   TABLETS E TELEMÓVEIS
+========================================== */
+@media (max-width: 760px) {
+
+    .aquisicao-page.aquisicao-form-page,
+    .aquisicao-page.aquisicao-detail-page,
+    .aquisicao-page.aquisicao-list-page {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* HERO */
+    .aquisicao-page-hero,
+    .aquisicao-detail-hero-modern {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        padding: 24px 18px !important;
+        gap: 16px !important;
+        border-radius: 16px !important;
+    }
+
+    .aquisicao-page-hero-copy,
+    .aquisicao-detail-hero-content {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .aquisicao-page-hero .circ-title,
+    .aquisicao-detail-hero-content h1 {
+        font-size: clamp(21px, 5vw, 28px) !important;
+        line-height: 1.2 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .aquisicao-page-hero .circ-description,
+    .aquisicao-detail-hero-content p {
+        font-size: 13px !important;
+        line-height: 1.55 !important;
+    }
+
+    .aquisicao-detail-hero-meta {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    .aquisicao-detail-hero-state {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* FORMULÁRIO E DETALHES */
+    .aquisicao-form-layout-modern,
+    .aquisicao-detail-layout {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 16px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .aquisicao-form-panel,
+    .aquisicao-detail-panel,
+    .aquisicao-aside-card,
+    .aquisicao-sidebar-panel {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 17px !important;
+        border-radius: 15px !important;
+    }
+
+    .aquisicao-panel-heading {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 11px !important;
+        min-width: 0 !important;
+    }
+
+    .aquisicao-panel-heading > div {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+    }
+
+    .aquisicao-panel-heading h2 {
+        font-size: 16px !important;
+        line-height: 1.35 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .aquisicao-panel-heading p {
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+    }
+
+    /* CAMPOS DO FORMULÁRIO */
+    .aquisicao-form-field {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .aquisicao-form-field input,
+    .aquisicao-form-field select,
+    .aquisicao-form-field textarea,
+    .aquisicao-form-field .form-control {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        font-size: 14px !important;
+    }
+
+    .aquisicao-form-footer {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+    }
+
+    .aquisicao-form-footer .circ-btn {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 43px !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+    }
+
+    /* PAINEL LATERAL DO FORMULÁRIO */
+    .aquisicao-form-aside,
+    .aquisicao-detail-sidebar,
+    .aquisicao-detail-main-column {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .aquisicao-process-list {
+        padding-left: 0 !important;
+    }
+
+    .aquisicao-process-list li {
+        min-width: 0 !important;
+        gap: 10px !important;
+    }
+
+    /* DETALHES DO PEDIDO */
+    .aquisicao-detail-heading {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 14px !important;
+    }
+
+    .aquisicao-detail-heading > div {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    .aquisicao-detail-heading > .circ-btn {
+        width: 100% !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+    }
+
+    .aquisicao-detail-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px !important;
+    }
+
+    .aquisicao-detail-item,
+    .aquisicao-detail-full {
+        width: 100% !important;
+        min-width: 0 !important;
+        grid-column: auto !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .aquisicao-detail-item strong {
+        overflow-wrap: anywhere !important;
+        word-break: normal !important;
+    }
+
+    .aquisicao-justification {
+        overflow-wrap: anywhere !important;
+        line-height: 1.65 !important;
+    }
+
+    .aquisicao-management-actions,
+    .aquisicao-management-actions form {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .aquisicao-management-actions .aquisicao-action-btn {
+        width: 100% !important;
+        min-height: 44px !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+    }
+
+    /* LISTA — INDICADORES */
+    .aquisicao-stats {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .aquisicao-stat {
+        display: flex !important;
+        align-items: center !important;
+        gap: 9px !important;
+        min-width: 0 !important;
+        padding: 12px !important;
+        box-sizing: border-box !important;
+    }
+
+    .aquisicao-stat-icon {
+        flex: 0 0 34px !important;
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .aquisicao-stat > div:last-child {
+        min-width: 0 !important;
+    }
+
+    .aquisicao-stat .circ-stat-label,
+    .aquisicao-stat small {
+        font-size: 10px !important;
+        line-height: 1.35 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .aquisicao-stat .circ-stat-value {
+        font-size: 20px !important;
+    }
+
+    /* BOTÃO NOVO PEDIDO */
+    .aquisicao-new-request-row {
+        width: 100% !important;
+        margin: 12px 0 !important;
+    }
+
+    .aquisicao-new-request-btn {
+        width: 100% !important;
+        min-height: 44px !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+    }
+
+    /* PESQUISA E FILTROS */
+    .aquisicao-search-panel {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    .aquisicao-filter-form {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    .aquisicao-search-field,
+    .aquisicao-status-field,
+    .aquisicao-input-icon {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .aquisicao-input-icon input,
+    .aquisicao-status-field select {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .aquisicao-filter-form > .circ-btn {
+        width: 100% !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+    }
+
+    /* CARTÕES DOS PEDIDOS */
+    .aquisicao-results-section,
+    .aquisicao-card-list {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .aquisicao-results-heading {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+    }
+
+    .aquisicao-request-card {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 14px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 15px !important;
+        box-sizing: border-box !important;
+    }
+
+    .aquisicao-request-card-main {
+        display: grid !important;
+        grid-template-columns: 38px minmax(0, 1fr) !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .aquisicao-request-content {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    .aquisicao-request-topline {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: flex-start !important;
+        gap: 7px !important;
+    }
+
+    .aquisicao-request-content h3 {
+        font-size: 16px !important;
+        line-height: 1.4 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .aquisicao-request-meta {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+
+    .aquisicao-request-meta span {
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .aquisicao-request-card-action {
+        width: 100% !important;
+    }
+
+    .aquisicao-view-btn {
+        display: flex !important;
+        width: 100% !important;
+        min-height: 42px !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+    }
+
+    /* PAGINAÇÃO */
+    .aquisicao-pagination {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+    }
+
+    .aquisicao-pagination > div {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+
+    .aquisicao-page-link {
+        flex: 1 1 auto !important;
+        justify-content: center !important;
+        min-height: 40px !important;
+    }
+
+    .aquisicao-empty {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        padding: 22px 14px !important;
+    }
+}
+
+/* ==========================================
+   TELEMÓVEIS PEQUENOS
+========================================== */
+@media (max-width: 420px) {
+
+    .aquisicao-page.aquisicao-form-page,
+    .aquisicao-page.aquisicao-detail-page,
+    .aquisicao-page.aquisicao-list-page {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    .aquisicao-page-hero,
+    .aquisicao-detail-hero-modern {
+        padding: 19px 14px !important;
+        border-radius: 13px !important;
+    }
+
+    .aquisicao-form-panel,
+    .aquisicao-detail-panel,
+    .aquisicao-aside-card,
+    .aquisicao-sidebar-panel,
+    .aquisicao-search-panel {
+        padding: 13px !important;
+    }
+
+    .aquisicao-stats {
+        gap: 8px !important;
+    }
+
+    .aquisicao-stat {
+        padding: 10px !important;
+        gap: 7px !important;
+    }
+
+    .aquisicao-stat-icon {
+        flex-basis: 29px !important;
+        width: 29px !important;
+        height: 29px !important;
+    }
+
+    .aquisicao-stat .circ-stat-value {
+        font-size: 18px !important;
+    }
+
+    .aquisicao-request-card {
+        padding: 12px !important;
+    }
+
+    .aquisicao-request-card-main {
+        grid-template-columns: 32px minmax(0, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    .aquisicao-request-reference,
+    .aquisicao-status {
+        font-size: 10px !important;
+    }
+}
+
+@media (max-width: 340px) {
+
+    .aquisicao-stats {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .aquisicao-panel-heading-number {
+        flex-shrink: 0 !important;
+    }
+
+    .aquisicao-detail-hero-content h1 {
+        font-size: 20px !important;
+    }
+}

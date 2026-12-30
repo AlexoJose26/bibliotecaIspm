@@ -2900,3 +2900,553 @@
     }
 }
 /* ISPM-RESPONSIVE-FIX-20261221-END */
+
+
+/* ==========================================================
+   ISPM-CATALOGO-AVATAR-NOTIFICACOES-CORES-CORRECTAS-20261224
+   Correcção exclusiva da navbar do catálogo.
+   Submenus brancos e conteúdo em vinho escuro.
+   ========================================================== */
+
+/* Submenu do utilizador */
+body:has(.catalog-page) > .site-header .header-user-dropdown,
+body:has(.catalog-detail-page) > .site-header .header-user-dropdown {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #351333 !important;
+    border: 1px solid rgba(53, 19, 51, .12) !important;
+}
+
+/* Conteúdo do submenu do utilizador */
+body:has(.catalog-page) > .site-header .header-user-dropdown *,
+body:has(.catalog-detail-page) > .site-header .header-user-dropdown * {
+    color: #351333 !important;
+    -webkit-text-fill-color: #351333 !important;
+}
+
+body:has(.catalog-page) > .site-header .header-user-dropdown a,
+body:has(.catalog-detail-page) > .site-header .header-user-dropdown a {
+    background: #ffffff !important;
+    color: #351333 !important;
+}
+
+body:has(.catalog-page) > .site-header .header-user-dropdown a:hover,
+body:has(.catalog-detail-page) > .site-header .header-user-dropdown a:hover {
+    background: #f5edf1 !important;
+    color: #70243d !important;
+}
+
+/* Ícones do submenu do utilizador */
+body:has(.catalog-page) > .site-header .header-user-dropdown i,
+body:has(.catalog-page) > .site-header .header-user-dropdown svg,
+body:has(.catalog-detail-page) > .site-header .header-user-dropdown i,
+body:has(.catalog-detail-page) > .site-header .header-user-dropdown svg {
+    color: #70243d !important;
+    fill: #70243d !important;
+    stroke: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+}
+
+/* Painel de notificações */
+body:has(.catalog-page) > .site-header .notifications-popover,
+body:has(.catalog-detail-page) > .site-header .notifications-popover {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #351333 !important;
+    border: 1px solid rgba(53, 19, 51, .12) !important;
+}
+
+/* Todos os textos do painel */
+body:has(.catalog-page) > .site-header .notifications-popover *,
+body:has(.catalog-detail-page) > .site-header .notifications-popover * {
+    color: #351333 !important;
+    -webkit-text-fill-color: #351333 !important;
+}
+
+/* Cabeçalho, ferramentas e rodapé */
+body:has(.catalog-page) > .site-header .notifications-popover-header,
+body:has(.catalog-page) > .site-header .notifications-toolbar,
+body:has(.catalog-page) > .site-header .notifications-popover-footer,
+body:has(.catalog-detail-page) > .site-header .notifications-popover-header,
+body:has(.catalog-detail-page) > .site-header .notifications-toolbar,
+body:has(.catalog-detail-page) > .site-header .notifications-popover-footer {
+    background: #ffffff !important;
+    color: #351333 !important;
+}
+
+/* Cartões de notificações */
+body:has(.catalog-page) > .site-header .notification-card,
+body:has(.catalog-page) > .site-header .notification-card-link,
+body:has(.catalog-detail-page) > .site-header .notification-card,
+body:has(.catalog-detail-page) > .site-header .notification-card-link {
+    background: #ffffff !important;
+    color: #351333 !important;
+}
+
+body:has(.catalog-page) > .site-header .notification-card-link:hover,
+body:has(.catalog-detail-page) > .site-header .notification-card-link:hover {
+    background: #f5edf1 !important;
+}
+
+/* Títulos, mensagens e datas */
+body:has(.catalog-page) > .site-header .notification-card-title,
+body:has(.catalog-page) > .site-header .notification-card-message,
+body:has(.catalog-page) > .site-header .notification-card-date,
+body:has(.catalog-detail-page) > .site-header .notification-card-title,
+body:has(.catalog-detail-page) > .site-header .notification-card-message,
+body:has(.catalog-detail-page) > .site-header .notification-card-date {
+    color: #351333 !important;
+    -webkit-text-fill-color: #351333 !important;
+}
+
+/* Ícones das notificações e botão de fechar */
+body:has(.catalog-page) > .site-header .notifications-popover i,
+body:has(.catalog-page) > .site-header .notifications-popover svg,
+body:has(.catalog-page) > .site-header .notifications-close,
+body:has(.catalog-detail-page) > .site-header .notifications-popover i,
+body:has(.catalog-detail-page) > .site-header .notifications-popover svg,
+body:has(.catalog-detail-page) > .site-header .notifications-close {
+    color: #70243d !important;
+    fill: #70243d !important;
+    stroke: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+}
+
+/* Os botões principais da navbar continuam brancos */
+body:has(.catalog-page) > .site-header .header-notification-link,
+body:has(.catalog-page) > .site-header .header-notification-link i,
+body:has(.catalog-page) > .site-header .header-user-trigger,
+body:has(.catalog-page) > .site-header .header-user-trigger i,
+body:has(.catalog-detail-page) > .site-header .header-notification-link,
+body:has(.catalog-detail-page) > .site-header .header-notification-link i,
+body:has(.catalog-detail-page) > .site-header .header-user-trigger,
+body:has(.catalog-detail-page) > .site-header .header-user-trigger i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+
+/* ISPM-CATALOGO-ICONES-MENUS-VISIVEIS-20261224 */
+/* Ícones dos menus suspensos: lista e detalhe do catálogo */
+body:has(.catalog-page) > .site-header .header-user-dropdown i,
+body:has(.catalog-detail-page) > .site-header .header-user-dropdown i,
+body:has(.catalog-page) > .site-header .header-user-dropdown svg,
+body:has(.catalog-detail-page) > .site-header .header-user-dropdown svg {
+    color: #4b172d !important;
+    fill: currentColor !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+body:has(.catalog-page) > .site-header .header-user-dropdown .bi,
+body:has(.catalog-detail-page) > .site-header .header-user-dropdown .bi {
+    color: #4b172d !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Fechar notificações */
+body:has(.catalog-page) > .site-header .notifications-close,
+body:has(.catalog-detail-page) > .site-header .notifications-close {
+    color: #4b172d !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+body:has(.catalog-page) > .site-header .notifications-close i,
+body:has(.catalog-detail-page) > .site-header .notifications-close i,
+body:has(.catalog-page) > .site-header .notifications-close svg,
+body:has(.catalog-detail-page) > .site-header .notifications-close svg,
+body:has(.catalog-page) > .site-header .notifications-close .bi,
+body:has(.catalog-detail-page) > .site-header .notifications-close .bi {
+    color: #4b172d !important;
+    fill: currentColor !important;
+    stroke: currentColor !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Ícones internos da área de notificações */
+body:has(.catalog-page) > .site-header .notifications-popover i,
+body:has(.catalog-detail-page) > .site-header .notifications-popover i,
+body:has(.catalog-page) > .site-header .notifications-popover svg,
+body:has(.catalog-detail-page) > .site-header .notifications-popover svg {
+    color: #4b172d !important;
+    fill: currentColor !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Preservar os ícones principais da navbar em branco */
+body:has(.catalog-page) > .site-header .header-notification-link,
+body:has(.catalog-detail-page) > .site-header .header-notification-link,
+body:has(.catalog-page) > .site-header .header-user-trigger,
+body:has(.catalog-detail-page) > .site-header .header-user-trigger {
+    color: #fff !important;
+}
+
+/* ISPM-CATALOGO-PSEUDO-ICONES-VINHO-20261224 */
+/* Corrige a cor real dos glifos Bootstrap Icons nos menus do catálogo */
+html body:has(.catalog-page) .site-header .notifications-popover i.bi::before,
+html body:has(.catalog-page) .site-header .header-user-dropdown i.bi::before,
+html body:has(.catalog-detail-page) .site-header .notifications-popover i.bi::before,
+html body:has(.catalog-detail-page) .site-header .header-user-dropdown i.bi::before {
+    color: #4b172d !important;
+    -webkit-text-fill-color: #4b172d !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Preserva a cor vinho do botão de fechar notificações */
+html body:has(.catalog-page) .site-header .notifications-close i.bi::before,
+html body:has(.catalog-detail-page) .site-header .notifications-close i.bi::before {
+    color: #4b172d !important;
+    -webkit-text-fill-color: #4b172d !important;
+}
+
+/* Mantém os ícones principais da navbar brancos */
+html body:has(.catalog-page) .site-header .header-notification-link i.bi::before,
+html body:has(.catalog-page) .site-header .header-user-trigger i.bi::before,
+html body:has(.catalog-detail-page) .site-header .header-notification-link i.bi::before,
+html body:has(.catalog-detail-page) .site-header .header-user-trigger i.bi::before {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
+
+/* ISPM-LIVRO-DETALHE-NAVBAR-BRANCA-20261224-START */
+
+/* Identidade institucional em branco */
+html body:has(.catalog-detail-page) .site-header .brand-institution {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Serviços: texto, ícones e seta em branco */
+html body:has(.catalog-detail-page) .site-header
+.nav-dropdown--services > .nav-dropdown-trigger,
+html body:has(.catalog-detail-page) .site-header
+.nav-dropdown--services > .nav-dropdown-trigger span,
+html body:has(.catalog-detail-page) .site-header
+.nav-dropdown--services > .nav-dropdown-trigger i,
+html body:has(.catalog-detail-page) .site-header
+.nav-dropdown--services > .nav-dropdown-trigger i::before,
+html body:has(.catalog-detail-page) .site-header
+.nav-dropdown--services > .nav-dropdown-trigger i::after,
+html body:has(.catalog-detail-page) .site-header
+.nav-dropdown--services > .nav-dropdown-trigger:hover,
+html body:has(.catalog-detail-page) .site-header
+.nav-dropdown--services > .nav-dropdown-trigger:focus,
+html body:has(.catalog-detail-page) .site-header
+.nav-dropdown--services > .nav-dropdown-trigger.active {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ISPM-LIVRO-DETALHE-NAVBAR-BRANCA-20261224-END */
+
+/* ISPM-LIVRO-DETALHE-MOBILE-PRO-20261228 */
+/* Ajuste responsivo exclusivo da ficha de detalhes do catálogo ISPM */
+
+.catalog-detail-page,
+.catalog-detail-page * {
+    box-sizing: border-box;
+}
+
+.catalog-detail-page .catalog-container {
+    width: min(100% - 40px, 1180px);
+    min-width: 0;
+    margin-inline: auto;
+}
+
+.catalog-detail-page .catalog-detail-grid {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+.catalog-detail-page .catalog-detail-grid > *,
+.catalog-detail-page .catalog-info-card,
+.catalog-detail-page .catalog-service-card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.catalog-detail-page .catalog-card-heading {
+    min-width: 0;
+    align-items: flex-start;
+}
+
+.catalog-detail-page .catalog-card-heading > div:last-child {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.catalog-detail-page .catalog-card-heading h2,
+.catalog-detail-page .catalog-card-heading p {
+    overflow-wrap: anywhere;
+}
+
+.catalog-detail-page .catalog-info-list,
+.catalog-detail-page .catalog-info-list > div {
+    min-width: 0;
+}
+
+.catalog-detail-page .catalog-info-list dd {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.catalog-detail-page .catalog-copy-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.catalog-detail-page .catalog-copy-summary-item {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.catalog-detail-page .catalog-copy-item {
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.catalog-detail-page .catalog-copy-information {
+    flex: 1 1 150px;
+    min-width: 0;
+}
+
+.catalog-detail-page .catalog-copy-information strong,
+.catalog-detail-page .catalog-copy-information span {
+    overflow-wrap: anywhere;
+}
+
+.catalog-detail-page .catalog-copy-status {
+    flex: 0 1 auto;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.catalog-detail-page .catalog-detail-course-item {
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.catalog-detail-page .catalog-detail-course-information {
+    flex: 1 1 140px;
+    min-width: 0;
+}
+
+.catalog-detail-page .catalog-detail-course-information strong,
+.catalog-detail-page .catalog-detail-course-information span {
+    overflow-wrap: anywhere;
+}
+
+.catalog-detail-page .catalog-course-classification {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.catalog-detail-page .catalog-description-content,
+.catalog-detail-page .catalog-muted,
+.catalog-detail-page .catalog-inline-empty p,
+.catalog-detail-page .catalog-inline-information p,
+.catalog-detail-page .catalog-section-description,
+.catalog-detail-page .catalog-service-notice p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.catalog-detail-page .catalog-service-form,
+.catalog-detail-page .catalog-form-group {
+    width: 100%;
+    min-width: 0;
+}
+
+.catalog-detail-page .catalog-form-group select,
+.catalog-detail-page .catalog-form-group textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.catalog-detail-page .catalog-service-actions {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    min-width: 0;
+}
+
+.catalog-detail-page .catalog-service-actions button,
+.catalog-detail-page .catalog-service-actions a {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.catalog-detail-page img,
+.catalog-detail-page svg {
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    .catalog-detail-page .catalog-container {
+        width: calc(100% - 32px);
+        padding-inline: 0;
+    }
+
+    .catalog-detail-page .catalog-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .catalog-detail-page .catalog-info-card,
+    .catalog-detail-page .catalog-service-card {
+        width: 100%;
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .catalog-detail-page .catalog-card-heading {
+        gap: 12px;
+    }
+
+    .catalog-detail-page .catalog-info-list > div {
+        grid-template-columns: minmax(105px, 0.8fr) minmax(0, 1.2fr);
+        gap: 12px;
+    }
+
+    .catalog-detail-page .catalog-service-actions button {
+        min-height: 46px;
+    }
+}
+
+@media (max-width: 480px) {
+    .catalog-detail-page .catalog-container {
+        width: calc(100% - 24px);
+    }
+
+    .catalog-detail-page .catalog-detail-grid {
+        gap: 14px;
+    }
+
+    .catalog-detail-page .catalog-info-card,
+    .catalog-detail-page .catalog-service-card {
+        padding: 17px;
+        border-radius: 14px;
+    }
+
+    .catalog-detail-page .catalog-card-heading {
+        gap: 10px;
+    }
+
+    .catalog-detail-page .catalog-card-heading-icon {
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+    }
+
+    .catalog-detail-page .catalog-info-list > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+    }
+
+    .catalog-detail-page .catalog-copy-summary {
+        gap: 8px;
+    }
+
+    .catalog-detail-page .catalog-copy-summary-item {
+        padding: 12px;
+    }
+
+    .catalog-detail-page .catalog-copy-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .catalog-detail-page .catalog-detail-course-item {
+        align-items: flex-start;
+    }
+
+    .catalog-detail-page .catalog-service-actions {
+        flex-direction: column;
+    }
+
+    .catalog-detail-page .catalog-service-actions button,
+    .catalog-detail-page .catalog-service-actions a {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 360px) {
+    .catalog-detail-page .catalog-container {
+        width: calc(100% - 20px);
+    }
+
+    .catalog-detail-page .catalog-info-card,
+    .catalog-detail-page .catalog-service-card {
+        padding: 14px;
+    }
+
+    .catalog-detail-page .catalog-card-heading h2 {
+        font-size: 1rem;
+    }
+
+    .catalog-detail-page .catalog-card-heading p {
+        font-size: 0.82rem;
+    }
+
+    .catalog-detail-page .catalog-copy-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .catalog-detail-page .catalog-form-group select,
+    .catalog-detail-page .catalog-form-group textarea {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 280px) {
+    .catalog-detail-page .catalog-container {
+        width: calc(100% - 16px);
+    }
+
+    .catalog-detail-page .catalog-info-card,
+    .catalog-detail-page .catalog-service-card {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .catalog-detail-page .catalog-card-heading {
+        gap: 8px;
+    }
+
+    .catalog-detail-page .catalog-card-heading-icon {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+    }
+
+    .catalog-detail-page .catalog-detail-course-item {
+        gap: 8px;
+    }
+
+    .catalog-detail-page .catalog-service-actions button {
+        padding-inline: 10px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Fim: ISPM-LIVRO-DETALHE-MOBILE-PRO-20261228 */

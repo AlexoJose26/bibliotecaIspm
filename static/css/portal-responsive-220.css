@@ -2623,3 +2623,463 @@
         z-index: 1090 !important;
     }
 }
+
+/* ==========================================================
+   ISPM-RESPONSIVE-GLOBAL-FINAL-20261228
+   CAMADA RESPONSIVA GLOBAL — BIBLIOTECA ISPM
+   Abrange todas as páginas e componentes.
+   ========================================================== */
+
+/* Base: impedir transbordamento horizontal. */
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    scroll-padding-top: 5rem;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+img, picture, video, canvas, svg, iframe {
+    max-width: 100%;
+}
+
+img, video {
+    height: auto;
+}
+
+main, section, article, aside, header, footer,
+.container, .container-fluid, .row,
+[class*="col-"], .card, .modal-content,
+form, fieldset {
+    min-width: 0;
+    max-width: 100%;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, label, a, span, td, th, li {
+    overflow-wrap: anywhere;
+}
+
+/* Formulários e controlos. */
+input, select, textarea, button {
+    max-width: 100%;
+    min-width: 0;
+    font: inherit;
+}
+
+input, select, textarea {
+    width: 100%;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button, .btn, [role="button"] {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.form-control, .form-select {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Tabelas: deslocamento dentro da própria tabela. */
+.table-responsive,
+.table-wrapper,
+.table-container,
+.data-table-wrapper {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    max-width: 100%;
+}
+
+pre, code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Grelhas e cartões. */
+.grid, .cards-grid, .stats-grid,
+.dashboard-grid, .catalog-grid,
+.books-grid, .form-grid {
+    min-width: 0;
+    max-width: 100%;
+}
+
+@media (max-width: 1000px) {
+    .container, .container-fluid {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .row > * {
+        min-width: 0;
+    }
+}
+
+/* Tablets e telemóveis. */
+@media (max-width: 768px) {
+    html, body {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    main, #conteudo, .page-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .container, .container-fluid {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .row {
+        row-gap: 12px;
+    }
+
+    .row > [class*="col-"] {
+        min-width: 0;
+    }
+
+    .stats-grid, .cards-grid, .dashboard-grid,
+    .catalog-grid, .books-grid, .form-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .card, .stat-card, .dashboard-card {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .modal-dialog {
+        width: calc(100% - 20px);
+        max-width: calc(100% - 20px);
+        margin: 10px auto;
+    }
+
+    .modal-content {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .table-responsive {
+        margin-bottom: 12px;
+    }
+
+    .form-actions, .card-actions, .page-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .form-actions > *, .card-actions > *,
+    .page-actions > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+/* Telemóveis estreitos. */
+@media (max-width: 560px) {
+    .container, .container-fluid {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    h1 {
+        font-size: clamp(1.15rem, 5vw, 1.8rem);
+    }
+
+    h2 {
+        font-size: clamp(1.05rem, 4.5vw, 1.5rem);
+    }
+
+    .btn, button {
+        max-width: 100%;
+    }
+
+    .form-actions, .page-actions {
+        align-items: stretch;
+    }
+
+    .form-actions .btn,
+    .page-actions .btn {
+        max-width: 100%;
+    }
+
+    .modal-dialog {
+        width: calc(100% - 16px);
+        max-width: calc(100% - 16px);
+    }
+}
+
+/* Telemóveis muito estreitos. */
+@media (max-width: 400px) {
+    .container, .container-fluid {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .card, .modal-content {
+        border-radius: 10px;
+    }
+
+    .form-group, .mb-3 {
+        min-width: 0;
+    }
+
+    .form-control, .form-select,
+    input, select, textarea {
+        font-size: 14px;
+    }
+
+    .btn, button {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .table-responsive table {
+        font-size: 12px;
+    }
+}
+
+/* 320px e inferiores. */
+@media (max-width: 320px) {
+    .container, .container-fluid {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    h1 {
+        font-size: 1.15rem;
+    }
+
+    h2 {
+        font-size: 1.05rem;
+    }
+
+    h3, h4 {
+        font-size: 0.95rem;
+    }
+
+    .card, .stat-card, .dashboard-card {
+        padding: 10px;
+    }
+
+    .btn, button {
+        font-size: 12px;
+        padding: 7px 8px;
+    }
+
+    .modal-dialog {
+        width: calc(100% - 10px);
+        max-width: calc(100% - 10px);
+        margin: 5px auto;
+    }
+
+    .table-responsive table {
+        font-size: 11px;
+    }
+}
+
+/* 260px e inferiores. */
+@media (max-width: 260px) {
+    .container, .container-fluid {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    .card, .stat-card, .dashboard-card,
+    .modal-content {
+        padding: 7px;
+        border-radius: 8px;
+    }
+
+    .btn, button {
+        padding: 6px;
+        font-size: 11px;
+    }
+
+    input, select, textarea,
+    .form-control, .form-select {
+        font-size: 12px;
+        padding: 6px;
+    }
+
+    .table-responsive {
+        font-size: 10px;
+    }
+
+    .pagination {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+    }
+}
+
+/* 220px e inferiores. */
+@media (max-width: 220px) {
+    html {
+        font-size: 12px;
+    }
+
+    body {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .container, .container-fluid,
+    main, #conteudo, .page-content {
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+    }
+
+    h1 {
+        font-size: 14px;
+        line-height: 1.3;
+    }
+
+    h2 {
+        font-size: 13px;
+    }
+
+    h3, h4, h5, h6 {
+        font-size: 12px;
+    }
+
+    .card, .stat-card, .dashboard-card,
+    .modal-content {
+        padding: 6px;
+        border-radius: 7px;
+    }
+
+    .btn, button {
+        min-height: 28px;
+        padding: 5px;
+        font-size: 10px;
+        line-height: 1.3;
+    }
+
+    input, select, textarea,
+    .form-control, .form-select {
+        min-height: 28px;
+        padding: 5px;
+        font-size: 11px;
+    }
+
+    .form-actions, .page-actions,
+    .card-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions > *, .page-actions > *,
+    .card-actions > * {
+        width: 100%;
+    }
+
+    .modal-dialog {
+        width: calc(100% - 6px);
+        max-width: calc(100% - 6px);
+        margin: 3px auto;
+    }
+
+    .table-responsive {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 2px;
+    }
+
+    .pagination > * {
+        min-width: 0;
+        padding: 3px;
+    }
+
+    .breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        font-size: 10px;
+    }
+
+    .dropdown-menu {
+        max-width: calc(100vw - 8px);
+        overflow-wrap: anywhere;
+    }
+
+    .row {
+        --bs-gutter-x: 0.35rem;
+    }
+}
+
+/* Ecrãs abaixo de 180px: manter leitura e acesso aos controlos. */
+@media (max-width: 180px) {
+    body {
+        font-size: 10px;
+    }
+
+    .container, .container-fluid,
+    main, #conteudo, .page-content {
+        padding-left: 3px !important;
+        padding-right: 3px !important;
+    }
+
+    .card, .modal-content {
+        padding: 4px;
+    }
+
+    .btn, button {
+        font-size: 9px;
+        padding: 4px;
+    }
+
+    input, select, textarea {
+        font-size: 10px;
+    }
+
+    .modal-dialog {
+        width: calc(100% - 4px);
+        max-width: calc(100% - 4px);
+        margin: 2px auto;
+    }
+}
+
+/* Respeitar utilizadores que preferem movimento reduzido. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

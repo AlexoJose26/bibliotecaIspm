@@ -1,0 +1,1856 @@
+/* ==========================================================
+   FICHA DE EMPRÉSTIMO — BIBLIOTECA ISPM
+   ISPM-FICHA-EMPRESTIMO-20261224
+   ========================================================== */
+
+body.ficha-emprestimo-page {
+  --ficha-wine: #351333;
+  --ficha-primary: #70243d;
+  --ficha-dark: #4b172d;
+  --ficha-gold: #d6b477;
+  --ficha-text: #35232c;
+  --ficha-muted: #786b73;
+  --ficha-border: #eadfe5;
+  --ficha-soft: #faf6f8;
+  --ficha-white: #fff;
+  background: #f7f4f6;
+}
+
+body.ficha-emprestimo-page .site-header {
+  transition: transform .25s ease;
+}
+
+body.ficha-emprestimo-page .site-header.ficha-nav-hidden {
+  transform: translateY(-110%);
+}
+
+.ficha-emprestimo-page .ficha-emprestimo-page {
+  width: min(1080px, calc(100% - 36px));
+  margin: 32px auto 55px;
+  color: var(--ficha-text);
+  font-family: inherit;
+}
+
+.ficha-emprestimo-page .ficha-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ficha-emprestimo-page .ficha-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: .84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.ficha-emprestimo-page .ficha-btn-secondary {
+  color: var(--ficha-primary);
+  background: #fff;
+  border: 1px solid var(--ficha-border);
+}
+
+.ficha-emprestimo-page .ficha-btn-primary {
+  color: #fff;
+  background: var(--ficha-primary);
+  border: 1px solid var(--ficha-primary);
+}
+
+.ficha-emprestimo-page .ficha-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(.96);
+}
+
+.ficha-emprestimo-page .ficha-card {
+  overflow: hidden;
+  background: var(--ficha-white);
+  border: 1px solid var(--ficha-border);
+  border-radius: 14px;
+  box-shadow: 0 12px 35px rgba(53, 19, 51, .07);
+}
+
+.ficha-emprestimo-page .ficha-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 28px 32px;
+  background: linear-gradient(135deg, #fff 0%, #faf5f8 100%);
+  border-bottom: 1px solid var(--ficha-border);
+}
+
+.ficha-emprestimo-page .ficha-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.ficha-emprestimo-page .ficha-brand-logo {
+  width: 76px;
+  height: 66px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.ficha-emprestimo-page .ficha-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ficha-emprestimo-page .ficha-brand-text strong {
+  color: var(--ficha-wine);
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+.ficha-emprestimo-page .ficha-brand-text span {
+  color: var(--ficha-muted);
+  font-size: .78rem;
+}
+
+.ficha-emprestimo-page .ficha-brand-text small {
+  color: var(--ficha-muted);
+  font-size: .72rem;
+}
+
+.ficha-emprestimo-page .ficha-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 7px;
+}
+
+.ficha-emprestimo-page .ficha-eyebrow {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 30px;
+  color: var(--ficha-primary);
+  background: #f1e6ec;
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.ficha-emprestimo-page .ficha-heading h1 {
+  margin: 0;
+  color: var(--ficha-wine);
+  font-size: 1.35rem;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.ficha-emprestimo-page .ficha-reference {
+  color: var(--ficha-muted);
+  font-size: .76rem;
+  font-weight: 650;
+}
+
+.ficha-emprestimo-page .ficha-body {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  padding: 25px 32px 30px;
+}
+
+.ficha-emprestimo-page .ficha-summary {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 12px;
+  padding: 15px;
+  background: var(--ficha-soft);
+  border: 1px solid var(--ficha-border);
+  border-radius: 10px;
+}
+
+.ficha-emprestimo-page .ficha-summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ficha-emprestimo-page .ficha-summary-item > span {
+  color: var(--ficha-muted);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+.ficha-emprestimo-page .ficha-summary-item > strong {
+  color: var(--ficha-text);
+  font-size: .86rem;
+  font-weight: 800;
+}
+
+.ficha-emprestimo-page .ficha-status {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 30px;
+  font-size: .72rem !important;
+}
+
+.ficha-emprestimo-page .ficha-status-approved,
+.ficha-emprestimo-page .ficha-status-completed {
+  color: #286449 !important;
+  background: #e8f4ed;
+}
+
+.ficha-emprestimo-page .ficha-status-rejected {
+  color: #8a3546 !important;
+  background: #f8e9ed;
+}
+
+.ficha-emprestimo-page .ficha-section {
+  padding: 17px;
+  background: #fff;
+  border: 1px solid var(--ficha-border);
+  border-radius: 11px;
+}
+
+.ficha-emprestimo-page .ficha-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 15px;
+  padding-bottom: 12px;
+  color: var(--ficha-wine);
+  border-bottom: 1px solid var(--ficha-border);
+  font-size: .91rem;
+  font-weight: 800;
+}
+
+.ficha-emprestimo-page .ficha-section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 31px;
+  border-radius: 8px;
+  color: var(--ficha-primary);
+  background: #f4eaf0;
+  font-size: .95rem;
+}
+
+.ficha-emprestimo-page .ficha-reader {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr);
+  gap: 17px;
+  align-items: center;
+}
+
+.ficha-emprestimo-page .ficha-reader-photo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ficha-emprestimo-page .ficha-reader-photo,
+.ficha-emprestimo-page .ficha-reader-placeholder {
+  width: 88px;
+  height: 88px;
+  border-radius: 11px;
+  object-fit: cover;
+}
+
+.ficha-emprestimo-page .ficha-reader-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--ficha-primary);
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.ficha-emprestimo-page .ficha-reader-info,
+.ficha-emprestimo-page .ficha-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ficha-emprestimo-page .ficha-info-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 57px;
+  padding: 10px 12px;
+  background: #fcfafb;
+  border: 1px solid #f0e8ed;
+  border-radius: 8px;
+}
+
+.ficha-emprestimo-page .ficha-info-item > span {
+  color: var(--ficha-muted);
+  font-size: .69rem;
+  font-weight: 650;
+}
+
+.ficha-emprestimo-page .ficha-info-item > strong {
+  overflow-wrap: anywhere;
+  color: var(--ficha-text);
+  font-size: .81rem;
+  font-weight: 750;
+}
+
+.ficha-emprestimo-page .ficha-info-full {
+  grid-column: 1 / -1;
+}
+
+.ficha-emprestimo-page .ficha-book-title {
+  color: var(--ficha-primary) !important;
+  font-size: .94rem !important;
+}
+
+.ficha-emprestimo-page .ficha-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  color: var(--ficha-text);
+  background: var(--ficha-soft);
+  border: 1px solid var(--ficha-border);
+  border-left: 3px solid var(--ficha-gold);
+  border-radius: 8px;
+  font-size: .79rem;
+}
+
+.ficha-emprestimo-page .ficha-notice strong {
+  display: block;
+  color: var(--ficha-primary);
+  margin-bottom: 4px;
+}
+
+.ficha-emprestimo-page .ficha-notice p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.ficha-emprestimo-page .ficha-notice-success {
+  align-items: center;
+  color: #286449;
+  background: #f0f7f2;
+  border-color: #dcece1;
+}
+
+.ficha-emprestimo-page .ficha-declaration {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px 16px;
+  color: var(--ficha-text);
+  background: var(--ficha-soft);
+  border: 1px solid var(--ficha-border);
+  border-left: 3px solid var(--ficha-primary);
+  border-radius: 9px;
+  font-size: .78rem;
+  line-height: 1.6;
+}
+
+.ficha-emprestimo-page .ficha-declaration > i {
+  color: var(--ficha-primary);
+  font-size: 1rem;
+}
+
+.ficha-emprestimo-page .ficha-declaration p {
+  margin: 0;
+}
+
+.ficha-emprestimo-page .ficha-signatures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+  padding: 15px 10px 8px;
+}
+
+.ficha-emprestimo-page .ficha-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.ficha-emprestimo-page .ficha-signature > span {
+  color: var(--ficha-muted);
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+.ficha-emprestimo-page .ficha-signature-line {
+  width: 85%;
+  margin-top: 23px;
+  border-top: 1px solid var(--ficha-primary);
+}
+
+.ficha-emprestimo-page .ficha-signature > strong {
+  color: var(--ficha-text);
+  font-size: .73rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.ficha-emprestimo-page .ficha-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 17px 20px;
+  background: #faf6f8;
+  border-top: 1px solid var(--ficha-border);
+  text-align: center;
+}
+
+.ficha-emprestimo-page .ficha-footer strong {
+  color: var(--ficha-primary);
+  font-size: .82rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.ficha-emprestimo-page .ficha-footer span,
+.ficha-emprestimo-page .ficha-footer small {
+  color: var(--ficha-muted);
+  font-size: .68rem;
+}
+
+@media (max-width: 700px) {
+  .ficha-emprestimo-page .ficha-emprestimo-page {
+    width: calc(100% - 22px);
+    margin-top: 20px;
+  }
+
+  .ficha-emprestimo-page .ficha-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 21px;
+    gap: 18px;
+  }
+
+  .ficha-emprestimo-page .ficha-heading {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .ficha-emprestimo-page .ficha-body {
+    padding: 17px;
+    gap: 14px;
+  }
+
+  .ficha-emprestimo-page .ficha-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ficha-emprestimo-page .ficha-summary-item:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .ficha-emprestimo-page .ficha-actions {
+    align-items: stretch;
+  }
+
+  .ficha-emprestimo-page .ficha-btn {
+    padding: 9px 10px;
+    font-size: .75rem;
+  }
+
+  .ficha-emprestimo-page .ficha-brand-logo {
+    width: 60px;
+    height: 55px;
+  }
+
+  .ficha-emprestimo-page .ficha-brand-text strong {
+    font-size: .96rem;
+  }
+
+  .ficha-emprestimo-page .ficha-brand-text span {
+    font-size: .69rem;
+  }
+
+  .ficha-emprestimo-page .ficha-heading h1 {
+    font-size: 1.15rem;
+  }
+
+  .ficha-emprestimo-page .ficha-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .ficha-emprestimo-page .ficha-summary-item:first-child {
+    grid-column: auto;
+  }
+
+  .ficha-emprestimo-page .ficha-reader {
+    grid-template-columns: 1fr;
+  }
+
+  .ficha-emprestimo-page .ficha-reader-photo-wrap {
+    justify-content: flex-start;
+  }
+
+  .ficha-emprestimo-page .ficha-reader-info,
+  .ficha-emprestimo-page .ficha-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ficha-emprestimo-page .ficha-info-full {
+    grid-column: auto;
+  }
+
+  .ficha-emprestimo-page .ficha-signatures {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body.ficha-emprestimo-page {
+    background: #fff !important;
+  }
+
+  body.ficha-emprestimo-page .site-header,
+  body.ficha-emprestimo-page .ficha-actions {
+    display: none !important;
+  }
+
+  .ficha-emprestimo-page .ficha-emprestimo-page {
+    width: 100%;
+    margin: 0;
+  }
+
+  .ficha-emprestimo-page .ficha-card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .ficha-emprestimo-page .ficha-header,
+  .ficha-emprestimo-page .ficha-section,
+  .ficha-emprestimo-page .ficha-summary,
+  .ficha-emprestimo-page .ficha-declaration,
+  .ficha-emprestimo-page .ficha-notice {
+    break-inside: avoid;
+  }
+
+  .ficha-emprestimo-page .ficha-section-title {
+    break-after: avoid;
+  }
+}
+
+/* ==========================================================
+   CABEÇALHO INSTITUCIONAL CENTRALIZADO
+   ISPM-CABECALHO-CENTRALIZADO-20261224
+   ========================================================== */
+
+.ficha-emprestimo-page .ficha-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 19px;
+    padding: 34px 28px 30px;
+    text-align: center;
+}
+
+.ficha-emprestimo-page .ficha-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    text-align: center;
+}
+
+.ficha-emprestimo-page .ficha-brand-logo {
+    display: block;
+    width: 100px;
+    height: 76px;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+.ficha-emprestimo-page .ficha-brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    text-align: center;
+}
+
+.ficha-emprestimo-page .ficha-brand-text strong {
+    color: var(--ficha-wine);
+    font-size: 1.15rem;
+    font-weight: 850;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.ficha-emprestimo-page .ficha-brand-text span {
+    color: var(--ficha-text);
+    font-size: .82rem;
+    font-weight: 650;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.ficha-emprestimo-page .ficha-brand-text small {
+    color: var(--ficha-muted);
+    font-size: .74rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.ficha-emprestimo-page .ficha-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    text-align: center;
+}
+
+.ficha-emprestimo-page .ficha-eyebrow {
+    margin: 0 auto;
+    justify-content: center;
+}
+
+.ficha-emprestimo-page .ficha-heading h1 {
+    margin: 0;
+    color: var(--ficha-wine);
+    font-size: 1.65rem;
+    font-weight: 850;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.ficha-emprestimo-page .ficha-reference {
+    display: block;
+    margin: 0 auto;
+    padding: 6px 13px;
+    color: var(--ficha-primary);
+    background: #f4eaf0;
+    border: 1px solid var(--ficha-border);
+    border-radius: 30px;
+    font-size: .78rem;
+    font-weight: 750;
+    text-align: center;
+}
+
+/* Separador institucional discreto */
+.ficha-emprestimo-page .ficha-heading::before {
+    content: "";
+    display: block;
+    width: 54px;
+    height: 2px;
+    margin-bottom: 2px;
+    background: var(--ficha-gold);
+    border-radius: 5px;
+}
+
+@media (max-width: 700px) {
+    .ficha-emprestimo-page .ficha-header {
+        align-items: center;
+        padding: 25px 17px 23px;
+        gap: 16px;
+    }
+
+    .ficha-emprestimo-page .ficha-brand,
+    .ficha-emprestimo-page .ficha-brand-text,
+    .ficha-emprestimo-page .ficha-heading {
+        align-items: center;
+        text-align: center;
+    }
+
+    .ficha-emprestimo-page .ficha-brand-logo {
+        width: 86px;
+        height: 66px;
+    }
+
+    .ficha-emprestimo-page .ficha-heading h1 {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .ficha-emprestimo-page .ficha-header {
+        padding: 22px 13px;
+        gap: 14px;
+    }
+
+    .ficha-emprestimo-page .ficha-brand-logo {
+        width: 76px;
+        height: 59px;
+    }
+
+    .ficha-emprestimo-page .ficha-brand-text strong {
+        font-size: 1.02rem;
+    }
+
+    .ficha-emprestimo-page .ficha-brand-text span {
+        font-size: .74rem;
+    }
+
+    .ficha-emprestimo-page .ficha-brand-text small {
+        font-size: .68rem;
+    }
+
+    .ficha-emprestimo-page .ficha-heading h1 {
+        font-size: 1.25rem;
+    }
+}
+
+@media print {
+    .ficha-emprestimo-page .ficha-header {
+        align-items: center;
+        text-align: center;
+    }
+
+    .ficha-emprestimo-page .ficha-brand,
+    .ficha-emprestimo-page .ficha-brand-text,
+    .ficha-emprestimo-page .ficha-heading {
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* ISPM-FICHA-EMPRESTIMO-MOBILE-180-20261228 */
+
+/* Evitar transbordamentos na ficha */
+.ficha-emprestimo-page,
+.ficha-emprestimo-page *,
+.ficha-card,
+.ficha-card * {
+    box-sizing: border-box;
+}
+
+.ficha-emprestimo-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+}
+
+.ficha-card {
+    width: min(100%, 1000px);
+    max-width: 100%;
+    min-width: 0;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ficha-header,
+.ficha-brand,
+.ficha-brand-text,
+.ficha-heading,
+.ficha-body,
+.ficha-section,
+.ficha-reader,
+.ficha-reader-info,
+.ficha-info-grid,
+.ficha-summary,
+.ficha-signatures {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.ficha-info-item,
+.ficha-summary-item,
+.ficha-signature {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.ficha-info-item strong,
+.ficha-summary-item strong,
+.ficha-reader-info strong,
+.ficha-signature strong {
+    display: block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Tablets e telemóveis */
+@media (max-width: 760px) {
+
+    .ficha-emprestimo-page {
+        padding: 12px !important;
+    }
+
+    .ficha-actions {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        width: 100% !important;
+        gap: 8px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .ficha-btn {
+        flex: 1 1 140px !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        justify-content: center !important;
+        text-align: center !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        padding: 10px 9px !important;
+        font-size: 12px !important;
+    }
+
+    .ficha-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 10px !important;
+        overflow: hidden !important;
+    }
+
+    .ficha-header {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 16px !important;
+        padding: 20px 16px !important;
+    }
+
+    .ficha-brand {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+    }
+
+    .ficha-brand-logo {
+        flex: 0 0 48px !important;
+        width: 48px !important;
+        height: 48px !important;
+        max-width: 48px !important;
+        object-fit: contain !important;
+    }
+
+    .ficha-brand-text {
+        display: flex !important;
+        flex-direction: column !important;
+        min-width: 0 !important;
+        gap: 3px !important;
+    }
+
+    .ficha-brand-text strong {
+        font-size: 16px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .ficha-brand-text span {
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .ficha-brand-text small {
+        font-size: 9px !important;
+        line-height: 1.4 !important;
+    }
+
+    .ficha-heading {
+        text-align: left !important;
+    }
+
+    .ficha-heading h1 {
+        font-size: clamp(19px, 5vw, 25px) !important;
+        line-height: 1.2 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .ficha-reference,
+    .ficha-eyebrow {
+        font-size: 11px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .ficha-body {
+        padding: 16px !important;
+    }
+
+    .ficha-summary {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    .ficha-summary-item {
+        min-width: 0 !important;
+        padding: 10px !important;
+    }
+
+    .ficha-summary-item:last-child {
+        grid-column: 1 / -1 !important;
+    }
+
+    .ficha-summary-item span,
+    .ficha-info-item span {
+        display: block !important;
+        font-size: 10px !important;
+        line-height: 1.4 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .ficha-summary-item strong,
+    .ficha-info-item strong {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+        margin-top: 4px !important;
+    }
+
+    .ficha-section {
+        margin-top: 20px !important;
+    }
+
+    .ficha-section-title {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        font-size: 14px !important;
+        line-height: 1.35 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .ficha-section-icon {
+        flex: 0 0 auto !important;
+    }
+
+    .ficha-reader {
+        display: grid !important;
+        grid-template-columns: 64px minmax(0, 1fr) !important;
+        gap: 12px !important;
+        align-items: start !important;
+    }
+
+    .ficha-reader-photo-wrap {
+        width: 64px !important;
+        max-width: 64px !important;
+        min-width: 0 !important;
+    }
+
+    .ficha-reader-photo,
+    .ficha-reader-placeholder {
+        width: 64px !important;
+        height: 64px !important;
+        max-width: 100% !important;
+        object-fit: cover !important;
+    }
+
+    .ficha-reader-info,
+    .ficha-info-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    .ficha-info-full {
+        grid-column: 1 / -1 !important;
+    }
+
+    .ficha-info-item {
+        min-width: 0 !important;
+        padding: 10px !important;
+    }
+
+    .ficha-book-title {
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+    }
+
+    .ficha-notice {
+        min-width: 0 !important;
+        padding: 12px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .ficha-notice p {
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .ficha-declaration {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+        padding: 12px !important;
+    }
+
+    .ficha-declaration p {
+        min-width: 0 !important;
+        font-size: 11px !important;
+        line-height: 1.5 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .ficha-signatures {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 18px !important;
+    }
+
+    .ficha-signature {
+        min-width: 0 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .ficha-signature strong {
+        font-size: 11px !important;
+    }
+
+    .ficha-footer {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 5px !important;
+        padding: 14px !important;
+        text-align: center !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .ficha-footer span,
+    .ficha-footer small {
+        font-size: 10px !important;
+    }
+}
+
+/* Telemóveis estreitos */
+@media (max-width: 360px) {
+
+    .ficha-emprestimo-page {
+        padding: 7px !important;
+    }
+
+    .ficha-actions {
+        gap: 5px !important;
+    }
+
+    .ficha-btn {
+        flex-basis: 100% !important;
+        width: 100% !important;
+        padding: 9px 7px !important;
+        font-size: 11px !important;
+    }
+
+    .ficha-header {
+        padding: 14px 10px !important;
+        gap: 12px !important;
+    }
+
+    .ficha-brand-logo {
+        flex-basis: 38px !important;
+        width: 38px !important;
+        height: 38px !important;
+    }
+
+    .ficha-brand-text strong {
+        font-size: 14px !important;
+    }
+
+    .ficha-brand-text span {
+        font-size: 9px !important;
+    }
+
+    .ficha-brand-text small {
+        font-size: 8px !important;
+    }
+
+    .ficha-heading h1 {
+        font-size: 19px !important;
+    }
+
+    .ficha-body {
+        padding: 10px !important;
+    }
+
+    .ficha-summary {
+        gap: 5px !important;
+    }
+
+    .ficha-summary-item {
+        padding: 7px 6px !important;
+    }
+
+    .ficha-summary-item span,
+    .ficha-info-item span {
+        font-size: 9px !important;
+    }
+
+    .ficha-summary-item strong,
+    .ficha-info-item strong {
+        font-size: 10px !important;
+    }
+
+    .ficha-section {
+        margin-top: 16px !important;
+    }
+
+    .ficha-section-title {
+        font-size: 12px !important;
+    }
+
+    .ficha-reader {
+        grid-template-columns: 46px minmax(0, 1fr) !important;
+        gap: 7px !important;
+    }
+
+    .ficha-reader-photo-wrap,
+    .ficha-reader-photo,
+    .ficha-reader-placeholder {
+        width: 46px !important;
+        height: 46px !important;
+    }
+
+    .ficha-reader-info,
+    .ficha-info-grid {
+        gap: 5px !important;
+    }
+
+    .ficha-info-item {
+        padding: 7px 5px !important;
+    }
+
+    .ficha-declaration {
+        padding: 9px !important;
+    }
+
+    .ficha-declaration p {
+        font-size: 10px !important;
+    }
+
+    .ficha-signatures {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 16px !important;
+    }
+
+    .ficha-footer {
+        padding: 11px 8px !important;
+    }
+}
+
+/* Ecrãs extremamente estreitos: 180px */
+@media (max-width: 220px) {
+
+    .ficha-emprestimo-page {
+        padding: 4px !important;
+    }
+
+    .ficha-header {
+        padding: 10px 7px !important;
+        gap: 9px !important;
+    }
+
+    .ficha-brand {
+        gap: 6px !important;
+    }
+
+    .ficha-brand-logo {
+        flex-basis: 30px !important;
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    .ficha-brand-text strong {
+        font-size: 11px !important;
+    }
+
+    .ficha-brand-text span {
+        font-size: 8px !important;
+    }
+
+    .ficha-brand-text small {
+        font-size: 7px !important;
+    }
+
+    .ficha-heading h1 {
+        font-size: 16px !important;
+    }
+
+    .ficha-body {
+        padding: 7px !important;
+    }
+
+    .ficha-summary,
+    .ficha-reader-info,
+    .ficha-info-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .ficha-summary-item:last-child,
+    .ficha-info-full {
+        grid-column: auto !important;
+    }
+
+    .ficha-reader {
+        grid-template-columns: 34px minmax(0, 1fr) !important;
+        gap: 5px !important;
+    }
+
+    .ficha-reader-photo-wrap,
+    .ficha-reader-photo,
+    .ficha-reader-placeholder {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .ficha-section-title {
+        font-size: 11px !important;
+        gap: 5px !important;
+    }
+
+    .ficha-summary-item,
+    .ficha-info-item {
+        padding: 6px 5px !important;
+    }
+
+    .ficha-summary-item span,
+    .ficha-info-item span {
+        font-size: 8px !important;
+    }
+
+    .ficha-summary-item strong,
+    .ficha-info-item strong {
+        font-size: 9px !important;
+    }
+
+    .ficha-declaration {
+        padding: 7px !important;
+    }
+
+    .ficha-declaration p {
+        font-size: 9px !important;
+    }
+
+    .ficha-signature strong {
+        font-size: 9px !important;
+    }
+
+    .ficha-footer {
+        padding: 9px 6px !important;
+    }
+
+    .ficha-footer span,
+    .ficha-footer small {
+        font-size: 8px !important;
+    }
+}
+
+/* ISPM-FICHA-CARDS-RESPONSIVE-180-20261228 */
+
+/* Estrutura geral dos cartões */
+.ficha-emprestimo-page .ficha-summary,
+.ficha-emprestimo-page .ficha-info-grid,
+.ficha-emprestimo-page .ficha-reader-info {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+
+.ficha-emprestimo-page .ficha-summary-item,
+.ficha-emprestimo-page .ficha-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 64px !important;
+    height: auto !important;
+    padding: 12px !important;
+    gap: 5px !important;
+    border: 1px solid rgba(112, 36, 61, .13) !important;
+    border-radius: 9px !important;
+    background: #fff !important;
+    box-shadow: 0 2px 8px rgba(53, 19, 51, .045) !important;
+    overflow: hidden !important;
+}
+
+.ficha-emprestimo-page .ficha-summary-item span,
+.ficha-emprestimo-page .ficha-info-item span {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    color: #766873 !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+}
+
+.ficha-emprestimo-page .ficha-summary-item strong,
+.ficha-emprestimo-page .ficha-info-item strong {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    color: #351333 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.45 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+}
+
+.ficha-emprestimo-page .ficha-info-full {
+    grid-column: 1 / -1 !important;
+}
+
+.ficha-emprestimo-page .ficha-summary-item:last-child {
+    grid-column: 1 / -1 !important;
+}
+
+/* Estado do empréstimo */
+.ficha-emprestimo-page .ficha-status {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 5px 9px !important;
+    border-radius: 20px !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Identificação do leitor */
+.ficha-emprestimo-page .ficha-reader {
+    display: grid !important;
+    grid-template-columns: 68px minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.ficha-emprestimo-page .ficha-reader-photo-wrap {
+    width: 68px !important;
+    min-width: 0 !important;
+    max-width: 68px !important;
+}
+
+.ficha-emprestimo-page .ficha-reader-photo,
+.ficha-emprestimo-page .ficha-reader-placeholder {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 68px !important;
+    height: 68px !important;
+    max-width: 100% !important;
+    border-radius: 9px !important;
+    object-fit: cover !important;
+}
+
+.ficha-emprestimo-page .ficha-reader-info {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+/* Secções e títulos */
+.ficha-emprestimo-page .ficha-section {
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+.ficha-emprestimo-page .ficha-section-title {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere !important;
+}
+
+.ficha-emprestimo-page .ficha-section-title > span:last-child {
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Adaptação progressiva */
+@media (max-width: 500px) {
+    .ficha-emprestimo-page .ficha-summary,
+    .ficha-emprestimo-page .ficha-info-grid,
+    .ficha-emprestimo-page .ficha-reader-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-summary-item,
+    .ficha-emprestimo-page .ficha-info-item {
+        min-height: 58px !important;
+        padding: 9px !important;
+        border-radius: 8px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-summary-item span,
+    .ficha-emprestimo-page .ficha-info-item span {
+        font-size: 10px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-summary-item strong,
+    .ficha-emprestimo-page .ficha-info-item strong {
+        font-size: 11px !important;
+    }
+}
+
+/* Cartões em telemóveis pequenos */
+@media (max-width: 360px) {
+    .ficha-emprestimo-page .ficha-summary,
+    .ficha-emprestimo-page .ficha-info-grid,
+    .ficha-emprestimo-page .ficha-reader-info {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 6px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-summary-item,
+    .ficha-emprestimo-page .ficha-info-item {
+        min-height: 0 !important;
+        padding: 9px 10px !important;
+        border-radius: 7px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-summary-item:last-child,
+    .ficha-emprestimo-page .ficha-info-full {
+        grid-column: auto !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader {
+        grid-template-columns: 46px minmax(0, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader-photo-wrap,
+    .ficha-emprestimo-page .ficha-reader-photo,
+    .ficha-emprestimo-page .ficha-reader-placeholder {
+        width: 46px !important;
+        height: 46px !important;
+    }
+}
+
+/* Ecrãs de 180px a 220px */
+@media (max-width: 220px) {
+    .ficha-emprestimo-page .ficha-summary,
+    .ficha-emprestimo-page .ficha-info-grid,
+    .ficha-emprestimo-page .ficha-reader-info {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 5px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-summary-item,
+    .ficha-emprestimo-page .ficha-info-item {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        padding: 7px !important;
+        border-radius: 6px !important;
+        gap: 3px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-summary-item span,
+    .ficha-emprestimo-page .ficha-info-item span {
+        font-size: 9px !important;
+        line-height: 1.35 !important;
+    }
+
+    .ficha-emprestimo-page .ficha-summary-item strong,
+    .ficha-emprestimo-page .ficha-info-item strong {
+        font-size: 10px !important;
+        line-height: 1.4 !important;
+    }
+
+    .ficha-emprestimo-page .ficha-status {
+        padding: 4px 6px !important;
+        font-size: 9px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader {
+        grid-template-columns: 34px minmax(0, 1fr) !important;
+        gap: 6px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader-photo-wrap,
+    .ficha-emprestimo-page .ficha-reader-photo,
+    .ficha-emprestimo-page .ficha-reader-placeholder {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-section-title {
+        font-size: 10px !important;
+    }
+}
+
+/* ISPM-LEITOR-OBSERVACOES-MOBILE-20261228 */
+
+/* IDENTIFICAÇÃO DO LEITOR */
+.ficha-emprestimo-page .ficha-reader {
+    display: grid !important;
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 14px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.ficha-emprestimo-page .ficha-reader-photo-wrap {
+    width: 76px !important;
+    max-width: 76px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+.ficha-emprestimo-page .ficha-reader-photo,
+.ficha-emprestimo-page .ficha-reader-placeholder {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 76px !important;
+    height: 76px !important;
+    max-width: 100% !important;
+    border-radius: 10px !important;
+    object-fit: cover !important;
+}
+
+.ficha-emprestimo-page .ficha-reader-info {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-content: start !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.ficha-emprestimo-page .ficha-reader-info .ficha-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 9px 10px !important;
+    gap: 4px !important;
+    overflow: hidden !important;
+    border-radius: 8px !important;
+}
+
+.ficha-emprestimo-page .ficha-reader-info .ficha-info-item span {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+}
+
+.ficha-emprestimo-page .ficha-reader-info .ficha-info-item strong {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+
+/* OBSERVAÇÕES */
+.ficha-emprestimo-page .ficha-section .ficha-notice:not(.ficha-notice-success) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-top: 12px !important;
+    padding: 13px 14px !important;
+    gap: 9px !important;
+    border-radius: 9px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+.ficha-emprestimo-page .ficha-notice:not(.ficha-notice-success) > strong {
+    display: flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere !important;
+}
+
+.ficha-emprestimo-page .ficha-notice:not(.ficha-notice-success) > strong i {
+    flex: 0 0 auto !important;
+}
+
+.ficha-emprestimo-page .ficha-notice:not(.ficha-notice-success) > p {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.65 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+    .ficha-emprestimo-page .ficha-reader {
+        grid-template-columns: 54px minmax(0, 1fr) !important;
+        gap: 9px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader-photo-wrap,
+    .ficha-emprestimo-page .ficha-reader-photo,
+    .ficha-emprestimo-page .ficha-reader-placeholder {
+        width: 54px !important;
+        height: 54px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader-info {
+        gap: 6px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader-info .ficha-info-item {
+        padding: 8px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-notice:not(.ficha-notice-success) {
+        padding: 11px !important;
+        gap: 7px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-notice:not(.ficha-notice-success) > p {
+        font-size: 11px !important;
+        line-height: 1.55 !important;
+    }
+}
+
+/* TELEMÓVEIS MUITO PEQUENOS */
+@media (max-width: 360px) {
+    .ficha-emprestimo-page .ficha-reader {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader-photo-wrap,
+    .ficha-emprestimo-page .ficha-reader-photo,
+    .ficha-emprestimo-page .ficha-reader-placeholder {
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader-info {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 5px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader-info .ficha-info-item {
+        padding: 8px 9px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader-info .ficha-info-item span {
+        font-size: 9px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader-info .ficha-info-item strong {
+        font-size: 11px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-notice:not(.ficha-notice-success) {
+        padding: 9px !important;
+        gap: 6px !important;
+        border-radius: 7px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-notice:not(.ficha-notice-success) > strong {
+        font-size: 11px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-notice:not(.ficha-notice-success) > p {
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+    }
+}
+
+/* ECRÃS DE 180px */
+@media (max-width: 220px) {
+    .ficha-emprestimo-page .ficha-reader {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 7px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader-photo-wrap,
+    .ficha-emprestimo-page .ficha-reader-photo,
+    .ficha-emprestimo-page .ficha-reader-placeholder {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader-info {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 5px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader-info .ficha-info-item {
+        padding: 7px !important;
+        border-radius: 6px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader-info .ficha-info-item span {
+        font-size: 8px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-reader-info .ficha-info-item strong {
+        font-size: 10px !important;
+        line-height: 1.4 !important;
+    }
+
+    .ficha-emprestimo-page .ficha-notice:not(.ficha-notice-success) {
+        padding: 8px !important;
+        margin-top: 8px !important;
+        gap: 5px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-notice:not(.ficha-notice-success) > strong {
+        font-size: 10px !important;
+    }
+
+    .ficha-emprestimo-page .ficha-notice:not(.ficha-notice-success) > p {
+        font-size: 9px !important;
+        line-height: 1.5 !important;
+    }
+}
+
+/* ISPM-FICHA-NAVBAR-WINE-TRANSLUCENT-20261228 */
+
+/* Navbar com identidade visual ISPM */
+body:has(.ficha-emprestimo-page) .site-header,
+body:has(.ficha-emprestimo-page) .site-header.is-compact {
+    background: rgba(53, 19, 51, 0.82) !important;
+    background-color: rgba(53, 19, 51, 0.82) !important;
+    background-image: none !important;
+    border-bottom: 1px solid rgba(214, 180, 119, 0.18) !important;
+    box-shadow: 0 4px 18px rgba(30, 10, 29, 0.12) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(125%) !important;
+    backdrop-filter: blur(12px) saturate(125%) !important;
+}
+
+/* Manter os elementos internos transparentes */
+body:has(.ficha-emprestimo-page) .site-header .header-inner,
+body:has(.ficha-emprestimo-page) .site-header .header-content,
+body:has(.ficha-emprestimo-page) .site-header .navbar-container {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+
+/* Evitar faixas adicionais */
+body:has(.ficha-emprestimo-page) .site-header::before,
+body:has(.ficha-emprestimo-page) .site-header::after {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Texto e ícones da navbar */
+body:has(.ficha-emprestimo-page) .site-header,
+body:has(.ficha-emprestimo-page) .site-header .brand-text,
+body:has(.ficha-emprestimo-page) .site-header .brand-text span,
+body:has(.ficha-emprestimo-page) .site-header .brand-copy,
+body:has(.ficha-emprestimo-page) .site-header .brand-copy span,
+body:has(.ficha-emprestimo-page) .site-header .nav-link,
+body:has(.ficha-emprestimo-page) .site-header .nav-link i,
+body:has(.ficha-emprestimo-page) .site-header .menu-toggle,
+body:has(.ficha-emprestimo-page) .site-header .menu-toggle i {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
+
+/* Preservar o fundo dos menus suspensos */
+body:has(.ficha-emprestimo-page) .site-header .nav-dropdown-menu,
+body:has(.ficha-emprestimo-page) .site-header .header-user-dropdown {
+    background: #fff !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+@media (max-width: 760px) {
+    body:has(.ficha-emprestimo-page) .site-header,
+    body:has(.ficha-emprestimo-page) .site-header.is-compact {
+        background: rgba(53, 19, 51, 0.86) !important;
+        border-bottom-color: rgba(214, 180, 119, 0.2) !important;
+        box-shadow: 0 3px 14px rgba(30, 10, 29, 0.14) !important;
+        -webkit-backdrop-filter: blur(10px) saturate(120%) !important;
+        backdrop-filter: blur(10px) saturate(120%) !important;
+    }
+}
+
+/* ISPM-FICHA-EMPRESTIMO-NAVBAR-FUNDO-VINHO-20261228 */
+body:has(.ficha-emprestimo-page) .site-header {
+    background: rgba(53, 19, 51, 0.94) !important;
+    background-color: rgba(53, 19, 51, 0.94) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid rgba(214, 180, 119, 0.20) !important;
+    box-shadow: 0 4px 18px rgba(25, 8, 24, 0.18) !important;
+}
+
+body:has(.ficha-emprestimo-page) .site-header .header-inner {
+    background: transparent !important;
+}

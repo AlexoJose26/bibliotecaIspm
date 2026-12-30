@@ -1,0 +1,322 @@
+/* ISPM-DASHBOARD-NAVBAR-TYPOGRAPHY-CLEAN-20261230 */
+
+/* Família tipográfica uniforme */
+html body:has(.dashboard-page) .site-header {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-style: normal !important;
+    text-transform: none !important;
+}
+
+/* Identidade da biblioteca */
+html body:has(.dashboard-page) .site-header .brand-text strong {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.2px !important;
+}
+
+html body:has(.dashboard-page) .site-header .brand-institution,
+html body:has(.dashboard-page) .site-header .brand-text > span:not(.logo-fallback) {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 400 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.1px !important;
+}
+
+/* Navegação principal, incluindo Página inicial e summaries */
+html body:has(.dashboard-page) .site-header .header-inner > .nav-link:not(.brand),
+html body:has(.dashboard-page) .site-header .header-inner > .nav-link:not(.brand) span,
+html body:has(.dashboard-page) .site-header .desktop-nav .nav-link,
+html body:has(.dashboard-page) .site-header .desktop-nav .nav-link span {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0 !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+}
+
+/* Submenus Serviços e Gestão */
+html body:has(.dashboard-page) .site-header .nav-dropdown-menu a,
+html body:has(.dashboard-page) .site-header .nav-dropdown-menu a span,
+html body:has(.dashboard-page) .site-header .nav-dropdown-menu button,
+html body:has(.dashboard-page) .site-header .nav-dropdown-menu button span {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+}
+
+/* Data e hora */
+html body:has(.dashboard-page) .site-header .header-date,
+html body:has(.dashboard-page) .site-header .header-time {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.1px !important;
+}
+
+/* Menu do utilizador */
+html body:has(.dashboard-page) .site-header .header-user-info strong,
+html body:has(.dashboard-page) .site-header .header-user-dropdown strong {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0 !important;
+}
+
+html body:has(.dashboard-page) .site-header .header-user-info small,
+html body:has(.dashboard-page) .site-header .header-user-dropdown small {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0 !important;
+}
+
+html body:has(.dashboard-page) .site-header .header-user-dropdown a,
+html body:has(.dashboard-page) .site-header .header-user-dropdown a span,
+html body:has(.dashboard-page) .site-header .header-user-dropdown button,
+html body:has(.dashboard-page) .site-header .header-user-dropdown button span,
+html body:has(.dashboard-page) .site-header .header-logout-button {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+}
+
+html body:has(.dashboard-page) .site-header .dropdown-section-label {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.35px !important;
+    text-transform: uppercase !important;
+}
+
+/* Painel de notificações */
+html body:has(.dashboard-page) .site-header .notifications-popover {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+}
+
+html body:has(.dashboard-page) .site-header .notifications-popover h3 {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.15px !important;
+}
+
+html body:has(.dashboard-page) .site-header .notifications-popover p {
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.45 !important;
+}
+
+html body:has(.dashboard-page) .site-header .notifications-toolbar-label {
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.2px !important;
+}
+
+html body:has(.dashboard-page) .site-header .notification-card-title {
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    line-height: 1.4 !important;
+}
+
+html body:has(.dashboard-page) .site-header .notification-card-message {
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.45 !important;
+}
+
+html body:has(.dashboard-page) .site-header .notification-card-content small,
+html body:has(.dashboard-page) .site-header .notification-card-content time,
+html body:has(.dashboard-page) .site-header .notification-card-content span:not(.notification-card-message) {
+    font-size: 10px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0 !important;
+}
+/* ISPM-NAVBAR-TYPOGRAPHY-FINAL-COVERAGE-20261230 */
+
+/* Fallback do logótipo */
+html body:has(.dashboard-page) .site-header .logo-fallback {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+}
+
+/* Uniformização integral do painel de notificações */
+html body:has(.dashboard-page) .site-header .notifications-popover,
+html body:has(.dashboard-page) .site-header .notifications-popover *,
+html body:has(.dashboard-page) .site-header .notification-card,
+html body:has(.dashboard-page) .site-header .notification-card * {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-style: normal !important;
+}
+
+html body:has(.dashboard-page) .site-header .notifications-popover h3 {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+}
+
+html body:has(.dashboard-page) .site-header .notifications-popover p {
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.45 !important;
+}
+
+html body:has(.dashboard-page) .site-header .notifications-toolbar-label {
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+}
+
+html body:has(.dashboard-page) .site-header .notification-card-title {
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    line-height: 1.4 !important;
+}
+
+html body:has(.dashboard-page) .site-header .notification-card-message {
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.45 !important;
+}
+
+html body:has(.dashboard-page) .site-header .notification-card-content span:not(.notification-card-message),
+html body:has(.dashboard-page) .site-header .notification-card-content small,
+html body:has(.dashboard-page) .site-header .notification-card-content time,
+html body:has(.dashboard-page) .site-header .notifications-popover a span {
+    font-size: 10px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+}
+
+/* Rótulos das secções e acções do painel */
+html body:has(.dashboard-page) .site-header .dropdown-section-label {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+}
+
+html body:has(.dashboard-page) .site-header .notifications-popover a,
+html body:has(.dashboard-page) .site-header .notifications-popover button {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+}
+
+/* ISPM-SUBMENUS-GESTAO-AVATAR-TYPOGRAPHY-20261230 */
+
+/* SUBMENU GESTÃO */
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff .nav-dropdown-menu {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-style: normal !important;
+    text-transform: none !important;
+}
+
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff .nav-dropdown-menu a,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff .nav-dropdown-menu a span {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+}
+
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff .nav-dropdown-menu .dropdown-section-label {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: .35px !important;
+    text-transform: uppercase !important;
+}
+
+/* SUBMENU DO AVATAR */
+html body:has(.dashboard-page) .site-header .header-user-dropdown {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-style: normal !important;
+    text-transform: none !important;
+}
+
+html body:has(.dashboard-page) .site-header .header-user-dropdown a,
+html body:has(.dashboard-page) .site-header .header-user-dropdown button,
+html body:has(.dashboard-page) .site-header .header-user-dropdown a span,
+html body:has(.dashboard-page) .site-header .header-user-dropdown button span {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+}
+
+html body:has(.dashboard-page) .site-header .header-user-dropdown strong {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0 !important;
+}
+
+html body:has(.dashboard-page) .site-header .header-user-dropdown small {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 400 !important;
+    line-height: 1.45 !important;
+    letter-spacing: 0 !important;
+}
+
+html body:has(.dashboard-page) .site-header .header-user-dropdown .dropdown-section-label {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: .35px !important;
+    text-transform: uppercase !important;
+}
+
+html body:has(.dashboard-page) .site-header .header-user-dropdown .header-logout-button {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+/* ISPM-GESTAO-TRIGGER-TYPOGRAPHY-20261230 */
+html body:has(.dashboard-page) .site-header
+.nav-dropdown--staff > summary.nav-dropdown-trigger,
+html body:has(.dashboard-page) .site-header
+.nav-dropdown--staff > summary.nav-dropdown-trigger span {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    text-decoration: none !important;
+}

@@ -4,11 +4,16 @@
 {% block title %}Painel de controlo | Biblioteca ISPM{% endblock %}
 
 {% block description %}
-Plataforma de acompanhamento dos serviços, recursos e actividades da Biblioteca do Instituto Superior Politécnico do Moxico.
+Plataforma de acompanhamento dos serviços, recursos e actividades da Biblioteca do Instituto Superior Politécnico do
+Moxico.
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=20261222-2">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=20261230-6">
+{% endblock %}
+
+{% block extra_css_final %}
+<link rel="stylesheet" href="{% static 'css/dashboard-navbar-typography.css' %}?v=20261230-3">
 {% endblock %}
 
 {% block content %}
@@ -18,19 +23,13 @@ Plataforma de acompanhamento dos serviços, recursos e actividades da Biblioteca
     <!-- HERO INSTITUCIONAL -->
     <header class="dashboard-welcome">
       <div class="dashboard-welcome-content">
-        <span class="dashboard-eyebrow">
-          <i class="bi bi-building"></i>
-          INSTITUTO SUPERIOR POLITÉCNICO DO MOXICO
-        </span>
-
         <h1>Painel de controlo</h1>
 
         <p>
-          Bem-vindo ao painel,
+          Bem-vindo,
           <strong>{{ request.user.nome_completo|default:request.user.nome_utilizador|default:"Utilizador" }}</strong>.
-          Acompanhe os indicadores, consulte os serviços e coordene as actividades da Biblioteca ISPM.
+          Consulte os indicadores, acompanhe a actividade e aceda aos principais serviços da Biblioteca ISPM.
         </p>
-
         <div class="dashboard-welcome-meta">
           <span>
             <i class="bi bi-person-badge"></i>
@@ -47,9 +46,6 @@ Plataforma de acompanhamento dos serviços, recursos e actividades da Biblioteca
         </div>
       </div>
 
-      <div class="dashboard-welcome-icon" aria-hidden="true">
-        <i class="bi bi-book-half"></i>
-      </div>
     </header>
 
     <!-- INDICADORES -->
@@ -322,9 +318,6 @@ Plataforma de acompanhamento dos serviços, recursos e actividades da Biblioteca
               <tr>
                 <td>
                   <div class="dashboard-book-cell">
-                    <span class="table-item-icon">
-                      <i class="bi bi-book"></i>
-                    </span>
                     <strong>
                       {{ emprestimo.exemplar.livro.titulo|default:"Título não identificado" }}
                     </strong>
@@ -443,7 +436,6 @@ Plataforma de acompanhamento dos serviços, recursos e actividades da Biblioteca
                 <tr>
                   <td>
                     <div class="dashboard-book-cell">
-                      <span class="table-item-icon"><i class="bi bi-book"></i></span>
                       <strong>{{ emprestimo.exemplar.livro.titulo|default:"Título não identificado" }}</strong>
                     </div>
                   </td>
@@ -501,7 +493,6 @@ Plataforma de acompanhamento dos serviços, recursos e actividades da Biblioteca
                 <tr>
                   <td>
                     <div class="dashboard-book-cell">
-                      <span class="table-item-icon"><i class="bi bi-bookmark"></i></span>
                       <strong>{{ reserva.livro.titulo|default:"Título não identificado" }}</strong>
                     </div>
                   </td>
@@ -564,7 +555,6 @@ Plataforma de acompanhamento dos serviços, recursos e actividades da Biblioteca
                 <tr>
                   <td>
                     <div class="dashboard-book-cell">
-                      <span class="table-item-icon"><i class="bi bi-book"></i></span>
                       <strong>{{ solicitacao.exemplar.livro.titulo|default:"Título não identificado" }}</strong>
                     </div>
                   </td>
@@ -609,4 +599,3 @@ Plataforma de acompanhamento dos serviços, recursos e actividades da Biblioteca
   </div>
 </section>
 {% endblock %}
-

@@ -1,0 +1,768 @@
+@media (max-width: 767.98px) {
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) main.perfil-page,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) main.perfil-page * {
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) main.perfil-page {
+        width: 100%;
+        overflow-x: clip;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-header {
+        gap: 10px;
+        padding: 118px 12px 20px !important;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-photo {
+        width: 64px;
+        height: 64px;
+        flex: 0 0 64px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-name {
+        font-size: 1.05rem;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-eyebrow {
+        font-size: .58rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-description,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-meta-item {
+        font-size: .68rem;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-status {
+        font-size: .62rem;
+        padding: 4px 7px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-actions {
+        gap: 6px;
+        margin-top: 10px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-button {
+        min-height: 29px;
+        padding: 5px 8px;
+        font-size: .65rem;
+        line-height: 1.25;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-page-heading {
+        padding: 14px 12px 4px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-page-heading h2,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-section-heading h2 {
+        font-size: 1rem;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-page-heading p,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-section-description {
+        font-size: .72rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-section-kicker {
+        font-size: .58rem;
+        letter-spacing: .08em;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-statistics,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-section,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-section,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcuts-section {
+        width: calc(100% - 20px);
+        max-width: 100%;
+        margin: 17px auto 0;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-group,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-card,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-card,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut {
+        min-width: 0;
+        padding: 10px !important;
+        border-radius: 9px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-icon,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-icon,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut-icon {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        font-size: .9rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-icon i,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-icon i,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut-icon i {
+        font-size: .85rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-label {
+        font-size: .68rem;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-value {
+        font-size: 1.15rem;
+        line-height: 1.1;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item p,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item small {
+        font-size: .65rem;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-heading {
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-title {
+        font-size: .82rem;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry {
+        display: flex;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 9px 0;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry>* {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry strong,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry a {
+        font-size: .72rem;
+        line-height: 1.35;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry p,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry small,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry time {
+        font-size: .64rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-status {
+        margin-left: 0;
+        max-width: 100%;
+        padding: 3px 7px;
+        font-size: .61rem;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+        padding: 0;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-title {
+        font-size: .78rem;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-item {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px 6px;
+        font-size: .68rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcuts {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut strong {
+        font-size: .75rem;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut p,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut small {
+        font-size: .65rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 420px) {
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-icon {
+        flex: 0 0 28px;
+        width: 28px;
+        height: 28px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-header {
+        padding: 110px 10px 18px !important;
+    }
+}
+
+@media (max-width: 280px) {
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-header {
+        padding: 104px 8px 16px !important;
+        gap: 7px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-photo {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-name {
+        font-size: .85rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-description,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-meta-item {
+        font-size: .59rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-button {
+        min-height: 26px;
+        padding: 4px 6px;
+        font-size: .59rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-statistics,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-section,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-section,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcuts-section {
+        width: calc(100% - 14px);
+        margin-top: 13px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-group,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-card,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-card,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut {
+        padding: 8px !important;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-section-heading h2 {
+        font-size: .88rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-section-description,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry p,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry small,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-item {
+        font-size: .61rem;
+    }
+}
+
+@media (max-width: 220px) {
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-header {
+        padding: 98px 7px 14px !important;
+        gap: 6px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-photo {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-name {
+        font-size: .76rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-eyebrow {
+        font-size: .48rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-description,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-meta-item {
+        font-size: .54rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-status {
+        font-size: .5rem;
+        padding: 3px 5px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-button {
+        min-height: 24px;
+        padding: 3px 5px;
+        font-size: .53rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-icon,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-icon,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut-icon {
+        width: 23px;
+        height: 23px;
+        min-width: 23px;
+        font-size: .68rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-label,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-title,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-title,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut strong {
+        font-size: .61rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-value {
+        font-size: .95rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item p,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item small,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry strong,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry p,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry small,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-status,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-item,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut p {
+        font-size: .55rem;
+        line-height: 1.35;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-section-heading h2 {
+        font-size: .78rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-section-description {
+        font-size: .56rem;
+    }
+}
+
+@media (max-width: 180px) {
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-header {
+        padding: 94px 6px 12px !important;
+        gap: 6px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-photo {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        border-width: 2px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-name {
+        font-size: .68rem;
+        line-height: 1.2;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-eyebrow {
+        font-size: .43rem;
+        letter-spacing: .03em;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-description,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-meta-item {
+        font-size: .49rem;
+        line-height: 1.3;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-meta {
+        gap: 4px;
+        margin-top: 6px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-actions {
+        gap: 4px;
+        margin-top: 7px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-profile-button {
+        min-height: 22px;
+        padding: 3px 4px;
+        font-size: .48rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-statistics,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-section,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-section,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcuts-section {
+        width: calc(100% - 10px);
+        margin-top: 10px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-group,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-card,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-card,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut {
+        padding: 6px !important;
+        border-radius: 6px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-icon,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-icon,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut-icon {
+        width: 19px;
+        height: 19px;
+        min-width: 19px;
+        font-size: .58rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-icon i,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-icon i,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut-icon i {
+        font-size: .58rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-label,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-title,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-title,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut strong {
+        font-size: .54rem;
+        line-height: 1.25;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-value {
+        font-size: .82rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item p,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item small,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry strong,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry p,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry small,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-status,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-item,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut p,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut small {
+        font-size: .49rem;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-section-heading h2 {
+        font-size: .7rem;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-section-description,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-section-kicker {
+        font-size: .49rem;
+        line-height: 1.3;
+    }
+}
+
+@media (min-width: 992px) {
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) main.perfil-page {
+        width: calc(100% - 48px);
+        max-width: 1180px;
+        margin-left: auto;
+        margin-right: auto;
+        box-sizing: border-box;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-statistics,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-section,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-section,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcuts-section {
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        box-sizing: border-box;
+    }
+
+/* ==========================================================
+   ISPM-PERFIL-LAYOUT-UNIFICADO-20261230
+   Layout compacto da página principal do perfil
+   Não afecta a página de edição nem as regras mobile.
+   ========================================================== */
+
+@media (min-width: 768px) {
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) main.perfil-page {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: none;
+        padding: 0;
+        overflow-x: clip;
+        box-sizing: border-box;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-statistics,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-section,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-section,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcuts-section {
+        width: calc(100% - 64px);
+        max-width: 1120px;
+        margin: 24px auto 0;
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        margin-bottom: 14px;
+        min-width: 0;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-section-heading h2,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-section-heading h3 {
+        font-size: 1.2rem;
+        line-height: 1.3;
+        margin: 0;
+    }
+
+    /* Indicadores */
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 11px;
+        width: 100%;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        min-height: 68px;
+        padding: 10px 11px;
+        box-sizing: border-box;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item * {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item .perfil-stat-icon {
+        width: 31px;
+        height: 31px;
+        min-width: 31px;
+        flex: 0 0 31px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item .perfil-stat-label {
+        font-size: .72rem;
+        line-height: 1.3;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item .perfil-stat-value {
+        font-size: 1.15rem;
+        line-height: 1.2;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stat-item small {
+        font-size: .64rem;
+        line-height: 1.3;
+    }
+
+    /* Histórico: os seis cartões são filhos directos da secção */
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        align-items: stretch;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-section > .perfil-section-heading {
+        grid-column: 1 / -1;
+        margin-bottom: 0;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-group {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-heading {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-title,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-entry-main {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-entry {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-entry-main {
+        flex: 1 1 auto;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-status {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Informação pessoal */
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-card {
+        width: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 22px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-item {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Atalhos */
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcuts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        min-height: 72px;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcut-text {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Ecrãs desktop intermédios */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Tablets e janelas mais estreitas */
+@media (min-width: 768px) and (max-width: 991.98px) {
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-statistics,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-section,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-information-section,
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcuts-section {
+        width: calc(100% - 36px);
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-section {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-history-section > .perfil-section-heading {
+        grid-column: 1;
+    }
+
+    html body:has(main.perfil-page:not(.perfil-editor-page)) .perfil-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+}
+
+/* ISPM-PERFIL-MOBILE-ESPACO-NAVBAR-AVATAR-20261230 */
+@media (max-width: 767.98px) {
+    html body:has(main.perfil-page:not(.perfil-editor-page))
+    main.perfil-page .perfil-profile-photo-wrap {
+        margin-top: 18px !important;
+    }
+}
+
+/* ISPM-PERFIL-MOBILE-ESPACO-NAVBAR-TEXTOS-20261230 */
+@media (max-width: 767.98px) {
+    html body:has(main.perfil-page:not(.perfil-editor-page))
+    main.perfil-page .perfil-profile-identity {
+        margin-top: 18px !important;
+    }
+}

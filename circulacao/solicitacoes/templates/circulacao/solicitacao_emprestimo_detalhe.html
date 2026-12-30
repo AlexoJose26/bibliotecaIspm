@@ -1,4 +1,4 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load static %}
 
 {% block title %}Detalhes da Solicitação | Biblioteca ISPM{% endblock %}
@@ -8,7 +8,7 @@ Consulte os detalhes, o estado e o histórico de uma solicitação de empréstim
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/portal.css' %}?v=20261122-4">
+<link rel="stylesheet" href="{% static 'css/solicitacao-emprestimo-detalhe.css' %}?v=20261224-4">
 {% endblock %}
 
 {% block content %}
@@ -17,48 +17,42 @@ Consulte os detalhes, o estado e o histórico de uma solicitação de empréstim
   <!-- CABEÇALHO -->
   <header class="sol-detail-header">
 
-    <nav class="sol-breadcrumb" aria-label="Navegação">
-      <span>Biblioteca ISPM</span>
-      <span>/</span>
-      <span>Circulação</span>
-      <span>/</span>
-      <a href="{% url 'solicitacao_emprestimo_lista' %}">
-        Solicitações
-      </a>
-      <span>/</span>
-      <strong>Detalhes</strong>
-    </nav>
     <div class="sol-detail-heading">
 
       <div>
-        <span class="sol-eyebrow">CIRCULAÇÃO E EMPRÉSTIMOS</span>
+        <span class="sol-eyebrow">ACOMPANHAMENTO DE EMPRÉSTIMO</span>
         <h1>Detalhes da solicitação</h1>
-        <p>
-          Consulte as informações do leitor, do exemplar e o
-          acompanhamento deste pedido.
+        <p class="sol-detail-intro">
+          Consulte os dados do pedido, conheça o exemplar associado
+          e acompanhe o estado da solicitação.
         </p>
       </div>
 
-      <a href="{% url 'solicitacao_emprestimo_lista' %}" class="sol-btn sol-btn-secondary">
-        Voltar às solicitações
-      </a>
 
-    </div>
+</div>
 
   </header>
 
-  <!-- RESUMO -->
+  <div class="sol-detail-back-row">
+    <a href="{% url 'solicitacao_emprestimo_lista' %}" class="sol-btn sol-btn-secondary">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      Voltar às solicitações
+    </a>
+  </div>
+<!-- RESUMO -->
   <section class="sol-overview">
 
     <div class="sol-overview-reference">
-      <span>Referência do pedido</span>
-      <strong>{{ pedido.referencia }}</strong>
+
+            <span class="sol-overview-label">Referência da solicitação</span>
+<strong>{{ pedido.referencia }}</strong>
     </div>
 
     <div class="sol-overview-status">
-      <span>Estado actual</span>
 
-      <strong class="sol-status sol-status-{{ pedido.estado }}">
+
+            <span class="sol-overview-label">Estado da solicitação</span>
+<strong class="sol-status sol-status-{{ pedido.estado }}">
         {{ pedido.get_estado_display|default:pedido.estado|capfirst }}
       </strong>
     </div>
@@ -331,7 +325,7 @@ Consulte os detalhes, o estado e o histórico de uma solicitação de empréstim
 
         <a href="{% url 'solicitacao_emprestimo_ficha' pedido.referencia %}" target="_blank" rel="noopener noreferrer"
           class="sol-btn sol-btn-primary sol-btn-full">
-          Abrir ficha digital e QR Code
+          Abrir ficha digital
         </a>
 
         {% if pedido.estado == "pendente" %}
@@ -494,7 +488,7 @@ Consulte os detalhes, o estado e o histórico de uma solicitação de empréstim
         <div class="sol-management-footer">
           <strong>Nota sobre a ficha digital</strong>
           <p>
-            A ficha e o QR Code permitem consultar os dados
+            A ficha digital permite consultar os dados
             da solicitação. A entrega do livro só é registada
             após validação por um funcionário autorizado.
           </p>

@@ -1,0 +1,1635 @@
+/* ==========================================================
+   SOLICITAÇÕES DE EMPRÉSTIMO — BIBLIOTECA ISPM
+   Página de listagem
+   ========================================================== */
+
+body:has(.solicitation-history-page) {
+  --sol-wine: #351333;
+  --sol-wine-light: #70243d;
+  --sol-plum: #4b172d;
+  --sol-gold: #d6b477;
+  --sol-text: #35232c;
+  --sol-muted: #817781;
+  --sol-border: #eee8ed;
+  --sol-surface: #ffffff;
+  background: #f8f6f8;
+}
+
+/* ---------- Navbar sobre o hero ---------- */
+
+body:has(.solicitation-history-page) .site-header {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1200;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+body:has(.solicitation-history-page) .site-header .brand-text strong,
+body:has(.solicitation-history-page) .site-header .brand-institution,
+body:has(.solicitation-history-page) .site-header .header-inner>.nav-link,
+body:has(.solicitation-history-page) .site-header .desktop-nav>.nav-link,
+body:has(.solicitation-history-page) .site-header .desktop-nav>.nav-dropdown>.nav-dropdown-toggle,
+body:has(.solicitation-history-page) .site-header .header-actions,
+body:has(.solicitation-history-page) .site-header .header-actions a,
+body:has(.solicitation-history-page) .site-header .header-actions button {
+  color: #fff !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+body:has(.solicitation-history-page) .site-header .header-actions i,
+body:has(.solicitation-history-page) .site-header .desktop-nav i,
+body:has(.solicitation-history-page) .site-header .menu-toggle i {
+  color: #fff !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+body:has(.solicitation-history-page) .site-header .header-notification-link,
+body:has(.solicitation-history-page) .site-header .header-user-avatar,
+body:has(.solicitation-history-page) .site-header .menu-toggle,
+body:has(.solicitation-history-page) .site-header .header-actions a,
+body:has(.solicitation-history-page) .site-header .header-actions button {
+  box-shadow: none !important;
+  outline: none;
+}
+
+body:has(.solicitation-history-page) .site-header .header-notification-link:hover,
+body:has(.solicitation-history-page) .site-header .header-notification-link:focus,
+body:has(.solicitation-history-page) .site-header .header-user-avatar:hover,
+body:has(.solicitation-history-page) .site-header .header-user-avatar:focus,
+body:has(.solicitation-history-page) .site-header .menu-toggle:hover,
+body:has(.solicitation-history-page) .site-header .menu-toggle:focus {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+body:has(.solicitation-history-page) .site-header .nav-link.active,
+body:has(.solicitation-history-page) .site-header .nav-link[aria-current="page"] {
+  color: var(--sol-gold) !important;
+}
+
+/* Preservar os menus suspensos da navbar */
+body:has(.solicitation-history-page) .site-header .nav-dropdown-menu,
+body:has(.solicitation-history-page) .site-header .header-user-dropdown {
+  text-shadow: none;
+  filter: none;
+}
+
+/* ---------- Estrutura geral ---------- */
+
+body:has(.solicitation-history-page) #conteudo {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+#conteudo>.solicitation-history-page {
+  margin-top: -50px;
+}
+
+.solicitation-history-page {
+  width: 100%;
+  min-width: 0;
+  color: var(--sol-text);
+  overflow: clip;
+}
+
+/* ---------- Hero ---------- */
+
+.solicitation-history-hero {
+  position: relative;
+  width: 100vw;
+  min-height: 340px;
+  margin-left: calc(50% - 50vw);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 20%,
+      rgba(214, 180, 119, .19),
+      transparent 30%),
+    linear-gradient(115deg, #351333 0%, #4b172d 58%, #70243d 100%);
+}
+
+.solicitation-history-hero::before {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  right: -110px;
+  bottom: -210px;
+  border: 1px solid rgba(214, 180, 119, .25);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(214, 180, 119, .035),
+    0 0 0 70px rgba(214, 180, 119, .025);
+  pointer-events: none;
+}
+
+.solicitation-history-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 104px 0 40px;
+}
+
+.solicitation-history-hero-copy {
+  max-width: 760px;
+}
+
+.solicitation-history-eyebrow,
+.solicitation-history-section-kicker {
+  display: inline-block;
+  color: var(--sol-gold);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.solicitation-history-hero h1 {
+  margin: 13px 0 12px;
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+.solicitation-history-hero-copy>p {
+  max-width: 650px;
+  margin: 0;
+  color: rgba(255, 255, 255, .82);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.solicitation-history-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.solicitation-history-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, .88);
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+.solicitation-history-hero-meta i {
+  color: var(--sol-gold);
+  font-size: 1rem;
+}
+
+/* ---------- Corpo ---------- */
+
+.solicitation-history-body {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 42px 0 64px;
+}
+
+.solicitation-history-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.solicitation-history-section-heading h2 {
+  margin: 7px 0 5px;
+  color: var(--sol-wine);
+  font-size: 1.55rem;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+
+.solicitation-history-section-heading p {
+  margin: 0;
+  color: var(--sol-muted);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.solicitation-history-back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 10px 15px;
+  border: 1px solid #e7dce5;
+  border-radius: 9px;
+  color: var(--sol-wine);
+  background: #fff;
+  font-size: .84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.solicitation-history-back-link:hover {
+  color: var(--sol-wine);
+  background: #f5eff4;
+  border-color: #d8c5d5;
+}
+
+/* ---------- Estatísticas ---------- */
+
+.solicitation-history-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.solicitation-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 19px 18px;
+  border: 1px solid var(--sol-border);
+  border-radius: 13px;
+  background: var(--sol-surface);
+  box-shadow: 0 5px 18px rgba(53, 19, 51, .035);
+}
+
+.solicitation-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  border-radius: 11px;
+  color: var(--sol-wine);
+  background: #f2eaf1;
+  font-size: 1.2rem;
+}
+
+.solicitation-stat-icon.is-pending {
+  color: #9a681c;
+  background: #fbf3e3;
+}
+
+.solicitation-stat-icon.is-approved {
+  color: #347451;
+  background: #eaf5ee;
+}
+
+.solicitation-stat-icon.is-completed {
+  color: #65518b;
+  background: #f0edf7;
+}
+
+.solicitation-stat-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--sol-muted);
+  font-size: .76rem;
+  font-weight: 600;
+}
+
+.solicitation-stat-card strong {
+  display: block;
+  color: var(--sol-wine);
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ---------- Painel e filtros ---------- */
+
+.solicitation-history-panel {
+  overflow: hidden;
+  border: 1px solid var(--sol-border);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 7px 24px rgba(53, 19, 51, .045);
+}
+
+.solicitation-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  border-bottom: 1px solid #f0ebef;
+}
+
+.solicitation-panel-heading h2 {
+  margin: 0 0 5px;
+  color: var(--sol-wine);
+  font-size: 1.08rem;
+  font-weight: 750;
+}
+
+.solicitation-panel-heading p {
+  margin: 0;
+  color: var(--sol-muted);
+  font-size: .82rem;
+}
+
+.solicitation-record-count {
+  flex-shrink: 0;
+  padding: 6px 11px;
+  border-radius: 30px;
+  color: var(--sol-wine);
+  background: #f3edf3;
+  font-size: .76rem;
+  font-weight: 750;
+}
+
+.solicitation-history-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 17px 24px;
+  border-bottom: 1px solid #f0ebef;
+  background: #fdfcfd;
+}
+
+.solicitation-search-field {
+  position: relative;
+  flex: 1 1 300px;
+  min-width: 180px;
+}
+
+.solicitation-search-field>i {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  color: #968b95;
+  font-size: .95rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.solicitation-search-field input,
+.solicitation-filter-field select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #e7dfe6;
+  border-radius: 8px;
+  outline: none;
+  color: var(--sol-text);
+  background: #fff;
+  font: inherit;
+  font-size: .84rem;
+}
+
+.solicitation-search-field input {
+  padding: 9px 12px 9px 38px;
+}
+
+.solicitation-filter-field {
+  flex: 0 1 190px;
+  min-width: 150px;
+}
+
+.solicitation-filter-field select {
+  padding: 9px 30px 9px 12px;
+  cursor: pointer;
+}
+
+.solicitation-search-field input:focus,
+.solicitation-filter-field select:focus {
+  border-color: var(--sol-wine-light);
+  box-shadow: 0 0 0 3px rgba(112, 36, 61, .09);
+}
+
+.solicitation-filter-button,
+.solicitation-clear-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.solicitation-filter-button {
+  color: #fff;
+  background: var(--sol-wine);
+}
+
+.solicitation-filter-button:hover {
+  color: #fff;
+  background: var(--sol-wine-light);
+}
+
+.solicitation-clear-button {
+  color: #685b66;
+  border-color: #e7dfe6;
+  background: #fff;
+}
+
+.solicitation-clear-button:hover {
+  color: var(--sol-wine);
+  border-color: #d8c5d5;
+  background: #f7f2f6;
+}
+
+/* ---------- Tabela ---------- */
+
+.solicitation-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.solicitation-history-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.solicitation-history-table thead {
+  background: #faf8fa;
+}
+
+.solicitation-history-table th {
+  padding: 13px 17px;
+  color: #796c77;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.solicitation-history-table td {
+  padding: 16px 17px;
+  border-top: 1px solid #f0ebef;
+  color: var(--sol-text);
+  font-size: .83rem;
+  vertical-align: middle;
+}
+
+.solicitation-history-table tbody tr {
+  transition: background .15s ease;
+}
+
+.solicitation-history-table tbody tr:hover {
+  background: #fdfbfc;
+}
+
+.solicitation-reference {
+  color: var(--sol-wine);
+  font-size: .8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.solicitation-reader-cell,
+.solicitation-book-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 130px;
+}
+
+.solicitation-reader-cell strong,
+.solicitation-book-cell strong {
+  color: #382b36;
+  font-size: .83rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.solicitation-reader-cell small,
+.solicitation-book-cell small,
+.solicitation-time {
+  color: #8b808a;
+  font-size: .74rem;
+}
+
+.solicitation-date {
+  display: block;
+  color: #4d414b;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.solicitation-time {
+  display: block;
+  margin-top: 4px;
+}
+
+.solicitation-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 30px;
+  font-size: .72rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.status-pendente {
+  color: #95651b;
+  background: #fbf2df;
+}
+
+.status-aprovada {
+  color: #287247;
+  background: #e9f5ed;
+}
+
+.status-rejeitada {
+  color: #a33e48;
+  background: #faeaec;
+}
+
+.status-cancelada {
+  color: #756a74;
+  background: #f0edf0;
+}
+
+.status-concluida {
+  color: #62518b;
+  background: #efecf7;
+}
+
+.solicitation-action-heading,
+.solicitation-action-cell {
+  text-align: right;
+}
+
+.solicitation-view-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid #e7dce5;
+  border-radius: 8px;
+  color: var(--sol-wine);
+  background: #fff;
+  font-size: .77rem;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s ease, background .2s ease;
+}
+
+.solicitation-view-button:hover {
+  color: #fff;
+  border-color: var(--sol-wine);
+  background: var(--sol-wine);
+}
+
+/* ---------- Estado vazio ---------- */
+
+.solicitation-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 55px 24px 60px;
+  text-align: center;
+}
+
+.solicitation-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  margin-bottom: 17px;
+  border-radius: 18px;
+  color: var(--sol-wine);
+  background: #f3edf3;
+  font-size: 1.8rem;
+}
+
+.solicitation-empty-state h3 {
+  margin: 0 0 8px;
+  color: var(--sol-wine);
+  font-size: 1.08rem;
+  font-weight: 750;
+}
+
+.solicitation-empty-state p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--sol-muted);
+  font-size: .86rem;
+  line-height: 1.7;
+}
+
+.solicitation-empty-link {
+  display: inline-flex;
+  margin-top: 18px;
+  padding: 9px 15px;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--sol-wine);
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.solicitation-empty-link:hover {
+  color: #fff;
+  background: var(--sol-wine-light);
+}
+
+/* ---------- Responsividade ---------- */
+
+@media (max-width: 900px) {
+  .solicitation-history-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .solicitation-history-toolbar {
+    align-items: stretch;
+  }
+
+  .solicitation-search-field {
+    flex-basis: 100%;
+  }
+
+  .solicitation-filter-field {
+    flex: 1 1 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  #conteudo>.solicitation-history-page {
+    margin-top: -42px;
+  }
+
+  .solicitation-history-hero {
+    min-height: 300px;
+  }
+
+  .solicitation-history-hero-inner {
+    width: calc(100% - 36px);
+    padding: 94px 0 30px;
+  }
+
+  .solicitation-history-hero h1 {
+    font-size: clamp(1.8rem, 7vw, 2.35rem);
+  }
+
+  .solicitation-history-hero-copy>p {
+    font-size: .88rem;
+  }
+
+  .solicitation-history-hero-meta {
+    gap: 10px 17px;
+    margin-top: 18px;
+  }
+
+  .solicitation-history-body {
+    width: calc(100% - 30px);
+    padding: 30px 0 45px;
+  }
+
+  .solicitation-history-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .solicitation-history-section-heading h2 {
+    font-size: 1.3rem;
+  }
+
+  .solicitation-history-stats {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .solicitation-stat-card {
+    gap: 10px;
+    padding: 14px 11px;
+  }
+
+  .solicitation-stat-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    font-size: 1rem;
+  }
+
+  .solicitation-stat-label {
+    font-size: .69rem;
+  }
+
+  .solicitation-stat-card strong {
+    font-size: 1.3rem;
+  }
+
+  .solicitation-panel-heading {
+    padding: 17px 15px;
+  }
+
+  .solicitation-history-toolbar {
+    padding: 14px;
+  }
+
+  .solicitation-filter-field {
+    flex-basis: 100%;
+  }
+
+  .solicitation-filter-button,
+  .solicitation-clear-button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 360px) {
+  .solicitation-history-hero-inner {
+    width: calc(100% - 28px);
+  }
+
+  .solicitation-history-hero h1 {
+    font-size: 1.65rem;
+  }
+
+  .solicitation-history-hero-meta {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .solicitation-history-body {
+    width: calc(100% - 22px);
+  }
+
+  .solicitation-history-stats {
+    gap: 8px;
+  }
+
+  .solicitation-stat-card {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 12px 10px;
+  }
+
+  .solicitation-stat-label {
+    min-height: 28px;
+  }
+
+  .solicitation-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 220px) {
+  .solicitation-history-hero {
+    min-height: 270px;
+  }
+
+  .solicitation-history-hero-inner {
+    width: calc(100% - 20px);
+    padding: 88px 0 24px;
+  }
+
+  .solicitation-history-hero h1 {
+    font-size: 1.35rem;
+    overflow-wrap: anywhere;
+  }
+
+  .solicitation-history-hero-copy>p {
+    font-size: .78rem;
+  }
+
+  .solicitation-history-hero-meta span {
+    font-size: .72rem;
+  }
+
+  .solicitation-history-body {
+    width: calc(100% - 16px);
+    padding-top: 22px;
+  }
+
+  .solicitation-history-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .solicitation-stat-card {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .solicitation-history-toolbar {
+    padding: 10px;
+  }
+
+  .solicitation-search-field,
+  .solicitation-filter-field {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+
+  .solicitation-filter-button,
+  .solicitation-clear-button {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .solicitation-panel-heading {
+    padding: 14px 11px;
+  }
+}
+
+/* ==========================================================
+   REFINAMENTO DA HERO E NAVBAR — SOLICITAÇÕES
+   ========================================================== */
+
+/* 1. Descer ligeiramente o conteúdo da hero */
+.solicitation-history-hero-inner {
+  padding-top: 132px;
+  padding-bottom: 32px;
+}
+
+@media (max-width: 600px) {
+  .solicitation-history-hero-inner {
+    padding-top: 112px;
+    padding-bottom: 28px;
+  }
+}
+
+/* 2. Ícone e texto de Serviços em branco */
+body:has(.solicitation-history-page) .site-header .desktop-nav .nav-dropdown-toggle,
+body:has(.solicitation-history-page) .site-header .desktop-nav .nav-dropdown-toggle i,
+body:has(.solicitation-history-page) .site-header .desktop-nav .nav-dropdown-toggle svg {
+  color: #fff !important;
+  fill: #fff !important;
+  stroke: #fff !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* 3. Calendário e hora em branco */
+body:has(.solicitation-history-page) .site-header [class*="datetime"],
+body:has(.solicitation-history-page) .site-header [class*="date-time"],
+body:has(.solicitation-history-page) .site-header [class*="calendar"],
+body:has(.solicitation-history-page) .site-header [class*="clock"],
+body:has(.solicitation-history-page) .site-header [class*="time"] {
+  color: #fff !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* Ícones do calendário e da hora */
+body:has(.solicitation-history-page) .site-header [class*="datetime"] i,
+body:has(.solicitation-history-page) .site-header [class*="date-time"] i,
+body:has(.solicitation-history-page) .site-header [class*="calendar"] i,
+body:has(.solicitation-history-page) .site-header [class*="clock"] i,
+body:has(.solicitation-history-page) .site-header [class*="time"] i {
+  color: #fff !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* ==========================================================
+   CORRECÇÃO DEFINITIVA DA NAVBAR — SOLICITAÇÕES
+   Serviços, calendário, hora e menus suspensos
+   ========================================================== */
+
+/* 1. SERVIÇOS: texto e todos os ícones em branco */
+body:has(.solicitation-history-page) .site-header .desktop-nav .nav-dropdown>.nav-dropdown-toggle,
+body:has(.solicitation-history-page) .site-header .desktop-nav .nav-dropdown>.nav-dropdown-toggle span,
+body:has(.solicitation-history-page) .site-header .desktop-nav .nav-dropdown>.nav-dropdown-toggle i,
+body:has(.solicitation-history-page) .site-header .desktop-nav .nav-dropdown>.nav-dropdown-toggle .bi,
+body:has(.solicitation-history-page) .site-header .desktop-nav .nav-dropdown>.nav-dropdown-toggle svg {
+  color: #fff !important;
+  fill: #fff !important;
+  stroke: #fff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* 2. Garantir visibilidade do ícone de Serviços */
+body:has(.solicitation-history-page) .site-header .desktop-nav .nav-dropdown>.nav-dropdown-toggle i,
+body:has(.solicitation-history-page) .site-header .desktop-nav .nav-dropdown>.nav-dropdown-toggle .bi {
+  display: inline-block !important;
+  font-size: 1em;
+  margin-right: 5px;
+}
+
+/* 3. CALENDÁRIO E HORA: texto e ícones brancos */
+body:has(.solicitation-history-page) .site-header .header-datetime,
+body:has(.solicitation-history-page) .site-header .header-datetime *,
+body:has(.solicitation-history-page) .site-header .header-date,
+body:has(.solicitation-history-page) .site-header .header-date *,
+body:has(.solicitation-history-page) .site-header .header-time,
+body:has(.solicitation-history-page) .site-header .header-time * {
+  color: #fff !important;
+  fill: #fff !important;
+  stroke: #fff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: none !important;
+}
+
+/* ==========================================================
+   4. SUBMENU DE SERVIÇOS — FUNDO E TEXTO VISÍVEIS
+   ========================================================== */
+
+body:has(.solicitation-history-page) .site-header .nav-dropdown-menu {
+  background: #fff !important;
+  background-color: #fff !important;
+  border: 1px solid #eadfe8 !important;
+  border-radius: 11px !important;
+  box-shadow: 0 12px 30px rgba(35, 15, 34, .18) !important;
+  opacity: 1 !important;
+  visibility: visible;
+  filter: none !important;
+  text-shadow: none !important;
+}
+
+/* Texto dos links do submenu de Serviços */
+body:has(.solicitation-history-page) .site-header .nav-dropdown-menu a,
+body:has(.solicitation-history-page) .site-header .nav-dropdown-menu .nav-link,
+body:has(.solicitation-history-page) .site-header .nav-dropdown-menu span {
+  color: #35232c !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: none !important;
+}
+
+/* Ícones dos links do submenu de Serviços */
+body:has(.solicitation-history-page) .site-header .nav-dropdown-menu a i,
+body:has(.solicitation-history-page) .site-header .nav-dropdown-menu a .bi,
+body:has(.solicitation-history-page) .site-header .nav-dropdown-menu a svg {
+  color: #70243d !important;
+  fill: #70243d !important;
+  stroke: #70243d !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Hover dos links de Serviços */
+body:has(.solicitation-history-page) .site-header .nav-dropdown-menu a:hover,
+body:has(.solicitation-history-page) .site-header .nav-dropdown-menu a:focus {
+  color: #70243d !important;
+  background: #f5edf3 !important;
+}
+
+body:has(.solicitation-history-page) .site-header .nav-dropdown-menu a:hover i,
+body:has(.solicitation-history-page) .site-header .nav-dropdown-menu a:hover .bi {
+  color: #70243d !important;
+}
+
+/* ==========================================================
+   5. SUBMENU DO AVATAR — FUNDO E TEXTO VISÍVEIS
+   ========================================================== */
+
+body:has(.solicitation-history-page) .site-header .header-user-dropdown {
+  color: #35232c !important;
+  background: #fff !important;
+  background-color: #fff !important;
+  border: 1px solid #eadfe8 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 30px rgba(35, 15, 34, .18) !important;
+  opacity: 1 !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+
+/* Links e textos do submenu do avatar */
+body:has(.solicitation-history-page) .site-header .header-user-dropdown a,
+body:has(.solicitation-history-page) .site-header .header-user-dropdown span,
+body:has(.solicitation-history-page) .site-header .header-user-dropdown strong {
+  color: #35232c !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: none !important;
+}
+
+/* Ícones do submenu do avatar */
+body:has(.solicitation-history-page) .site-header .header-user-dropdown a i,
+body:has(.solicitation-history-page) .site-header .header-user-dropdown a .bi,
+body:has(.solicitation-history-page) .site-header .header-user-dropdown a svg {
+  color: #70243d !important;
+  fill: #70243d !important;
+  stroke: #70243d !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Hover do submenu do avatar */
+body:has(.solicitation-history-page) .site-header .header-user-dropdown a:hover,
+body:has(.solicitation-history-page) .site-header .header-user-dropdown a:focus {
+  color: #70243d !important;
+  background: #f5edf3 !important;
+}
+
+/* 6. Separadores dos submenus */
+body:has(.solicitation-history-page) .site-header .nav-dropdown-menu hr,
+body:has(.solicitation-history-page) .site-header .header-user-dropdown hr {
+  border-color: #eee5ed !important;
+  opacity: 1 !important;
+}
+
+/* SERVIÇOS — COR BRANCA POR PADRÃO */
+body:has(.solicitation-history-page) .site-header .desktop-nav details.nav-dropdown>summary.nav-link.nav-dropdown-trigger,
+body:has(.solicitation-history-page) .site-header .desktop-nav details.nav-dropdown>summary.nav-link.nav-dropdown-trigger span,
+body:has(.solicitation-history-page) .site-header .desktop-nav details.nav-dropdown>summary.nav-link.nav-dropdown-trigger i {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+body:has(.solicitation-history-page) .site-header .desktop-nav details.nav-dropdown>summary.nav-link.nav-dropdown-trigger:hover,
+body:has(.solicitation-history-page) .site-header .desktop-nav details.nav-dropdown>summary.nav-link.nav-dropdown-trigger:focus,
+body:has(.solicitation-history-page) .site-header .desktop-nav details.nav-dropdown[open]>summary.nav-link.nav-dropdown-trigger {
+  color: #ffffff !important;
+}
+
+
+/* ==========================================================
+   ISPM-SOLICITACOES-HERO-NAVBAR-20261223
+   Hero e navbar adaptados à página de solicitações.
+   ========================================================== */
+
+/* HERO EM LARGURA TOTAL */
+.solicitation-history-hero {
+    position: relative !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    min-height: 340px !important;
+    margin: 0 0 0 calc(50% - 50vw) !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden;
+}
+
+.solicitation-history-hero-inner {
+    width: min(1180px, calc(100% - 48px)) !important;
+    max-width: 1180px !important;
+    min-height: 340px !important;
+    margin: 0 auto !important;
+    padding: 112px 0 38px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+/* NAVBAR TRANSPARENTE SOBRE A HERO */
+body:has(.solicitation-history-hero) .site-header {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    transform: none !important;
+    z-index: 1200 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+/* TEXTOS E ÍCONES DA NAVBAR */
+body:has(.solicitation-history-hero) .site-header .brand-text strong,
+body:has(.solicitation-history-hero) .site-header .nav-link,
+body:has(.solicitation-history-hero) .site-header .nav-link > *,
+body:has(.solicitation-history-hero) .site-header .nav-dropdown-toggle,
+body:has(.solicitation-history-hero) .site-header .nav-dropdown-toggle *,
+body:has(.solicitation-history-hero) .site-header .header-datetime,
+body:has(.solicitation-history-hero) .site-header .header-datetime *,
+body:has(.solicitation-history-hero) .site-header .header-actions,
+body:has(.solicitation-history-hero) .site-header .header-actions *,
+body:has(.solicitation-history-hero) .site-header .header-user-trigger,
+body:has(.solicitation-history-hero) .site-header .header-user-trigger *,
+body:has(.solicitation-history-hero) .site-header .header-notification-link,
+body:has(.solicitation-history-hero) .site-header .header-notification-link *,
+body:has(.solicitation-history-hero) .site-header .menu-toggle,
+body:has(.solicitation-history-hero) .site-header .menu-toggle * {
+    color: #ffffff !important;
+}
+
+body:has(.solicitation-history-hero) .site-header .brand-institution {
+    color: #bdb8bd !important;
+}
+
+body:has(.solicitation-history-hero) .site-header .menu-toggle svg {
+    stroke: #ffffff !important;
+}
+
+/* INTERAÇÃO LIMPA: SEM SOMBRAS NOS ELEMENTOS DA NAVBAR */
+body:has(.solicitation-history-hero) .site-header > *,
+body:has(.solicitation-history-hero) .site-header a,
+body:has(.solicitation-history-hero) .site-header button,
+body:has(.solicitation-history-hero) .site-header .nav-link,
+body:has(.solicitation-history-hero) .site-header .header-user-trigger,
+body:has(.solicitation-history-hero) .site-header .header-notification-link,
+body:has(.solicitation-history-hero) .site-header .menu-toggle {
+    text-shadow: none !important;
+}
+
+body:has(.solicitation-history-hero) .site-header .nav-link:hover,
+body:has(.solicitation-history-hero) .site-header .nav-dropdown-toggle:hover,
+body:has(.solicitation-history-hero) .site-header .header-notification-link:hover,
+body:has(.solicitation-history-hero) .site-header .header-user-trigger:hover,
+body:has(.solicitation-history-hero) .site-header .menu-toggle:hover {
+    color: #ffffff !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+/* SUBMENU DO AVATAR — FUNDO BRANCO E TEXTO LEGÍVEL */
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #351333 !important;
+    border: 1px solid rgba(53, 19, 51, .12) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 14px 35px rgba(25, 8, 25, .16) !important;
+}
+
+/* Área de identificação do utilizador */
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown .user-dropdown-profile {
+    background: #faf6f8 !important;
+    background-color: #faf6f8 !important;
+    color: #351333 !important;
+}
+
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown .user-dropdown-profile strong,
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown .user-dropdown-profile span,
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown .user-dropdown-profile small {
+    color: #54243b !important;
+}
+
+/* Textos, links e ícones */
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown a,
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown a span,
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown a strong,
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown a small,
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown .header-logout-button,
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown .header-logout-button span {
+    color: #4b172d !important;
+}
+
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown a i,
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown .header-logout-button i {
+    color: #8a5369 !important;
+}
+
+/* Títulos de secção */
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown .dropdown-section-label {
+    color: #70243d !important;
+}
+
+/* Divisórias */
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown .header-user-divider {
+    background: rgba(53, 19, 51, .10) !important;
+    border-color: rgba(53, 19, 51, .10) !important;
+}
+
+/* Realce ao passar o rato */
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown a:hover,
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown a:focus-visible,
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown .header-logout-button:hover,
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown .header-logout-button:focus-visible {
+    background: #f8f1f4 !important;
+    color: #70243d !important;
+}
+
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown a:hover span,
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown a:hover i,
+body:has(.solicitation-history-hero) .site-header .header-user-dropdown .header-logout-button:hover i {
+    color: #70243d !important;
+}
+
+/* ISPM-SOLICITACOES-AVATAR-BRANCO-20261224 */
+/* RESPONSIVIDADE */
+@media (max-width: 760px) {
+    .solicitation-history-hero {
+        min-height: 0 !important;
+    }
+
+    .solicitation-history-hero-inner {
+        width: calc(100% - 32px) !important;
+        min-height: 0 !important;
+        padding: 104px 0 30px !important;
+        align-items: flex-start !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        gap: 18px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .solicitation-history-hero-inner {
+        width: calc(100% - 28px) !important;
+        padding-top: 100px !important;
+    }
+}
+
+/* FIM — ISPM-SOLICITACOES-HERO-NAVBAR-20261223 */
+
+/* ==========================================================
+   ISPM-SOLICITACAO-CARDS-20261223
+   Cartoes de solicitacoes com estrutura semelhante
+   a pagina de listagem de emprestimos.
+   ========================================================== */
+
+.solicitation-card-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+}
+
+.solicitation-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #eee7eb;
+    border-radius: 13px;
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(53, 19, 51, .045);
+    transition: border-color .2s ease, box-shadow .2s ease,
+                transform .2s ease;
+}
+
+.solicitation-card:hover {
+    border-color: rgba(112, 36, 61, .25);
+    box-shadow: 0 10px 26px rgba(53, 19, 51, .075);
+    transform: translateY(-2px);
+}
+
+.solicitation-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0eaf0;
+}
+
+.solicitation-card-reference {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.solicitation-card-reference-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #f5edf3;
+    color: #70243d;
+    font-size: 19px;
+}
+
+.solicitation-card-reference > div,
+.solicitation-card-reader > div,
+.solicitation-card-detail-item > div,
+.solicitation-card-note > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.solicitation-card-reference strong {
+    color: #351333;
+    font-size: .92rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.solicitation-card-reference small {
+    color: #817780;
+    font-size: .74rem;
+}
+
+.solicitation-card .solicitation-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    padding: 7px 10px;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    font-size: .73rem;
+    font-weight: 750;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.solicitation-card .status-pendente {
+    color: #93651b;
+    background: #fff7e7;
+    border-color: #f1dfb9;
+}
+
+.solicitation-card .status-aprovada {
+    color: #26734c;
+    background: #eaf7ef;
+    border-color: #ccebd7;
+}
+
+.solicitation-card .status-rejeitada {
+    color: #a43d46;
+    background: #fff0f0;
+    border-color: #f2d1d3;
+}
+
+.solicitation-card .status-cancelada {
+    color: #6e6470;
+    background: #f2eff3;
+    border-color: #e3dce5;
+}
+
+.solicitation-card .status-concluida {
+    color: #386a83;
+    background: #edf6fa;
+    border-color: #d5e8f0;
+}
+
+.solicitation-card-book {
+    padding: 17px 0 15px;
+}
+
+.solicitation-card-label {
+    display: block;
+    color: #817780;
+    font-size: .66rem;
+    font-weight: 800;
+    letter-spacing: .09em;
+}
+
+.solicitation-card-book h3 {
+    margin: 7px 0 8px;
+    color: #351333;
+    font-size: 1.02rem;
+    font-weight: 750;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.solicitation-card-exemplar {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #817780;
+    font-size: .78rem;
+    overflow-wrap: anywhere;
+}
+
+.solicitation-card-exemplar i {
+    color: #70243d;
+}
+
+.solicitation-card-reader {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 15px;
+    padding: 12px;
+    border: 1px solid #f0eaf0;
+    border-radius: 9px;
+    background: #faf7f9;
+}
+
+.solicitation-card-reader > .solicitation-card-detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #f0e3ec;
+    color: #70243d;
+}
+
+.solicitation-card-reader strong {
+    color: #35232c;
+    font-size: .84rem;
+    overflow-wrap: anywhere;
+}
+
+.solicitation-card-reader small {
+    color: #817780;
+    font-size: .74rem;
+}
+
+.solicitation-card-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 15px 0;
+    border-top: 1px solid #f0eaf0;
+    border-bottom: 1px solid #f0eaf0;
+}
+
+.solicitation-card-detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-width: 0;
+}
+
+.solicitation-card-detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #f7f1f5;
+    color: #70243d;
+    font-size: 14px;
+}
+
+.solicitation-card-detail-item > div > span {
+    color: #817780;
+    font-size: .72rem;
+    line-height: 1.35;
+}
+
+.solicitation-card-detail-item strong {
+    color: #35232c;
+    font-size: .84rem;
+    font-weight: 750;
+}
+
+.solicitation-card-detail-item small {
+    color: #817780;
+    font-size: .74rem;
+}
+
+.solicitation-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.solicitation-card-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.solicitation-card-note-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #f3f5ef;
+    color: #58724d;
+}
+
+.solicitation-card-note strong {
+    color: #51454f;
+    font-size: .76rem;
+}
+
+.solicitation-card-detail-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 8px 13px;
+    border: 1px solid rgba(214, 180, 119, .5);
+    border-radius: 8px;
+    background: #351333;
+    color: #ffffff !important;
+    font-size: .78rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.solicitation-card-detail-link i {
+    color: #d6b477;
+}
+
+.solicitation-card-detail-link:hover {
+    border-color: #d6b477;
+    background: #70243d;
+    color: #ffffff !important;
+}
+
+@media (max-width: 900px) {
+    .solicitation-card-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .solicitation-card {
+        padding: 16px;
+    }
+
+    .solicitation-card-top {
+        flex-wrap: wrap;
+    }
+
+    .solicitation-card-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .solicitation-card-bottom {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .solicitation-card-detail-link {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .solicitation-card {
+        padding: 13px;
+    }
+
+    .solicitation-card-reference-icon {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .solicitation-card .solicitation-status {
+        font-size: .68rem;
+        padding: 6px 8px;
+    }
+}
+
+/* FIM - ISPM-SOLICITACAO-CARDS-20261223 */
+
+/* ==========================================================
+   ISPM-SOLICITACAO-HERO-AJUSTE-20261224
+   Ajuste exclusivo da altura da hero e posição do texto
+   ========================================================== */
+
+.solicitation-history-hero {
+    min-height: 400px !important;
+}
+
+.solicitation-history-hero-inner {
+    min-height: 400px !important;
+    padding-top: 142px !important;
+    padding-bottom: 38px !important;
+}
+
+@media (max-width: 760px) {
+    .solicitation-history-hero-inner {
+        min-height: 0 !important;
+        padding-top: 122px !important;
+        padding-bottom: 34px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .solicitation-history-hero-inner {
+        padding-top: 108px !important;
+        padding-bottom: 30px !important;
+    }
+}
+
+/* FIM — ISPM-SOLICITACAO-HERO-AJUSTE-20261224 */

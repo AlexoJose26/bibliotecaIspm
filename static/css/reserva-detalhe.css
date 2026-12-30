@@ -1,0 +1,1473 @@
+/* ==========================================================
+   BIBLIOTECA ISPM — DETALHES DA RESERVA
+   ========================================================== */
+
+.reservation-detail-page {
+    --detail-wine: #351333;
+    --detail-wine-medium: #70243d;
+    --detail-wine-dark: #4b172d;
+    --detail-gold: #d6b477;
+    --detail-text: #35232c;
+    --detail-muted: #81747c;
+    --detail-border: #eee7eb;
+    --detail-surface: #ffffff;
+    width: 100%;
+    min-height: 100vh;
+    background: #f7f4f6;
+    color: var(--detail-text);
+}
+
+/* HERO */
+.reservation-detail-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    min-height: 330px;
+    padding: 125px 5.5% 48px;
+    overflow: hidden;
+    color: #ffffff;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(214,180,119,.18), transparent 27%),
+        linear-gradient(115deg, #351333 0%, #4b172d 55%, #70243d 100%);
+}
+
+.reservation-detail-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 340px;
+    height: 340px;
+    right: 8%;
+    top: -190px;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 50%;
+}
+
+.reservation-detail-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 230px;
+    height: 230px;
+    right: 13%;
+    top: -135px;
+    border: 1px solid rgba(214,180,119,.18);
+    border-radius: 50%;
+}
+
+.reservation-detail-hero-inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.reservation-detail-heading {
+    max-width: 720px;
+}
+
+.reservation-detail-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 14px;
+    color: var(--detail-gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.reservation-detail-heading h1 {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: clamp(29px, 3.5vw, 43px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -.8px;
+}
+
+.reservation-detail-heading p {
+    max-width: 570px;
+    margin: 0;
+    color: rgba(255,255,255,.78);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.reservation-detail-back {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 0 17px;
+    color: #ffffff;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.reservation-detail-back:hover {
+    color: var(--detail-wine);
+    background: var(--detail-gold);
+    border-color: var(--detail-gold);
+    transform: translateY(-2px);
+}
+
+/* NAVBAR — EXCLUSIVA DESTA PÁGINA */
+body:has(.reservation-detail-page) .site-header {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+body:has(.reservation-detail-page) .site-header,
+body:has(.reservation-detail-page) .site-header .navbar,
+body:has(.reservation-detail-page) .site-header .navbar-inner {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+body:has(.reservation-detail-page) .site-header .brand-text strong,
+body:has(.reservation-detail-page) .site-header .brand-institution,
+body:has(.reservation-detail-page) .site-header .desktop-nav > .nav-link,
+body:has(.reservation-detail-page) .site-header .desktop-nav > .nav-dropdown > .nav-dropdown-trigger,
+body:has(.reservation-detail-page) .site-header .header-datetime,
+body:has(.reservation-detail-page) .site-header .header-login,
+body:has(.reservation-detail-page) .site-header .header-register,
+body:has(.reservation-detail-page) .site-header .header-notification-link,
+body:has(.reservation-detail-page) .site-header .header-user-menu > .header-user-trigger,
+body:has(.reservation-detail-page) .site-header .menu-toggle {
+    color: #ffffff !important;
+    text-shadow: none !important;
+}
+
+body:has(.reservation-detail-page) .site-header .desktop-nav > .nav-link i,
+body:has(.reservation-detail-page) .site-header .desktop-nav > .nav-dropdown > .nav-dropdown-trigger i,
+body:has(.reservation-detail-page) .site-header .header-notification-link i,
+body:has(.reservation-detail-page) .site-header .header-login i,
+body:has(.reservation-detail-page) .site-header .header-register i {
+    color: #ffffff !important;
+    text-shadow: none !important;
+}
+
+/* CONTEÚDO */
+.reservation-detail-body {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 34px 28px 65px;
+}
+
+.reservation-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    align-items: start;
+    gap: 23px;
+}
+
+.reservation-detail-main {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    min-width: 0;
+}
+
+/* CARTÕES */
+.reservation-detail-card,
+.reservation-detail-actions-card {
+    min-width: 0;
+    padding: 25px;
+    background: var(--detail-surface);
+    border: 1px solid var(--detail-border);
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(53,19,51,.045);
+}
+
+.reservation-detail-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.reservation-detail-reference {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--detail-wine-medium);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.reservation-detail-card-header h2,
+.reservation-detail-actions-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--detail-wine);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.reservation-detail-card-header h2 i,
+.reservation-detail-actions-card h2 i {
+    color: var(--detail-wine-medium);
+}
+
+.reservation-detail-card-header p {
+    margin: 7px 0 0;
+    color: var(--detail-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ESTADO */
+.reservation-detail-status {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-height: 29px;
+    padding: 5px 11px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.reservation-detail-status.status-pendente {
+    color: #92651c;
+    background: #fff5df;
+}
+
+.reservation-detail-status.status-atendida {
+    color: #26734b;
+    background: #e9f7ef;
+}
+
+.reservation-detail-status.status-cancelada {
+    color: #a13d4a;
+    background: #fff0f1;
+}
+
+.reservation-detail-status.status-expirada {
+    color: #6d6470;
+    background: #f0edf1;
+}
+
+/* LIVRO */
+.reservation-detail-book {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 23px;
+    padding: 17px;
+    background: #faf7f9;
+    border: 1px solid #f0e8ed;
+    border-radius: 11px;
+}
+
+.reservation-detail-book-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 57px;
+    height: 65px;
+    color: #ffffff;
+    background: linear-gradient(145deg, #70243d, #351333);
+    border-radius: 8px;
+    font-size: 25px;
+}
+
+.reservation-detail-book-info {
+    min-width: 0;
+}
+
+.reservation-detail-book-info h3 {
+    margin: 0 0 8px;
+    color: var(--detail-wine);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.reservation-detail-book-info p {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    color: var(--detail-muted);
+    font-size: 11px;
+}
+
+/* GRELHA DE INFORMAÇÕES */
+.reservation-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.reservation-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 13px 14px;
+    background: #ffffff;
+    border: 1px solid #f0e9ed;
+    border-radius: 9px;
+}
+
+.reservation-detail-item span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--detail-muted);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.reservation-detail-item span i {
+    color: var(--detail-wine-medium);
+    font-size: 13px;
+}
+
+.reservation-detail-item strong {
+    color: var(--detail-text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* LEITOR */
+.reservation-detail-reader {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 21px;
+    padding-bottom: 19px;
+    border-bottom: 1px solid var(--detail-border);
+}
+
+.reservation-detail-reader-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 53px;
+    height: 53px;
+    color: var(--detail-wine-medium);
+    background: #f5eaf0;
+    border-radius: 50%;
+    font-size: 24px;
+}
+
+.reservation-detail-reader h3 {
+    margin: 0 0 5px;
+    color: var(--detail-wine);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.reservation-detail-reader p {
+    margin: 0;
+    color: var(--detail-muted);
+    font-size: 11px;
+}
+
+/* OBSERVAÇÕES */
+.reservation-detail-notes {
+    padding: 16px 18px;
+    color: var(--detail-text);
+    background: #faf7f9;
+    border-left: 3px solid var(--detail-gold);
+    border-radius: 0 9px 9px 0;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.reservation-detail-notes p:last-child {
+    margin-bottom: 0;
+}
+
+/* PAINEL LATERAL */
+.reservation-detail-sidebar {
+    position: sticky;
+    top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 0;
+}
+
+.reservation-detail-actions-card h2 {
+    margin-bottom: 20px;
+}
+
+.reservation-detail-actions-card form + form {
+    margin-top: 11px;
+}
+
+.reservation-detail-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.reservation-detail-action:hover {
+    transform: translateY(-1px);
+}
+
+.action-approve {
+    color: #ffffff;
+    background: #347a55;
+    border-color: #347a55;
+}
+
+.action-approve:hover {
+    color: #ffffff;
+    background: #286443;
+}
+
+.action-expire {
+    color: #75551d;
+    background: #fff5df;
+    border-color: #f0dfb9;
+}
+
+.action-expire:hover {
+    color: #604315;
+    background: #f8e9c8;
+}
+
+.action-reject {
+    color: #ffffff;
+    background: #a84350;
+    border-color: #a84350;
+}
+
+.action-reject:hover {
+    color: #ffffff;
+    background: #8f3441;
+}
+
+.reservation-detail-no-actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 0;
+    padding: 13px;
+    color: #75616c;
+    background: #f8f4f6;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.reservation-detail-no-actions i {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--detail-wine-medium);
+}
+
+.reservation-detail-security-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 16px;
+    background: #f1eaf0;
+    border: 1px solid #e8dce5;
+    border-radius: 11px;
+}
+
+.reservation-detail-security-note > i {
+    flex-shrink: 0;
+    color: var(--detail-wine-medium);
+    font-size: 20px;
+}
+
+.reservation-detail-security-note p {
+    margin: 0;
+    color: #685560;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.reservation-detail-sidebar-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    color: var(--detail-wine-medium);
+    background: #ffffff;
+    border: 1px solid var(--detail-border);
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.reservation-detail-sidebar-back:hover {
+    color: var(--detail-wine);
+    background: #f8f1f5;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 1000px) {
+    .reservation-detail-layout {
+        grid-template-columns: minmax(0, 1fr) 275px;
+        gap: 16px;
+    }
+
+    .reservation-detail-card,
+    .reservation-detail-actions-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 760px) {
+    .reservation-detail-hero {
+        min-height: 300px;
+        padding: 112px 22px 32px;
+    }
+
+    .reservation-detail-hero-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .reservation-detail-heading h1 {
+        font-size: 30px;
+    }
+
+    .reservation-detail-back {
+        min-height: 39px;
+    }
+
+    .reservation-detail-body {
+        padding: 24px 18px 45px;
+    }
+
+    .reservation-detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reservation-detail-sidebar {
+        position: static;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .reservation-detail-hero {
+        min-height: 285px;
+        padding: 105px 16px 27px;
+    }
+
+    .reservation-detail-heading h1 {
+        font-size: 26px;
+    }
+
+    .reservation-detail-heading p {
+        font-size: 12px;
+    }
+
+    .reservation-detail-body {
+        padding: 18px 12px 35px;
+    }
+
+    .reservation-detail-card,
+    .reservation-detail-actions-card {
+        padding: 17px 14px;
+        border-radius: 11px;
+    }
+
+    .reservation-detail-card-header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .reservation-detail-card-header h2,
+    .reservation-detail-actions-card h2 {
+        font-size: 15px;
+    }
+
+    .reservation-detail-book {
+        align-items: flex-start;
+        gap: 12px;
+        padding: 13px;
+    }
+
+    .reservation-detail-book-icon {
+        width: 45px;
+        height: 53px;
+        font-size: 21px;
+    }
+
+    .reservation-detail-book-info h3 {
+        font-size: 14px;
+    }
+
+    .reservation-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+    }
+
+    .reservation-detail-item {
+        padding: 11px 12px;
+    }
+
+    .reservation-detail-reader h3 {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 320px) {
+    .reservation-detail-hero {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .reservation-detail-heading h1 {
+        font-size: 23px;
+    }
+
+    .reservation-detail-body {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .reservation-detail-card,
+    .reservation-detail-actions-card {
+        padding: 14px 11px;
+    }
+}
+/* =========================================================
+   BOTÃO ÚNICO DE VOLTAR — FORA DA HERO
+   ISPM-RESERVA-DETALHE-BACK-OUTSIDE-20261223
+   ========================================================= */
+
+.reservation-detail-back-row {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+    padding-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.reservation-detail-back-outside {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 19px;
+    color: #70243d;
+    background: #fff;
+    border: 1px solid rgba(112, 36, 61, .18);
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(53, 19, 51, .045);
+    font-size: .9rem;
+    font-weight: 650;
+    line-height: 1;
+    text-decoration: none;
+    transition: color .2s ease, background-color .2s ease,
+        border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.reservation-detail-back-outside i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    transition: transform .2s ease;
+}
+
+.reservation-detail-back-outside:hover {
+    color: #fff;
+    background: #70243d;
+    border-color: #70243d;
+    box-shadow: 0 5px 15px rgba(112, 36, 61, .15);
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.reservation-detail-back-outside:hover i {
+    transform: translateX(-3px);
+}
+
+.reservation-detail-back-outside:focus-visible {
+    outline: 3px solid rgba(214, 180, 119, .65);
+    outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+    .reservation-detail-back-row {
+        width: calc(100% - 32px);
+        padding-top: 17px;
+    }
+}
+
+@media (max-width: 360px) {
+    .reservation-detail-back-outside {
+        min-height: 40px;
+        gap: 8px;
+        padding: 0 14px;
+        font-size: .85rem;
+    }
+}
+
+/* ISPM-RESERVA-DETALHE-NAVBAR-WHITE-CLEAN-20261228 */
+@media (min-width: 769px) {
+
+    /* Identidade institucional */
+    body:has(.reservation-detail-page) .site-header .brand .brand-text .brand-institution {
+        font-size: 8px !important;
+        line-height: 1.2 !important;
+    }
+
+    /* Página inicial: texto e ícone sempre brancos */
+    body:has(.reservation-detail-page) .site-header a.nav-link[href="/"],
+    body:has(.reservation-detail-page) .site-header a.nav-link[href="/"]:hover,
+    body:has(.reservation-detail-page) .site-header a.nav-link[href="/"]:focus,
+    body:has(.reservation-detail-page) .site-header a.nav-link[href="/"]:active {
+        color: #ffffff !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        outline: none !important;
+        text-shadow: none !important;
+    }
+
+    body:has(.reservation-detail-page) .site-header a.nav-link[href="/"] i,
+    body:has(.reservation-detail-page) .site-header a.nav-link[href="/"]:hover i,
+    body:has(.reservation-detail-page) .site-header a.nav-link[href="/"]:focus i {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        text-shadow: none !important;
+    }
+
+    /* Serviços: remover cor secundária, sombra e borda */
+    body:has(.reservation-detail-page) .site-header .nav-dropdown--services > .nav-dropdown-trigger,
+    body:has(.reservation-detail-page) .site-header .nav-dropdown--services > .nav-dropdown-trigger:hover,
+    body:has(.reservation-detail-page) .site-header .nav-dropdown--services > .nav-dropdown-trigger:focus,
+    body:has(.reservation-detail-page) .site-header .nav-dropdown--services > .nav-dropdown-trigger:active,
+    body:has(.reservation-detail-page) .site-header .nav-dropdown--services[open] > .nav-dropdown-trigger {
+        color: #ffffff !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        outline: none !important;
+        text-shadow: none !important;
+    }
+
+    body:has(.reservation-detail-page) .site-header .nav-dropdown--services > .nav-dropdown-trigger i,
+    body:has(.reservation-detail-page) .site-header .nav-dropdown--services > .nav-dropdown-trigger:hover i,
+    body:has(.reservation-detail-page) .site-header .nav-dropdown--services > .nav-dropdown-trigger:focus i,
+    body:has(.reservation-detail-page) .site-header .nav-dropdown--services[open] > .nav-dropdown-trigger i {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        text-shadow: none !important;
+        box-shadow: none !important;
+        border: 0 !important;
+    }
+
+    body:has(.reservation-detail-page) .site-header .nav-dropdown--services > .nav-dropdown-trigger::before,
+    body:has(.reservation-detail-page) .site-header .nav-dropdown--services > .nav-dropdown-trigger::after {
+        box-shadow: none !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+}
+/* FIM ISPM-RESERVA-DETALHE-NAVBAR-WHITE-CLEAN-20261228 */
+
+/* =========================================================
+   MOBILE ULTRA-RESPONSIVO — DETALHES DA RESERVA
+   ISPM-RESERVA-DETALHE-MOBILE-ULTRA-RESPONSIVE-20261228
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+    .reservation-detail-page,
+    .reservation-detail-page * {
+        box-sizing: border-box;
+    }
+
+    .reservation-detail-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: clip;
+    }
+
+    .reservation-detail-hero,
+    .reservation-detail-hero-inner,
+    .reservation-detail-heading,
+    .reservation-detail-body,
+    .reservation-detail-layout,
+    .reservation-detail-main,
+    .reservation-detail-sidebar,
+    .reservation-detail-card,
+    .reservation-detail-actions-card {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .reservation-detail-heading,
+    .reservation-detail-card,
+    .reservation-detail-book-info,
+    .reservation-detail-reader,
+    .reservation-detail-item,
+    .reservation-detail-sidebar,
+    .reservation-detail-actions-card {
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    .reservation-detail-book-info h3,
+    .reservation-detail-reader h3,
+    .reservation-detail-item strong,
+    .reservation-detail-item span,
+    .reservation-detail-reference,
+    .reservation-detail-status {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .reservation-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        min-width: 0;
+    }
+
+    .reservation-detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reservation-detail-sidebar {
+        position: static;
+    }
+
+    .reservation-detail-actions-card form,
+    .reservation-detail-action,
+    .reservation-detail-cancel-form {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .reservation-detail-action {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .reservation-detail-back-row {
+        width: calc(100% - 24px);
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .reservation-detail-back-outside {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Ecrãs pequenos */
+@media (max-width: 360px) {
+
+    .reservation-detail-hero {
+        min-height: 0;
+        padding: 100px 10px 24px;
+    }
+
+    .reservation-detail-hero-inner {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .reservation-detail-heading h1 {
+        font-size: clamp(19px, 7vw, 23px);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .reservation-detail-body {
+        padding: 14px 8px 28px;
+    }
+
+    .reservation-detail-back-row {
+        width: calc(100% - 16px);
+        padding-top: 12px;
+    }
+
+    .reservation-detail-card,
+    .reservation-detail-actions-card {
+        padding: 13px 10px;
+        border-radius: 10px;
+    }
+
+    .reservation-detail-card-header {
+        gap: 8px;
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+
+    .reservation-detail-card-header h2,
+    .reservation-detail-actions-card h2 {
+        font-size: 14px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+
+    .reservation-detail-book {
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .reservation-detail-book-icon {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+        font-size: 19px;
+    }
+
+    .reservation-detail-book-info h3 {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .reservation-detail-item {
+        padding: 9px 10px;
+    }
+
+    .reservation-detail-item span {
+        font-size: 10px;
+    }
+
+    .reservation-detail-item strong {
+        font-size: 12px;
+    }
+
+    .reservation-detail-action {
+        min-height: 39px;
+        padding: 9px 8px;
+        font-size: 11px;
+        gap: 6px;
+    }
+
+    .reservation-detail-no-actions,
+    .reservation-detail-security-note {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .reservation-detail-back-outside {
+        min-height: 37px;
+        padding: 7px 10px;
+        gap: 6px;
+        font-size: 11px;
+    }
+}
+
+/* Ecrãs muito estreitos: até 220px */
+@media (max-width: 220px) {
+
+    .reservation-detail-hero {
+        padding: 88px 7px 17px;
+    }
+
+    .reservation-detail-heading h1 {
+        font-size: 18px;
+    }
+
+    .reservation-detail-eyebrow {
+        font-size: 8px;
+        letter-spacing: .4px;
+        overflow-wrap: anywhere;
+    }
+
+    .reservation-detail-body {
+        padding: 10px 5px 20px;
+    }
+
+    .reservation-detail-back-row {
+        width: calc(100% - 10px);
+        padding-top: 9px;
+    }
+
+    .reservation-detail-card,
+    .reservation-detail-actions-card {
+        padding: 10px 7px;
+        border-radius: 8px;
+    }
+
+    .reservation-detail-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .reservation-detail-card-header h2,
+    .reservation-detail-actions-card h2 {
+        font-size: 12px;
+    }
+
+    .reservation-detail-book {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .reservation-detail-book-icon {
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
+        font-size: 16px;
+    }
+
+    .reservation-detail-book-info h3 {
+        font-size: 12px;
+    }
+
+    .reservation-detail-grid {
+        gap: 6px;
+    }
+
+    .reservation-detail-item {
+        padding: 8px 7px;
+    }
+
+    .reservation-detail-item span {
+        font-size: 9px;
+    }
+
+    .reservation-detail-item strong {
+        font-size: 11px;
+    }
+
+    .reservation-detail-reader-avatar {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+    }
+
+    .reservation-detail-action {
+        font-size: 10px;
+        padding: 8px 5px;
+        gap: 4px;
+    }
+
+    .reservation-detail-back-outside {
+        width: 100%;
+        padding: 7px 5px;
+        font-size: 10px;
+        gap: 5px;
+    }
+}
+
+/* Ecrãs abaixo de 180px */
+@media (max-width: 180px) {
+
+    .reservation-detail-page {
+        font-size: 11px;
+    }
+
+    .reservation-detail-hero {
+        padding: 80px 5px 14px;
+    }
+
+    .reservation-detail-heading h1 {
+        font-size: 16px;
+        line-height: 1.2;
+    }
+
+    .reservation-detail-body {
+        padding: 8px 4px 16px;
+    }
+
+    .reservation-detail-back-row {
+        width: calc(100% - 8px);
+        padding-top: 7px;
+    }
+
+    .reservation-detail-card,
+    .reservation-detail-actions-card {
+        padding: 8px 5px;
+        border-radius: 7px;
+    }
+
+    .reservation-detail-card-header h2,
+    .reservation-detail-actions-card h2 {
+        font-size: 11px;
+    }
+
+    .reservation-detail-reference {
+        font-size: 9px;
+    }
+
+    .reservation-detail-status {
+        font-size: 9px;
+        padding: 3px 5px;
+        white-space: normal;
+    }
+
+    .reservation-detail-book-icon {
+        width: 26px;
+        height: 26px;
+        flex-basis: 26px;
+        font-size: 14px;
+    }
+
+    .reservation-detail-book-info h3 {
+        font-size: 11px;
+    }
+
+    .reservation-detail-item {
+        padding: 7px 5px;
+    }
+
+    .reservation-detail-item span {
+        font-size: 9px;
+        line-height: 1.4;
+    }
+
+    .reservation-detail-item strong {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .reservation-detail-reader-avatar {
+        width: 28px;
+        height: 28px;
+        flex-basis: 28px;
+    }
+
+    .reservation-detail-action {
+        min-height: 34px;
+        padding: 7px 4px;
+        font-size: 9px;
+    }
+
+    .reservation-detail-action i {
+        flex-shrink: 0;
+    }
+
+    .reservation-detail-no-actions,
+    .reservation-detail-security-note {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .reservation-detail-back-outside {
+        min-height: 33px;
+        font-size: 9px;
+        padding: 6px 4px;
+    }
+}
+
+/* FIM ISPM-RESERVA-DETALHE-MOBILE-ULTRA-RESPONSIVE-20261228 */
+/* ISPM-RESERVAS-DETALHE-REFORCO-180PX-20261228 */
+@media (max-width: 180px) {
+    .reservation-detail-page,
+    .reservation-detail-page * {
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .reservation-detail-page {
+        width: 100%;
+        overflow-x: clip;
+        font-size: 10px;
+    }
+
+    .reservation-detail-hero,
+    .reservation-detail-hero-inner {
+        width: 100%;
+        padding-right: 5px;
+        padding-left: 5px;
+    }
+
+    .reservation-detail-heading h1 {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .reservation-detail-body {
+        width: 100%;
+        padding-right: 4px;
+        padding-left: 4px;
+    }
+
+    .reservation-detail-layout,
+    .reservation-detail-main,
+    .reservation-detail-sidebar,
+    .reservation-detail-card,
+    .reservation-detail-actions-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .reservation-detail-card,
+    .reservation-detail-actions-card {
+        padding: 7px 5px;
+    }
+
+    .reservation-detail-card-header h2,
+    .reservation-detail-actions-card h2 {
+        font-size: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .reservation-detail-book-info h3,
+    .reservation-detail-reader h3 {
+        font-size: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .reservation-detail-item {
+        padding: 6px 4px;
+    }
+
+    .reservation-detail-item span,
+    .reservation-detail-reference,
+    .reservation-detail-status {
+        font-size: 8px;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+
+    .reservation-detail-item strong {
+        font-size: 9px;
+        overflow-wrap: anywhere;
+    }
+
+    .reservation-detail-action,
+    .reservation-detail-back-outside {
+        width: 100%;
+        min-width: 0;
+        min-height: 30px;
+        padding: 5px 3px;
+        font-size: 9px;
+        white-space: normal;
+    }
+
+    .reservation-detail-reader-avatar,
+    .reservation-detail-book-icon {
+        width: 23px;
+        height: 23px;
+        flex-basis: 23px;
+    }
+}
+/* FIM ISPM-RESERVAS-DETALHE-REFORCO-180PX-20261228 */
+
+
+/* ISPM-RESERVA-DETALHE-TIPOGRAFIA-20261228 */
+.reservation-detail-page {
+    color: #35232c;
+    font-family: inherit;
+}
+
+.reservation-detail-page .reservation-detail-heading h1 {
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 1.2;
+    font-weight: 750;
+    letter-spacing: -.45px;
+    overflow-wrap: anywhere;
+}
+
+.reservation-detail-page .reservation-detail-heading p,
+.reservation-detail-page .reservation-detail-card-header p,
+.reservation-detail-page .reservation-detail-reader p,
+.reservation-detail-page .reservation-detail-notes,
+.reservation-detail-page .reservation-detail-no-actions {
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: 400;
+    color: #75636d;
+    overflow-wrap: anywhere;
+}
+
+.reservation-detail-page .reservation-detail-eyebrow {
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 750;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.reservation-detail-page .reservation-detail-card-header h2,
+.reservation-detail-page .reservation-detail-actions-card h2 {
+    font-size: 17px;
+    line-height: 1.35;
+    font-weight: 750;
+    color: #351333;
+    overflow-wrap: anywhere;
+}
+
+.reservation-detail-page .reservation-detail-book-info h3,
+.reservation-detail-page .reservation-detail-reader h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 700;
+    color: #351333;
+    overflow-wrap: anywhere;
+}
+
+.reservation-detail-page .reservation-detail-item span {
+    display: block;
+    font-size: 11px;
+    line-height: 1.45;
+    font-weight: 650;
+    color: #806d77;
+    overflow-wrap: anywhere;
+}
+
+.reservation-detail-page .reservation-detail-item strong {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: #35232c;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.reservation-detail-page .reservation-detail-reference,
+.reservation-detail-page .reservation-detail-status {
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.reservation-detail-page .reservation-detail-action,
+.reservation-detail-page .reservation-detail-back-outside {
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: .1px;
+}
+
+.reservation-detail-page .reservation-detail-security-note {
+    font-size: 11px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .reservation-detail-page .reservation-detail-heading h1 {
+        font-size: 22px;
+    }
+
+    .reservation-detail-page .reservation-detail-card-header h2,
+    .reservation-detail-page .reservation-detail-actions-card h2 {
+        font-size: 15px;
+    }
+
+    .reservation-detail-page .reservation-detail-book-info h3,
+    .reservation-detail-page .reservation-detail-reader h3 {
+        font-size: 14px;
+    }
+
+    .reservation-detail-page .reservation-detail-item span {
+        font-size: 10px;
+    }
+
+    .reservation-detail-page .reservation-detail-item strong {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 180px) {
+    .reservation-detail-page .reservation-detail-heading h1 {
+        font-size: 14px;
+        line-height: 1.3;
+        letter-spacing: 0;
+    }
+
+    .reservation-detail-page .reservation-detail-heading p,
+    .reservation-detail-page .reservation-detail-card-header p,
+    .reservation-detail-page .reservation-detail-reader p,
+    .reservation-detail-page .reservation-detail-notes,
+    .reservation-detail-page .reservation-detail-no-actions {
+        font-size: 9px;
+        line-height: 1.45;
+    }
+
+    .reservation-detail-page .reservation-detail-card-header h2,
+    .reservation-detail-page .reservation-detail-actions-card h2 {
+        font-size: 11px;
+        line-height: 1.35;
+    }
+
+    .reservation-detail-page .reservation-detail-book-info h3,
+    .reservation-detail-page .reservation-detail-reader h3 {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .reservation-detail-page .reservation-detail-item span {
+        font-size: 8px;
+        line-height: 1.35;
+    }
+
+    .reservation-detail-page .reservation-detail-item strong {
+        font-size: 9px;
+        line-height: 1.4;
+    }
+
+    .reservation-detail-page .reservation-detail-reference,
+    .reservation-detail-page .reservation-detail-status {
+        font-size: 8px;
+    }
+
+    .reservation-detail-page .reservation-detail-action,
+    .reservation-detail-page .reservation-detail-back-outside {
+        font-size: 9px;
+        line-height: 1.35;
+        white-space: normal;
+    }
+
+    .reservation-detail-page .reservation-detail-eyebrow {
+        font-size: 8px;
+        letter-spacing: .4px;
+    }
+}
+/* FIM ISPM-RESERVA-DETALHE-TIPOGRAFIA-20261228 */

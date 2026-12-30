@@ -1,0 +1,1688 @@
+/* ==========================================================
+   BIBLIOTECA ISPM
+   DETALHES DA SOLICITAÇÃO DE EMPRÉSTIMO
+   Identidade visual alinhada com a lista de solicitações
+   ========================================================== */
+
+body:has(.sol-detail-page) {
+  background: #f7f4f6;
+}
+
+/* ==========================================================
+   NAVBAR SOBRE O HERO — APENAS NESTA PÁGINA
+   ========================================================== */
+
+body:has(.sol-detail-page) .site-header {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1400;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .13) !important;
+  box-shadow: none !important;
+}
+
+body:has(.sol-detail-page) .site-header .brand-text strong,
+body:has(.sol-detail-page) .site-header .brand-institution,
+body:has(.sol-detail-page) .site-header .desktop-nav>.nav-link,
+body:has(.sol-detail-page) .site-header .nav-dropdown-trigger,
+body:has(.sol-detail-page) .site-header .header-actions,
+body:has(.sol-detail-page) .site-header .header-notification-link,
+body:has(.sol-detail-page) .site-header .header-user-trigger,
+body:has(.sol-detail-page) .site-header .header-user-chevron {
+  color: #fff !important;
+}
+
+body:has(.sol-detail-page) .site-header .menu-toggle,
+body:has(.sol-detail-page) .site-header .menu-toggle i {
+  color: #fff !important;
+}
+
+body:has(.sol-detail-page) .site-header .header-user-dropdown {
+  background: #fff !important;
+  background-color: #fff !important;
+  color: #35232c !important;
+  border: 1px solid rgba(53, 19, 51, .12) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 14px 35px rgba(25, 8, 25, .16) !important;
+}
+
+body:has(.sol-detail-page) .site-header .header-user-dropdown .user-dropdown-profile {
+  background: #faf6f8 !important;
+  color: #351333 !important;
+}
+
+body:has(.sol-detail-page) .site-header .header-user-dropdown a,
+body:has(.sol-detail-page) .site-header .header-user-dropdown a span,
+body:has(.sol-detail-page) .site-header .header-user-dropdown .header-logout-button {
+  color: #4b172d !important;
+}
+
+body:has(.sol-detail-page) .site-header .header-user-dropdown a i,
+body:has(.sol-detail-page) .site-header .header-user-dropdown .header-logout-button i {
+  color: #8a5369 !important;
+}
+
+body:has(.sol-detail-page) .site-header .header-user-dropdown a:hover,
+body:has(.sol-detail-page) .site-header .header-user-dropdown .header-logout-button:hover {
+  color: #70243d !important;
+  background: #f8f1f4 !important;
+}
+
+/* Submenu de Serviços */
+body:has(.sol-detail-page) .site-header .nav-dropdown-menu {
+  background: #fff !important;
+  border: 1px solid rgba(53, 19, 51, .12) !important;
+  border-radius: 11px !important;
+  box-shadow: 0 12px 30px rgba(35, 15, 34, .18) !important;
+}
+
+body:has(.sol-detail-page) .site-header .nav-dropdown-menu a {
+  color: #35232c !important;
+}
+
+body:has(.sol-detail-page) .site-header .nav-dropdown-menu a i {
+  color: #70243d !important;
+}
+
+body:has(.sol-detail-page) .site-header .nav-dropdown-menu a:hover {
+  color: #70243d !important;
+  background: #f5edf3 !important;
+}
+
+/* ==========================================================
+   PÁGINA E HERO
+   ========================================================== */
+
+.sol-detail-page {
+  width: 100%;
+  min-height: 100vh;
+  overflow: clip;
+  color: #35232c;
+  background: #f7f4f6;
+  font-family: inherit;
+}
+
+.sol-detail-header {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 112px max(24px, calc((100% - 1180px) / 2)) 42px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(214, 180, 119, .17), transparent 29%),
+    linear-gradient(115deg, #351333 0%, #4b172d 52%, #70243d 100%);
+}
+
+.sol-detail-header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(35, 10, 31, .18), transparent 75%);
+  pointer-events: none;
+}
+
+.sol-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 27px;
+  color: rgba(255, 255, 255, .68);
+  font-size: .75rem;
+  font-weight: 550;
+}
+
+.sol-breadcrumb a {
+  color: #e6c98f;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.sol-breadcrumb a:hover {
+  color: #fff;
+}
+
+.sol-breadcrumb strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.sol-detail-heading {
+  width: 100%;
+  max-width: 1180px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 0 auto;
+}
+
+.sol-detail-heading>div {
+  max-width: 690px;
+}
+
+.sol-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #e6c98f;
+  font-size: .69rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.sol-detail-heading h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.8rem, 3.5vw, 2.65rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+.sol-detail-heading p {
+  max-width: 590px;
+  margin: 13px 0 0;
+  color: rgba(255, 255, 255, .78);
+  font-size: .91rem;
+  line-height: 1.7;
+}
+
+/* ==========================================================
+   RESUMO DA SOLICITAÇÃO
+   ========================================================== */
+
+.sol-overview {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, calc(100% - 48px));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: -25px auto 30px;
+}
+
+.sol-overview-reference,
+.sol-overview-status {
+  min-width: 0;
+  min-height: 91px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 17px 21px;
+  background: #fff;
+  border: 1px solid rgba(53, 19, 51, .08);
+  border-radius: 12px;
+  box-shadow: 0 7px 22px rgba(43, 22, 39, .055);
+}
+
+.sol-overview-reference>span,
+.sol-overview-status>span {
+  color: #8a7882;
+  font-size: .72rem;
+  font-weight: 650;
+}
+
+.sol-overview-reference strong {
+  color: #351333;
+  font-size: 1.02rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.sol-status {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: .73rem;
+  font-weight: 750;
+}
+
+/* Estados */
+.sol-status-pendente {
+  color: #946315;
+  background: #fff5df;
+}
+
+.sol-status-aprovada {
+  color: #26734d;
+  background: #e9f6ef;
+}
+
+.sol-status-rejeitada {
+  color: #a63743;
+  background: #fcebed;
+}
+
+.sol-status-cancelada {
+  color: #716873;
+  background: #f0edf0;
+}
+
+.sol-status-concluida {
+  color: #315f80;
+  background: #eaf2f8;
+}
+
+/* ==========================================================
+   ESTRUTURA PRINCIPAL
+   ========================================================== */
+
+.sol-detail-layout {
+  width: min(1180px, calc(100% - 48px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 23px;
+  margin: 0 auto 45px;
+}
+
+.sol-detail-main,
+.sol-detail-sidebar {
+  min-width: 0;
+}
+
+.sol-detail-main {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.sol-detail-sidebar {
+  position: sticky;
+  top: 24px;
+}
+
+/* ==========================================================
+   CARTÕES
+   ========================================================== */
+
+.sol-card {
+  min-width: 0;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid rgba(53, 19, 51, .075);
+  border-radius: 13px;
+  box-shadow: 0 5px 20px rgba(43, 22, 39, .045);
+}
+
+.sol-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #eee7ec;
+}
+
+.sol-card-icon {
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  display: grid;
+  place-items: center;
+  color: #70243d;
+  background: #f8f0f4;
+  border: 1px solid #f0e2e9;
+  border-radius: 10px;
+  font-size: .76rem;
+  font-weight: 850;
+}
+
+.sol-card-heading h2 {
+  margin: 0;
+  color: #351333;
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+.sol-card-heading p {
+  margin: 4px 0 0;
+  color: #887984;
+  font-size: .77rem;
+  line-height: 1.5;
+}
+
+/* ==========================================================
+   PERFIL DO LEITOR
+   ========================================================== */
+
+.sol-reader-profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+  padding: 15px;
+  background: #faf7f9;
+  border: 1px solid #f0e9ee;
+  border-radius: 11px;
+}
+
+.sol-reader-photo {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #eadce5;
+}
+
+.sol-reader-photo-placeholder {
+  display: grid;
+  place-items: center;
+  color: #8b7482;
+  background: #eee7ec;
+  font-size: .61rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.sol-reader-name {
+  min-width: 0;
+}
+
+.sol-reader-name h3 {
+  margin: 0;
+  color: #351333;
+  font-size: .98rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.sol-reader-name span {
+  display: inline-block;
+  margin-top: 5px;
+  color: #8a5369;
+  font-size: .75rem;
+  font-weight: 650;
+}
+
+/* ==========================================================
+   GRELHA DE INFORMAÇÕES
+   ========================================================== */
+
+.sol-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sol-info-item {
+  min-width: 0;
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 14px;
+  background: #fbf9fa;
+  border: 1px solid #f0eaee;
+  border-radius: 9px;
+}
+
+.sol-info-item>span {
+  color: #8b7a84;
+  font-size: .68rem;
+  font-weight: 650;
+}
+
+.sol-info-item>strong {
+  color: #43263a;
+  font-size: .81rem;
+  line-height: 1.5;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.sol-book-title {
+  margin-bottom: 17px;
+  padding: 15px 17px;
+  background: #faf6f8;
+  border-left: 3px solid #70243d;
+  border-radius: 0 9px 9px 0;
+}
+
+.sol-book-title>span {
+  display: block;
+  margin-bottom: 6px;
+  color: #8b7a84;
+  font-size: .68rem;
+  font-weight: 650;
+}
+
+.sol-book-title h3 {
+  margin: 0;
+  color: #351333;
+  font-size: .99rem;
+  line-height: 1.5;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   HISTÓRICO / LINHA TEMPORAL
+   ========================================================== */
+
+.sol-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 2px 0 22px;
+  padding-left: 7px;
+}
+
+.sol-timeline::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  bottom: 13px;
+  left: 13px;
+  width: 2px;
+  background: #eadde5;
+}
+
+.sol-timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 0 0 20px;
+}
+
+.sol-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.sol-timeline-dot {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  margin-top: 3px;
+  background: #70243d;
+  border: 3px solid #f3e8ee;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.sol-timeline-item strong {
+  display: block;
+  color: #43263a;
+  font-size: .81rem;
+  font-weight: 800;
+}
+
+.sol-timeline-item p {
+  margin: 5px 0 0;
+  color: #8a7882;
+  font-size: .75rem;
+}
+
+.sol-history-info {
+  margin-top: 20px;
+}
+
+/* ==========================================================
+   OBSERVAÇÕES
+   ========================================================== */
+
+.sol-text-note {
+  margin-top: 16px;
+  padding: 15px 16px;
+  background: #faf7f9;
+  border: 1px solid #eee5eb;
+  border-radius: 9px;
+}
+
+.sol-text-note strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #70243d;
+  font-size: .77rem;
+  font-weight: 800;
+}
+
+.sol-text-note p {
+  margin: 0;
+  color: #62525d;
+  font-size: .79rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   PAINEL DE GESTÃO
+   ========================================================== */
+
+.sol-management-card {
+  padding: 21px;
+}
+
+.sol-management-card .sol-card-heading {
+  align-items: flex-start;
+  margin-bottom: 19px;
+}
+
+.sol-management-card h3 {
+  margin: 17px 0 11px;
+  color: #43263a;
+  font-size: .87rem;
+  font-weight: 800;
+}
+
+.sol-management-divider {
+  height: 1px;
+  margin: 21px 0;
+  background: #eee6eb;
+}
+
+.sol-management-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 11px;
+}
+
+.sol-management-form label,
+.sol-form-field label {
+  color: #5c4654;
+  font-size: .73rem;
+  font-weight: 750;
+}
+
+.sol-management-form textarea,
+.sol-form-field input,
+.sol-form-field select,
+.sol-form-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  color: #35232c;
+  background: #fff;
+  border: 1px solid #e5dce3;
+  border-radius: 8px;
+  outline: none;
+  font: inherit;
+  font-size: .78rem;
+  line-height: 1.5;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.sol-management-form textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.sol-management-form textarea:focus,
+.sol-form-field input:focus,
+.sol-form-field select:focus,
+.sol-form-field textarea:focus {
+  border-color: #9a5369;
+  box-shadow: 0 0 0 3px rgba(112, 36, 61, .09);
+}
+
+.sol-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sol-form-field ul.errorlist,
+.sol-management-form ul.errorlist {
+  margin: 0;
+  padding-left: 17px;
+  color: #a63743;
+  font-size: .72rem;
+}
+
+.sol-management-footer {
+  margin-top: 21px;
+  padding: 15px;
+  background: #faf6f8;
+  border: 1px solid #eee5eb;
+  border-radius: 9px;
+}
+
+.sol-management-footer strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #70243d;
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+.sol-management-footer p {
+  margin: 0;
+  color: #796a74;
+  font-size: .72rem;
+  line-height: 1.65;
+}
+
+/* ==========================================================
+   BOTÕES
+   ========================================================== */
+
+.sol-btn {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: .76rem;
+  font-weight: 750;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease,
+    border-color .2s ease, transform .2s ease;
+}
+
+.sol-btn:hover {
+  transform: translateY(-1px);
+}
+
+.sol-btn-primary {
+  color: #fff;
+  background: #70243d;
+  border-color: #70243d;
+}
+
+.sol-btn-primary:hover {
+  color: #fff;
+  background: #4b172d;
+  border-color: #4b172d;
+}
+
+.sol-btn-secondary {
+  color: #70243d;
+  background: #fff;
+  border-color: #e4d5de;
+}
+
+.sol-btn-secondary:hover {
+  color: #4b172d;
+  background: #f8f1f4;
+  border-color: #c9a9b8;
+}
+
+.sol-btn-success {
+  color: #fff;
+  background: #347653;
+  border-color: #347653;
+}
+
+.sol-btn-success:hover {
+  color: #fff;
+  background: #286142;
+  border-color: #286142;
+}
+
+.sol-btn-danger {
+  color: #fff;
+  background: #a83d4a;
+  border-color: #a83d4a;
+}
+
+.sol-btn-danger:hover {
+  color: #fff;
+  background: #87303b;
+  border-color: #87303b;
+}
+
+.sol-btn-full {
+  width: 100%;
+}
+
+.sol-detail-heading>.sol-btn {
+  flex: 0 0 auto;
+  color: #351333;
+  background: #e6c98f;
+  border-color: #e6c98f;
+}
+
+.sol-detail-heading>.sol-btn:hover {
+  color: #351333;
+  background: #f0d9a9;
+  border-color: #f0d9a9;
+}
+
+/* ==========================================================
+   ALERTAS
+   ========================================================== */
+
+.sol-alert {
+  margin: 15px 0;
+  padding: 13px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: .76rem;
+  line-height: 1.65;
+}
+
+.sol-alert-warning {
+  color: #805b19;
+  background: #fff7e7;
+  border-color: #f1dfb8;
+}
+
+.sol-alert-success {
+  color: #286344;
+  background: #edf7f0;
+  border-color: #d5eadc;
+}
+
+.sol-alert-danger {
+  color: #963944;
+  background: #fceff0;
+  border-color: #f1d9dc;
+}
+
+.sol-alert-muted {
+  color: #6f626b;
+  background: #f2eff2;
+  border-color: #e5dfe5;
+}
+
+/* ==========================================================
+   RODAPÉ DA PÁGINA
+   ========================================================== */
+
+.sol-detail-footer {
+  width: min(1180px, calc(100% - 48px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 0 auto;
+  padding: 21px 0 26px;
+  border-top: 1px solid #e9e1e7;
+}
+
+.sol-detail-footer strong {
+  color: #604354;
+  font-size: .73rem;
+  font-weight: 750;
+}
+
+.sol-detail-footer span {
+  color: #9a8993;
+  font-size: .69rem;
+}
+
+/* ==========================================================
+   RESPONSIVIDADE — TABLETS
+   ========================================================== */
+
+@media (max-width: 1000px) {
+  .sol-detail-layout {
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 17px;
+  }
+
+  .sol-card {
+    padding: 20px;
+  }
+
+  .sol-management-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 800px) {
+  .sol-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sol-detail-sidebar {
+    position: static;
+  }
+
+  .sol-management-card {
+    padding: 22px;
+  }
+
+  .sol-detail-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .sol-detail-heading>.sol-btn {
+    align-self: flex-start;
+  }
+}
+
+/* ==========================================================
+   RESPONSIVIDADE — TELEMÓVEIS
+   ========================================================== */
+
+@media (max-width: 600px) {
+  .sol-detail-header {
+    min-height: 0;
+    padding: 105px 20px 53px;
+  }
+
+  .sol-breadcrumb {
+    gap: 6px;
+    margin-bottom: 23px;
+    font-size: .67rem;
+  }
+
+  .sol-detail-heading h1 {
+    font-size: 1.85rem;
+  }
+
+  .sol-detail-heading p {
+    font-size: .82rem;
+  }
+
+  .sol-overview,
+  .sol-detail-layout,
+  .sol-detail-footer {
+    width: calc(100% - 28px);
+  }
+
+  .sol-overview {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: -22px;
+    margin-bottom: 23px;
+  }
+
+  .sol-overview-reference,
+  .sol-overview-status {
+    min-height: 82px;
+    padding: 13px;
+  }
+
+  .sol-detail-layout {
+    gap: 17px;
+    margin-bottom: 30px;
+  }
+
+  .sol-card {
+    padding: 17px;
+    border-radius: 11px;
+  }
+
+  .sol-card-heading {
+    gap: 10px;
+    margin-bottom: 17px;
+    padding-bottom: 14px;
+  }
+
+  .sol-card-icon {
+    width: 35px;
+    height: 35px;
+    flex-basis: 35px;
+  }
+
+  .sol-card-heading h2 {
+    font-size: .91rem;
+  }
+
+  .sol-card-heading p {
+    font-size: .71rem;
+  }
+
+  .sol-info-grid {
+    gap: 9px;
+  }
+
+  .sol-info-item {
+    min-height: 66px;
+    padding: 10px;
+  }
+
+  .sol-info-item>span {
+    font-size: .64rem;
+  }
+
+  .sol-info-item>strong {
+    font-size: .74rem;
+  }
+
+  .sol-management-card {
+    padding: 17px;
+  }
+
+  .sol-detail-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+}
+
+@media (max-width: 380px) {
+  .sol-detail-header {
+    padding: 100px 16px 48px;
+  }
+
+  .sol-detail-heading h1 {
+    font-size: 1.6rem;
+  }
+
+  .sol-overview,
+  .sol-detail-layout,
+  .sol-detail-footer {
+    width: calc(100% - 22px);
+  }
+
+  .sol-overview {
+    gap: 7px;
+  }
+
+  .sol-overview-reference,
+  .sol-overview-status {
+    padding: 10px;
+  }
+
+  .sol-card {
+    padding: 14px;
+  }
+
+  .sol-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sol-reader-profile {
+    gap: 11px;
+    padding: 11px;
+  }
+
+  .sol-reader-photo {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+  }
+
+  .sol-btn {
+    font-size: .72rem;
+    padding: 9px 12px;
+  }
+}
+
+
+/* ==========================================================
+   ISPM-DETALHE-HERO-NAVBAR-SOBREPOSTA-20261224
+   Hero em largura total com navbar sobreposta
+   ========================================================== */
+
+body:has(.sol-detail-page) {
+    overflow-x: hidden;
+}
+
+/* Página */
+body:has(.sol-detail-page) .sol-detail-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Hero desde o topo e em toda a largura */
+body:has(.sol-detail-page) .sol-detail-header {
+    position: relative;
+    z-index: 1;
+    width: 100vw;
+    max-width: none;
+    min-height: 370px;
+    margin-top: 0;
+    margin-left: calc(50% - 50vw);
+    padding: 125px 24px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
+    overflow: hidden;
+    color: #ffffff;
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(214, 180, 119, .20),
+            transparent 34%
+        ),
+        linear-gradient(115deg, #351333 0%, #4b172d 55%, #70243d 100%);
+}
+
+/* Elementos decorativos da hero */
+body:has(.sol-detail-page) .sol-detail-header::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: -100px;
+    bottom: -190px;
+    border: 1px solid rgba(214, 180, 119, .20);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Breadcrumb */
+body:has(.sol-detail-page) .sol-breadcrumb {
+    position: relative;
+    z-index: 2;
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    color: rgba(255, 255, 255, .70);
+    font-size: .76rem;
+}
+
+body:has(.sol-detail-page) .sol-breadcrumb a {
+    color: #e6c98f;
+    text-decoration: none;
+}
+
+body:has(.sol-detail-page) .sol-breadcrumb a:hover {
+    color: #ffffff;
+}
+
+body:has(.sol-detail-page) .sol-breadcrumb strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Título e descrição */
+body:has(.sol-detail-page) .sol-detail-heading {
+    position: relative;
+    z-index: 2;
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+body:has(.sol-detail-page) .sol-detail-heading > div {
+    max-width: 720px;
+}
+
+body:has(.sol-detail-page) .sol-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #e6c98f;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+}
+
+body:has(.sol-detail-page) .sol-detail-heading h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+body:has(.sol-detail-page) .sol-detail-heading p {
+    max-width: 620px;
+    margin: 13px 0 0;
+    color: rgba(255, 255, 255, .82);
+    font-size: .96rem;
+    line-height: 1.7;
+}
+
+/* Navbar sobreposta à hero */
+body:has(.sol-detail-page) .site-header {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1000 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border-bottom: 1px solid rgba(255, 255, 255, .12) !important;
+    box-shadow: none !important;
+}
+
+/* Textos e identidade da navbar */
+body:has(.sol-detail-page) .site-header .brand-text strong,
+body:has(.sol-detail-page) .site-header .brand-institution,
+body:has(.sol-detail-page) .site-header .header-inner > .nav-link,
+body:has(.sol-detail-page) .site-header .desktop-nav > .nav-link,
+body:has(.sol-detail-page) .site-header .desktop-nav > .nav-dropdown > .nav-dropdown-toggle,
+body:has(.sol-detail-page) .site-header .header-user-name,
+body:has(.sol-detail-page) .site-header .header-user-chevron {
+    color: #ffffff !important;
+}
+
+/* Ícones da navbar */
+body:has(.sol-detail-page) .site-header .header-notification-link,
+body:has(.sol-detail-page) .site-header .header-notification-link i,
+body:has(.sol-detail-page) .site-header .menu-toggle,
+body:has(.sol-detail-page) .site-header .menu-toggle i {
+    color: #ffffff !important;
+}
+
+/* Hover dos links */
+body:has(.sol-detail-page) .site-header .header-inner > .nav-link:hover,
+body:has(.sol-detail-page) .site-header .desktop-nav > .nav-link:hover,
+body:has(.sol-detail-page) .site-header .desktop-nav > .nav-dropdown > .nav-dropdown-toggle:hover {
+    color: #e6c98f !important;
+}
+
+/* Corpo abaixo da hero */
+body:has(.sol-detail-page) .sol-overview,
+body:has(.sol-detail-page) .sol-detail-layout,
+body:has(.sol-detail-page) .sol-detail-footer {
+    position: relative;
+    z-index: 2;
+}
+
+/* Responsividade */
+@media (max-width: 760px) {
+    body:has(.sol-detail-page) .sol-detail-header {
+        min-height: 340px;
+        padding: 112px 20px 36px;
+        gap: 24px;
+    }
+
+    body:has(.sol-detail-page) .sol-detail-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    body:has(.sol-detail-page) .sol-detail-heading h1 {
+        font-size: clamp(1.8rem, 7vw, 2.3rem);
+    }
+
+    body:has(.sol-detail-page) .sol-detail-heading p {
+        font-size: .88rem;
+    }
+}
+
+@media (max-width: 380px) {
+    body:has(.sol-detail-page) .sol-detail-header {
+        min-height: 320px;
+        padding: 105px 16px 30px;
+        gap: 20px;
+    }
+
+    body:has(.sol-detail-page) .sol-breadcrumb {
+        gap: 6px;
+        font-size: .68rem;
+    }
+}
+
+/* ISPM-DETALHE-HERO-NAVBAR-SOBREPOSTA-20261224 */
+
+
+/* ==========================================================
+   ISPM-DETALHE-COMPACTO-NAVBAR-20261224
+   Hero simplificada, resumo compacto e navbar branca.
+   ========================================================== */
+
+/* Hero: apenas breadcrumb e título */
+body:has(.sol-detail-page) .sol-detail-header {
+    position: relative;
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    box-sizing: border-box;
+    min-height: 300px;
+    padding: 126px 24px 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+body:has(.sol-detail-page) .sol-detail-heading {
+    width: min(1180px, 100%);
+    margin: 22px auto 0;
+}
+
+body:has(.sol-detail-page) .sol-detail-heading > div {
+    max-width: 760px;
+}
+
+body:has(.sol-detail-page) .sol-detail-heading h1 {
+    margin: 0;
+}
+
+/* Botão fora da hero */
+body:has(.sol-detail-page) .sol-detail-back-row {
+    width: min(1180px, calc(100% - 48px));
+    margin: 20px auto 14px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+body:has(.sol-detail-page) .sol-detail-back-row .sol-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 9px 15px;
+    border-radius: 9px;
+    font-size: .84rem;
+}
+
+/* Resumo horizontal compacto */
+body:has(.sol-detail-page) .sol-overview {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto 24px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+    background: #fff;
+    border: 1px solid rgba(75, 23, 45, .12);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(53, 19, 51, .045);
+}
+
+body:has(.sol-detail-page) .sol-overview-reference,
+body:has(.sol-detail-page) .sol-overview-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+body:has(.sol-detail-page) .sol-overview-reference strong {
+    color: #351333;
+    font-size: .9rem;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+body:has(.sol-detail-page) .sol-overview-status .sol-status {
+    margin: 0;
+}
+
+/* Navbar: Serviços */
+body:has(.sol-detail-page) .site-header .desktop-nav .nav-dropdown > summary,
+body:has(.sol-detail-page) .site-header .desktop-nav .nav-dropdown > summary *,
+body:has(.sol-detail-page) .site-header .desktop-nav .nav-dropdown-trigger,
+body:has(.sol-detail-page) .site-header .desktop-nav .nav-dropdown-trigger * {
+    color: #fff !important;
+    text-shadow: none !important;
+}
+
+/* Navbar: calendário, data e hora */
+body:has(.sol-detail-page) .site-header .header-datetime,
+body:has(.sol-detail-page) .site-header .header-datetime *,
+body:has(.sol-detail-page) .site-header .header-date,
+body:has(.sol-detail-page) .site-header .header-time,
+body:has(.sol-detail-page) .site-header .header-datetime i {
+    color: #fff !important;
+    text-shadow: none !important;
+}
+
+/* Ícones da data e hora */
+body:has(.sol-detail-page) .site-header .header-date i,
+body:has(.sol-detail-page) .site-header .header-time i {
+    color: #fff !important;
+}
+
+/* Evitar sombras nos elementos da navbar nesta página */
+body:has(.sol-detail-page) .site-header .desktop-nav .nav-dropdown > summary *,
+body:has(.sol-detail-page) .site-header .header-datetime * {
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+/* Responsividade */
+@media (max-width: 760px) {
+    body:has(.sol-detail-page) .sol-detail-header {
+        min-height: 260px;
+        padding: 112px 20px 32px;
+    }
+
+    body:has(.sol-detail-page) .sol-detail-back-row,
+    body:has(.sol-detail-page) .sol-overview {
+        width: calc(100% - 32px);
+    }
+
+    body:has(.sol-detail-page) .sol-overview {
+        padding: 12px;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    body:has(.sol-detail-page) .sol-detail-header {
+        min-height: 235px;
+        padding: 104px 16px 28px;
+    }
+
+    body:has(.sol-detail-page) .sol-overview {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    body:has(.sol-detail-page) .sol-overview-reference,
+    body:has(.sol-detail-page) .sol-overview-status {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    body:has(.sol-detail-page) .sol-detail-back-row {
+        margin-top: 14px;
+    }
+}
+
+
+
+/* ==========================================================
+   ISPM-DETALHE-HERO-INFORMATIVA-20261224
+   ========================================================== */
+
+/* Hero sem breadcrumb */
+body:has(.sol-detail-page) .sol-detail-header {
+    justify-content: center;
+}
+
+body:has(.sol-detail-page) .sol-detail-heading {
+    margin-top: 0;
+}
+
+body:has(.sol-detail-page) .sol-detail-heading > div {
+    max-width: 760px;
+}
+
+body:has(.sol-detail-page) .sol-detail-heading .sol-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #e6c98f;
+    font-size: .72rem;
+    font-weight: 750;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+body:has(.sol-detail-page) .sol-detail-heading h1 {
+    margin: 0 0 12px;
+    color: #fff;
+}
+
+body:has(.sol-detail-page) .sol-detail-intro {
+    max-width: 620px;
+    margin: 0;
+    color: rgba(255, 255, 255, .86);
+    font-size: .96rem;
+    line-height: 1.65;
+}
+
+/* Legendas da referência e do estado */
+body:has(.sol-detail-page) .sol-overview-reference,
+body:has(.sol-detail-page) .sol-overview-status {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+}
+
+body:has(.sol-detail-page) .sol-overview-label {
+    display: block;
+    color: #857680;
+    font-size: .7rem;
+    font-weight: 650;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+}
+
+body:has(.sol-detail-page) .sol-overview-reference strong {
+    color: #351333;
+    font-size: .9rem;
+    font-weight: 750;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+body:has(.sol-detail-page) .sol-overview-status .sol-status {
+    margin: 0;
+}
+
+/* Em ecrãs pequenos, manter a leitura confortável */
+@media (max-width: 480px) {
+    body:has(.sol-detail-page) .sol-detail-intro {
+        font-size: .88rem;
+        line-height: 1.55;
+    }
+
+    body:has(.sol-detail-page) .sol-overview-reference,
+    body:has(.sol-detail-page) .sol-overview-status {
+        align-items: flex-start;
+    }
+}
+
+/* ==========================================================
+   ISPM-DETALHE-HERO-COMPACTA-NAVBAR-SOBREPOSTA-20261224
+   Hero compacta, largura total e navbar sobreposta
+   ========================================================== */
+
+body:has(.sol-detail-page) .sol-detail-header {
+    position: relative;
+    z-index: 1;
+
+    width: 100vw;
+    max-width: none;
+    min-height: 285px;
+
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+
+    padding: 112px 24px 34px;
+
+    display: flex;
+    align-items: center;
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+body:has(.sol-detail-page) .sol-detail-header .sol-detail-heading {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+body:has(.sol-detail-page) .sol-detail-header .sol-detail-heading > div {
+    max-width: 760px;
+}
+
+body:has(.sol-detail-page) .sol-detail-header .sol-eyebrow {
+    margin-bottom: 10px;
+    font-size: .72rem;
+    letter-spacing: .13em;
+}
+
+body:has(.sol-detail-page) .sol-detail-header h1 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: clamp(1.8rem, 3.2vw, 2.65rem);
+    line-height: 1.12;
+}
+
+body:has(.sol-detail-page) .sol-detail-header .sol-detail-intro {
+    max-width: 650px;
+    margin-bottom: 0;
+    font-size: .96rem;
+    line-height: 1.6;
+}
+
+/* Navbar por cima da hero, apenas nesta página */
+body:has(.sol-detail-page) .site-header {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+
+    width: 100% !important;
+    z-index: 1100 !important;
+
+    background: transparent !important;
+    box-shadow: none !important;
+    border-bottom: 0 !important;
+}
+
+/* Ajuste para ecrãs médios */
+@media (max-width: 760px) {
+    body:has(.sol-detail-page) .sol-detail-header {
+        min-height: 255px;
+        padding: 105px 20px 30px;
+    }
+
+    body:has(.sol-detail-page) .sol-detail-header h1 {
+        font-size: clamp(1.65rem, 6vw, 2.1rem);
+    }
+
+    body:has(.sol-detail-page) .sol-detail-header .sol-detail-intro {
+        font-size: .9rem;
+    }
+}
+
+/* Telemóveis estreitos */
+@media (max-width: 380px) {
+    body:has(.sol-detail-page) .sol-detail-header {
+        min-height: 235px;
+        padding: 96px 16px 26px;
+    }
+
+    body:has(.sol-detail-page) .sol-detail-header h1 {
+        font-size: 1.55rem;
+    }
+
+    body:has(.sol-detail-page) .sol-detail-header .sol-detail-intro {
+        font-size: .84rem;
+    }
+}
+
+
+/* ==========================================================
+   ISPM-DETALHE-HERO-CORRECAO-FINAL-20261224
+   Corrige altura, largura e alinhamento da hero.
+   ========================================================== */
+
+body:has(.sol-detail-page) .sol-detail-header {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+
+    min-height: 400px;
+    height: auto;
+
+    margin: 0;
+    padding: 142px 24px 48px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+
+    overflow: hidden;
+}
+
+body:has(.sol-detail-page) .sol-detail-header .sol-detail-heading {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+body:has(.sol-detail-page) .sol-detail-header .sol-detail-heading > div {
+    max-width: 760px;
+}
+
+/* Navbar permanece sobreposta à hero */
+body:has(.sol-detail-page) .site-header {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1100 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-bottom: 0 !important;
+}
+
+/* Ecrãs médios */
+@media (max-width: 760px) {
+    body:has(.sol-detail-page) .sol-detail-header {
+        min-height: 320px;
+        padding: 122px 20px 40px;
+    }
+}
+
+/* Telemóveis estreitos */
+@media (max-width: 380px) {
+    body:has(.sol-detail-page) .sol-detail-header {
+        min-height: 285px;
+        padding: 108px 16px 34px;
+    }
+}
+
+/* ==========================================================
+   FIM DA CORRECCAO DA HERO
+   ========================================================== */
+
+/* ==========================================================
+   ISPM-DETALHE-MAIN-TOPO-HERO-NAVBAR-20261224
+   Remove o deslocamento superior do main nesta página.
+   ========================================================== */
+
+body:has(.sol-detail-page) > main {
+    margin-top: -24.75px !important;
+    position: relative;
+    z-index: 1;
+}
+
+/* A hero começa exactamente no topo do conteúdo */
+body:has(.sol-detail-page) .sol-detail-header {
+    margin-top: 0 !important;
+}
+
+/* Navbar sobreposta à hero */
+body:has(.sol-detail-page) .site-header {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1100 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+
+/* ==========================================================
+   FIM DA CORRECCAO
+   ========================================================== */

@@ -473,6 +473,9 @@ def livro_detalhe(request, pk):
         "exemplares_disponiveis": (
             exemplares_disponiveis if pode_solicitar or pode_gerir else []
         ),
+        "exemplares_disponiveis_lista": (
+            exemplares_disponiveis if pode_solicitar else []
+        ),
 
         "total_exemplares": len(exemplares),
         "total_exemplares_disponiveis": len(exemplares_disponiveis),

@@ -8,7 +8,7 @@ Ficha digital de identificação e acompanhamento de solicitação de empréstim
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/portal.css' %}?v=20261123-2">
+<link rel="stylesheet" href="{% static 'css/ficha-solicitacao.css' %}?v=20261228-7">
 {% endblock %}
 
 {% block content %}
@@ -36,13 +36,10 @@ Ficha digital de identificação e acompanhamento de solicitação de empréstim
 
     <header class="ficha-header">
       <div class="ficha-brand">
-        <div class="ficha-brand-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path>
-            <path d="M8 7h8M8 11h8"></path>
-          </svg>
-        </div>
+        <div class="ficha-brand-logo">
+    <img src="{% static 'img/ispm-logo.png' %}"
+         alt="Logótipo do Instituto Superior Politécnico do Moxico">
+</div>
         <div>
           <h2>BIBLIOTECA ISPM</h2>
           <p>INSTITUTO SUPERIOR POLITÉCNICO DO MOXICO</p>
@@ -98,11 +95,6 @@ Ficha digital de identificação e acompanhamento de solicitação de empréstim
             <span class="ficha-reader-profile">
               {{ leitor.perfil.nome|default:"Leitor da biblioteca" }}
             </span>
-          </div>
-
-          <div class="ficha-reader-tag">
-            <span>LEITOR</span>
-            <strong>ISPM</strong>
           </div>
         </div>
 
@@ -305,29 +297,6 @@ Ficha digital de identificação e acompanhamento de solicitação de empréstim
       </section>
       {% endif %}
 
-      <!-- VERIFICAÇÃO DIGITAL -->
-      <section class="ficha-qr-section">
-        <div class="ficha-qr-content">
-          <span class="ficha-eyebrow">AUTENTICIDADE DO DOCUMENTO</span>
-          <h3>Verificação digital</h3>
-          <p>
-            Utilize o QR Code para consultar a ficha digital
-            e confirmar a referência desta solicitação no sistema
-            da Biblioteca ISPM.
-          </p>
-          <strong class="ficha-qr-reference">{{ pedido.referencia }}</strong>
-          <span class="ficha-qr-url">Sistema Digital de Gestão da Biblioteca ISPM</span>
-        </div>
-
-        <div class="ficha-qr-image">
-          {% if qr_base64 %}
-          <img src="data:image/png;base64,{{ qr_base64 }}" alt="QR Code de verificação da solicitação">
-          {% else %}
-          <span>QR Code indisponível</span>
-          {% endif %}
-        </div>
-      </section>
-
       <!-- NOTA -->
       <aside class="ficha-notice">
         <div class="ficha-notice-mark">!</div>
@@ -355,4 +324,129 @@ Ficha digital de identificação e acompanhamento de solicitação de empréstim
 
   </article>
 </div>
+
+<script>
+/* ISPM-FICHA-NAV-20261224 */
+(() => {
+    const body = document.body;
+    const header = document.querySelector(".site-header");
+
+    body.classList.add("ficha-solicitacao-page");
+
+    if (!header) return;
+
+    let ultimaPosicao = window.scrollY;
+    let agendado = false;
+
+    const atualizarNavbar = () => {
+        const posicaoAtual = window.scrollY;
+        const diferenca = posicaoAtual - ultimaPosicao;
+
+        if (posicaoAtual <= 80) {
+            header.classList.remove("ficha-nav-hidden");
+        } else if (diferenca > 5) {
+            header.classList.add("ficha-nav-hidden");
+        } else if (diferenca < -5) {
+            header.classList.remove("ficha-nav-hidden");
+        }
+
+        ultimaPosicao = posicaoAtual;
+        agendado = false;
+    };
+
+    window.addEventListener("scroll", () => {
+        if (!agendado) {
+            window.requestAnimationFrame(atualizarNavbar);
+            agendado = true;
+        }
+    }, { passive: true });
+})();
+</script>
+
+<script>
+/* ISPM-FICHA-ICONS-20261224 */
+(() => {
+    const icones = [
+        {
+            termos: ["referência", "referencia"],
+            svg: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/>'
+        },
+        {
+            termos: ["utilizador", "leitor", "funcionário", "funcionario"],
+            svg: '<path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/>'
+        },
+        {
+            termos: ["identificação", "identificacao", "estudante"],
+            svg: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M6 16h4M14 10h4M14 14h4"/>'
+        },
+        {
+            termos: ["curso"],
+            svg: '<path d="m2 10 10-5 10 5-10 5z"/><path d="M6 12v5c4 3 8 3 12 0v-5"/>'
+        },
+        {
+            termos: ["livro", "título", "titulo"],
+            svg: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 6h8M8 10h8"/>'
+        },
+        {
+            termos: ["exemplar", "código", "codigo"],
+            svg: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8v8M10 8v8M13 8v8M17 8v8"/>'
+        },
+        {
+            termos: ["localização", "localizacao"],
+            svg: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>'
+        },
+        {
+            termos: ["estado"],
+            svg: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'
+        },
+        {
+            termos: ["data", "decisão", "decisao", "conclusão", "conclusao"],
+            svg: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>'
+        },
+        {
+            termos: ["pedido", "solicitação", "solicitacao", "empréstimo", "emprestimo"],
+            svg: '<path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8z"/><path d="M8 3v5h8V3M8 14h8M8 17h6"/>'
+        }
+    ];
+
+    const criarIcone = (texto) => {
+        const normalizado = texto.toLocaleLowerCase("pt-PT");
+
+        const encontrado = icones.find(item =>
+            item.termos.some(termo => normalizado.includes(termo))
+        );
+
+        if (!encontrado) return null;
+
+        const elemento = document.createElement("span");
+        elemento.className = "ficha-field-icon";
+        elemento.setAttribute("aria-hidden", "true");
+
+        elemento.innerHTML =
+            '<svg viewBox="0 0 24 24">' + encontrado.svg + '</svg>';
+
+        return elemento;
+    };
+
+    document.querySelectorAll(
+        ".ficha-info-item > span:first-child"
+    ).forEach(rotulo => {
+        if (rotulo.querySelector(".ficha-field-icon")) return;
+
+        const icone = criarIcone(rotulo.textContent.trim());
+
+        if (icone) {
+            rotulo.prepend(icone);
+        }
+    });
+
+    const referencia = document.querySelector(
+        ".ficha-reference > span"
+    );
+
+    if (referencia) {
+        referencia.setAttribute("aria-label", "Referência da solicitação");
+    }
+})();
+</script>
 {% endblock %}

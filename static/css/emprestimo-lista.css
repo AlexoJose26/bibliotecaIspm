@@ -1,0 +1,3398 @@
+/* ==========================================================
+   BIBLIOTECA ISPM — LISTAGEM DE EMPRÉSTIMOS
+   Identidade visual: vinho, ameixa e dourado
+   ========================================================== */
+
+.loan-history-page {
+    --lh-wine: #351333;
+    --lh-wine-medium: #70243d;
+    --lh-wine-dark: #4b172d;
+    --lh-gold: #d6b477;
+    --lh-text: #35232c;
+    --lh-muted: #817780;
+    --lh-border: #eee7eb;
+    --lh-soft: #faf7f9;
+    --lh-white: #ffffff;
+
+    width: 100%;
+    margin: 0;
+    padding: 0 0 55px;
+    color: var(--lh-text);
+    background: #fff;
+    overflow-x: clip;
+}
+
+/* ==========================================================
+   HERO — LARGURA TOTAL
+   ========================================================== */
+
+.loan-history-hero {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 335px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+    background:
+        radial-gradient(circle at 84% 25%, rgba(214,180,119,.17), transparent 27%),
+        linear-gradient(118deg, #351333 0%, #4b172d 55%, #70243d 100%);
+}
+
+.loan-history-hero::before,
+.loan-history-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(214,180,119,.16);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.loan-history-hero::before {
+    width: 430px;
+    height: 430px;
+    right: -110px;
+    top: -220px;
+}
+
+.loan-history-hero::after {
+    width: 310px;
+    height: 310px;
+    right: 85px;
+    bottom: -225px;
+}
+
+.loan-history-hero-inner {
+    position: relative;
+    width: min(1240px, calc(100% - 48px));
+    min-height: 335px;
+    margin: 0 auto;
+    padding: 125px 0 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.loan-history-hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+}
+
+.loan-history-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 18px;
+    color: var(--lh-gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.loan-history-eyebrow i {
+    font-size: 15px;
+}
+
+.loan-history-hero h1 {
+    max-width: 760px;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.13;
+    letter-spacing: -.9px;
+}
+
+.loan-history-hero p {
+    max-width: 650px;
+    margin: 16px 0 0;
+    color: rgba(255,255,255,.78);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.loan-history-hero-decoration {
+    position: absolute;
+    right: 30px;
+    bottom: 28px;
+    color: rgba(255,255,255,.07);
+    font-size: 170px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.loan-history-primary-btn {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 19px;
+    border: 1px solid rgba(214,180,119,.55);
+    border-radius: 8px;
+    color: var(--lh-wine);
+    background: var(--lh-gold);
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.loan-history-primary-btn:hover {
+    color: var(--lh-wine);
+    background: #e5c993;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================
+   ÁREA INFERIOR
+   ========================================================== */
+
+.loan-history-body {
+    width: min(1240px, calc(100% - 48px));
+    margin: 0 auto;
+    padding-top: 32px;
+}
+
+/* ==========================================================
+   IDENTIFICAÇÃO PESSOAL
+   ========================================================== */
+
+.loan-history-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-height: 105px;
+    margin-bottom: 25px;
+    padding: 17px 22px;
+    border: 1px solid var(--lh-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 22px rgba(53,19,51,.045);
+}
+
+.loan-history-profile-avatar {
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 2px solid #eadce4;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--lh-wine);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.loan-history-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.loan-history-profile-info {
+    min-width: 0;
+}
+
+.loan-history-profile-info > span {
+    color: var(--lh-wine-medium);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.loan-history-profile-info h2 {
+    margin: 5px 0;
+    color: var(--lh-wine);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.loan-history-profile-info p {
+    margin: 0;
+    color: var(--lh-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.loan-history-profile-separator {
+    padding: 0 5px;
+    color: var(--lh-gold);
+}
+
+.loan-history-profile-icon {
+    margin-left: auto;
+    color: #d9c7d3;
+    font-size: 29px;
+}
+
+/* ==========================================================
+   INDICADORES
+   ========================================================== */
+
+.loan-history-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 38px;
+}
+
+.loan-history-stat {
+    min-width: 0;
+    min-height: 98px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid var(--lh-border);
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 4px 17px rgba(53,19,51,.035);
+}
+
+.loan-history-stat-icon {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: var(--lh-wine);
+    background: #f2eaf0;
+    font-size: 19px;
+}
+
+.loan-history-stat-icon.loan-stat-active {
+    color: #946d29;
+    background: #fbf4e5;
+}
+
+.loan-history-stat-icon.loan-stat-returned {
+    color: #397b5b;
+    background: #eaf5ee;
+}
+
+.loan-history-stat-icon.loan-stat-overdue {
+    color: #a34343;
+    background: #f9eded;
+}
+
+.loan-history-stat > div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.loan-history-stat > div span {
+    color: var(--lh-muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.loan-history-stat > div strong {
+    color: var(--lh-wine);
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================
+   SECÇÃO DE REGISTOS
+   ========================================================== */
+
+.loan-history-content {
+    min-width: 0;
+}
+
+.loan-history-content-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 21px;
+}
+
+.loan-history-section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--lh-wine-medium);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.loan-history-content-header h2 {
+    margin: 7px 0 5px;
+    color: var(--lh-wine);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.4px;
+}
+
+.loan-history-content-header p {
+    margin: 0;
+    color: var(--lh-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.loan-history-count {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid var(--lh-border);
+    border-radius: 7px;
+    color: var(--lh-wine-medium);
+    background: var(--lh-soft);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ==========================================================
+   PESQUISA E FILTROS
+   ========================================================== */
+
+.loan-history-filters {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) minmax(170px, 220px) auto auto;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 21px;
+    padding: 13px;
+    border: 1px solid var(--lh-border);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.loan-history-search,
+.loan-history-select {
+    min-width: 0;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    border: 1px solid #e9e1e6;
+    border-radius: 7px;
+    color: var(--lh-muted);
+    background: #fff;
+}
+
+.loan-history-search > i {
+    flex: 0 0 auto;
+    color: var(--lh-wine-medium);
+}
+
+.loan-history-search input,
+.loan-history-select select {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    color: var(--lh-text);
+    background: transparent;
+    font: inherit;
+    font-size: 12px;
+}
+
+.loan-history-search input::placeholder {
+    color: #a49aa1;
+}
+
+.loan-history-select select {
+    cursor: pointer;
+}
+
+.loan-history-search:focus-within,
+.loan-history-select:focus-within {
+    border-color: var(--lh-wine-medium);
+    box-shadow: 0 0 0 3px rgba(112,36,61,.08);
+}
+
+.loan-history-filter-btn,
+.loan-history-clear {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 15px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.loan-history-filter-btn {
+    border: 1px solid var(--lh-wine);
+    color: #fff;
+    background: var(--lh-wine);
+}
+
+.loan-history-filter-btn:hover {
+    border-color: var(--lh-wine-medium);
+    background: var(--lh-wine-medium);
+}
+
+.loan-history-clear {
+    border: 1px solid var(--lh-border);
+    color: var(--lh-muted);
+    background: #fff;
+}
+
+.loan-history-clear:hover {
+    border-color: #d8c5d1;
+    color: var(--lh-wine);
+    background: var(--lh-soft);
+}
+
+/* ==========================================================
+   CARTÕES DE EMPRÉSTIMOS
+   ========================================================== */
+
+.loan-history-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+}
+
+.loan-history-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 19px;
+    border: 1px solid var(--lh-border);
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(53,19,51,.035);
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.loan-history-card:hover {
+    border-color: #d9c5d1;
+    box-shadow: 0 9px 24px rgba(53,19,51,.075);
+    transform: translateY(-2px);
+}
+
+.loan-history-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f0eaf0;
+}
+
+.loan-history-reference {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.loan-history-reference-icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    color: var(--lh-wine);
+    background: #f3ebf1;
+    font-size: 16px;
+}
+
+.loan-history-reference > div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.loan-history-reference strong {
+    color: var(--lh-wine);
+    font-size: 12px;
+    font-weight: 850;
+}
+
+.loan-history-reference small {
+    color: var(--lh-muted);
+    font-size: 10px;
+}
+
+.loan-history-status {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.status-returned {
+    color: #367451;
+    background: #eaf5ee;
+}
+
+.status-overdue {
+    color: #a23e3e;
+    background: #f9eded;
+}
+
+.status-active {
+    color: #8b6828;
+    background: #fbf4e5;
+}
+
+.loan-history-card-book {
+    padding: 16px 0 13px;
+}
+
+.loan-history-card-label {
+    display: block;
+    margin-bottom: 5px;
+    color: #948690;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: .9px;
+}
+
+.loan-history-card-book h3 {
+    margin: 0 0 7px;
+    color: var(--lh-wine);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.loan-history-exemplar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--lh-muted);
+    font-size: 11px;
+}
+
+.loan-history-exemplar i {
+    color: var(--lh-wine-medium);
+}
+
+/* Leitor */
+
+.loan-history-reader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    padding: 10px 11px;
+    border: 1px solid #f0eaf0;
+    border-radius: 8px;
+    background: #fcfafb;
+}
+
+.loan-history-reader > div {
+    min-width: 0;
+}
+
+.loan-history-reader strong,
+.loan-history-reader small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.loan-history-reader strong {
+    color: var(--lh-text);
+    font-size: 12px;
+}
+
+.loan-history-reader small {
+    margin-top: 3px;
+    color: var(--lh-muted);
+    font-size: 10px;
+}
+
+/* Datas e detalhes */
+
+.loan-history-card-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+    padding: 13px 0;
+    border-top: 1px solid #f0eaf0;
+    border-bottom: 1px solid #f0eaf0;
+}
+
+.loan-history-detail-item {
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.loan-history-detail-icon {
+    width: 29px;
+    height: 29px;
+    flex: 0 0 29px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    color: var(--lh-wine-medium);
+    background: #f6f0f4;
+    font-size: 13px;
+}
+
+.loan-history-detail-item > div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.loan-history-detail-item > div > span {
+    color: var(--lh-muted);
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.loan-history-detail-item strong {
+    color: var(--lh-text);
+    font-size: 11px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.loan-history-detail-item small {
+    color: var(--lh-muted);
+    font-size: 10px;
+}
+
+.loan-history-not-returned {
+    color: #a16e28 !important;
+    font-size: 10px !important;
+}
+
+/* Multa e acção */
+
+.loan-history-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+}
+
+.loan-history-fine {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.loan-history-fine-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: #a34343;
+    background: #f9eded;
+    font-size: 15px;
+}
+
+.loan-history-fine-icon.fine-none {
+    color: #397b5b;
+    background: #eaf5ee;
+}
+
+.loan-history-fine > div {
+    min-width: 0;
+}
+
+.loan-history-fine > div strong,
+.loan-history-fine > div small {
+    display: block;
+}
+
+.loan-history-fine > div strong {
+    color: var(--lh-text);
+    font-size: 12px;
+}
+
+.loan-history-fine > div small {
+    margin-top: 3px;
+    color: var(--lh-muted);
+    font-size: 10px;
+}
+
+.loan-history-fine > div .loan-history-no-fine {
+    color: #397b5b;
+    font-size: 11px;
+}
+
+.loan-history-fine-link {
+    display: inline-block;
+    margin-left: 3px;
+    color: var(--lh-wine-medium);
+    font-size: 10px;
+    font-weight: 750;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.loan-history-detail-link {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 35px;
+    padding: 0 11px;
+    border: 1px solid #e4d5df;
+    border-radius: 7px;
+    color: var(--lh-wine);
+    background: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.loan-history-detail-link:hover {
+    border-color: var(--lh-wine);
+    color: #fff;
+    background: var(--lh-wine);
+}
+
+/* ==========================================================
+   ESTADO VAZIO
+   ========================================================== */
+
+.loan-history-empty {
+    grid-column: 1 / -1;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    border: 1px dashed #dfd2dc;
+    border-radius: 11px;
+    text-align: center;
+    background: #fcfafb;
+}
+
+.loan-history-empty-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--lh-wine-medium);
+    background: #f1e9ef;
+    font-size: 23px;
+}
+
+.loan-history-empty h3 {
+    margin: 15px 0 7px;
+    color: var(--lh-wine);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.loan-history-empty p {
+    max-width: 470px;
+    margin: 0;
+    color: var(--lh-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.loan-history-empty > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 15px;
+    color: var(--lh-wine-medium);
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+/* ==========================================================
+   RODAPÉ DA SECÇÃO
+   ========================================================== */
+
+.loan-history-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 24px;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--lh-border);
+    color: var(--lh-muted);
+    font-size: 10px;
+}
+
+.loan-history-footer span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.loan-history-footer i {
+    color: #54866a;
+    font-size: 14px;
+}
+
+/* ==========================================================
+   RESPONSIVIDADE — TABLETS
+   ========================================================== */
+
+@media (max-width: 1000px) {
+
+    .loan-history-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .loan-history-list {
+        grid-template-columns: 1fr;
+    }
+
+    .loan-history-filters {
+        grid-template-columns: minmax(0, 1fr) minmax(160px, 210px);
+    }
+
+    .loan-history-filter-btn,
+    .loan-history-clear {
+        justify-self: start;
+    }
+
+}
+
+/* ==========================================================
+   RESPONSIVIDADE — TELEMÓVEIS
+   ========================================================== */
+
+@media (max-width: 650px) {
+
+    .loan-history-hero {
+        min-height: 300px;
+    }
+
+    .loan-history-hero-inner {
+        width: calc(100% - 36px);
+        min-height: 300px;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        padding: 112px 0 34px;
+    }
+
+    .loan-history-hero h1 {
+        font-size: clamp(27px, 7vw, 36px);
+    }
+
+    .loan-history-hero p {
+        margin-top: 12px;
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .loan-history-eyebrow {
+        margin-bottom: 13px;
+        font-size: 9px;
+    }
+
+    .loan-history-primary-btn {
+        min-height: 40px;
+        font-size: 12px;
+    }
+
+    .loan-history-hero-decoration {
+        right: 0;
+        bottom: 12px;
+        font-size: 110px;
+    }
+
+    .loan-history-body {
+        width: calc(100% - 30px);
+        padding-top: 22px;
+    }
+
+    .loan-history-profile {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .loan-history-profile-avatar {
+        width: 51px;
+        height: 51px;
+        flex-basis: 51px;
+        font-size: 19px;
+    }
+
+    .loan-history-profile-info h2 {
+        font-size: 15px;
+    }
+
+    .loan-history-profile-info p {
+        font-size: 10px;
+    }
+
+    .loan-history-profile-icon {
+        display: none;
+    }
+
+    .loan-history-stats {
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .loan-history-stat {
+        min-height: 83px;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .loan-history-stat-icon {
+        width: 35px;
+        height: 35px;
+        flex-basis: 35px;
+        font-size: 16px;
+    }
+
+    .loan-history-stat > div span {
+        font-size: 10px;
+    }
+
+    .loan-history-stat > div strong {
+        font-size: 21px;
+    }
+
+    .loan-history-content-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .loan-history-content-header h2 {
+        font-size: 21px;
+    }
+
+    .loan-history-filters {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .loan-history-search {
+        grid-column: 1 / -1;
+    }
+
+    .loan-history-select {
+        grid-column: 1 / -1;
+    }
+
+    .loan-history-filter-btn,
+    .loan-history-clear {
+        width: 100%;
+        padding: 0 8px;
+    }
+
+    .loan-history-card {
+        padding: 15px;
+    }
+
+    .loan-history-card-details {
+        gap: 8px;
+    }
+
+    .loan-history-detail-item {
+        gap: 5px;
+    }
+
+    .loan-history-detail-icon {
+        width: 25px;
+        height: 25px;
+        flex-basis: 25px;
+        font-size: 11px;
+    }
+
+    .loan-history-detail-item > div > span {
+        font-size: 8px;
+    }
+
+    .loan-history-detail-item strong {
+        font-size: 10px;
+    }
+
+    .loan-history-card-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .loan-history-detail-link {
+        align-self: flex-end;
+    }
+
+}
+
+/* ==========================================================
+   ECRÃS MUITO PEQUENOS
+   ========================================================== */
+
+@media (max-width: 380px) {
+
+    .loan-history-hero-inner {
+        width: calc(100% - 28px);
+        padding-top: 105px;
+    }
+
+    .loan-history-hero h1 {
+        font-size: 26px;
+    }
+
+    .loan-history-hero p {
+        font-size: 12px;
+    }
+
+    .loan-history-body {
+        width: calc(100% - 22px);
+    }
+
+    .loan-history-stats {
+        gap: 7px;
+    }
+
+    .loan-history-stat {
+        gap: 7px;
+        padding: 10px 8px;
+    }
+
+    .loan-history-stat-icon {
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
+        font-size: 14px;
+    }
+
+    .loan-history-stat > div span {
+        font-size: 9px;
+    }
+
+    .loan-history-stat > div strong {
+        font-size: 19px;
+    }
+
+    .loan-history-card {
+        padding: 12px;
+    }
+
+    .loan-history-card-top {
+        align-items: flex-start;
+    }
+
+    .loan-history-status {
+        padding: 5px 7px;
+        font-size: 9px;
+    }
+
+    .loan-history-card-details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .loan-history-detail-item {
+        align-items: center;
+    }
+
+    .loan-history-detail-item > div {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 5px 9px;
+    }
+
+    .loan-history-detail-item > div > span {
+        width: 100%;
+    }
+
+    .loan-history-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+}
+
+/* ==========================================================
+   ACESSIBILIDADE
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .loan-history-page *,
+    .loan-history-page *::before,
+    .loan-history-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+}
+/* ==========================================================
+   ISPM-HERO-LISTA-IGUAL-DETALHES-20261223
+   Hero e navbar com o comportamento da página de detalhes
+   ========================================================== */
+
+/* Hero em largura total, encostada ao topo */
+.loan-history-hero {
+    position: relative !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    min-height: 340px !important;
+    margin: 0 0 0 calc(50% - 50vw) !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    border-radius: 0 !important;
+    overflow: hidden;
+}
+
+/* Conteúdo centralizado e com espaço para a navbar fixa */
+.loan-history-hero-inner {
+    width: min(1180px, calc(100% - 48px)) !important;
+    max-width: 1180px !important;
+    min-height: 340px !important;
+    margin: 0 auto !important;
+    padding: 104px 0 40px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+/* Navbar fixa e transparente, sobre a hero */
+body:has(.loan-history-hero) .site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1200 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Elementos principais da navbar em branco */
+body:has(.loan-history-hero) .site-header .nav-link,
+body:has(.loan-history-hero) .site-header .nav-link *,
+body:has(.loan-history-hero) .site-header .header-datetime,
+body:has(.loan-history-hero) .site-header .header-datetime *,
+body:has(.loan-history-hero) .site-header .header-actions,
+body:has(.loan-history-hero) .site-header .header-actions *,
+body:has(.loan-history-hero) .site-header .header-user-trigger,
+body:has(.loan-history-hero) .site-header .header-user-trigger *,
+body:has(.loan-history-hero) .site-header .header-notification-link,
+body:has(.loan-history-hero) .site-header .header-notification-link *,
+body:has(.loan-history-hero) .site-header .menu-toggle,
+body:has(.loan-history-hero) .site-header .menu-toggle * {
+    color: #fff !important;
+}
+
+/* Identidade institucional */
+body:has(.loan-history-hero) .site-header .brand-text strong {
+    color: #fff !important;
+}
+
+body:has(.loan-history-hero) .site-header .brand-institution {
+    color: #bdb8bd !important;
+}
+
+/* Ícones da navbar */
+body:has(.loan-history-hero) .site-header .menu-toggle svg {
+    stroke: #fff !important;
+}
+
+/* Preservar a transparência no hover */
+body:has(.loan-history-hero) .site-header .nav-link:hover,
+body:has(.loan-history-hero) .site-header .header-notification-link:hover,
+body:has(.loan-history-hero) .site-header .header-user-trigger:hover,
+body:has(.loan-history-hero) .site-header .menu-toggle:hover {
+    color: #fff !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Telemóveis e tablets: mesma lógica da hero de detalhes */
+@media (max-width: 760px) {
+    .loan-history-hero {
+        min-height: 0 !important;
+    }
+
+    .loan-history-hero-inner {
+        width: calc(100% - 32px) !important;
+        min-height: 0 !important;
+        padding: 100px 0 28px !important;
+        align-items: flex-start !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        gap: 20px !important;
+    }
+}
+
+/* Ecrãs muito pequenos */
+@media (max-width: 380px) {
+    .loan-history-hero-inner {
+        width: calc(100% - 28px) !important;
+        padding-top: 100px !important;
+    }
+}
+
+/* FIM — ISPM-HERO-LISTA-IGUAL-DETALHES-20261223 */
+
+
+/* ==========================================================
+   ISPM-CORRECAO-FAIXA-BRANCA-HERO-20261223
+   Elimina os 50px anteriores à hero exclusivamente
+   na página de listagem de empréstimos.
+   ========================================================== */
+
+body:has(.loan-history-hero) #conteudo > .loan-history-page {
+    margin-top: -50px !important;
+}
+
+
+/* ISPM-AVATAR-DROPDOWN-EMPRESTIMOS-20261223 */
+
+/* Fundo principal do submenu */
+body:has(.loan-history-hero) .header-user-dropdown {
+    background: #351333 !important;
+    background-color: #351333 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(214, 180, 119, 0.35) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 14px 36px rgba(25, 8, 25, 0.30) !important;
+}
+
+/* Cartão superior com os dados do utilizador */
+body:has(.loan-history-hero) .header-user-dropdown .user-dropdown-profile {
+    background: #4b172d !important;
+    background-color: #4b172d !important;
+    color: #ffffff !important;
+}
+
+/* Nome e informação do utilizador */
+body:has(.loan-history-hero) .header-user-dropdown .user-dropdown-profile strong,
+body:has(.loan-history-hero) .header-user-dropdown .user-dropdown-profile small {
+    color: #ffffff !important;
+}
+
+/* Títulos das secções */
+body:has(.loan-history-hero) .header-user-dropdown .dropdown-section-label {
+    color: #d6b477 !important;
+}
+
+/* Ligações e respectivos ícones */
+body:has(.loan-history-hero) .header-user-dropdown a,
+body:has(.loan-history-hero) .header-user-dropdown a span,
+body:has(.loan-history-hero) .header-user-dropdown a i {
+    color: #ffffff !important;
+}
+
+/* Separadores */
+body:has(.loan-history-hero) .header-user-dropdown .header-user-divider {
+    background: rgba(214, 180, 119, 0.25) !important;
+}
+
+/* Efeito ao passar o cursor */
+body:has(.loan-history-hero) .header-user-dropdown a:hover {
+    background: rgba(214, 180, 119, 0.13) !important;
+    color: #d6b477 !important;
+}
+
+body:has(.loan-history-hero) .header-user-dropdown a:hover span,
+body:has(.loan-history-hero) .header-user-dropdown a:hover i {
+    color: #d6b477 !important;
+}
+
+/* Terminar sessão */
+body:has(.loan-history-hero) .header-user-dropdown .header-logout-button {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+body:has(.loan-history-hero) .header-user-dropdown .header-logout-button:hover {
+    background: rgba(214, 180, 119, 0.13) !important;
+    color: #d6b477 !important;
+}
+
+/* FIM-ISPM-AVATAR-DROPDOWN-EMPRESTIMOS-20261223 */
+
+
+/* ==========================================================
+   ISPM-AVATAR-DROPDOWN-PRIORIDADE-20261223
+   Correcção exclusiva do submenu na página de empréstimos.
+   ========================================================== */
+
+body:has(.loan-history-hero) .site-header .header-user-dropdown {
+    background: #351333 !important;
+    background-color: #351333 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(214, 180, 119, .45) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 14px 36px rgba(25, 8, 25, .32) !important;
+}
+
+/* Área de identificação do utilizador */
+body:has(.loan-history-hero) .site-header .header-user-dropdown .user-dropdown-profile {
+    background: #4b172d !important;
+    background-color: #4b172d !important;
+    color: #ffffff !important;
+    border-color: rgba(214, 180, 119, .20) !important;
+}
+
+body:has(.loan-history-hero) .site-header .header-user-dropdown .user-dropdown-profile strong,
+body:has(.loan-history-hero) .site-header .header-user-dropdown .user-dropdown-profile small {
+    color: #ffffff !important;
+}
+
+/* Títulos das secções */
+body:has(.loan-history-hero) .site-header .header-user-dropdown .dropdown-section-label {
+    color: #d6b477 !important;
+}
+
+/* Ligações, textos e ícones */
+body:has(.loan-history-hero) .site-header .header-user-dropdown a,
+body:has(.loan-history-hero) .site-header .header-user-dropdown a span,
+body:has(.loan-history-hero) .site-header .header-user-dropdown a i {
+    color: #ffffff !important;
+}
+
+/* Separadores */
+body:has(.loan-history-hero) .site-header .header-user-dropdown .header-user-divider {
+    background: rgba(214, 180, 119, .30) !important;
+    border-color: rgba(214, 180, 119, .30) !important;
+}
+
+/* Terminar sessão */
+body:has(.loan-history-hero) .site-header .header-user-dropdown .header-logout-button,
+body:has(.loan-history-hero) .site-header .header-user-dropdown .header-logout-button span,
+body:has(.loan-history-hero) .site-header .header-user-dropdown .header-logout-button i {
+    background-color: transparent !important;
+    color: #ffffff !important;
+}
+
+/* Hover e foco */
+body:has(.loan-history-hero) .site-header .header-user-dropdown a:hover,
+body:has(.loan-history-hero) .site-header .header-user-dropdown a:focus-visible,
+body:has(.loan-history-hero) .site-header .header-user-dropdown .header-logout-button:hover,
+body:has(.loan-history-hero) .site-header .header-user-dropdown .header-logout-button:focus-visible {
+    background: rgba(214, 180, 119, .14) !important;
+    background-color: rgba(214, 180, 119, .14) !important;
+    color: #d6b477 !important;
+}
+
+body:has(.loan-history-hero) .site-header .header-user-dropdown a:hover span,
+body:has(.loan-history-hero) .site-header .header-user-dropdown a:hover i,
+body:has(.loan-history-hero) .site-header .header-user-dropdown .header-logout-button:hover span,
+body:has(.loan-history-hero) .site-header .header-user-dropdown .header-logout-button:hover i {
+    color: #d6b477 !important;
+}
+
+/* FIM — ISPM-AVATAR-DROPDOWN-PRIORIDADE-20261223 */
+
+
+/* ISPM-NAVBAR-ATE-FIM-HERO-20261223 */
+body:has(.loan-history-hero) .site-header {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    transform: none !important;
+    z-index: 1200 !important;
+}
+
+/* Mantém a hero como referência visual da página */
+body:has(.loan-history-hero) .loan-history-hero {
+    position: relative;
+}
+
+/* Preserva a transparência da navbar sobre a hero */
+body:has(.loan-history-hero) .site-header,
+body:has(.loan-history-hero) .site-header:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* ISPM-NAVBAR-SEM-SOMBRAS-BORDAS-20261223 */
+
+/* Remove sombras, bordas e contornos dos elementos interactivos */
+body:has(.loan-history-hero) .site-header a,
+body:has(.loan-history-hero) .site-header button,
+body:has(.loan-history-hero) .site-header .nav-link,
+body:has(.loan-history-hero) .site-header .header-user-trigger,
+body:has(.loan-history-hero) .site-header .header-notification-link,
+body:has(.loan-history-hero) .site-header .menu-toggle {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    outline: none !important;
+    border-color: transparent !important;
+}
+
+/* Estados de passagem do cursor, clique e foco */
+body:has(.loan-history-hero) .site-header a:hover,
+body:has(.loan-history-hero) .site-header a:focus,
+body:has(.loan-history-hero) .site-header a:focus-visible,
+body:has(.loan-history-hero) .site-header a:active,
+body:has(.loan-history-hero) .site-header button:hover,
+body:has(.loan-history-hero) .site-header button:focus,
+body:has(.loan-history-hero) .site-header button:focus-visible,
+body:has(.loan-history-hero) .site-header button:active,
+body:has(.loan-history-hero) .site-header .nav-link:hover,
+body:has(.loan-history-hero) .site-header .header-user-trigger:hover,
+body:has(.loan-history-hero) .site-header .header-notification-link:hover,
+body:has(.loan-history-hero) .site-header .menu-toggle:hover {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    outline: none !important;
+    border-color: transparent !important;
+    filter: none !important;
+}
+
+/* Remove efeitos aplicados directamente aos ícones e textos */
+body:has(.loan-history-hero) .site-header a i,
+body:has(.loan-history-hero) .site-header a span,
+body:has(.loan-history-hero) .site-header button i,
+body:has(.loan-history-hero) .site-header button span,
+body:has(.loan-history-hero) .site-header .nav-link i,
+body:has(.loan-history-hero) .site-header .nav-link span {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    outline: none !important;
+    border: 0 !important;
+}
+
+/* Evita que os efeitos reapareçam nos ícones durante a interacção */
+body:has(.loan-history-hero) .site-header a:hover i,
+body:has(.loan-history-hero) .site-header a:focus i,
+body:has(.loan-history-hero) .site-header a:active i,
+body:has(.loan-history-hero) .site-header button:hover i,
+body:has(.loan-history-hero) .site-header button:focus i,
+body:has(.loan-history-hero) .site-header button:active i {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    outline: none !important;
+    border: 0 !important;
+}
+
+/* ISPM-NAVBAR-INTERACAO-LIMPA-20261223 */
+
+/* Links principais e menus */
+body:has(.loan-history-hero) .site-header .nav-link,
+body:has(.loan-history-hero) .site-header .nav-dropdown-trigger,
+body:has(.loan-history-hero) .site-header .nav-link:hover,
+body:has(.loan-history-hero) .site-header .nav-link:focus,
+body:has(.loan-history-hero) .site-header .nav-link:active,
+body:has(.loan-history-hero) .site-header .nav-link.active,
+body:has(.loan-history-hero) .site-header .nav-dropdown-trigger:hover,
+body:has(.loan-history-hero) .site-header .nav-dropdown-trigger:focus,
+body:has(.loan-history-hero) .site-header .nav-dropdown-trigger:active,
+body:has(.loan-history-hero) .site-header .nav-dropdown-trigger.active {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border: 0 !important;
+    outline: none !important;
+    filter: none !important;
+}
+
+/* Ícones, textos e setas */
+body:has(.loan-history-hero) .site-header .nav-link i,
+body:has(.loan-history-hero) .site-header .nav-link span,
+body:has(.loan-history-hero) .site-header .nav-dropdown-trigger i,
+body:has(.loan-history-hero) .site-header .nav-dropdown-trigger span {
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border: 0 !important;
+    outline: none !important;
+    filter: none !important;
+}
+
+/* Notificações, avatar e menu */
+body:has(.loan-history-hero) .site-header .header-notification-link,
+body:has(.loan-history-hero) .site-header .header-user-trigger,
+body:has(.loan-history-hero) .site-header .menu-toggle,
+body:has(.loan-history-hero) .site-header .header-notification-link:hover,
+body:has(.loan-history-hero) .site-header .header-user-trigger:hover,
+body:has(.loan-history-hero) .site-header .menu-toggle:hover,
+body:has(.loan-history-hero) .site-header .header-notification-link:focus,
+body:has(.loan-history-hero) .site-header .header-user-trigger:focus,
+body:has(.loan-history-hero) .site-header .menu-toggle:focus,
+body:has(.loan-history-hero) .site-header .header-notification-link:active,
+body:has(.loan-history-hero) .site-header .header-user-trigger:active,
+body:has(.loan-history-hero) .site-header .menu-toggle:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    outline: none !important;
+    filter: none !important;
+}
+
+/* Remove sombras dos elementos internos */
+body:has(.loan-history-hero) .site-header .header-notification-link *,
+body:has(.loan-history-hero) .site-header .header-user-trigger *,
+body:has(.loan-history-hero) .site-header .menu-toggle * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+/* Preserva as cores da identidade visual */
+body:has(.loan-history-hero) .site-header .nav-link,
+body:has(.loan-history-hero) .site-header .nav-link i,
+body:has(.loan-history-hero) .site-header .nav-link span,
+body:has(.loan-history-hero) .site-header .nav-dropdown-trigger {
+    color: #ffffff !important;
+}
+
+/* ISPM-BOTOES-MULTA-EMPRESTIMO-20261223 */
+
+/* Acções dos cartões: estrutura uniforme */
+.loan-history-card .loan-card-action,
+.loan-history-card a.loan-card-action,
+.loan-history-card .loan-card-action-fine {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    min-height: 36px !important;
+    padding: 8px 13px !important;
+    border: 1px solid rgba(214, 180, 119, 0.48) !important;
+    border-radius: 8px !important;
+    background: #351333 !important;
+    color: #ffffff !important;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    transition: background-color .2s ease, border-color .2s ease !important;
+}
+
+.loan-history-card .loan-card-action i {
+    display: inline-flex !important;
+    align-items: center !important;
+    font-size: 0.95rem !important;
+    color: #d6b477 !important;
+}
+
+.loan-history-card .loan-card-action:hover {
+    background: #70243d !important;
+    border-color: #d6b477 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+}
+
+/* Botão de consulta da multa */
+.loan-history-card .loan-card-action-fine {
+    background: #4b172d !important;
+    border-color: rgba(214, 180, 119, 0.48) !important;
+}
+
+.loan-history-card .loan-card-action-fine i {
+    color: #d6b477 !important;
+}
+
+/* Mantém os botões alinhados no cartão */
+.loan-history-card .loan-card-actions {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 9px !important;
+}
+
+/* ==========================================================
+   ISPM-LOAN-REQUEST-BELOW-STATS-20261223
+   BOTÃO DE SOLICITAÇÃO ABAIXO DAS ESTATÍSTICAS
+   ========================================================== */
+
+.loan-history-stats {
+    margin-bottom: 16px;
+}
+
+.loan-history-request-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    margin: 0 0 34px;
+}
+
+.loan-history-request-row .loan-history-primary-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    min-height: 47px;
+    padding: 0 21px;
+    border: 1px solid rgba(214, 180, 119, .65);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #70243d 0%, #4b172d 100%);
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .1px;
+    text-decoration: none !important;
+    box-shadow: 0 7px 18px rgba(75, 23, 45, .13);
+    transition: transform .2s ease, box-shadow .2s ease,
+                background .2s ease, border-color .2s ease;
+}
+
+.loan-history-request-row .loan-history-primary-btn > i:first-child {
+    color: #e5c993;
+    font-size: 17px;
+}
+
+.loan-history-request-row .loan-request-arrow {
+    margin-left: 3px;
+    color: #e5c993;
+    font-size: 13px;
+    transition: transform .2s ease;
+}
+
+.loan-history-request-row .loan-history-primary-btn:hover {
+    background: linear-gradient(135deg, #842d4b 0%, #5a1c35 100%);
+    border-color: #d6b477;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 23px rgba(75, 23, 45, .19);
+}
+
+.loan-history-request-row .loan-history-primary-btn:hover .loan-request-arrow {
+    transform: translateX(3px);
+}
+
+@media (max-width: 600px) {
+    .loan-history-request-row {
+        justify-content: flex-start;
+        margin-bottom: 27px;
+    }
+
+    .loan-history-request-row .loan-history-primary-btn {
+        width: 100%;
+        max-width: 340px;
+        min-height: 45px;
+    }
+}
+
+/* ISPM-ICONE-SERVICOS-BRANCO-LISTA-20261224 */
+body:has(.loan-history-hero)
+.site-header details.nav-dropdown--services > summary.nav-dropdown-trigger > i:first-child,
+body:has(.loan-history-hero)
+.site-header details.nav-dropdown--services > summary.nav-dropdown-trigger:hover > i:first-child,
+body:has(.loan-history-hero)
+.site-header details.nav-dropdown--services[open] > summary.nav-dropdown-trigger > i:first-child,
+body:has(.loan-history-hero)
+.site-header details.nav-dropdown--services > summary.nav-dropdown-trigger:focus-visible > i:first-child {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+}
+/* FIM-ISPM-ICONE-SERVICOS-BRANCO-LISTA-20261224 */
+
+/* ISPM-AVATAR-SUBMENU-BRANCO-LISTA-20261224 */
+
+/* Painel principal */
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #351333 !important;
+    border: 1px solid rgba(53, 19, 51, .12) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .12) !important;
+}
+
+/* Área de identificação do utilizador */
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown .user-dropdown-profile,
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown .user-dropdown-profile:hover {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #351333 !important;
+    border-color: rgba(53, 19, 51, .10) !important;
+}
+
+/* Nome, descrição e ícone do perfil */
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown .user-dropdown-profile *,
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown .user-dropdown-profile strong,
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown .user-dropdown-profile small {
+    color: #351333 !important;
+}
+
+/* Títulos das secções */
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown .dropdown-section-label {
+    color: #70243d !important;
+}
+
+/* Ligações, textos e ícones */
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown a,
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown a span,
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown a i,
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown .header-logout-button,
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown .header-logout-button span,
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown .header-logout-button i {
+    color: #351333 !important;
+}
+
+/* Fundo normal das ligações */
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown a,
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown .header-logout-button {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Separadores */
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown .header-user-divider {
+    background: rgba(53, 19, 51, .12) !important;
+    border-color: rgba(53, 19, 51, .12) !important;
+}
+
+/* Hover e foco */
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown a:hover,
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown a:focus-visible,
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown .header-logout-button:hover,
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown .header-logout-button:focus-visible {
+    background: #f8f1f4 !important;
+    background-color: #f8f1f4 !important;
+    color: #70243d !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown a:hover span,
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown a:hover i,
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown .header-logout-button:hover span,
+body:has(.loan-history-hero)
+.site-header .header-user-dropdown .header-logout-button:hover i {
+    color: #70243d !important;
+}
+
+/* FIM-ISPM-AVATAR-SUBMENU-BRANCO-LISTA-20261224 */
+
+
+/* ==========================================================
+   ISPM-NOTIFICACOES-PAINEL-BRANCO-LISTA-20261224
+   Painel de notificações exclusivo da lista de empréstimos
+   ========================================================== */
+
+body:has(.loan-history-hero)
+.site-header .notifications-popover {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #351333 !important;
+    border: 1px solid rgba(53, 19, 51, .12) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, .16) !important;
+}
+
+/* Cabeçalho */
+body:has(.loan-history-hero)
+.site-header .notifications-popover-header {
+    background: #ffffff !important;
+    border-bottom: 1px solid rgba(53, 19, 51, .10) !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notifications-popover-header h3 {
+    color: #351333 !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notifications-popover-header p {
+    color: #786b76 !important;
+}
+
+/* Botão de fechar */
+body:has(.loan-history-hero)
+.site-header .notifications-popover .notifications-close {
+    color: #70243d !important;
+    background: #f8f1f4 !important;
+    background-color: #f8f1f4 !important;
+    border: 1px solid rgba(112, 36, 61, .12) !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notifications-popover .notifications-close i {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+    opacity: 1 !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notifications-popover .notifications-close:hover {
+    color: #ffffff !important;
+    background: #70243d !important;
+    background-color: #70243d !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notifications-popover .notifications-close:hover i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Barra de ferramentas */
+body:has(.loan-history-hero)
+.site-header .notifications-toolbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid rgba(53, 19, 51, .08) !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notifications-toolbar-label {
+    color: #70243d !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notifications-mark-all {
+    color: #70243d !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notifications-mark-all span,
+body:has(.loan-history-hero)
+.site-header .notifications-mark-all i {
+    color: #70243d !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notifications-mark-all:hover {
+    color: #351333 !important;
+    background: #f8f1f4 !important;
+}
+
+/* Lista */
+body:has(.loan-history-hero)
+.site-header .notifications-list {
+    background: #ffffff !important;
+    color: #351333 !important;
+}
+
+/* Cartões individuais */
+body:has(.loan-history-hero)
+.site-header .notification-card {
+    position: relative;
+    background: #ffffff !important;
+    color: #351333 !important;
+    border-bottom: 1px solid rgba(53, 19, 51, .09) !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notification-card.is-unread {
+    background: #fbf6f8 !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notification-card-link {
+    color: #351333 !important;
+    background: transparent !important;
+    text-decoration: none !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notification-card-link:hover {
+    background: #f8f1f4 !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notification-card-title {
+    color: #351333 !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notification-card-message {
+    color: #685b66 !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notification-card-date,
+body:has(.loan-history-hero)
+.site-header .notification-card-date span,
+body:has(.loan-history-hero)
+.site-header .notification-card-date i {
+    color: #897c87 !important;
+}
+
+/* Ícones das notificações */
+body:has(.loan-history-hero)
+.site-header .notification-card-icon {
+    opacity: 1 !important;
+    background: #f8f1f4 !important;
+    color: #70243d !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notification-card-icon i {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+    opacity: 1 !important;
+}
+
+/* Indicador de não lida */
+body:has(.loan-history-hero)
+.site-header .notification-unread-indicator {
+    background: #b85b78 !important;
+    opacity: 1 !important;
+}
+
+/* Botão individual para marcar como lida */
+body:has(.loan-history-hero)
+.site-header .notification-mark-button {
+    color: #70243d !important;
+    background: #f8f1f4 !important;
+    border: 1px solid rgba(112, 36, 61, .12) !important;
+    opacity: 1 !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notification-mark-button i {
+    color: #70243d !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notification-mark-button:hover {
+    color: #ffffff !important;
+    background: #70243d !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notification-mark-button:hover i {
+    color: #ffffff !important;
+}
+
+/* Estado sem notificações */
+body:has(.loan-history-hero)
+.site-header .notifications-empty {
+    background: #ffffff !important;
+    color: #351333 !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notifications-empty strong {
+    color: #351333 !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notifications-empty p {
+    color: #786b76 !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notifications-empty-icon {
+    color: #70243d !important;
+    background: #f8f1f4 !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notifications-empty-icon i {
+    color: #70243d !important;
+}
+
+/* Rodapé */
+body:has(.loan-history-hero)
+.site-header .notifications-popover-footer {
+    background: #ffffff !important;
+    border-top: 1px solid rgba(53, 19, 51, .10) !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notifications-popover-footer a,
+body:has(.loan-history-hero)
+.site-header .notifications-popover-footer a span,
+body:has(.loan-history-hero)
+.site-header .notifications-popover-footer a i {
+    color: #70243d !important;
+    background: transparent !important;
+}
+
+body:has(.loan-history-hero)
+.site-header .notifications-popover-footer a:hover {
+    color: #351333 !important;
+    background: #f8f1f4 !important;
+}
+
+/* Evitar texto branco herdado no interior do painel */
+body:has(.loan-history-hero)
+.site-header .notifications-popover * {
+    -webkit-text-fill-color: currentColor;
+}
+
+/* ISPM-EMPRESTIMOS-NAVBAR-180PX-20261228 */
+@media (max-width: 768px) {
+    body:has(.loan-history-hero) .site-header .header-inner {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 5px !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        max-width: calc(100% - 84px) !important;
+        gap: 5px !important;
+        overflow: hidden !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-logo-wrapper,
+    body:has(.loan-history-hero) .site-header .brand-logo {
+        flex: 0 0 25px !important;
+        width: 25px !important;
+        height: 25px !important;
+        min-width: 25px !important;
+        object-fit: contain !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-text {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        flex-direction: column !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-text strong {
+        display: block !important;
+        font-size: 10px !important;
+        line-height: 1.15 !important;
+        white-space: nowrap !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-institution {
+        display: block !important;
+        max-width: 100% !important;
+        font-size: 7px !important;
+        line-height: 1.15 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-actions {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        gap: 3px !important;
+        align-items: center !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-notification-link,
+    body:has(.loan-history-hero) .site-header .header-user-avatar,
+    body:has(.loan-history-hero) .site-header .menu-toggle,
+    body:has(.loan-history-hero) .site-header #menuToggle {
+        width: 27px !important;
+        height: 29px !important;
+        min-width: 27px !important;
+        flex: 0 0 27px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-notification-link i,
+    body:has(.loan-history-hero) .site-header .menu-toggle i {
+        font-size: 13px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .menu-toggle svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    body:has(.loan-history-hero) .site-header .header-inner {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+        gap: 3px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand {
+        max-width: calc(100% - 79px) !important;
+        gap: 4px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-logo-wrapper,
+    body:has(.loan-history-hero) .site-header .brand-logo {
+        flex-basis: 22px !important;
+        width: 22px !important;
+        height: 22px !important;
+        min-width: 22px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-text strong {
+        font-size: 9px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-institution {
+        font-size: 6.5px !important;
+        line-height: 1.1 !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-actions {
+        gap: 2px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-notification-link,
+    body:has(.loan-history-hero) .site-header .header-user-avatar,
+    body:has(.loan-history-hero) .site-header .menu-toggle,
+    body:has(.loan-history-hero) .site-header #menuToggle {
+        width: 25px !important;
+        height: 27px !important;
+        min-width: 25px !important;
+        flex-basis: 25px !important;
+    }
+}
+
+@media (max-width: 240px) {
+    body:has(.loan-history-hero) .site-header .header-inner {
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+        gap: 2px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand {
+        max-width: calc(100% - 70px) !important;
+        gap: 3px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-logo-wrapper,
+    body:has(.loan-history-hero) .site-header .brand-logo {
+        flex-basis: 19px !important;
+        width: 19px !important;
+        height: 19px !important;
+        min-width: 19px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-text strong {
+        font-size: 8px !important;
+        letter-spacing: -0.2px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-institution {
+        font-size: 6px !important;
+        line-height: 1.05 !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-actions {
+        gap: 1px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-notification-link,
+    body:has(.loan-history-hero) .site-header .header-user-avatar,
+    body:has(.loan-history-hero) .site-header .menu-toggle,
+    body:has(.loan-history-hero) .site-header #menuToggle {
+        width: 23px !important;
+        height: 25px !important;
+        min-width: 23px !important;
+        flex-basis: 23px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-notification-link i,
+    body:has(.loan-history-hero) .site-header .menu-toggle i {
+        font-size: 11px !important;
+    }
+}
+
+@media (max-width: 180px) {
+    body:has(.loan-history-hero) .site-header .header-inner {
+        padding-left: 3px !important;
+        padding-right: 3px !important;
+        gap: 1px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand {
+        max-width: calc(100% - 66px) !important;
+        gap: 2px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-logo-wrapper,
+    body:has(.loan-history-hero) .site-header .brand-logo {
+        flex-basis: 17px !important;
+        width: 17px !important;
+        height: 17px !important;
+        min-width: 17px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-text strong {
+        font-size: 7px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-institution {
+        font-size: 5.5px !important;
+        line-height: 1.05 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-actions {
+        gap: 1px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-notification-link,
+    body:has(.loan-history-hero) .site-header .header-user-avatar,
+    body:has(.loan-history-hero) .site-header .menu-toggle,
+    body:has(.loan-history-hero) .site-header #menuToggle {
+        width: 21px !important;
+        height: 23px !important;
+        min-width: 21px !important;
+        flex-basis: 21px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-notification-link i,
+    body:has(.loan-history-hero) .site-header .menu-toggle i {
+        font-size: 10px !important;
+    }
+}
+/* FIM-ISPM-EMPRESTIMOS-NAVBAR-180PX-20261228 */
+
+/* ISPM - Instituição mais compacta na navbar de empréstimos */
+body:has(.loan-history-hero) .site-header .brand-institution {
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+    letter-spacing: .1px !important;
+}
+
+@media (max-width: 768px) {
+    body:has(.loan-history-hero) .site-header .brand-institution {
+        font-size: 7px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    body:has(.loan-history-hero) .site-header .brand-institution {
+        font-size: 6px !important;
+    }
+}
+
+@media (max-width: 240px) {
+    body:has(.loan-history-hero) .site-header .brand-institution {
+        font-size: 5.5px !important;
+    }
+}
+
+@media (max-width: 180px) {
+    body:has(.loan-history-hero) .site-header .brand-institution {
+        font-size: 5px !important;
+    }
+}
+/* FIM - Instituição compacta */
+
+/* ==========================================================
+   ISPM - EMPRESTIMOS RESPONSIVO COMPLETO
+   Navbar, hero, conteudo, filtros, cards e botoes
+   ========================================================== */
+
+@media (max-width: 768px) {
+
+    body:has(.loan-history-hero) {
+        overflow-x: hidden;
+    }
+
+    body:has(.loan-history-hero) .site-header {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-inner {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 7px 12px;
+        gap: 7px;
+        box-sizing: border-box;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand {
+        min-width: 0;
+        max-width: calc(100% - 90px);
+        gap: 6px;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-logo-wrapper {
+        flex: 0 0 auto;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-text {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-text strong {
+        font-size: 10px !important;
+        line-height: 1.15;
+        white-space: normal;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-institution {
+        font-size: 7px !important;
+        line-height: 1.15;
+        white-space: normal;
+    }
+
+    body:has(.loan-history-hero) .site-header .desktop-nav {
+        display: none !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-actions {
+        flex: 0 0 auto;
+        min-width: 0;
+        gap: 4px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero {
+        width: 100%;
+        min-width: 0;
+        min-height: 260px;
+        height: auto;
+        padding: 105px 18px 30px;
+        box-sizing: border-box;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero-inner,
+    body:has(.loan-history-hero) .loan-history-hero-copy {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero h1 {
+        font-size: clamp(21px, 5vw, 30px);
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero p {
+        font-size: 13px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.loan-history-hero) .loan-history-body {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 20px 14px;
+        box-sizing: border-box;
+    }
+
+    body:has(.loan-history-hero) .loan-history-profile {
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 13px;
+        box-sizing: border-box;
+    }
+
+    body:has(.loan-history-hero) .loan-history-profile-info {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.loan-history-hero) .loan-history-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    body:has(.loan-history-hero) .loan-history-stat {
+        min-width: 0;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    body:has(.loan-history-hero) .loan-history-content,
+    body:has(.loan-history-hero) .loan-history-content-header,
+    body:has(.loan-history-hero) .loan-history-list {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    body:has(.loan-history-hero) .loan-history-content-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    body:has(.loan-history-hero) .loan-history-search,
+    body:has(.loan-history-hero) .loan-history-select {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    body:has(.loan-history-hero) .loan-history-filters input,
+    body:has(.loan-history-hero) .loan-history-filters select {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: 40px;
+        box-sizing: border-box;
+        font-size: 12px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-filter-btn,
+    body:has(.loan-history-hero) .loan-history-clear {
+        min-width: 0;
+        max-width: 100%;
+        min-height: 36px;
+        padding: 8px 12px;
+        font-size: 11px;
+        box-sizing: border-box;
+    }
+
+    body:has(.loan-history-hero) .loan-history-card {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 13px;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.loan-history-hero) .loan-history-card-top,
+    body:has(.loan-history-hero) .loan-history-card-bottom {
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-card-book,
+    body:has(.loan-history-hero) .loan-history-reader,
+    body:has(.loan-history-hero) .loan-history-reference,
+    body:has(.loan-history-hero) .loan-history-fine {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.loan-history-hero) .loan-history-card-book h3 {
+        font-size: 14px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.loan-history-hero) .loan-history-card-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    body:has(.loan-history-hero) .loan-history-detail-item {
+        min-width: 0;
+        padding: 9px;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.loan-history-hero) .loan-history-detail-item strong,
+    body:has(.loan-history-hero) .loan-history-detail-item small {
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.loan-history-hero) .loan-history-detail-link,
+    body:has(.loan-history-hero) .loan-history-primary-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        max-width: 100%;
+        min-height: 36px;
+        padding: 8px 12px;
+        font-size: 11px;
+        line-height: 1.3;
+        text-align: center;
+        white-space: normal;
+        box-sizing: border-box;
+    }
+
+    body:has(.loan-history-hero) .loan-history-footer {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Ecras compactos */
+@media (max-width: 380px) {
+
+    body:has(.loan-history-hero) .loan-history-hero {
+        min-height: 235px;
+        padding: 95px 13px 25px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero h1 {
+        font-size: 19px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero p {
+        font-size: 11px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-body {
+        padding: 15px 9px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-card {
+        padding: 10px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-stats {
+        gap: 7px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-stat {
+        padding: 9px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-card-details {
+        gap: 7px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-detail-item {
+        padding: 7px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-profile {
+        padding: 10px;
+    }
+}
+
+/* Ecras muito estreitos */
+@media (max-width: 240px) {
+
+    body:has(.loan-history-hero) .site-header .header-inner {
+        padding: 5px 6px;
+        gap: 3px;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand {
+        max-width: calc(100% - 58px);
+        gap: 4px;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-text strong {
+        font-size: 8px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-institution {
+        font-size: 5.5px !important;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-actions {
+        gap: 2px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero {
+        min-height: 210px;
+        padding: 85px 9px 20px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero h1 {
+        font-size: 16px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero p {
+        font-size: 10px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-body {
+        padding: 12px 7px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-stats,
+    body:has(.loan-history-hero) .loan-history-card-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body:has(.loan-history-hero) .loan-history-profile {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    body:has(.loan-history-hero) .loan-history-content-header h2 {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.loan-history-hero) .loan-history-card-book h3 {
+        font-size: 12px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-filters input,
+    body:has(.loan-history-hero) .loan-history-filters select {
+        height: 35px;
+        font-size: 10px;
+        padding: 5px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-filter-btn,
+    body:has(.loan-history-hero) .loan-history-clear,
+    body:has(.loan-history-hero) .loan-history-detail-link,
+    body:has(.loan-history-hero) .loan-history-primary-btn {
+        width: 100%;
+        min-height: 32px;
+        padding: 6px;
+        font-size: 9px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-card-label,
+    body:has(.loan-history-hero) .loan-history-detail-item span {
+        font-size: 9px;
+    }
+}
+
+/* Adaptacao final para 180px */
+@media (max-width: 180px) {
+
+    body:has(.loan-history-hero),
+    body:has(.loan-history-hero) #conteudo,
+    body:has(.loan-history-hero) .loan-history-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-inner {
+        padding: 4px;
+        gap: 2px;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand {
+        max-width: calc(100% - 48px);
+        gap: 3px;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-logo-wrapper {
+        width: 17px;
+        min-width: 17px;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-logo {
+        width: 17px;
+        height: 17px;
+        object-fit: contain;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-text strong {
+        font-size: 7px !important;
+        line-height: 1.1;
+    }
+
+    body:has(.loan-history-hero) .site-header .brand-institution {
+        font-size: 4.5px !important;
+        line-height: 1.1;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-actions {
+        gap: 1px;
+    }
+
+    body:has(.loan-history-hero) .site-header .header-notification-link,
+    body:has(.loan-history-hero) .site-header .header-user-avatar,
+    body:has(.loan-history-hero) .site-header .menu-toggle,
+    body:has(.loan-history-hero) .site-header #menuToggle {
+        width: 20px;
+        min-width: 20px;
+        height: 20px;
+        padding: 2px;
+        font-size: 10px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero {
+        min-height: 185px;
+        padding: 78px 7px 17px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero h1 {
+        font-size: 13px;
+        line-height: 1.2;
+        margin-bottom: 7px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero p {
+        font-size: 9px;
+        line-height: 1.35;
+    }
+
+    body:has(.loan-history-hero) .loan-history-body {
+        padding: 9px 5px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-profile,
+    body:has(.loan-history-hero) .loan-history-stat,
+    body:has(.loan-history-hero) .loan-history-card,
+    body:has(.loan-history-hero) .loan-history-detail-item {
+        padding: 7px;
+        border-radius: 8px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-profile-info,
+    body:has(.loan-history-hero) .loan-history-profile-info span,
+    body:has(.loan-history-hero) .loan-history-profile-info strong {
+        font-size: 8px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.loan-history-hero) .loan-history-stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-stat span {
+        font-size: 8px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-stat strong {
+        font-size: 14px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-content-header h2 {
+        font-size: 12px;
+        line-height: 1.25;
+    }
+
+    body:has(.loan-history-hero) .loan-history-section-eyebrow {
+        font-size: 7px;
+        letter-spacing: .3px;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.loan-history-hero) .loan-history-content-header p,
+    body:has(.loan-history-hero) .loan-history-count {
+        font-size: 8px;
+        line-height: 1.3;
+    }
+
+    body:has(.loan-history-hero) .loan-history-filters {
+        gap: 6px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-filters input,
+    body:has(.loan-history-hero) .loan-history-filters select {
+        height: 31px;
+        padding: 4px;
+        font-size: 8px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-card-top,
+    body:has(.loan-history-hero) .loan-history-card-bottom {
+        gap: 6px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-reference strong,
+    body:has(.loan-history-hero) .loan-history-card-book h3 {
+        font-size: 10px;
+        line-height: 1.3;
+    }
+
+    body:has(.loan-history-hero) .loan-history-card-label,
+    body:has(.loan-history-hero) .loan-history-detail-item span,
+    body:has(.loan-history-hero) .loan-history-detail-item small {
+        font-size: 7px;
+        line-height: 1.3;
+    }
+
+    body:has(.loan-history-hero) .loan-history-detail-item strong {
+        font-size: 9px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.loan-history-hero) .loan-history-detail-link,
+    body:has(.loan-history-hero) .loan-history-primary-btn,
+    body:has(.loan-history-hero) .loan-history-filter-btn,
+    body:has(.loan-history-hero) .loan-history-clear {
+        width: 100%;
+        min-height: 29px;
+        padding: 5px 3px;
+        font-size: 8px;
+        line-height: 1.2;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.loan-history-hero) .loan-history-empty {
+        min-width: 0;
+        padding: 10px 5px;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.loan-history-hero) .loan-history-empty h3 {
+        font-size: 10px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-empty p,
+    body:has(.loan-history-hero) .loan-history-footer {
+        font-size: 8px;
+        line-height: 1.35;
+    }
+}
+
+/* FIM - ISPM EMPRESTIMOS RESPONSIVO COMPLETO */
+/* ISPM - Mais espaço entre navbar e texto da hero */
+@media (max-width: 768px) {
+    body:has(.loan-history-hero) .loan-history-hero {
+        padding-top: 115px;
+    }
+}
+
+@media (max-width: 380px) {
+    body:has(.loan-history-hero) .loan-history-hero {
+        padding-top: 105px;
+    }
+}
+
+@media (max-width: 240px) {
+    body:has(.loan-history-hero) .loan-history-hero {
+        padding-top: 95px;
+    }
+}
+
+@media (max-width: 180px) {
+    body:has(.loan-history-hero) .loan-history-hero {
+        padding-top: 88px;
+    }
+}
+/* FIM - Espaçamento da hero */
+
+/* ISPM - Afastar título da hero da navbar no mobile */
+@media (max-width: 768px) {
+    body:has(.loan-history-hero) .loan-history-hero h1 {
+        margin-top: 14px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    body:has(.loan-history-hero) .loan-history-hero h1 {
+        margin-top: 18px !important;
+    }
+}
+
+@media (max-width: 240px) {
+    body:has(.loan-history-hero) .loan-history-hero h1 {
+        margin-top: 20px !important;
+    }
+}
+/* FIM - Espaçamento do título mobile */
+
+
+/* =========================================================
+   ISPM - TIPOGRAFIA UNIFORME DA PAGINA DE EMPRESTIMOS
+   Escopo exclusivo: histórico de empréstimos
+   ========================================================= */
+
+body:has(.loan-history-hero) .loan-history-page {
+    font-family: inherit;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+body:has(.loan-history-hero) .loan-history-page h1,
+body:has(.loan-history-hero) .loan-history-page h2,
+body:has(.loan-history-hero) .loan-history-page h3,
+body:has(.loan-history-hero) .loan-history-page p,
+body:has(.loan-history-hero) .loan-history-page span,
+body:has(.loan-history-hero) .loan-history-page strong,
+body:has(.loan-history-hero) .loan-history-page label,
+body:has(.loan-history-hero) .loan-history-page a,
+body:has(.loan-history-hero) .loan-history-page button,
+body:has(.loan-history-hero) .loan-history-page input,
+body:has(.loan-history-hero) .loan-history-page select {
+    font-family: inherit;
+    overflow-wrap: anywhere;
+}
+
+/* Hero */
+body:has(.loan-history-hero) .loan-history-hero h1 {
+    font-size: clamp(27px, 3.2vw, 42px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -.65px;
+}
+
+body:has(.loan-history-hero) .loan-history-hero p {
+    font-size: 14px;
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+/* Perfil */
+body:has(.loan-history-hero) .loan-history-profile-info > span:first-child {
+    font-size: 10px;
+    font-weight: 750;
+    line-height: 1.5;
+    letter-spacing: 1px;
+}
+
+body:has(.loan-history-hero) .loan-history-profile-info h2 {
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -.3px;
+}
+
+body:has(.loan-history-hero) .loan-history-profile-info p {
+    font-size: 12px;
+    line-height: 1.65;
+    font-weight: 500;
+}
+
+/* Estatísticas */
+body:has(.loan-history-hero) .loan-history-stat > div > span {
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+body:has(.loan-history-hero) .loan-history-stat strong,
+body:has(.loan-history-hero) .loan-history-stat > div > strong {
+    font-size: 23px;
+    line-height: 1.2;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Botão de solicitar */
+body:has(.loan-history-hero) .loan-history-primary-btn {
+    font-size: 12px;
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+/* Cabeçalho da lista */
+body:has(.loan-history-hero) .loan-history-section-eyebrow {
+    font-size: 10px;
+    font-weight: 750;
+    line-height: 1.5;
+    letter-spacing: 1px;
+}
+
+body:has(.loan-history-hero) .loan-history-content-header h2 {
+    font-size: 23px;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -.4px;
+}
+
+body:has(.loan-history-hero) .loan-history-content-header p {
+    font-size: 12px;
+    line-height: 1.65;
+    font-weight: 400;
+}
+
+body:has(.loan-history-hero) .loan-history-count {
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+/* Filtros */
+body:has(.loan-history-hero) .loan-history-filters label,
+body:has(.loan-history-hero) .loan-history-filters input,
+body:has(.loan-history-hero) .loan-history-filters select {
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+body:has(.loan-history-hero) .loan-history-filter-btn,
+body:has(.loan-history-hero) .loan-history-clear {
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+/* Cartões de empréstimos */
+body:has(.loan-history-hero) .loan-history-reference {
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 750;
+}
+
+body:has(.loan-history-hero) .loan-history-status {
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 750;
+}
+
+body:has(.loan-history-hero) .loan-history-card-label {
+    font-size: 9px;
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: .7px;
+}
+
+body:has(.loan-history-hero) .loan-history-card-book h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 750;
+    letter-spacing: -.15px;
+}
+
+body:has(.loan-history-hero) .loan-history-exemplar {
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+body:has(.loan-history-hero) .loan-history-reader {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Datas e detalhes */
+body:has(.loan-history-hero) .loan-history-detail-item > div > span:not(.loan-history-card-label) {
+    font-size: 10px;
+    line-height: 1.45;
+    font-weight: 500;
+}
+
+body:has(.loan-history-hero) .loan-history-detail-item strong {
+    font-size: 12px;
+    line-height: 1.45;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+body:has(.loan-history-hero) .loan-history-not-returned {
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+/* Multas */
+body:has(.loan-history-hero) .loan-history-fine strong,
+body:has(.loan-history-hero) .loan-history-no-fine {
+    font-size: 12px;
+    line-height: 1.45;
+    font-weight: 750;
+}
+
+body:has(.loan-history-hero) .loan-card-action {
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+/* Acções e rodapé */
+body:has(.loan-history-hero) .loan-history-detail-link {
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 750;
+}
+
+body:has(.loan-history-hero) .loan-history-empty h3 {
+    font-size: 18px;
+    line-height: 1.35;
+    font-weight: 800;
+}
+
+body:has(.loan-history-hero) .loan-history-empty p,
+body:has(.loan-history-hero) .loan-history-footer {
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Tablet e telemóveis */
+@media (max-width: 768px) {
+    body:has(.loan-history-hero) .loan-history-hero h1 {
+        font-size: clamp(23px, 5vw, 32px);
+        line-height: 1.2;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    body:has(.loan-history-hero) .loan-history-profile-info h2 {
+        font-size: 19px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-content-header h2 {
+        font-size: 20px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-card-book h3 {
+        font-size: 15px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-detail-item strong {
+        font-size: 11px;
+    }
+}
+
+/* Telemóveis estreitos */
+@media (max-width: 380px) {
+    body:has(.loan-history-hero) .loan-history-hero h1 {
+        font-size: 21px;
+        line-height: 1.25;
+        letter-spacing: -.3px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero p {
+        font-size: 11px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-profile-info h2 {
+        font-size: 17px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-content-header h2 {
+        font-size: 18px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-stat > div > span {
+        font-size: 10px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-stat strong,
+    body:has(.loan-history-hero) .loan-history-stat > div > strong {
+        font-size: 19px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-card-book h3 {
+        font-size: 14px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-reference {
+        font-size: 11px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-detail-item strong {
+        font-size: 10px;
+    }
+}
+
+/* Ecrãs muito pequenos */
+@media (max-width: 240px) {
+    body:has(.loan-history-hero) .loan-history-hero h1 {
+        font-size: 16px;
+        line-height: 1.25;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero p {
+        font-size: 9px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-profile-info h2 {
+        font-size: 14px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-profile-info p {
+        font-size: 9px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-content-header h2 {
+        font-size: 15px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-content-header p {
+        font-size: 9px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-stat > div > span,
+    body:has(.loan-history-hero) .loan-history-card-label {
+        font-size: 8px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-stat strong,
+    body:has(.loan-history-hero) .loan-history-stat > div > strong {
+        font-size: 15px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-card-book h3 {
+        font-size: 12px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-exemplar,
+    body:has(.loan-history-hero) .loan-history-detail-item > div > span:not(.loan-history-card-label) {
+        font-size: 8px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-detail-item strong,
+    body:has(.loan-history-hero) .loan-history-no-fine {
+        font-size: 9px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-detail-link,
+    body:has(.loan-history-hero) .loan-history-filter-btn {
+        font-size: 9px;
+    }
+}
+
+/* Ecrãs de 180px */
+@media (max-width: 180px) {
+    body:has(.loan-history-hero) .loan-history-hero h1 {
+        font-size: 13px;
+        line-height: 1.3;
+        letter-spacing: 0;
+    }
+
+    body:has(.loan-history-hero) .loan-history-hero p {
+        font-size: 8px;
+        line-height: 1.5;
+    }
+
+    body:has(.loan-history-hero) .loan-history-profile-info > span:first-child,
+    body:has(.loan-history-hero) .loan-history-section-eyebrow {
+        font-size: 7px;
+        letter-spacing: .3px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-profile-info h2 {
+        font-size: 12px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-profile-info p {
+        font-size: 8px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-content-header h2 {
+        font-size: 13px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-content-header p {
+        font-size: 8px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-stat > div > span,
+    body:has(.loan-history-hero) .loan-history-card-label {
+        font-size: 7px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-stat strong,
+    body:has(.loan-history-hero) .loan-history-stat > div > strong {
+        font-size: 13px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-reference,
+    body:has(.loan-history-hero) .loan-history-status {
+        font-size: 8px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-card-book h3 {
+        font-size: 10px;
+        line-height: 1.35;
+    }
+
+    body:has(.loan-history-hero) .loan-history-exemplar,
+    body:has(.loan-history-hero) .loan-history-detail-item > div > span:not(.loan-history-card-label) {
+        font-size: 7px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-detail-item strong,
+    body:has(.loan-history-hero) .loan-history-no-fine {
+        font-size: 8px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-primary-btn,
+    body:has(.loan-history-hero) .loan-history-detail-link,
+    body:has(.loan-history-hero) .loan-history-filter-btn,
+    body:has(.loan-history-hero) .loan-history-clear {
+        font-size: 8px;
+    }
+
+    body:has(.loan-history-hero) .loan-history-footer {
+        font-size: 7px;
+    }
+}
+
+/* FIM - TIPOGRAFIA UNIFORME */

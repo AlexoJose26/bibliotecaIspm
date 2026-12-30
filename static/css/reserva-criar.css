@@ -1,0 +1,1363 @@
+body:has(.reserva-form-page) {
+    --reserva-wine: #351333;
+    --reserva-plum: #70243d;
+    --reserva-dark: #4b172d;
+    --reserva-gold: #d6b477;
+    --reserva-text: #35232c;
+    --reserva-muted: #82747d;
+    --reserva-border: #eadfe6;
+    background: #f8f5f7;
+}
+
+/* NAVBAR — SOBRE A HERO */
+
+body:has(.reserva-form-page) .site-header {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    transform: none !important;
+    z-index: 1200 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+body:has(.reserva-form-page) .site-header,
+body:has(.reserva-form-page) .site-header a,
+body:has(.reserva-form-page) .site-header button,
+body:has(.reserva-form-page) .site-header .header-notification-link,
+body:has(.reserva-form-page) .site-header .menu-toggle {
+    text-shadow: none !important;
+}
+
+body:has(.reserva-form-page) .site-header .header-notification-link,
+body:has(.reserva-form-page) .site-header .menu-toggle {
+    color: #fff !important;
+    box-shadow: none !important;
+}
+
+/* PÁGINA */
+
+body:has(.reserva-form-page) .reserva-form-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 0 64px;
+    color: var(--reserva-text);
+    box-sizing: border-box;
+}
+
+/* HERO — LARGURA TOTAL */
+
+body:has(.reserva-form-page) .reservation-form-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    min-height: 300px;
+    margin: 0;
+    padding: 125px 24px 45px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 85% 15%, rgba(214, 180, 119, .19), transparent 36%),
+        linear-gradient(115deg, #351333 0%, #4b172d 58%, #70243d 100%);
+}
+
+body:has(.reserva-form-page) .reservation-form-hero::after {
+    content: "";
+    position: absolute;
+    right: -75px;
+    bottom: -180px;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(214, 180, 119, .18);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+body:has(.reserva-form-page) .reservation-form-hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+body:has(.reserva-form-page) .reservation-form-heading {
+    max-width: 760px;
+}
+
+body:has(.reserva-form-page) .reservation-form-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 13px;
+    color: var(--reserva-gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+body:has(.reserva-form-page) .reservation-form-heading h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(27px, 3.2vw, 38px);
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+body:has(.reserva-form-page) .reservation-form-heading h1 i {
+    color: var(--reserva-gold);
+}
+
+body:has(.reserva-form-page) .reservation-form-heading p {
+    margin: 12px 0 0;
+    color: rgba(255, 255, 255, .82);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* BOTÃO VOLTAR — FORA DA HERO */
+
+body:has(.reserva-form-page) .reservation-form-back-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 25px 24px 0;
+    box-sizing: border-box;
+}
+
+body:has(.reserva-form-page) .reservation-form-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid var(--reserva-border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--reserva-wine);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+body:has(.reserva-form-page) .reservation-form-back:hover {
+    border-color: var(--reserva-gold);
+    background: #fbf7f0;
+    color: var(--reserva-wine);
+    transform: translateX(-2px);
+}
+
+/* CORPO DA PÁGINA */
+
+body:has(.reserva-form-page) .reservation-form-body {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 23px 24px 0;
+    box-sizing: border-box;
+}
+
+body:has(.reserva-form-page) .reserva-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    align-items: start;
+    gap: 24px;
+    width: 100%;
+}
+
+/* CARTÕES */
+
+body:has(.reserva-form-page) .reserva-form-card,
+body:has(.reserva-form-page) .reserva-form-info-card {
+    min-width: 0;
+    border: 1px solid var(--reserva-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(53, 19, 51, .045);
+}
+
+body:has(.reserva-form-page) .reserva-form-card {
+    overflow: hidden;
+}
+
+body:has(.reserva-form-page) .reserva-form-card-header {
+    padding: 21px 24px;
+    background: #fcfafb;
+    border-bottom: 1px solid var(--reserva-border);
+}
+
+body:has(.reserva-form-page) .reserva-form {
+    padding: 24px;
+}
+
+body:has(.reserva-form-page) .reserva-form-field label {
+    color: var(--reserva-wine);
+}
+
+body:has(.reserva-form-page) .reserva-form-field input,
+body:has(.reserva-form-page) .reserva-form-field select,
+body:has(.reserva-form-page) .reserva-form-field textarea {
+    border-color: #ded2dc;
+    border-radius: 8px;
+}
+
+body:has(.reserva-form-page) .reserva-form-field input:focus,
+body:has(.reserva-form-page) .reserva-form-field select:focus,
+body:has(.reserva-form-page) .reserva-form-field textarea:focus {
+    border-color: var(--reserva-plum);
+    box-shadow: 0 0 0 3px rgba(112, 36, 61, .09);
+}
+
+/* ACÇÕES */
+
+body:has(.reserva-form-page) .reserva-form-actions {
+    border-top-color: var(--reserva-border);
+}
+
+body:has(.reserva-form-page) .reserva-form-actions .btn-primary {
+    border-color: var(--reserva-wine);
+    background: var(--reserva-wine);
+}
+
+body:has(.reserva-form-page) .reserva-form-actions .btn-primary:hover {
+    border-color: var(--reserva-plum);
+    background: var(--reserva-plum);
+}
+
+/* CARTÃO LATERAL */
+
+body:has(.reserva-form-page) .reserva-form-info-card {
+    padding: 23px;
+}
+
+body:has(.reserva-form-page) .reserva-info-icon {
+    background: #f3eaf0;
+    color: var(--reserva-plum);
+}
+
+body:has(.reserva-form-page) .reserva-form-info-card h3 {
+    color: var(--reserva-wine);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+    body:has(.reserva-form-page) .reserva-form-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body:has(.reserva-form-page) .reserva-form-info-card {
+        display: block;
+    }
+}
+
+@media (max-width: 600px) {
+    body:has(.reserva-form-page) .reservation-form-hero {
+        min-height: 255px;
+        padding: 112px 18px 32px;
+    }
+
+    body:has(.reserva-form-page) .reservation-form-heading h1 {
+        font-size: 27px;
+    }
+
+    body:has(.reserva-form-page) .reservation-form-heading p {
+        font-size: 13px;
+    }
+
+    body:has(.reserva-form-page) .reservation-form-back-row {
+        padding: 19px 16px 0;
+    }
+
+    body:has(.reserva-form-page) .reservation-form-body {
+        padding: 18px 16px 0;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-card-header {
+        padding: 17px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form {
+        padding: 18px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-messages,
+    body:has(.reserva-form-page) .reserva-form-errors {
+        margin-right: 17px;
+        margin-left: 17px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-info-card {
+        padding: 19px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+    body:has(.reserva-form-page) .reservation-form-hero {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    body:has(.reserva-form-page) .reservation-form-back-row {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    body:has(.reserva-form-page) .reservation-form-body {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form {
+        padding: 14px;
+    }
+}
+
+/* ==========================================================
+   ISPM-RESERVA-FORM-REFINAMENTO-20261223
+   Refinamento do formulário e navbar principal.
+   Os submenus do avatar e de serviços ficam intocados.
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   1. NAVBAR — ELEMENTOS PRINCIPAIS EM BRANCO
+   ---------------------------------------------------------- */
+
+/* Marca / identidade principal */
+body:has(.reserva-form-page) .site-header .navbar-brand,
+body:has(.reserva-form-page) .site-header .navbar-brand>span,
+body:has(.reserva-form-page) .site-header .brand-text,
+body:has(.reserva-form-page) .site-header .brand-title,
+body:has(.reserva-form-page) .site-header .brand-subtitle {
+    color: #fff !important;
+    text-shadow: none !important;
+}
+
+/* Ligações principais da navegação.
+   Não selecciona ligações dentro de dropdowns. */
+body:has(.reserva-form-page) .site-header .navbar-nav>.nav-item>.nav-link,
+body:has(.reserva-form-page) .site-header .navbar-nav>.nav-link,
+body:has(.reserva-form-page) .site-header .nav-link:not(.dropdown-menu .nav-link) {
+    color: #fff !important;
+    text-shadow: none !important;
+}
+
+/* Ícones das ligações principais */
+body:has(.reserva-form-page) .site-header .navbar-nav>.nav-item>.nav-link>i,
+body:has(.reserva-form-page) .site-header .navbar-nav>.nav-item>.nav-link>.bi,
+body:has(.reserva-form-page) .site-header .navbar-nav>.nav-link>i {
+    color: #fff !important;
+}
+
+/* Acções principais: notificações e menu */
+body:has(.reserva-form-page) .site-header .header-notification-link,
+body:has(.reserva-form-page) .site-header #menuToggle,
+body:has(.reserva-form-page) .site-header .menu-toggle {
+    color: #fff !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+}
+
+body:has(.reserva-form-page) .site-header .header-notification-link i,
+body:has(.reserva-form-page) .site-header #menuToggle i,
+body:has(.reserva-form-page) .site-header .menu-toggle i {
+    color: #fff !important;
+}
+
+/* Hover apenas nos elementos principais */
+body:has(.reserva-form-page) .site-header .navbar-nav>.nav-item>.nav-link:hover,
+body:has(.reserva-form-page) .site-header .navbar-nav>.nav-link:hover,
+body:has(.reserva-form-page) .site-header .header-notification-link:hover,
+body:has(.reserva-form-page) .site-header #menuToggle:hover,
+body:has(.reserva-form-page) .site-header .menu-toggle:hover {
+    color: var(--reserva-gold) !important;
+}
+
+/* IMPORTANTE:
+   Não aplicar cores, fundos ou sombras a:
+   .dropdown-menu
+   .dropdown-menu *
+   submenus do avatar
+   submenus de serviços
+*/
+
+/* ----------------------------------------------------------
+   2. FORMULÁRIO — CARTÃO PRINCIPAL
+   ---------------------------------------------------------- */
+
+body:has(.reserva-form-page) .reserva-form-card {
+    border: 1px solid #e8dce5;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow:
+        0 2px 5px rgba(53, 19, 51, .025),
+        0 14px 38px rgba(53, 19, 51, .065);
+    overflow: hidden;
+}
+
+body:has(.reserva-form-page) .reserva-form-card-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 23px 26px;
+    background: linear-gradient(115deg, #fcf9fb, #fff);
+    border-bottom: 1px solid #eee5eb;
+}
+
+body:has(.reserva-form-page) .reserva-form-header-icon {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #eadce6;
+    border-radius: 14px;
+    background: #f5edf3;
+    color: #70243d;
+    font-size: 21px;
+}
+
+body:has(.reserva-form-page) .reserva-form-card-header h2 {
+    font-size: 18px;
+    letter-spacing: -.25px;
+}
+
+body:has(.reserva-form-page) .reserva-form-card-header p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ----------------------------------------------------------
+   3. CAMPOS — HIERARQUIA E LEGIBILIDADE
+   ---------------------------------------------------------- */
+
+body:has(.reserva-form-page) .reserva-form {
+    padding: 27px 28px 25px;
+}
+
+body:has(.reserva-form-page) .reserva-form-field {
+    gap: 9px;
+    margin-bottom: 24px;
+}
+
+body:has(.reserva-form-page) .reserva-form-field label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    color: #351333;
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: .05px;
+}
+
+body:has(.reserva-form-page) .reserva-form-field label i {
+    color: #70243d;
+    font-size: 14px;
+}
+
+body:has(.reserva-form-page) .reserva-required {
+    margin-left: 1px;
+}
+
+/* Select e textarea */
+body:has(.reserva-form-page) .reserva-form-field select,
+body:has(.reserva-form-page) .reserva-form-field textarea {
+    width: 100%;
+    border: 1px solid #ded2dc;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #35232c;
+    font-size: 13px;
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background-color .2s ease;
+}
+
+body:has(.reserva-form-page) .reserva-form-field select {
+    min-height: 49px;
+    padding: 12px 42px 12px 14px;
+    cursor: pointer;
+}
+
+body:has(.reserva-form-page) .reserva-form-field textarea {
+    min-height: 145px;
+    padding: 14px 15px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+body:has(.reserva-form-page) .reserva-form-field select:hover,
+body:has(.reserva-form-page) .reserva-form-field textarea:hover {
+    border-color: #c9b4c3;
+}
+
+body:has(.reserva-form-page) .reserva-form-field select:focus,
+body:has(.reserva-form-page) .reserva-form-field textarea:focus {
+    border-color: #70243d;
+    outline: none;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(112, 36, 61, .085);
+}
+
+/* Texto auxiliar */
+body:has(.reserva-form-page) .reserva-field-help {
+    color: #81737d;
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+body:has(.reserva-form-page) .reserva-field-help i {
+    color: #94703e;
+}
+
+body:has(.reserva-form-page) .reserva-textarea-footer {
+    margin-top: 1px;
+}
+
+body:has(.reserva-form-page) #reservaCaracteres {
+    padding: 4px 8px;
+    border: 1px solid #eee5eb;
+    border-radius: 20px;
+    background: #faf7f9;
+    color: #756570;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+/* ----------------------------------------------------------
+   4. MENSAGENS E ERROS
+   ---------------------------------------------------------- */
+
+body:has(.reserva-form-page) .reserva-form-messages,
+body:has(.reserva-form-page) .reserva-form-errors {
+    margin: 20px 26px 0;
+    border-radius: 10px;
+    line-height: 1.6;
+}
+
+body:has(.reserva-form-page) .reserva-message-success {
+    border: 1px solid #d7e9da;
+    background: #f1f8f2;
+    color: #27643a;
+}
+
+body:has(.reserva-form-page) .reserva-message-error,
+body:has(.reserva-form-page) .reserva-message-danger {
+    border: 1px solid #f0d8d5;
+    background: #fff5f3;
+    color: #963b35;
+}
+
+/* ----------------------------------------------------------
+   5. BOTÕES — ACÇÕES
+   ---------------------------------------------------------- */
+
+body:has(.reserva-form-page) .reserva-form-actions {
+    gap: 12px;
+    margin-top: 29px;
+    padding-top: 23px;
+    border-top: 1px solid #eee5eb;
+}
+
+body:has(.reserva-form-page) .reserva-form-actions .btn {
+    min-height: 45px;
+    padding: 11px 19px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .1px;
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+body:has(.reserva-form-page) .reserva-form-actions .btn-light {
+    border: 1px solid #e5d9e2;
+    background: #fff;
+    color: #4b172d;
+}
+
+body:has(.reserva-form-page) .reserva-form-actions .btn-light:hover {
+    border-color: #cbb4c4;
+    background: #faf6f9;
+    transform: translateY(-1px);
+}
+
+body:has(.reserva-form-page) .reserva-form-actions .btn-primary {
+    border: 1px solid #351333;
+    background: linear-gradient(110deg, #351333, #70243d);
+    color: #fff;
+    box-shadow: 0 5px 13px rgba(53, 19, 51, .15);
+}
+
+body:has(.reserva-form-page) .reserva-form-actions .btn-primary:hover {
+    border-color: #70243d;
+    background: #70243d;
+    box-shadow: 0 7px 17px rgba(53, 19, 51, .2);
+    transform: translateY(-1px);
+}
+
+/* ----------------------------------------------------------
+   6. CARTÃO LATERAL — INFORMAÇÕES
+   ---------------------------------------------------------- */
+
+body:has(.reserva-form-page) .reserva-form-info-card {
+    position: relative;
+    padding: 25px;
+    border: 1px solid #e8dce5;
+    border-radius: 15px;
+    background: linear-gradient(150deg, #fff 0%, #fcf9fb 100%);
+    box-shadow: 0 10px 28px rgba(53, 19, 51, .045);
+}
+
+body:has(.reserva-form-page) .reserva-info-icon {
+    width: 46px;
+    height: 46px;
+    border: 1px solid #eadce6;
+    border-radius: 13px;
+    background: #f5edf3;
+    color: #70243d;
+}
+
+body:has(.reserva-form-page) .reserva-form-info-card h3 {
+    margin-bottom: 20px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+body:has(.reserva-form-page) .reserva-form-info-card ul {
+    gap: 17px;
+}
+
+body:has(.reserva-form-page) .reserva-form-info-card li {
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f0e9ee;
+    color: #62535d;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+body:has(.reserva-form-page) .reserva-form-info-card li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+body:has(.reserva-form-page) .reserva-form-info-card li i {
+    color: #94703e;
+    font-size: 14px;
+}
+
+/* ----------------------------------------------------------
+   7. RESPONSIVIDADE REFINADA
+   ---------------------------------------------------------- */
+
+@media (max-width: 900px) {
+    body:has(.reserva-form-page) .reserva-form-layout {
+        gap: 19px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-info-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    body:has(.reserva-form-page) .reserva-form-card {
+        border-radius: 12px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-card-header {
+        gap: 12px;
+        padding: 17px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-header-icon {
+        flex-basis: 42px;
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-card-header h2 {
+        font-size: 16px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form {
+        padding: 19px 17px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-field {
+        margin-bottom: 21px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-field select {
+        min-height: 47px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-field textarea {
+        min-height: 125px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-actions {
+        gap: 10px;
+        margin-top: 22px;
+        padding-top: 19px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-actions .btn {
+        min-height: 44px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-info-card {
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    body:has(.reserva-form-page) .reservation-form-heading h1 {
+        font-size: 24px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form {
+        padding: 16px 14px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-actions .btn {
+        padding-right: 12px;
+        padding-left: 12px;
+        font-size: 11px;
+    }
+}
+
+/* ISPM — elementos adicionais brancos da navbar principal */
+body:has(.reserva-form-page) .site-header .header-user-avatar,
+body:has(.reserva-form-page) .site-header .header-user-avatar i,
+body:has(.reserva-form-page) .site-header .header-user-name,
+body:has(.reserva-form-page) .site-header .header-user-info,
+body:has(.reserva-form-page) .site-header .header-user-info *,
+body:has(.reserva-form-page) .site-header .header-date,
+body:has(.reserva-form-page) .site-header .header-date i,
+body:has(.reserva-form-page) .site-header .header-calendar,
+body:has(.reserva-form-page) .site-header .header-calendar i {
+    color: #fff !important;
+    text-shadow: none !important;
+}
+
+/* Preserva os menus suspensos do avatar e dos serviços */
+body:has(.reserva-form-page) .site-header .dropdown-menu,
+body:has(.reserva-form-page) .site-header .dropdown-menu * {
+    color: inherit;
+}
+
+/* ISPM — marca, instituição e hora em branco na navbar */
+body:has(.reserva-form-page) .site-header .brand-text,
+body:has(.reserva-form-page) .site-header .brand-title,
+body:has(.reserva-form-page) .site-header .brand-subtitle,
+body:has(.reserva-form-page) .site-header .navbar-brand,
+body:has(.reserva-form-page) .site-header .header-time,
+body:has(.reserva-form-page) .site-header .header-clock,
+body:has(.reserva-form-page) .site-header .header-time i,
+body:has(.reserva-form-page) .site-header .header-clock i {
+    color: #fff !important;
+    text-shadow: none !important;
+}
+
+/* ISPM — nome da biblioteca e identificação institucional */
+body:has(.reserva-form-page) .site-header a.navbar-brand,
+body:has(.reserva-form-page) .site-header a.navbar-brand *,
+body:has(.reserva-form-page) .site-header .brand-text,
+body:has(.reserva-form-page) .site-header .brand-title,
+body:has(.reserva-form-page) .site-header .brand-subtitle {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    text-shadow: none !important;
+}
+
+/* ISPM-RESERVA-FORM-MOBILE-180PX-20261228 */
+@media (max-width: 900px) {
+    .reservation-form-back-row,
+    .reservation-form-body,
+    .reserva-form-layout,
+    .reserva-form-card,
+    .reserva-form-info-card,
+    .reserva-form,
+    .reserva-form-field {
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .reserva-form-layout {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reserva-form-card,
+    .reserva-form-info-card {
+        width: 100%;
+    }
+
+    .reserva-form-field input,
+    .reserva-form-field select,
+    .reserva-form-field textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .reserva-form-field select,
+    .reserva-form-field select option {
+        color: #35232c !important;
+        background-color: #fff !important;
+    }
+
+    .reserva-form-card *,
+    .reserva-form-info-card *,
+    .reserva-form-actions * {
+        overflow-wrap: anywhere;
+    }
+
+    .reserva-form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .reserva-form-actions .btn {
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 600px) {
+    .reservation-form-back-row,
+    .reservation-form-body {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .reserva-form-card,
+    .reserva-form-info-card {
+        padding: 14px;
+    }
+
+    .reserva-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .reserva-form-actions .btn {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 360px) {
+    .reservation-form-back-row,
+    .reservation-form-body {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    .reserva-form-card,
+    .reserva-form-info-card {
+        padding: 10px;
+    }
+
+    .reserva-form-card-header h2,
+    .reserva-form-card-header h3 {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .reserva-form-field label {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .reserva-form-field input,
+    .reserva-form-field select,
+    .reserva-form-field textarea {
+        padding: 8px 6px;
+        font-size: 12px;
+    }
+
+    .reserva-form-actions .btn {
+        font-size: 12px;
+        padding: 8px 6px;
+    }
+}
+
+@media (max-width: 180px) {
+    .reservation-form-back-row,
+    .reservation-form-body {
+        padding-left: 3px;
+        padding-right: 3px;
+    }
+
+    .reserva-form-layout {
+        gap: 7px;
+    }
+
+    .reserva-form-card,
+    .reserva-form-info-card {
+        padding: 6px;
+        border-radius: 7px;
+    }
+
+    .reserva-form-card-header h2,
+    .reserva-form-card-header h3 {
+        font-size: 12px;
+        line-height: 1.35;
+    }
+
+    .reserva-form-card-header p,
+    .reserva-form-info-card p,
+    .reserva-form-info-card li {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .reserva-form-field {
+        margin-bottom: 9px;
+    }
+
+    .reserva-form-field label {
+        font-size: 10px;
+        line-height: 1.35;
+    }
+
+    .reserva-form-field input,
+    .reserva-form-field select,
+    .reserva-form-field textarea {
+        padding: 6px 4px;
+        font-size: 11px;
+        line-height: 1.35;
+        border-radius: 5px;
+    }
+
+    .reserva-form-field select,
+    .reserva-form-field select option {
+        color: #35232c !important;
+        background-color: #fff !important;
+        -webkit-text-fill-color: #35232c;
+    }
+
+    .reserva-form-actions {
+        gap: 5px;
+    }
+
+    .reserva-form-actions .btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 32px;
+        padding: 6px 3px;
+        font-size: 10px;
+        line-height: 1.3;
+        white-space: normal;
+    }
+}
+
+
+/* ISPM-RESERVA-FORM-ULTRA-COMPACT-240PX-20261228 */
+@media (max-width: 240px) {
+    body:has(.reservation-form-hero) .reservation-form-back-row,
+    body:has(.reservation-form-hero) .reservation-form-body {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding-left: 4px;
+        padding-right: 4px;
+        box-sizing: border-box;
+    }
+
+    body:has(.reservation-form-hero) .reserva-form-layout {
+        width: 100%;
+        min-width: 0;
+        gap: 8px;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body:has(.reservation-form-hero) .reserva-form-card,
+    body:has(.reservation-form-hero) .reserva-form-info-card {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 8px 5px;
+    }
+
+    body:has(.reservation-form-hero) .reserva-form-card-header {
+        min-width: 0;
+        padding: 8px 5px;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.reservation-form-hero) .reserva-form {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        padding: 8px 5px;
+        box-sizing: border-box;
+    }
+
+    body:has(.reservation-form-hero) .reserva-form-field,
+    body:has(.reservation-form-hero) .reserva-form-field label {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+    }
+
+    body:has(.reservation-form-hero) .reserva-form-field input,
+    body:has(.reservation-form-hero) .reserva-form-field select,
+    body:has(.reservation-form-hero) .reserva-form-field textarea {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        font-size: 11px;
+    }
+
+    body:has(.reservation-form-hero) .reserva-form-actions {
+        min-width: 0;
+        gap: 6px;
+        margin-top: 10px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body:has(.reservation-form-hero) .reserva-form-actions button,
+    body:has(.reservation-form-hero) .reserva-form-actions a {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        padding: 8px 4px;
+        box-sizing: border-box;
+        font-size: 10px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.reservation-form-hero) .reserva-form-info-card {
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.reservation-form-hero) .reserva-form-info-card * {
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* ISPM-RESERVA-CRIAR-BRAND-INSTITUTION-8PX-DESKTOP-20261228 */
+@media (min-width: 769px) {
+    body:has(.reserva-form-page) .site-header .brand .brand-text .brand-institution {
+        font-size: 8px !important;
+        line-height: 1.2 !important;
+    }
+}
+/* FIM ISPM-RESERVA-CRIAR-BRAND-INSTITUTION-8PX-DESKTOP-20261228 */
+
+/* ==========================================================
+   ISPM-RESERVA-180PX-20261228
+   Responsividade dos conteúdos abaixo da hero
+   ========================================================== */
+
+body:has(.reserva-form-page) .reservation-form-body,
+body:has(.reserva-form-page) .reserva-form-layout,
+body:has(.reserva-form-page) .reserva-form-card,
+body:has(.reserva-form-page) .reserva-form-info-card,
+body:has(.reserva-form-page) .reserva-form,
+body:has(.reserva-form-page) .reserva-form-card-header {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+}
+
+body:has(.reserva-form-page) .reservation-form-body {
+    width: 100%;
+    padding-left: clamp(5px, 3vw, 24px);
+    padding-right: clamp(5px, 3vw, 24px);
+}
+
+body:has(.reserva-form-page) .reserva-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, .85fr);
+    gap: clamp(8px, 2vw, 18px);
+    width: 100%;
+}
+
+body:has(.reserva-form-page) .reserva-form-card,
+body:has(.reserva-form-page) .reserva-form-info-card {
+    width: 100%;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+body:has(.reserva-form-page) .reserva-form-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: clamp(10px, 2vw, 18px);
+}
+
+body:has(.reserva-form-page) .reserva-form-card-header h2,
+body:has(.reserva-form-page) .reserva-form-info-card h3 {
+    min-width: 0;
+    font-size: clamp(12px, 1.5vw, 16px);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+body:has(.reserva-form-page) .reserva-form-card-header p,
+body:has(.reserva-form-page) .reserva-form-info-card li,
+body:has(.reserva-form-page) .reserva-form-field label,
+body:has(.reserva-form-page) .reserva-field-help {
+    font-size: clamp(10px, 1.2vw, 12px);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+body:has(.reserva-form-page) .reserva-form {
+    width: 100%;
+    padding: clamp(8px, 2vw, 20px);
+}
+
+body:has(.reserva-form-page) .reserva-form-field {
+    min-width: 0;
+    width: 100%;
+}
+
+body:has(.reserva-form-page) .reserva-form-field select,
+body:has(.reserva-form-page) .reserva-form-field textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    font-size: 12px;
+}
+
+body:has(.reserva-form-page) .reserva-form-info-card {
+    padding: clamp(9px, 2vw, 19px);
+}
+
+body:has(.reserva-form-page) .reserva-form-info-card ul {
+    min-width: 0;
+    padding-left: 0;
+}
+
+body:has(.reserva-form-page) .reserva-form-info-card li {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+}
+
+body:has(.reserva-form-page) .reserva-form-info-card li i {
+    flex: 0 0 14px;
+}
+
+body:has(.reserva-form-page) .reserva-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+body:has(.reserva-form-page) .reserva-form-actions .btn {
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+    padding: 8px 12px;
+}
+
+@media (max-width: 900px) {
+    body:has(.reserva-form-page) .reserva-form-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    body:has(.reserva-form-page) .reservation-form-body {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+    body:has(.reserva-form-page) .reservation-form-body {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-card,
+    body:has(.reserva-form-page) .reserva-form-info-card {
+        border-radius: 8px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-card-header {
+        gap: 6px;
+        padding: 9px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form {
+        padding: 9px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-info-card {
+        padding: 9px;
+    }
+}
+
+@media (max-width: 240px) {
+    body:has(.reserva-form-page) .reservation-form-body {
+        padding-left: 3px;
+        padding-right: 3px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-layout {
+        gap: 7px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-card,
+    body:has(.reserva-form-page) .reserva-form-info-card {
+        padding: 6px;
+        border-radius: 6px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-card-header {
+        gap: 5px;
+        padding: 5px 3px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-card-header h2,
+    body:has(.reserva-form-page) .reserva-form-info-card h3 {
+        font-size: 11px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-card-header p,
+    body:has(.reserva-form-page) .reserva-form-info-card li,
+    body:has(.reserva-form-page) .reserva-form-field label {
+        font-size: 9px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form {
+        padding: 5px 3px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-field select,
+    body:has(.reserva-form-page) .reserva-form-field textarea {
+        padding: 6px 4px;
+        font-size: 10px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-actions .btn {
+        padding: 6px 3px;
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 180px) {
+    body:has(.reserva-form-page) .reservation-form-body {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-card,
+    body:has(.reserva-form-page) .reserva-form-info-card {
+        padding: 4px;
+        border-radius: 5px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-card-header {
+        gap: 4px;
+        padding: 4px 2px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-card-header h2,
+    body:has(.reserva-form-page) .reserva-form-info-card h3 {
+        font-size: 10px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-card-header p,
+    body:has(.reserva-form-page) .reserva-form-info-card li,
+    body:has(.reserva-form-page) .reserva-form-field label {
+        font-size: 8px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-header-icon,
+    body:has(.reserva-form-page) .reserva-info-icon {
+        flex: 0 0 20px;
+        width: 20px;
+        height: 20px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form {
+        padding: 4px 2px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-field select,
+    body:has(.reserva-form-page) .reserva-form-field textarea {
+        padding: 5px 3px;
+        font-size: 9px;
+    }
+
+    body:has(.reserva-form-page) .reserva-form-actions .btn {
+        padding: 5px 2px;
+        font-size: 8px;
+    }
+}
+
+/* FIM ISPM-RESERVA-180PX-20261228 */

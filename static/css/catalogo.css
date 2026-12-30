@@ -1,4 +1,4 @@
-﻿/* ==========================================================
+/* ==========================================================
    BIBLIOTECA ISPM — CATÁLOGO OPAC
    Layout, navbar, hero, pesquisa e responsividade
    Versão consolidada
@@ -25,7 +25,7 @@
 html:has(.catalog-page),
 body:has(.catalog-page) {
   width: 100%;
-  min-width: 320px;
+  min-width: 0;
   margin: 0 !important;
   padding: 0 !important;
 }

@@ -1,10 +1,10 @@
 /* ==========================================================
-   BIBLIOTECA ISPM — DASHBOARD ADMINISTRATIVO
-   Identidade visual: bordô, vinho, rosa suave e neutros
-   Versão consolidada e responsiva
+   BIBLIOTECA ISPM â€” DASHBOARD ADMINISTRATIVO
+   Identidade visual: bordÃ´, vinho, rosa suave e neutros
+   VersÃ£o consolidada e responsiva
    ========================================================== */
 
-/* 1. VARIÁVEIS E ESTRUTURA GERAL */
+/* 1. VARIÃVEIS E ESTRUTURA GERAL */
 
 .dashboard-page {
     --dash-primary: #70243b;
@@ -36,7 +36,7 @@
     box-sizing: border-box;
 }
 
-/* 2. CABEÇALHO DE BOAS-VINDAS */
+/* 2. CABEÃ‡ALHO DE BOAS-VINDAS */
 
 .dashboard-welcome {
     position: relative;
@@ -90,20 +90,21 @@
 .dashboard-welcome-content {
     position: relative;
     z-index: 1;
-    max-width: 760px;
+    $1900px;
     min-width: 0;
 }
 
 .dashboard-eyebrow {
-    display: inline-flex;
+    display: block;
     align-items: center;
     gap: 9px;
-    margin-bottom: 15px;
+    $115px;
     color: rgba(255, 255, 255, .82);
     font-size: .72rem;
     font-weight: 800;
     letter-spacing: 1.5px;
     text-transform: uppercase;
+    line-height: 1.5;
 }
 
 .dashboard-eyebrow i {
@@ -111,20 +112,20 @@
 }
 
 .dashboard-welcome h1 {
-    margin: 0 0 12px;
+    $10 0 15px;
     color: #ffffff;
-    font-size: clamp(1.8rem, 3.5vw, 2.55rem);
+    font-size: clamp(2rem, 3.8vw, 2.9rem);
     font-weight: 800;
-    line-height: 1.2;
+    $11.14;
     letter-spacing: -.8px;
 }
 
 .dashboard-welcome-content>p {
-    max-width: 650px;
+    $1760px;
     margin: 0;
     color: rgba(255, 255, 255, .84);
-    font-size: .95rem;
-    line-height: 1.75;
+    $11rem;
+    $11.7;
 }
 
 .dashboard-welcome-content>p strong {
@@ -173,7 +174,7 @@
     backdrop-filter: blur(8px);
 }
 
-/* 3. TÍTULOS E SECÇÕES */
+/* 3. TÃTULOS E SECÃ‡Ã•ES */
 
 .dashboard-section-block {
     margin-top: 36px;
@@ -213,7 +214,7 @@
     line-height: 1.6;
 }
 
-/* 4. INDICADORES ESTATÍSTICOS */
+/* 4. INDICADORES ESTATÃSTICOS */
 
 .dashboard-stats {
     display: grid;
@@ -303,7 +304,7 @@
     font-weight: 750;
 }
 
-/* Variações dos indicadores */
+/* VariaÃ§Ãµes dos indicadores */
 
 .stat-books .dashboard-stat-icon {
     color: #75436f;
@@ -363,7 +364,7 @@
     border-color: rgba(169, 78, 53, .45);
 }
 
-/* 5. ACESSOS RÁPIDOS */
+/* 5. ACESSOS RÃPIDOS */
 
 .dashboard-shortcuts {
     display: grid;
@@ -449,7 +450,7 @@
     color: var(--dash-primary);
 }
 
-/* 6. PAINÉIS DE ACTIVIDADE */
+/* 6. PAINÃ‰IS DE ACTIVIDADE */
 
 .dashboard-activity-grid {
     display: grid;
@@ -701,7 +702,7 @@
     background: #fff5df;
 }
 
-/* 9. EMPRÉSTIMOS ATRASADOS E MULTAS */
+/* 9. EMPRÃ‰STIMOS ATRASADOS E MULTAS */
 
 .dashboard-section:has(.status-atrasado) .dashboard-panel,
 .dashboard-panel:has(.status-atrasado) {
@@ -790,7 +791,7 @@
     line-height: 1.6;
 }
 
-/* 11. RODAPÉ */
+/* 11. RODAPÃ‰ */
 
 .dashboard-footer {
     display: flex;
@@ -816,7 +817,7 @@
     font-size: .95rem;
 }
 
-/* 12. ECRÃS GRANDES */
+/* 12. ECRÃƒS GRANDES */
 
 @media (min-width: 1500px) {
     .dashboard-stats {
@@ -824,7 +825,7 @@
     }
 }
 
-/* 13. PORTÁTEIS E TABLETS */
+/* 13. PORTÃTEIS E TABLETS */
 
 @media (max-width: 1150px) {
     .dashboard-container {
@@ -849,7 +850,7 @@
     }
 }
 
-/* 14. TELEMÓVEIS */
+/* 14. TELEMÃ“VEIS */
 
 @media (max-width: 760px) {
     .dashboard-page {
@@ -974,7 +975,7 @@
     }
 }
 
-/* 15. TELEMÓVEIS PEQUENOS */
+/* 15. TELEMÃ“VEIS PEQUENOS */
 
 @media (max-width: 420px) {
     .dashboard-container {
@@ -1066,522 +1067,6 @@
     }
 }
 
-/* ==========================================================
-   DASHBOARD-HERO-INSTITUCIONAL-20261222
-   Mesmo padrão visual da página Registar exemplar
-   ========================================================== */
-
-.dashboard-page .dashboard-welcome {
-    position: relative !important;
-    z-index: 0;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 30px;
-    box-sizing: border-box;
-    width: 100vw !important;
-    max-width: none !important;
-    min-height: 310px;
-    margin-top: -88px !important;
-    margin-left: calc(50% - 50vw) !important;
-    margin-right: 0 !important;
-    padding: 142px max(30px, calc((100vw - 1060px) / 2)) 42px !important;
-    overflow: hidden;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: linear-gradient(
-        115deg,
-        #351333 0%,
-        #4b172d 55%,
-        #70243d 100%
-    ) !important;
-    box-shadow: none !important;
-    color: #ffffff !important;
-}
-
-.dashboard-page .dashboard-welcome::before,
-.dashboard-page .dashboard-welcome::after {
-    content: none !important;
-    display: none !important;
-}
-
-.dashboard-page .dashboard-welcome-content {
-    position: relative;
-    z-index: 1;
-    max-width: 760px;
-}
-
-.dashboard-page .dashboard-eyebrow {
-    display: inline-flex;
-    margin-bottom: 13px;
-    color: #e6c58b !important;
-    font-size: .78rem;
-    font-weight: 800;
-    letter-spacing: .13em;
-    text-transform: uppercase;
-}
-
-.dashboard-page .dashboard-welcome h1 {
-    margin: 0 0 14px !important;
-    color: #ffffff !important;
-    font-size: clamp(2rem, 4vw, 3rem) !important;
-    font-weight: 800 !important;
-    line-height: 1.12 !important;
-}
-
-.dashboard-page .dashboard-welcome-content > p {
-    max-width: 680px;
-    margin: 0 !important;
-    color: rgba(255, 255, 255, .88) !important;
-    font-size: 1rem;
-    line-height: 1.75;
-}
-
-.dashboard-page .dashboard-welcome-meta {
-    margin-top: 22px;
-}
-
-.dashboard-page .dashboard-welcome-meta span {
-    color: #ffffff;
-    background: rgba(255, 255, 255, .09);
-    border: 1px solid rgba(230, 197, 139, .28);
-}
-
-.dashboard-page .dashboard-welcome-icon {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex: 0 0 82px;
-    align-items: center;
-    justify-content: center;
-    width: 82px;
-    height: 82px;
-    border: 1px solid rgba(230, 197, 139, .45);
-    border-radius: 22px;
-    background: rgba(255, 255, 255, .09);
-    color: #e6c58b !important;
-    font-size: 2.5rem;
-}
-
-@media (max-width: 768px) {
-    .dashboard-page .dashboard-welcome {
-        min-height: 275px;
-        margin-top: -82px !important;
-        padding: 125px 24px 35px !important;
-    }
-
-    .dashboard-page .dashboard-welcome h1 {
-        font-size: 2rem !important;
-    }
-
-    .dashboard-page .dashboard-welcome-content > p {
-        font-size: .88rem;
-        line-height: 1.6;
-    }
-
-    .dashboard-page .dashboard-welcome-icon {
-        flex-basis: 62px;
-        width: 62px;
-        height: 62px;
-        font-size: 1.9rem;
-    }
-}
-
-@media (max-width: 520px) {
-    .dashboard-page .dashboard-welcome {
-        min-height: 255px;
-        padding: 116px 18px 30px !important;
-        gap: 12px;
-    }
-
-    .dashboard-page .dashboard-welcome h1 {
-        font-size: 1.7rem !important;
-    }
-
-    .dashboard-page .dashboard-welcome-icon {
-        flex-basis: 48px;
-        width: 48px;
-        height: 48px;
-        border-radius: 14px;
-        font-size: 1.5rem;
-    }
-}
-
-@media (max-width: 300px) {
-    .dashboard-page .dashboard-welcome {
-        min-height: 240px;
-        margin-top: -76px !important;
-        padding: 108px 13px 25px !important;
-    }
-
-    .dashboard-page .dashboard-welcome h1 {
-        font-size: 1.45rem !important;
-    }
-
-    .dashboard-page .dashboard-welcome-icon {
-        display: none;
-    }
-
-    .dashboard-page .dashboard-welcome-content > p {
-        font-size: .8rem;
-    }
-
-    .dashboard-page .dashboard-eyebrow {
-        font-size: .65rem;
-        letter-spacing: .08em;
-    }
-}
-
-/* FIM — DASHBOARD-HERO-INSTITUCIONAL-20261222 */
-/* =========================================================
-   DASHBOARD — HERO INSTITUCIONAL E RESPONSIVIDADE
-   Correcção: 20261222-2
-   ========================================================= */
-
-/* A página começa por trás da navbar sticky. */
-html body:has(.dashboard-page) {
-    min-width: 0 !important;
-}
-
-html body:has(.dashboard-page) > main#conteudo {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    overflow: visible !important;
-}
-
-html body:has(.dashboard-page) .dashboard-page {
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    margin-top: -88px !important;
-    padding: 0 0 42px !important;
-    overflow: visible !important;
-}
-
-/* O conteúdo continua limitado; apenas a hero rompe os limites. */
-html body:has(.dashboard-page) .dashboard-container {
-    width: min(1440px, calc(100% - 48px));
-    max-width: 1440px;
-    min-width: 0;
-    margin-right: auto;
-    margin-left: auto;
-    overflow: visible !important;
-}
-
-html body:has(.dashboard-page) .dashboard-welcome {
-    position: relative !important;
-    z-index: 0;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    box-sizing: border-box !important;
-    width: 100vw !important;
-    max-width: none !important;
-    min-width: 0;
-    min-height: 310px !important;
-    margin: 0 0 30px calc(50% - 50vw) !important;
-    padding: 142px max(30px, calc((100vw - 1060px) / 2)) 42px !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: linear-gradient(
-        115deg,
-        #351333 0%,
-        #4b172d 55%,
-        #70243d 100%
-    ) !important;
-    box-shadow: none !important;
-    color: #fff !important;
-}
-
-html body:has(.dashboard-page) .dashboard-welcome::before,
-html body:has(.dashboard-page) .dashboard-welcome::after {
-    content: none !important;
-    display: none !important;
-}
-
-html body:has(.dashboard-page) .dashboard-welcome-content {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 760px;
-    min-width: 0;
-}
-
-html body:has(.dashboard-page) .dashboard-eyebrow {
-    color: #e6c58b !important;
-}
-
-html body:has(.dashboard-page) .dashboard-welcome h1 {
-    color: #fff !important;
-}
-
-html body:has(.dashboard-page) .dashboard-welcome-content > p {
-    color: rgba(255, 255, 255, .88) !important;
-}
-
-html body:has(.dashboard-page) .dashboard-welcome-meta {
-    flex-wrap: wrap;
-}
-
-html body:has(.dashboard-page) .dashboard-welcome-meta span {
-    max-width: 100%;
-    color: #fff;
-    border-color: rgba(255, 255, 255, .2);
-    background: rgba(255, 255, 255, .09);
-}
-
-html body:has(.dashboard-page) .dashboard-welcome-icon {
-    flex: 0 0 auto;
-    color: #e6c58b !important;
-    border: 1px solid rgba(230, 197, 139, .35);
-    background: rgba(255, 255, 255, .07);
-}
-
-/* Tablets e telemóveis. */
-@media (max-width: 760px) {
-    html body:has(.dashboard-page) .dashboard-page {
-        margin-top: -82px !important;
-        padding: 0 0 30px !important;
-    }
-
-    html body:has(.dashboard-page) .dashboard-container {
-        width: calc(100% - 28px);
-    }
-
-    html body:has(.dashboard-page) .dashboard-welcome {
-        min-height: 275px !important;
-        margin-bottom: 24px !important;
-        padding: 125px 24px 30px !important;
-        border-radius: 0 !important;
-    }
-
-    html body:has(.dashboard-page) .dashboard-welcome h1 {
-        font-size: 1.8rem;
-        line-height: 1.2;
-    }
-
-    html body:has(.dashboard-page) .dashboard-welcome-content > p {
-        font-size: .86rem;
-        line-height: 1.55;
-    }
-
-    html body:has(.dashboard-page) .dashboard-welcome-meta {
-        align-items: flex-start;
-        gap: 7px;
-        margin-top: 15px;
-    }
-
-    html body:has(.dashboard-page) .dashboard-welcome-meta span {
-        white-space: normal;
-        overflow-wrap: anywhere;
-        font-size: .68rem;
-    }
-
-    html body:has(.dashboard-page) .dashboard-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    html body:has(.dashboard-page) .dashboard-stat-card {
-        min-height: 120px;
-        padding: 12px;
-    }
-
-    html body:has(.dashboard-page) .dashboard-stat-content {
-        margin-top: 10px;
-    }
-
-    html body:has(.dashboard-page) .dashboard-stat-content strong {
-        font-size: 1.45rem;
-    }
-
-    html body:has(.dashboard-page) .dashboard-shortcuts,
-    html body:has(.dashboard-page) .dashboard-activity-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    html body:has(.dashboard-page) .dashboard-shortcut {
-        gap: 10px;
-        padding: 13px;
-    }
-
-    html body:has(.dashboard-page) .dashboard-panel-header {
-        flex-wrap: wrap;
-        gap: 9px;
-        padding: 13px;
-    }
-}
-
-/* Telemóveis estreitos. */
-@media (max-width: 420px) {
-    html body:has(.dashboard-page) .dashboard-container {
-        width: calc(100% - 20px);
-    }
-
-    html body:has(.dashboard-page) .dashboard-welcome {
-        min-height: 255px !important;
-        padding: 116px 18px 26px !important;
-    }
-
-    html body:has(.dashboard-page) .dashboard-welcome h1 {
-        font-size: 1.55rem;
-    }
-
-    html body:has(.dashboard-page) .dashboard-welcome-content > p {
-        font-size: .8rem;
-    }
-
-    html body:has(.dashboard-page) .dashboard-stat-card {
-        min-height: 112px;
-        padding: 10px;
-    }
-
-    html body:has(.dashboard-page) .dashboard-stat-icon {
-        width: 34px;
-        height: 34px;
-        flex-basis: 34px;
-        font-size: .95rem;
-    }
-
-    html body:has(.dashboard-page) .dashboard-stat-label {
-        padding: 4px 6px;
-        font-size: .56rem;
-        white-space: normal;
-    }
-
-    html body:has(.dashboard-page) .dashboard-stat-content strong {
-        font-size: 1.3rem;
-    }
-
-    html body:has(.dashboard-page) .dashboard-stat-content > span {
-        font-size: .67rem;
-        overflow-wrap: anywhere;
-    }
-}
-
-/* Ecrãs até 220px: um indicador por linha e conteúdo sem cortes. */
-@media (max-width: 220px) {
-    html body:has(.dashboard-page) {
-        min-width: 0 !important;
-        width: 100% !important;
-    }
-
-    html body:has(.dashboard-page) > main#conteudo,
-    html body:has(.dashboard-page) .dashboard-page,
-    html body:has(.dashboard-page) .dashboard-container {
-        min-width: 0 !important;
-        width: 100% !important;
-    }
-
-    html body:has(.dashboard-page) .dashboard-page {
-        margin-top: -76px !important;
-        padding-bottom: 22px !important;
-    }
-
-    html body:has(.dashboard-page) .dashboard-container {
-        padding: 0 8px;
-    }
-
-    html body:has(.dashboard-page) .dashboard-welcome {
-        min-height: 235px !important;
-        margin-bottom: 18px !important;
-        padding: 105px 12px 22px !important;
-    }
-
-    html body:has(.dashboard-page) .dashboard-welcome h1 {
-        font-size: 1.28rem;
-        overflow-wrap: anywhere;
-    }
-
-    html body:has(.dashboard-page) .dashboard-eyebrow {
-        font-size: .58rem;
-        line-height: 1.4;
-        overflow-wrap: anywhere;
-    }
-
-    html body:has(.dashboard-page) .dashboard-welcome-content > p {
-        font-size: .72rem;
-        overflow-wrap: anywhere;
-    }
-
-    html body:has(.dashboard-page) .dashboard-welcome-meta {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    html body:has(.dashboard-page) .dashboard-welcome-meta span {
-        width: 100%;
-        box-sizing: border-box;
-        font-size: .62rem;
-    }
-
-    html body:has(.dashboard-page) .dashboard-stats {
-        grid-template-columns: minmax(0, 1fr) !important;
-        gap: 8px;
-    }
-
-    html body:has(.dashboard-page) .dashboard-stat-card {
-        min-height: 0;
-        gap: 8px;
-        padding: 10px;
-    }
-
-    html body:has(.dashboard-page) .dashboard-stat-top {
-        align-items: center;
-        flex-wrap: wrap;
-    }
-
-    html body:has(.dashboard-page) .dashboard-stat-content {
-        margin-top: 4px;
-    }
-
-    html body:has(.dashboard-page) .dashboard-stat-content strong {
-        font-size: 1.25rem;
-    }
-
-    html body:has(.dashboard-page) .dashboard-stat-content > span {
-        font-size: .7rem;
-        overflow-wrap: anywhere;
-    }
-
-    html body:has(.dashboard-page) .dashboard-section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 5px;
-    }
-
-    html body:has(.dashboard-page) .dashboard-section-heading h2 {
-        font-size: 1rem;
-        overflow-wrap: anywhere;
-    }
-
-    html body:has(.dashboard-page) .dashboard-shortcut {
-        padding: 10px;
-        gap: 8px;
-    }
-
-    html body:has(.dashboard-page) .dashboard-panel-header {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 10px;
-    }
-
-    html body:has(.dashboard-page) .dashboard-panel-title {
-        flex-wrap: wrap;
-        gap: 7px;
-    }
-
-    html body:has(.dashboard-page) .dashboard-panel-title h3 {
-        font-size: .76rem;
-        overflow-wrap: anywhere;
-    }
-
-    html body:has(.dashboard-page) .dashboard-table {
-        min-width: 440px;
-    }
-}
-
 /* DASHBOARD-TOPO-FULLBLEED-FINAL-20261222 */
 
 /* Eliminar qualquer margem ou preenchimento antes da navbar */
@@ -1593,7 +1078,7 @@ body:has(.dashboard-page) {
     padding: 0 !important;
 }
 
-body:has(.dashboard-page) > .site-header {
+body:has(.dashboard-page)>.site-header {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
@@ -1611,13 +1096,13 @@ body:has(.dashboard-page) > .site-header {
     -webkit-backdrop-filter: none !important;
 }
 
-body:has(.dashboard-page) > .site-header.is-hero-ended {
+body:has(.dashboard-page)>.site-header.is-hero-ended {
     opacity: 0 !important;
     visibility: hidden !important;
     pointer-events: none !important;
 }
 
-body:has(.dashboard-page) > main#conteudo {
+body:has(.dashboard-page)>main#conteudo {
     width: 100% !important;
     max-width: none !important;
     margin: 0 !important;
@@ -1640,7 +1125,7 @@ html body:has(.dashboard-page) .dashboard-container {
     overflow: visible !important;
 }
 
-/* Hero em largura total, desde o topo e por trás da navbar */
+/* Hero em largura total, desde o topo e por trÃ¡s da navbar */
 html body:has(.dashboard-page) .dashboard-welcome {
     position: relative !important;
     z-index: 0 !important;
@@ -1657,12 +1142,10 @@ html body:has(.dashboard-page) .dashboard-welcome {
     padding: 124px max(30px, calc((100vw - 1060px) / 2)) 42px !important;
     border: 0 !important;
     border-radius: 0 !important;
-    background: linear-gradient(
-        115deg,
-        #351333 0%,
-        #4b172d 55%,
-        #70243d 100%
-    ) !important;
+    background: linear-gradient(115deg,
+            #351333 0%,
+            #4b172d 55%,
+            #70243d 100%) !important;
     box-shadow: none !important;
     color: #fff !important;
 }
@@ -1688,33 +1171,33 @@ html body:has(.dashboard-page) .dashboard-welcome h1 {
     color: #fff !important;
 }
 
-html body:has(.dashboard-page) .dashboard-welcome-content > p {
-    color: rgba(255,255,255,.88) !important;
+html body:has(.dashboard-page) .dashboard-welcome-content>p {
+    color: rgba(255, 255, 255, .88) !important;
 }
 
 html body:has(.dashboard-page) .dashboard-welcome-meta span {
-    color: rgba(255,255,255,.92) !important;
+    color: rgba(255, 255, 255, .92) !important;
 }
 
 html body:has(.dashboard-page) .dashboard-welcome-icon {
     flex: 0 0 auto;
     color: #e6c58b !important;
-    background: rgba(255,255,255,.08) !important;
-    border: 1px solid rgba(230,197,139,.35) !important;
+    background: rgba(255, 255, 255, .08) !important;
+    border: 1px solid rgba(230, 197, 139, .35) !important;
     box-shadow: none !important;
 }
 
-/* Navbar legível sobre o fundo vinho */
-body:has(.dashboard-page) > .site-header .brand-text strong,
-body:has(.dashboard-page) > .site-header .brand-institution,
-body:has(.dashboard-page) > .site-header .nav-link,
-body:has(.dashboard-page) > .site-header .header-actions,
-body:has(.dashboard-page) > .site-header .header-actions a,
-body:has(.dashboard-page) > .site-header .header-actions button {
+/* Navbar legÃ­vel sobre o fundo vinho */
+body:has(.dashboard-page)>.site-header .brand-text strong,
+body:has(.dashboard-page)>.site-header .brand-institution,
+body:has(.dashboard-page)>.site-header .nav-link,
+body:has(.dashboard-page)>.site-header .header-actions,
+body:has(.dashboard-page)>.site-header .header-actions a,
+body:has(.dashboard-page)>.site-header .header-actions button {
     color: #fff !important;
 }
 
-/* Tablets e telemóveis */
+/* Tablets e telemÃ³veis */
 @media (max-width: 768px) {
     html body:has(.dashboard-page) .dashboard-page {
         padding-bottom: 28px !important;
@@ -1735,7 +1218,7 @@ body:has(.dashboard-page) > .site-header .header-actions button {
         line-height: 1.15 !important;
     }
 
-    html body:has(.dashboard-page) .dashboard-welcome-content > p {
+    html body:has(.dashboard-page) .dashboard-welcome-content>p {
         font-size: .88rem !important;
         line-height: 1.55 !important;
     }
@@ -1773,7 +1256,7 @@ body:has(.dashboard-page) > .site-header .header-actions button {
     }
 }
 
-/* Telemóveis estreitos */
+/* TelemÃ³veis estreitos */
 @media (max-width: 420px) {
     html body:has(.dashboard-page) .dashboard-container {
         width: calc(100% - 18px) !important;
@@ -1792,7 +1275,7 @@ body:has(.dashboard-page) > .site-header .header-actions button {
         font-size: 1.5rem !important;
     }
 
-    html body:has(.dashboard-page) .dashboard-welcome-content > p {
+    html body:has(.dashboard-page) .dashboard-welcome-content>p {
         font-size: .82rem !important;
     }
 
@@ -1802,7 +1285,7 @@ body:has(.dashboard-page) > .site-header .header-actions button {
     }
 }
 
-/* Ecrãs até 220 px: indicadores numa única coluna */
+/* EcrÃ£s atÃ© 220 px: indicadores numa Ãºnica coluna */
 @media (max-width: 220px) {
     html body:has(.dashboard-page) .dashboard-container {
         width: calc(100% - 12px) !important;
@@ -1818,7 +1301,7 @@ body:has(.dashboard-page) > .site-header .header-actions button {
         overflow-wrap: anywhere;
     }
 
-    html body:has(.dashboard-page) .dashboard-welcome-content > p {
+    html body:has(.dashboard-page) .dashboard-welcome-content>p {
         font-size: .76rem !important;
     }
 
@@ -1865,84 +1348,761 @@ body:has(.dashboard-page) > .site-header .header-actions button {
     }
 }
 
-/* CORRECAO DEFINITIVA - FAIXA BRANCA DASHBOARD */
-html body:has(.dashboard-page) > main#conteudo {
-    margin-top: 0 !important;
-    padding-top: 0 !important;
+ISPM-DASHBOARD-RESPONSIVO-CARDS-20261230 ConteÃºdo abaixo da hero: cartÃµes,
+tabelas e secÃ§Ãµes. Hero institucional e navbar nÃ£o sÃ£o alteradas.==========================================================*/
+
+/* OrganizaÃ§Ã£o geral do conteÃºdo */
+.dashboard-page .dashboard-section-block {
+    width: calc(100% - 48px);
+    max-width: 1320px;
+    margin-left: auto;
+    margin-right: auto;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
-html body:has(.dashboard-page) .dashboard-page {
-    margin-top: -25px !important;
-    padding-top: 0 !important;
+.dashboard-page .dashboard-section-heading,
+.dashboard-page .dashboard-panel,
+.dashboard-page .dashboard-activity-grid,
+.dashboard-page .dashboard-shortcuts {
+    min-width: 0;
 }
 
-html body:has(.dashboard-page) .dashboard-welcome {
-    margin-top: 0 !important;
-    background-color: #351333 !important;
-    background-image: linear-gradient(
-        115deg,
-        #351333 0%,
-        #4b172d 55%,
-        #70243d 100%
-    ) !important;
-    background-repeat: no-repeat !important;
-    background-size: cover !important;
-    border: 0 !important;
-    border-radius: 0 !important;
+.dashboard-page .dashboard-section-heading h2 {
+    font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+    line-height: 1.3;
+}
+
+.dashboard-page .dashboard-section-heading p {
+    max-width: 720px;
+    overflow-wrap: anywhere;
+}
+
+/* CartÃµes estatÃ­sticos compactos */
+.dashboard-page .dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.dashboard-page .dashboard-stat-card {
+    min-width: 0;
+    min-height: 112px;
+    padding: 13px 14px;
+    box-sizing: border-box;
+}
+
+.dashboard-page .dashboard-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+}
+
+.dashboard-page .dashboard-stat-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dashboard-page .dashboard-stat-icon i {
+    font-size: 1rem;
+}
+
+.dashboard-page .dashboard-stat-label {
+    font-size: .67rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+.dashboard-page .dashboard-stat-content {
+    min-width: 0;
+    margin-top: 9px;
+}
+
+.dashboard-page .dashboard-stat-content strong {
+    font-size: 1.45rem;
+    line-height: 1.15;
+}
+
+.dashboard-page .dashboard-stat-content span {
+    display: block;
+    font-size: .75rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page .dashboard-stat-content small {
+    display: block;
+    margin-top: 4px;
+    font-size: .68rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+/* Acessos rÃ¡pidos */
+.dashboard-page .dashboard-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dashboard-page .dashboard-shortcut {
+    min-width: 0;
+    min-height: 76px;
+    padding: 12px;
+    box-sizing: border-box;
+    gap: 10px;
+}
+
+.dashboard-page .dashboard-shortcut .shortcut-icon {
+    flex: 0 0 auto;
+}
+
+.dashboard-page .dashboard-shortcut .shortcut-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.dashboard-page .dashboard-shortcut .shortcut-text strong,
+.dashboard-page .dashboard-shortcut .shortcut-text small {
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page .dashboard-count,
+.dashboard-page .dashboard-shortcut .shortcut-arrow {
+    flex: 0 0 auto;
+}
+
+/* PainÃ©is e tabelas */
+.dashboard-page .dashboard-activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dashboard-page .dashboard-panel {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.dashboard-page .dashboard-panel-wide {
+    grid-column: 1 / -1;
+}
+
+.dashboard-page .dashboard-panel-header {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.dashboard-page .dashboard-panel-title {
+    min-width: 0;
+    flex: 1 1 220px;
+}
+
+.dashboard-page .dashboard-panel-title h3,
+.dashboard-page .dashboard-panel-title p {
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page .dashboard-view-all {
+    max-width: 100%;
+    white-space: normal;
+}
+
+.dashboard-page .dashboard-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.dashboard-page .dashboard-table {
+    width: 100%;
+    min-width: 620px;
+}
+
+.dashboard-page .dashboard-table th,
+.dashboard-page .dashboard-table td {
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page .dashboard-book-cell {
+    min-width: 0;
+}
+
+.dashboard-page .dashboard-book-cell strong {
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page .dashboard-alert-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-width: 0;
+}
+
+.dashboard-page .dashboard-alert-note span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page .dashboard-footer {
+    width: calc(100% - 48px);
+    max-width: 1320px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+/* Desktop intermÃ©dio */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .dashboard-page .dashboard-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .dashboard-page .dashboard-shortcuts {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* Tablets */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .dashboard-page .dashboard-section-block {
+        width: calc(100% - 36px);
+    }
+
+    .dashboard-page .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .dashboard-page .dashboard-stat-card {
+        min-height: 104px;
+        padding: 12px;
+    }
+
+    .dashboard-page .dashboard-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-page .dashboard-activity-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dashboard-page .dashboard-panel-wide {
+        grid-column: auto;
+    }
+
+    .dashboard-page .dashboard-footer {
+        width: calc(100% - 36px);
+    }
+}
+
+/* TelemÃ³veis */
+@media (max-width: 767.98px) {
+    .dashboard-page {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+        box-sizing: border-box;
+    }
+
+    .dashboard-page .dashboard-section-block {
+        width: calc(100% - 28px);
+        max-width: none;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .dashboard-page .dashboard-section-heading {
+        gap: 8px;
+    }
+
+    .dashboard-page .dashboard-section-heading h2 {
+        font-size: 1.12rem;
+    }
+
+    .dashboard-page .dashboard-section-heading p {
+        font-size: .82rem;
+        line-height: 1.45;
+    }
+
+    .dashboard-page .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .dashboard-page .dashboard-stat-card {
+        min-height: 96px;
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .dashboard-page .dashboard-stat-icon {
+        width: 29px;
+        height: 29px;
+        min-width: 29px;
+    }
+
+    .dashboard-page .dashboard-stat-label {
+        font-size: .59rem;
+    }
+
+    .dashboard-page .dashboard-stat-content {
+        margin-top: 7px;
+    }
+
+    .dashboard-page .dashboard-stat-content strong {
+        font-size: 1.25rem;
+    }
+
+    .dashboard-page .dashboard-stat-content span {
+        font-size: .68rem;
+    }
+
+    .dashboard-page .dashboard-stat-content small {
+        font-size: .62rem;
+    }
+
+    .dashboard-page .dashboard-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .dashboard-page .dashboard-shortcut {
+        min-height: 70px;
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .dashboard-page .dashboard-shortcut .shortcut-text strong {
+        font-size: .8rem;
+    }
+
+    .dashboard-page .dashboard-shortcut .shortcut-text small {
+        font-size: .68rem;
+        line-height: 1.35;
+    }
+
+    .dashboard-page .dashboard-activity-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .dashboard-page .dashboard-panel-wide {
+        grid-column: auto;
+    }
+
+    .dashboard-page .dashboard-panel {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .dashboard-page .dashboard-panel-header {
+        align-items: flex-start;
+    }
+
+    .dashboard-page .dashboard-panel-title h3 {
+        font-size: .95rem;
+    }
+
+    .dashboard-page .dashboard-panel-title p {
+        font-size: .75rem;
+    }
+
+    .dashboard-page .dashboard-view-all {
+        font-size: .75rem;
+    }
+
+    .dashboard-page .dashboard-table {
+        min-width: 580px;
+    }
+
+    .dashboard-page .dashboard-footer {
+        width: calc(100% - 28px);
+        font-size: .72rem;
+    }
+}
+
+/* TelemÃ³veis estreitos */
+@media (max-width: 359.98px) {
+    .dashboard-page .dashboard-section-block {
+        width: calc(100% - 22px);
+    }
+
+    .dashboard-page .dashboard-stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .dashboard-page .dashboard-stat-card {
+        min-height: 82px;
+        padding: 10px 12px;
+    }
+
+    .dashboard-page .dashboard-stat-top {
+        justify-content: flex-start;
+        gap: 10px;
+    }
+
+    .dashboard-page .dashboard-stat-label {
+        text-align: left;
+        font-size: .65rem;
+    }
+
+    .dashboard-page .dashboard-stat-content {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px 10px;
+        margin-top: 5px;
+    }
+
+    .dashboard-page .dashboard-stat-content strong {
+        font-size: 1.2rem;
+    }
+
+    .dashboard-page .dashboard-stat-content span {
+        flex: 1 1 140px;
+    }
+
+    .dashboard-page .dashboard-shortcuts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dashboard-page .dashboard-shortcut {
+        min-height: 64px;
+    }
+
+    .dashboard-page .dashboard-footer {
+        width: calc(100% - 22px);
+    }
+}
+
+/* Ajuste para ecrÃ£s muito estreitos */
+@media (max-width: 280px) {
+    .dashboard-page .dashboard-section-block {
+        width: calc(100% - 16px);
+    }
+
+    .dashboard-page .dashboard-stat-card {
+        padding: 9px;
+    }
+
+    .dashboard-page .dashboard-stat-content span {
+        flex-basis: 100%;
+    }
+
+    .dashboard-page .dashboard-panel-header {
+        gap: 8px;
+    }
+
+    .dashboard-page .dashboard-footer {
+        width: calc(100% - 16px);
+    }
+}
+
+/* ISPM-DASHBOARD-NAVBAR-INSTITUICAO-20261230 */
+html body:has(.dashboard-page) .site-header .brand-institution {
+    font-size: 0.68rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.01em;
+}
+
+/* ISPM-DASHBOARD-INSTITUICAO-TEXTO-PEQUENO-20261230 */
+html body:has(.dashboard-page) .site-header .brand-institution {
+    display: block !important;
+    font-size: 9px !important;
+    line-height: 1.05 !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    max-width: 190px !important;
+}
+
+/* ISPM-DASHBOARD-GESTAO-BRANCO-20261230 */
+
+/* Links principais: branco permanente, sem realce no hover */
+html body:has(.dashboard-page) .site-header .header-inner>a.nav-link,
+html body:has(.dashboard-page) .site-header .desktop-nav>a.nav-link,
+html body:has(.dashboard-page) .site-header .header-inner>a.nav-link *,
+html body:has(.dashboard-page) .site-header .desktop-nav>a.nav-link *,
+html body:has(.dashboard-page) .site-header .header-inner>a.nav-link:hover,
+html body:has(.dashboard-page) .site-header .desktop-nav>a.nav-link:hover,
+html body:has(.dashboard-page) .site-header .header-inner>a.nav-link:focus,
+html body:has(.dashboard-page) .site-header .desktop-nav>a.nav-link:focus,
+html body:has(.dashboard-page) .site-header .header-inner>a.nav-link:focus-visible,
+html body:has(.dashboard-page) .site-header .desktop-nav>a.nav-link:focus-visible,
+html body:has(.dashboard-page) .site-header .header-inner>a.nav-link:active,
+html body:has(.dashboard-page) .site-header .desktop-nav>a.nav-link:active,
+html body:has(.dashboard-page) .site-header .header-inner>a.nav-link.active,
+html body:has(.dashboard-page) .site-header .desktop-nav>a.nav-link.active {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    outline: none !important;
+    border-color: transparent !important;
+}
+
+html body:has(.dashboard-page) .site-header .header-inner>a.nav-link::after,
+html body:has(.dashboard-page) .site-header .desktop-nav>a.nav-link::after,
+html body:has(.dashboard-page) .site-header .header-inner>a.nav-link:hover::after,
+html body:has(.dashboard-page) .site-header .desktop-nav>a.nav-link:hover::after,
+html body:has(.dashboard-page) .site-header .header-inner>a.nav-link.active::after,
+html body:has(.dashboard-page) .site-header .desktop-nav>a.nav-link.active::after {
+    transform: scaleX(0) !important;
+    opacity: 0 !important;
+    background: transparent !important;
+}
+
+/* Gestão permanece branca e sem efeitos */
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff>.nav-dropdown-trigger,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff>.nav-dropdown-trigger:hover,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff>.nav-dropdown-trigger:focus,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff>.nav-dropdown-trigger:focus-visible,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff>.nav-dropdown-trigger:active,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff>.nav-dropdown-trigger.active,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff[open]>.nav-dropdown-trigger,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff>.nav-dropdown-trigger *,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff>.nav-dropdown-trigger i::before {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    outline: none !important;
+    border-color: transparent !important;
+}
+
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff>.nav-dropdown-trigger::before,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff>.nav-dropdown-trigger::after {
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff a,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff a *,
+html body:has(.dashboard-page) .site-header .header-datetime,
+html body:has(.dashboard-page) .site-header .header-datetime * {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
+
+html body:has(.dashboard-page) .site-header .header-datetime i::before {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    text-shadow: none !important;
+    filter: none !important;
     box-shadow: none !important;
 }
 
-/* ACESSOS RÁPIDOS — CONTRASTE E HIERARQUIA VISUAL */
-body:has(.dashboard-page) .dashboard-shortcut .shortcut-icon {
-    background: #f3e8d4 !important;
-    color: #4b172d !important;
-    border: 1px solid #d6b477 !important;
-}
-
-body:has(.dashboard-page) .dashboard-shortcut .shortcut-icon i {
-    color: #4b172d !important;
-}
-
-body:has(.dashboard-page) .dashboard-shortcut .shortcut-text strong {
+/* ISPM-DASHBOARD-MENUS-PARTILHADOS-20261230 */
+html body:has(.dashboard-page) .site-header .header-user-dropdown,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff .nav-dropdown-menu {
+    background: #fff !important;
+    background-color: #fff !important;
     color: #351333 !important;
-    font-size: .9rem !important;
-    font-weight: 750 !important;
-    line-height: 1.35 !important;
+    border: 1px solid rgba(112, 36, 61, .14) !important;
 }
 
-body:has(.dashboard-page) .dashboard-shortcut .shortcut-text small {
-    color: #655761 !important;
-    font-size: .78rem !important;
-    line-height: 1.5 !important;
+html body:has(.dashboard-page) .site-header .header-user-dropdown a,
+html body:has(.dashboard-page) .site-header .header-user-dropdown a *,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff .nav-dropdown-menu a,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff .nav-dropdown-menu a * {
+    color: #351333 !important;
+    -webkit-text-fill-color: #351333 !important;
+    text-shadow: none !important;
 }
 
-body:has(.dashboard-page) .dashboard-shortcut .shortcut-arrow {
+html body:has(.dashboard-page) .site-header .header-user-dropdown a i::before,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff .nav-dropdown-menu a i::before {
     color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
 }
 
-body:has(.dashboard-page) .dashboard-shortcut .dashboard-count {
-    background: #f3e8d4 !important;
-    color: #4b172d !important;
-    border: 1px solid #d6b477 !important;
+html body:has(.dashboard-page) .site-header .header-user-dropdown a:hover,
+html body:has(.dashboard-page) .site-header .nav-dropdown--staff .nav-dropdown-menu a:hover {
+    background: #f7f0f4 !important;
 }
 
-body:has(.dashboard-page) .dashboard-section-heading h2 {
+html body:has(.dashboard-page) .site-header .header-user-dropdown .dropdown-section-label {
     color: #351333 !important;
-    font-weight: 750 !important;
-    letter-spacing: -.02em;
+    -webkit-text-fill-color: #351333 !important;
 }
 
-body:has(.dashboard-page) .dashboard-section-heading p {
-    color: #655761 !important;
-    line-height: 1.65 !important;
+html body:has(.dashboard-page) .site-header .header-user-dropdown .header-user-divider {
+    border-color: rgba(53, 19, 51, .15) !important;
 }
 
-body:has(.dashboard-page) .dashboard-panel-title h3 {
+/* ISPM-DASHBOARD-NOTIFICATIONS-CLOSE-20261230 */
+html body:has(.dashboard-page) .notifications-popover .notifications-close,
+html body:has(.dashboard-page) .notifications-popover .notifications-close i,
+html body:has(.dashboard-page) .notifications-popover .notifications-close i::before {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+html body:has(.dashboard-page) .notifications-popover .notifications-close {
+    background: transparent !important;
+}
+
+/* ISPM-DASHBOARD-LOGOUT-VISIBILITY-20261230 */
+html body:has(.dashboard-page) .site-header .header-user-dropdown .header-logout-button,
+html body:has(.dashboard-page) .site-header .header-user-dropdown .header-logout-button i,
+html body:has(.dashboard-page) .site-header .header-user-dropdown .header-logout-button i::before,
+html body:has(.dashboard-page) .site-header .header-user-dropdown .header-logout-button span {
     color: #351333 !important;
-    font-weight: 750 !important;
+    -webkit-text-fill-color: #351333 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    text-shadow: none !important;
+    filter: none !important;
 }
 
-body:has(.dashboard-page) .dashboard-panel-title p {
-    color: #655761 !important;
-    line-height: 1.5 !important;
+html body:has(.dashboard-page) .site-header .header-user-dropdown .header-logout-button {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html body:has(.dashboard-page) .site-header .header-user-dropdown .header-logout-button:hover {
+    background: #f7f0f4 !important;
+}
+
+html body:has(.dashboard-page) .site-header .header-user-dropdown .header-logout-button:hover,
+html body:has(.dashboard-page) .site-header .header-user-dropdown .header-logout-button:hover i,
+html body:has(.dashboard-page) .site-header .header-user-dropdown .header-logout-button:hover span {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+}
+
+/* ISPM-DASHBOARD-NAVBAR-TYPOGRAPHY-20261230 */
+
+/* Tipografia uniforme da navbar */
+html body:has(.dashboard-page) .site-header,
+html body:has(.dashboard-page) .site-header a,
+html body:has(.dashboard-page) .site-header button,
+html body:has(.dashboard-page) .site-header summary,
+html body:has(.dashboard-page) .site-header span,
+html body:has(.dashboard-page) .notifications-popover {
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    text-transform: none;
+}
+
+/* Identidade institucional */
+html body:has(.dashboard-page) .site-header .brand-text strong {
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+html body:has(.dashboard-page) .site-header .brand-institution {
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0.005em;
+}
+
+/* Navegação principal */
+html body:has(.dashboard-page) .site-header .desktop-nav .nav-link,
+html body:has(.dashboard-page) .site-header .desktop-nav summary {
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+}
+
+/* Submenus de Serviços e Gestão */
+html body:has(.dashboard-page) .site-header .nav-dropdown-menu a,
+html body:has(.dashboard-page) .site-header .header-user-dropdown a,
+html body:has(.dashboard-page) .site-header .header-user-dropdown button,
+html body:has(.dashboard-page) .site-header .header-logout-button {
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-size: 13.5px;
+    font-weight: 550;
+    line-height: 1.5;
+    letter-spacing: 0;
+}
+
+html body:has(.dashboard-page) .site-header .dropdown-section-label {
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-size: 11px;
+    font-weight: 750;
+    line-height: 1.4;
+    letter-spacing: 0.045em;
+}
+
+/* Área do utilizador */
+html body:has(.dashboard-page) .site-header .header-actions,
+html body:has(.dashboard-page) .site-header .header-user-dropdown span {
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+/* Notificações */
+html body:has(.dashboard-page) .notifications-popover {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+html body:has(.dashboard-page) .notifications-popover h3 {
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+}
+
+html body:has(.dashboard-page) .notifications-popover p {
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-size: 12.5px;
+    font-weight: 450;
+    line-height: 1.5;
+}
+
+@media (max-width: 767.98px) {
+
+    html body:has(.dashboard-page) .site-header .desktop-nav .nav-link,
+    html body:has(.dashboard-page) .site-header .desktop-nav summary {
+        font-size: 13px;
+    }
+
+    html body:has(.dashboard-page) .site-header .brand-text strong {
+        font-size: 14px;
+    }
+
+    html body:has(.dashboard-page) .site-header .brand-institution {
+        font-size: 9px;
+    }
 }

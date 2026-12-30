@@ -1,8 +1,8 @@
-import base64
+
 from io import BytesIO
 from xml.sax.saxutils import escape as xml_escape
 from django.http import HttpResponse, JsonResponse
-import qrcode
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.core.exceptions import PermissionDenied
@@ -1206,21 +1206,6 @@ def solicitacao_emprestimo_ficha(request, referencia):
             None,
         )
 
-    # Criar o endere?o p?blico da ficha para o QR Code.
-    url_ficha = request.build_absolute_uri(
-        reverse(
-            "solicitacao_emprestimo_ficha",
-            kwargs={"referencia": pedido.referencia},
-        )
-    )
-
-    qr_imagem = qrcode.make(url_ficha)
-    qr_buffer = BytesIO()
-    qr_imagem.save(qr_buffer, format="PNG")
-
-    qr_base64 = base64.b64encode(
-        qr_buffer.getvalue()
-    ).decode("ascii")
 
     contexto = contexto_detalhe_solicitacao(
         pedido,
@@ -1236,8 +1221,6 @@ def solicitacao_emprestimo_ficha(request, referencia):
         "emprestimo": emprestimo,
         "numero_identificacao": numero_identificacao,
         "pode_gerir": pode_gerir,
-        "ficha_url": url_ficha,
-        "qr_base64": qr_base64,
     })
 
     if request.GET.get("formato") == "pdf":
@@ -1526,20 +1509,52 @@ def solicitacao_emprestimo_ficha(request, referencia):
 
         elementos = []
 
-        # Cabeçalho institucional.
+        # Cabe?alho institucional com log?tipo ISPM.
+        from django.conf import settings
+
+        caminho_logo = (
+            settings.BASE_DIR / "static" / "img" / "ispm-logo.png"
+        )
+
+        conteudo_institucional = [
+            Paragraph("BIBLIOTECA ISPM", estilo_marca),
+            Paragraph(
+                "INSTITUTO SUPERIOR POLITÉCNICO DO MOXICO",
+                estilo_instituicao,
+            ),
+            Paragraph(
+                "SISTEMA DIGITAL DE GESTÃO BIBLIOTECÁRIA",
+                estilo_instituicao,
+            ),
+        ]
+
+        if caminho_logo.is_file():
+            imagem_logo = Image(
+                str(caminho_logo),
+                width=1.65 * cm,
+                height=1.65 * cm,
+                kind="proportional",
+            )
+            imagem_logo.hAlign = "CENTER"
+
+            conteudo_institucional = Table(
+                [[imagem_logo, conteudo_institucional]],
+                colWidths=[
+                    2.0 * cm,
+                    largura_util * 0.68 - 2.0 * cm,
+                ],
+            )
+            conteudo_institucional.setStyle(TableStyle([
+                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 5),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+            ]))
+
         marca = Table(
             [[
-                [
-                    Paragraph("BIBLIOTECA ISPM", estilo_marca),
-                    Paragraph(
-                        "INSTITUTO SUPERIOR POLITÉCNICO DO MOXICO",
-                        estilo_instituicao,
-                    ),
-                    Paragraph(
-                        "SISTEMA DIGITAL DE GESTÃO BIBLIOTECÁRIA",
-                        estilo_instituicao,
-                    ),
-                ],
+                conteudo_institucional,
                 [
                     Paragraph("FICHA DIGITAL", estilo_referencia),
                     Spacer(1, 3),
@@ -1565,21 +1580,59 @@ def solicitacao_emprestimo_ficha(request, referencia):
         elementos.append(marca)
         elementos.append(Spacer(1, 0.28 * cm))
 
-        elementos.append(
-            Paragraph(
-                "FICHA DIGITAL DE SOLICITAÇÃO DE EMPRÉSTIMO",
-                estilo_documento,
-            )
+        # Cabeçalho da ficha integrado no mesmo padrão visual das secções.
+        # Estilos próprios para o título e a descrição da ficha.
+        estilo_titulo_ficha = ParagraphStyle(
+            "ISPMTituloFicha",
+            fontName="Helvetica-Bold",
+            fontSize=11,
+            leading=14,
+            textColor=colors.white,
+            alignment=TA_LEFT,
+            spaceAfter=0,
+            spaceBefore=0,
         )
 
-        elementos.append(
-            Paragraph(
-                "Comprovativo de registo, identificação e acompanhamento "
-                "de pedido de empréstimo bibliográfico.",
-                estilo_pequeno,
-            )
+        estilo_descricao_ficha = ParagraphStyle(
+            "ISPMDescricaoFicha",
+            fontName="Helvetica",
+            fontSize=7.8,
+            leading=10.5,
+            textColor=colors.HexColor("#f3e9ef"),
+            alignment=TA_LEFT,
+            spaceAfter=0,
+            spaceBefore=0,
         )
 
+        # Título e descrição organizados verticalmente.
+        cabecalho_ficha = Table(
+            [[
+                Paragraph(
+                    "FICHA DIGITAL DE SOLICITAÇÃO DE EMPRÉSTIMO",
+                    estilo_titulo_ficha,
+                )
+            ], [
+                Paragraph(
+                    "Comprovativo de registo, identificação e acompanhamento "
+                    "de pedido de empréstimo bibliográfico.",
+                    estilo_descricao_ficha,
+                )
+            ]],
+            colWidths=[largura_util],
+        )
+
+        cabecalho_ficha.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), cor_primaria),
+            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 12),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 12),
+            ("TOPPADDING", (0, 0), (-1, 0), 9),
+            ("BOTTOMPADDING", (0, 0), (-1, 0), 2),
+            ("TOPPADDING", (0, 1), (-1, 1), 2),
+            ("BOTTOMPADDING", (0, 1), (-1, 1), 9),
+        ]))
+
+        elementos.append(cabecalho_ficha)
         elementos.append(Spacer(1, 0.28 * cm))
 
         # -------------------------------------------------
@@ -1714,61 +1767,6 @@ def solicitacao_emprestimo_ficha(request, referencia):
                     ],
                 )
             )
-
-        # -------------------------------------------------
-        # VERIFICACAO DIGITAL E QR CODE
-        # -------------------------------------------------
-
-        imagem_qr_pdf = Image(
-            BytesIO(base64.b64decode(qr_base64)),
-            width=2.8 * cm,
-            height=2.8 * cm,
-        )
-
-        texto_verificacao = [
-            Paragraph(
-                "VERIFICAÇÃO DIGITAL",
-                ParagraphStyle(
-                    "ISPMVerificacao",
-                    parent=estilo_secao,
-                    textColor=cor_primaria,
-                ),
-            ),
-            Spacer(1, 5),
-            paragrafo_pdf(
-                "Leia o QR Code para consultar a ficha digital e confirmar "
-                "a referência desta solicitação no sistema da Biblioteca ISPM."
-            ),
-            Spacer(1, 5),
-            Paragraph(
-                f"<b>Referência:</b> {_pdf_texto(pedido.referencia)}",
-                estilo_normal,
-            ),
-            Spacer(1, 3),
-            Paragraph(
-                "Documento institucional de consulta e acompanhamento.",
-                estilo_pequeno,
-            ),
-        ]
-
-        tabela_verificacao = Table(
-            [[texto_verificacao, imagem_qr_pdf]],
-            colWidths=[largura_util - 3.6 * cm, 3.6 * cm],
-        )
-
-        tabela_verificacao.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, -1), cor_clara),
-            ("BOX", (0, 0), (-1, -1), 0.7, cor_borda),
-            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-            ("ALIGN", (1, 0), (1, 0), "CENTER"),
-            ("LEFTPADDING", (0, 0), (-1, -1), 10),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 10),
-            ("TOPPADDING", (0, 0), (-1, -1), 8),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
-        ]))
-
-        elementos.append(tabela_verificacao)
-        elementos.append(Spacer(1, 0.25 * cm))
 
         # -------------------------------------------------
         # NOTA INSTITUCIONAL
@@ -2055,6 +2053,8 @@ def solicitacao_emprestimo_detalhe(request, pk):
     )
 
 
+@funcionario_required
+@require_POST
 def solicitacao_emprestimo_aprovar(request, pk):
     pedido_inicial = get_object_or_404(
         SolicitacaoEmprestimo,
@@ -2131,6 +2131,8 @@ def solicitacao_emprestimo_aprovar(request, pk):
     )
 
 
+@funcionario_required
+@require_POST
 def solicitacao_emprestimo_rejeitar(request, pk):
     pedido = get_object_or_404(
         SolicitacaoEmprestimo.objects.select_for_update(),
@@ -2215,6 +2217,8 @@ def solicitacao_emprestimo_cancelar(request, pk):
     return redirect("solicitacao_emprestimo_lista")
 
 
+@funcionario_required
+@require_POST
 def solicitacao_emprestimo_confirmar_entrega(request, pk):
     pedido_inicial = get_object_or_404(
         SolicitacaoEmprestimo,

@@ -1,264 +1,514 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load static %}
 
-{% block title %}Empréstimos | Biblioteca ISPM{% endblock %}
+{% block title %}
+{% if historico_pessoal %}O meu histórico de empréstimos{% else %}Gestão de empréstimos{% endif %} | Biblioteca ISPM
+{% endblock %}
 
 {% block description %}
-Gestão e consulta dos empréstimos da Biblioteca do ISPM.
+Consulte os empréstimos realizados na Biblioteca ISPM, os prazos de devolução e o histórico de circulação.
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/portal.css' %}?v=20261122-4">
+<link rel="stylesheet" href="{% static 'css/emprestimo-lista.css' %}?v=20261228-16">
 {% endblock %}
+
 {% block content %}
-<main class="circ-page circ-modern">
 
-  <header class="circ-heading">
-    <div>
-      <span class="circ-eyebrow">BIBLIOTECA ISPM / CIRCULAÇÃO</span>
-      <h1>{% if pode_gerir %}Gestão de empréstimos{% else %}Os meus empréstimos{% endif %}</h1>
-      <p>
-        {% if pode_gerir %}
-        Consulte os empréstimos, acompanhe as devoluções e verifique as multas associadas.
-        {% else %}
-        Consulte o estado dos seus empréstimos, os prazos de devolução e eventuais multas.
+<main class="loan-history-page">
+
+    <!-- HERO SUPERIOR -->
+    <header class="loan-history-hero">
+
+        <div class="loan-history-hero-inner">
+
+            <div class="loan-history-hero-copy">
+
+                {% if historico_pessoal %}
+
+                <h1>O meu histórico de empréstimos</h1>
+
+                <p>
+                    Consulta os livros que requisitaste e acompanha
+                    a situação de cada empréstimo.
+                </p>
+
+                {% else %}
+
+                <h1>Gestão de empréstimos</h1>
+
+                <p>
+                    Consulte os empréstimos registados, acompanhe
+                    as devoluções e verifique a situação dos leitores.
+                </p>
+
+                {% endif %}
+
+            </div>
+
+
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTEÚDO ABAIXO DA HERO -->
+    <div class="loan-history-body">
+
+        <!-- IDENTIFICAÇÃO PESSOAL -->
+        {% if historico_pessoal %}
+
+        <section class="loan-history-profile">
+
+            <div class="loan-history-profile-avatar">
+
+                {% if utilizador.foto_url %}
+                <img src="{{ utilizador.foto_url }}" alt="Fotografia de {{ utilizador.nome_completo }}">
+                {% else %}
+                {{ utilizador.nome_completo|default:utilizador.nome_utilizador|first|upper }}
+                {% endif %}
+
+            </div>
+
+            <div class="loan-history-profile-info">
+
+                <span>HISTÓRICO PESSOAL DE CIRCULAÇÃO</span>
+
+                <h2>
+                    {{ utilizador.nome_completo|default:utilizador.nome_utilizador }}
+                </h2>
+
+                <p>
+                    {% if utilizador.perfil_id == 3 %}
+                    Docente
+                    {% elif utilizador.perfil_id == 4 %}
+                    Estudante
+                    {% else %}
+                    Utilizador
+                    {% endif %}
+
+                    {% if utilizador.curso %}
+                    <span class="loan-history-profile-separator">·</span>
+                    {{ utilizador.curso.nome }}
+                    {% endif %}
+
+                    {% if utilizador.numero_estudante %}
+                    <span class="loan-history-profile-separator">·</span>
+                    N.º {{ utilizador.numero_estudante }}
+                    {% elif utilizador.numero_funcionario %}
+                    <span class="loan-history-profile-separator">·</span>
+                    N.º {{ utilizador.numero_funcionario }}
+                    {% endif %}
+                </p>
+
+            </div>
+
+            <div class="loan-history-profile-icon">
+                <i class="bi bi-person-vcard" aria-hidden="true"></i>
+            </div>
+
+        </section>
+
         {% endif %}
-      </p>
-    </div>
 
-    {% if pode_gerir %}
-    <a href="{% url 'emprestimo_criar' %}" class="circ-btn circ-btn-primary">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 5v14M5 12h14" />
-      </svg>
-      Novo empréstimo
-    </a>
-    {% endif %}
-  </header>
 
-  <section class="circ-stats circ-stats-modern" aria-label="Resumo dos empréstimos">
-    <article class="circ-stat-card">
-      <span class="circ-stat-icon">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z" />
-          <path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20" />
-        </svg>
-      </span>
-      <span class="circ-stat-label">Total de empréstimos</span>
-      <strong>{{ total_emprestimos|default:0 }}</strong>
-    </article>
+        <!-- INDICADORES -->
+        <section class="loan-history-stats" aria-label="Resumo dos empréstimos">
 
-    <article class="circ-stat-card">
-      <span class="circ-stat-icon circ-icon-active">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 7v5l3 2" />
-        </svg>
-      </span>
-      <span class="circ-stat-label">Em curso</span>
-      <strong>{{ total_ativos|default:0 }}</strong>
-    </article>
+            <article class="loan-history-stat">
 
-    <article class="circ-stat-card">
-      <span class="circ-stat-icon circ-icon-returned">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20 7v5h-5" />
-          <path d="M19 12a7 7 0 1 1-2-5" />
-          <path d="m8 12 2.5 2.5L16 9" />
-        </svg>
-      </span>
-      <span class="circ-stat-label">Devolvidos</span>
-      <strong>{{ total_devolvidos|default:0 }}</strong>
-    </article>
-
-    <article class="circ-stat-card">
-      <span class="circ-stat-icon circ-icon-overdue">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 3 2.8 19h18.4z" />
-          <path d="M12 9v4M12 16h.01" />
-        </svg>
-      </span>
-      <span class="circ-stat-label">Em atraso</span>
-      <strong>{{ total_atrasados|default:0 }}</strong>
-    </article>
-  </section>
-
-  <section class="circ-panel circ-panel-modern">
-
-    <div class="circ-panel-header">
-      <div>
-        <h2>Registo de empréstimos</h2>
-        <p>Pesquise e consulte os movimentos de circulação.</p>
-      </div>
-      <span class="circ-results-count">
-        {{ emprestimos|length }} registo(s)
-      </span>
-    </div>
-
-    <form method="get" class="circ-toolbar circ-toolbar-modern">
-      <label class="circ-search-box">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-4-4" />
-        </svg>
-        <input type="search" name="q" value="{{ pesquisa }}" placeholder="Pesquisar leitor, livro ou exemplar..."
-          aria-label="Pesquisar empréstimos">
-      </label>
-
-      <select name="estado" aria-label="Filtrar por estado">
-        <option value="">Todos os estados</option>
-        <option value="activo" {% if filtro == "activo" %}selected{% endif %}>Em curso</option>
-        <option value="devolvido" {% if filtro == "devolvido" %}selected{% endif %}>Devolvidos</option>
-        <option value="atrasado" {% if filtro == "atrasado" %}selected{% endif %}>Em atraso</option>
-      </select>
-
-      <button type="submit" class="circ-btn circ-btn-secondary">
-        Filtrar
-      </button>
-
-      {% if pesquisa or filtro %}
-      <a href="{% url 'emprestimo_lista' %}" class="circ-clear-link">
-        Limpar filtros
-      </a>
-      {% endif %}
-    </form>
-
-    <div class="circ-table-wrap">
-      <table class="circ-table circ-table-modern">
-        <thead>
-          <tr>
-            <th>Empréstimo</th>
-            {% if pode_gerir %}
-            <th>Leitor</th>
-            {% endif %}
-            <th>Livro / Exemplar</th>
-            <th>Data do empréstimo</th>
-            <th>Prazo de devolução</th>
-            <th>Estado</th>
-            <th>Multa</th>
-            <th class="circ-actions-heading">Acções</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {% for emprestimo in emprestimos %}
-          <tr>
-            <td>
-              <div class="circ-reference-cell">
-                <span class="circ-reference-number">
-                  {{ emprestimo.id_emprestimo }}
+                <span class="loan-history-stat-icon">
+                    <i class="bi bi-collection" aria-hidden="true"></i>
                 </span>
-                <small>Registo de circulação</small>
-              </div>
-            </td>
 
-            {% if pode_gerir %}
-            <td>
-              <div class="circ-person-cell">
-                <strong>{{ emprestimo.leitor.nome_completo|default:emprestimo.leitor.nome_utilizador }}</strong>
-                <small>@{{ emprestimo.leitor.nome_utilizador }}</small>
-              </div>
-            </td>
-            {% endif %}
+                <div>
+                    <span>Total de empréstimos</span>
+                    <strong>{{ total_emprestimos|default:0 }}</strong>
+                </div>
 
-            <td>
-              <div class="circ-book-cell">
-                <strong>{{ emprestimo.exemplar.livro.titulo }}</strong>
-                <small>Exemplar: {{ emprestimo.exemplar.codigo }}</small>
-              </div>
-            </td>
+            </article>
 
-            <td>
-              <span class="circ-date-value">
-                {{ emprestimo.data_emprestimo|date:"d/m/Y" }}
-              </span>
-              <small>{{ emprestimo.data_emprestimo|date:"H:i" }}</small>
-            </td>
+            <article class="loan-history-stat">
 
-            <td>
-              <span class="circ-date-value">
-                {{ emprestimo.data_prevista|date:"d/m/Y" }}
-              </span>
-            </td>
-
-            <td>
-              {% if emprestimo.data_devolucao %}
-              <span class="circ-status circ-status-returned">Devolvido</span>
-              {% elif emprestimo.atrasado %}
-              <span class="circ-status circ-status-overdue">Em atraso</span>
-              {% else %}
-              <span class="circ-status circ-status-active">Em curso</span>
-              {% endif %}
-            </td>
-
-            <td>
-              {% if emprestimo.multa %}
-              <div class="circ-fine-cell">
-                <strong>{{ emprestimo.multa.valor|floatformat:2 }} Kz</strong>
-                {% if emprestimo.multa.estado == "pendente" %}
-                <span class="circ-status circ-status-overdue">Pendente</span>
-                {% elif emprestimo.multa.estado == "paga" %}
-                <span class="circ-status circ-status-returned">Paga</span>
-                {% elif emprestimo.multa.estado == "anulada" %}
-                <span class="circ-status circ-status-neutral">Anulada</span>
-                {% endif %}
-
-                {% if pode_gerir %}
-                <a href="{% url 'multa_detalhe' emprestimo.multa.pk %}" class="circ-fine-link">
-                  Consultar multa
-                </a>
-                {% endif %}
-              </div>
-              {% else %}
-              <span class="circ-no-fine">Sem multa</span>
-              {% endif %}
-            </td>
-
-            <td>
-              <div class="circ-row-actions">
-                <a href="{% url 'emprestimo_detalhe' emprestimo.pk %}" class="circ-action-link"
-                  title="Consultar empréstimo" aria-label="Consultar empréstimo {{ emprestimo.id_emprestimo }}">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                  <span>Detalhes</span>
-                </a>
-
-                {% if emprestimo.data_devolucao %}
-                <a href="{% url 'emprestimo_ficha' emprestimo.pk %}" class="circ-action-link circ-action-print"
-                  title="Ver ficha para impressão">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M7 8V3h10v5" />
-                    <path d="M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-                    <path d="M7 14h10v7H7z" />
-                  </svg>
-                  <span>Ficha</span>
-                </a>
-                {% endif %}
-              </div>
-            </td>
-          </tr>
-
-          {% empty %}
-          <tr>
-            <td colspan="{% if pode_gerir %}8{% else %}7{% endif %}" class="circ-empty-cell">
-              <div class="circ-empty-state">
-                <span class="circ-empty-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z" />
-                    <path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20" />
-                  </svg>
+                <span class="loan-history-stat-icon loan-stat-active">
+                    <i class="bi bi-clock-history" aria-hidden="true"></i>
                 </span>
-                <strong>Nenhum empréstimo encontrado</strong>
-                <p>Não existem registos correspondentes aos critérios seleccionados.</p>
-              </div>
-            </td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+
+                <div>
+                    <span>Em curso</span>
+                    <strong>{{ total_ativos|default:0 }}</strong>
+                </div>
+
+            </article>
+
+            <article class="loan-history-stat">
+
+                <span class="loan-history-stat-icon loan-stat-returned">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                </span>
+
+                <div>
+                    <span>Devolvidos</span>
+                    <strong>{{ total_devolvidos|default:0 }}</strong>
+                </div>
+
+            </article>
+
+            <article class="loan-history-stat">
+
+                <span class="loan-history-stat-icon loan-stat-overdue">
+                    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                </span>
+
+                <div>
+                    <span>Em atraso</span>
+                    <strong>{{ total_atrasados|default:0 }}</strong>
+                </div>
+
+            </article>
+
+        </section>
+        <!-- ACÇÃO DE SOLICITAÇÃO DE EMPRÉSTIMO -->
+        {% if request.user.perfil_id == 3 or request.user.perfil_id == 4 %}
+        <div class="loan-history-request-row">
+            <a href="{% url 'livro_lista' %}" class="loan-history-primary-btn">
+                <i class="bi bi-journal-plus" aria-hidden="true"></i>
+                <span>Solicitar empréstimo</span>
+                <i class="bi bi-arrow-right loan-request-arrow" aria-hidden="true"></i>
+            </a>
+        </div>
+        {% endif %}
+
+
+        <!-- REGISTOS -->
+        <section class="loan-history-content">
+
+            <div class="loan-history-content-header">
+
+                <div>
+                    <span class="loan-history-section-eyebrow">
+                        <i class="bi bi-journal-text" aria-hidden="true"></i>
+                        REGISTOS DE CIRCULAÇÃO
+                    </span>
+
+                    <h2>
+                        {% if historico_pessoal %}
+                        Os meus empréstimos
+                        {% else %}
+                        Registos de empréstimos
+                        {% endif %}
+                    </h2>
+
+                    <p>
+                        Consulte os dados e a situação de cada empréstimo.
+                    </p>
+                </div>
+
+                <span class="loan-history-count">
+                    <i class="bi bi-files" aria-hidden="true"></i>
+                    {{ emprestimos|length }} registo(s)
+                </span>
+
+            </div>
+
+
+            <!-- PESQUISA E FILTROS -->
+            <form method="get" class="loan-history-filters">
+
+                <label class="loan-history-search">
+
+                    <i class="bi bi-search" aria-hidden="true"></i>
+
+                    <input type="search" name="q" value="{{ pesquisa }}"
+                        placeholder="{% if historico_pessoal %}Pesquisar livro ou código do exemplar...{% else %}Pesquisar leitor, livro ou exemplar...{% endif %}"
+                        aria-label="Pesquisar empréstimos">
+
+                </label>
+
+                <label class="loan-history-select">
+                    <select name="estado" aria-label="Filtrar por estado">
+
+                        <option value="">Todos os estados</option>
+
+                        <option value="activo" {% if filtro == "activo" %}selected{% endif %}>
+                            Em curso
+                        </option>
+
+                        <option value="devolvido" {% if filtro == "devolvido" %}selected{% endif %}>
+                            Devolvidos
+                        </option>
+
+                        <option value="atrasado" {% if filtro == "atrasado" %}selected{% endif %}>
+                            Em atraso
+                        </option>
+
+                    </select>
+
+                </label>
+
+                <button type="submit" class="loan-history-filter-btn">
+                    <i class="bi bi-funnel" aria-hidden="true"></i>
+                    Filtrar
+                </button>
+
+                {% if pesquisa or filtro %}
+                <a href="{% url 'emprestimo_lista' %}" class="loan-history-clear">
+                    <i class="bi bi-x-circle" aria-hidden="true"></i>
+                    Limpar
+                </a>
+                {% endif %}
+
+            </form>
+
+
+            <!-- CARTÕES DE EMPRÉSTIMOS -->
+            <div class="loan-history-list">
+
+                {% for emprestimo in emprestimos %}
+
+                <article class="loan-history-card">
+
+                    <div class="loan-history-card-top">
+
+                        <div class="loan-history-reference">
+                            <span class="loan-history-reference-icon">
+                                <i class="bi bi-book" aria-hidden="true"></i>
+                            </span>
+
+                            <div>
+                                <strong>EMP-{{ emprestimo.id_emprestimo }}</strong>
+                                <small>Registo de circulação</small>
+                            </div>
+                        </div>
+
+                        {% if emprestimo.data_devolucao %}
+
+                        <span class="loan-history-status status-returned">
+                            <i class="bi bi-check-circle" aria-hidden="true"></i>
+                            Devolvido
+                        </span>
+
+                        {% elif emprestimo.atrasado %}
+
+                        <span class="loan-history-status status-overdue">
+                            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                            Em atraso
+                        </span>
+
+                        {% else %}
+
+                        <span class="loan-history-status status-active">
+                            <i class="bi bi-clock" aria-hidden="true"></i>
+                            Em curso
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="loan-history-card-book">
+
+                        <span class="loan-history-card-label">OBRA / EXEMPLAR</span>
+
+                        <h3>{{ emprestimo.exemplar.livro.titulo }}</h3>
+
+                        <span class="loan-history-exemplar">
+                            <i class="bi bi-upc-scan" aria-hidden="true"></i>
+                            Exemplar: {{ emprestimo.exemplar.codigo }}
+                        </span>
+
+                    </div>
+
+
+                    {% if pode_gerir %}
+
+                    <div class="loan-history-reader">
+
+                        <span class="loan-history-detail-icon">
+                            <i class="bi bi-person" aria-hidden="true"></i>
+                        </span>
+
+                        <div>
+                            <span class="loan-history-card-label">LEITOR</span>
+                            <strong>
+                                {{ emprestimo.leitor.nome_completo|default:emprestimo.leitor.nome_utilizador }}
+                            </strong>
+                            <small>@{{ emprestimo.leitor.nome_utilizador }}</small>
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <div class="loan-history-card-details">
+
+                        <div class="loan-history-detail-item">
+
+                            <span class="loan-history-detail-icon">
+                                <i class="bi bi-calendar-plus" aria-hidden="true"></i>
+                            </span>
+
+                            <div>
+                                <span>Data do empréstimo</span>
+                                <strong>{{ emprestimo.data_emprestimo|date:"d/m/Y" }}</strong>
+                                <small>{{ emprestimo.data_emprestimo|date:"H:i" }}</small>
+                            </div>
+
+                        </div>
+
+
+                        <div class="loan-history-detail-item">
+
+                            <span class="loan-history-detail-icon">
+                                <i class="bi bi-calendar-event" aria-hidden="true"></i>
+                            </span>
+
+                            <div>
+                                <span>Prazo de devolução</span>
+                                <strong>{{ emprestimo.data_prevista|date:"d/m/Y" }}</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="loan-history-detail-item">
+
+                            <span class="loan-history-detail-icon">
+                                <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                            </span>
+
+                            <div>
+                                <span>Devolução efectiva</span>
+
+                                {% if emprestimo.data_devolucao %}
+                                <strong>{{ emprestimo.data_devolucao|date:"d/m/Y" }}</strong>
+                                <small>{{ emprestimo.data_devolucao|date:"H:i" }}</small>
+                                {% else %}
+                                <strong class="loan-history-not-returned">
+                                    Ainda não devolvido
+                                </strong>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="loan-history-card-bottom">
+
+                        <div class="loan-history-fine">
+
+                            {% if emprestimo.tem_multa %}
+
+                            <span class="loan-history-fine-icon">
+                                <i class="bi bi-cash-coin" aria-hidden="true"></i>
+                            </span>
+
+                            <div>
+                                <span class="loan-history-card-label">MULTA</span>
+                                <strong>{{ emprestimo.multa_valor|floatformat:2 }} Kz</strong>
+
+                                {% if emprestimo.multa_estado %}
+                                <small>{{ emprestimo.multa_estado }}</small>
+                                {% endif %}
+                            </div>
+
+                            {% if pode_gerir and emprestimo.multa_obj %}
+                            <a href="{% url 'multa_detalhe' emprestimo.multa_obj.pk %}"
+                                class="loan-card-action loan-card-action-fine"><i
+                                    class="bi bi-receipt"></i><span>Consultar multa</span></a>
+                            {% endif %}
+
+                            {% else %}
+
+                            <span class="loan-history-fine-icon fine-none">
+                                <i class="bi bi-shield-check" aria-hidden="true"></i>
+                            </span>
+
+                            <div>
+                                <span class="loan-history-card-label">MULTA</span>
+                                <strong class="loan-history-no-fine">Sem multa</strong>
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <a href="{% url 'emprestimo_detalhe' emprestimo.pk %}" class="loan-history-detail-link"
+                            aria-label="Consultar empréstimo {{ emprestimo.id_emprestimo }}">
+                            Consultar empréstimo
+                            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+                {% empty %}
+
+                <div class="loan-history-empty">
+
+                    <span class="loan-history-empty-icon">
+                        <i class="bi bi-journal-x" aria-hidden="true"></i>
+                    </span>
+
+                    <h3>
+                        {% if historico_pessoal %}
+                        Ainda não existem empréstimos
+                        {% else %}
+                        Nenhum empréstimo encontrado
+                        {% endif %}
+                    </h3>
+
+                    <p>
+                        {% if pesquisa or filtro %}
+                        Não foram encontrados registos com os critérios seleccionados.
+                        {% elif historico_pessoal %}
+                        Quando realizares um empréstimo na biblioteca, o respectivo registo aparecerá aqui.
+                        {% else %}
+                        Ainda não existem empréstimos registados.
+                        {% endif %}
+                    </p>
+
+                    {% if pesquisa or filtro %}
+                    <a href="{% url 'emprestimo_lista' %}">
+                        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                        Limpar pesquisa e filtros
+                    </a>
+                    {% endif %}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <footer class="loan-history-footer">
+
+                <span>
+                    <i class="bi bi-shield-check" aria-hidden="true"></i>
+                    {% if historico_pessoal %}
+                    Os registos apresentados pertencem à tua conta.
+                    {% else %}
+                    Informação actualizada a partir dos registos de circulação.
+                    {% endif %}
+                </span>
+
+                <span>Biblioteca ISPM</span>
+
+            </footer>
+
+        </section>
+
     </div>
-  </section>
+
 </main>
+
 {% endblock %}

@@ -11,17 +11,14 @@ Biblioteca Central do ISP-Moxico.
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/catalogo.css' %}?v=20261219-3">
 <link rel="stylesheet" href="{% static 'css/catalogo-opac-layout.css' %}?v=20261219-4">
-<link rel="stylesheet" href="{% static 'css/catalogo-redesign.css' %}?v=20261219-2">
+<link rel="stylesheet" href="{% static 'css/catalogo-redesign.css' %}?v=20261228-1">
+<link rel="stylesheet" href="{% static 'css/catalogo-mobile-220.css' %}?v=20261228-6">
 {% endblock %}
 
 {% block content %}
 <section class="catalog-page catalog-detail-page">
   <section class="catalog-page-hero catalog-page-hero--detail" aria-label="Apresentação da ficha bibliográfica">
     <div class="catalog-page-hero-content">
-      <span class="catalog-page-hero-eyebrow">
-        <i class="bi bi-book-half" aria-hidden="true"></i>
-        Biblioteca Central do ISP-Moxico
-      </span>
       <h1>Conheça melhor cada obra.</h1>
       <p>Consulte informações bibliográficas e descubra os recursos associados à sua área de formação.</p>
     </div>
@@ -29,21 +26,21 @@ Biblioteca Central do ISP-Moxico.
   <div class="catalog-container">
 
     <nav class="catalog-breadcrumb catalog-breadcrumb--with-action" aria-label="Navegação">
-    <div class="catalog-breadcrumb-trail">
+      <div class="catalog-breadcrumb-trail">
         <a href="{% url 'livro_lista' %}">
-            <i class="bi bi-house-door" aria-hidden="true"></i>
-            Catálogo
+          <i class="bi bi-house-door" aria-hidden="true"></i>
+          Catálogo
         </a>
 
         <i class="bi bi-chevron-right" aria-hidden="true"></i>
         <span aria-current="page">Ficha bibliográfica</span>
-    </div>
+      </div>
 
-    <a href="{% url 'livro_lista' %}" class="catalog-back-link">
+      <a href="{% url 'livro_lista' %}" class="catalog-back-link">
         <i class="bi bi-arrow-left" aria-hidden="true"></i>
         Voltar ao catálogo
-    </a>
-</nav>
+      </a>
+    </nav>
 
 
     <section class="catalog-detail-hero">

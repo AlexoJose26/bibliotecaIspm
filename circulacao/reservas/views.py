@@ -210,9 +210,7 @@ def reserva_lista(request):
         "eh_docente": perfil_id == PERFIL_DOCENTE,
         "eh_estudante": perfil_id == PERFIL_ESTUDANTE,
         "pode_gerir_reservas": perfil_id in PERFIS_GESTAO,
-        "pode_criar_reservas": (
-            perfil_id in (*PERFIS_GESTAO, *PERFIS_LEITORES)
-        ),
+        "pode_criar_reservas": perfil_id in PERFIS_LEITORES,
     }
 
     return render(
@@ -231,196 +229,160 @@ def reserva_criar(request):
     utilizador = request.user
     perfil_id = utilizador.perfil_id
 
-    if perfil_id not in (*PERFIS_GESTAO, *PERFIS_LEITORES):
-        raise PermissionDenied
-
-    # -----------------------------------------------------
-    # RESERVA CRIADA POR ESTUDANTE OU DOCENTE
-    # -----------------------------------------------------
-
-    if perfil_id in PERFIS_LEITORES:
-        dados_validos, mensagem_erro = (
-            validar_dados_institucionais(utilizador)
+    # Apenas estudantes e docentes podem solicitar reservas.
+    # Os funcionários utilizam a área de gestão.
+    if perfil_id in PERFIS_GESTAO:
+        messages.info(
+            request,
+            "A sua conta tem acesso à gestão das reservas. "
+            "Consulte os pedidos existentes para aprovar ou rejeitar "
+            "as solicitações.",
         )
+        return redirect("reserva_lista")
 
-        if not dados_validos:
-            messages.error(request, mensagem_erro)
-            return redirect("livro_lista")
+    if perfil_id not in PERFIS_LEITORES:
+        messages.error(
+            request,
+            "A sua conta não tem permissão para solicitar reservas.",
+        )
+        return redirect("pagina_inicial")
+    dados_validos, mensagem_erro = (
+        validar_dados_institucionais(utilizador)
+    )
 
-        livros = Livro.objects.select_related(
-            "categoria",
-            "editora",
-        ).order_by("titulo")
+    if not dados_validos:
+        messages.error(request, mensagem_erro)
+        return redirect("livro_lista")
 
-        if request.method == "POST":
-            livro_id = request.POST.get("livro_id", "").strip()
-            observacoes = request.POST.get(
-                "observacoes",
-                "",
-            ).strip()
+    livros = Livro.objects.select_related(
+        "categoria",
+        "editora",
+    ).order_by("titulo")
 
-            if not livro_id:
-                messages.error(
-                    request,
-                    "Seleccione o livro que pretende reservar.",
-                )
-
-                return render(
-                    request,
-                    "reservas/reserva_form.html",
-                    {
-                        "livros": livros,
-                        "titulo_pagina": "Solicitar reserva",
-                        "eh_estudante": perfil_id == PERFIL_ESTUDANTE,
-                        "eh_docente": perfil_id == PERFIL_DOCENTE,
-                        "pode_gerir_reservas": False,
-                    },
-                )
-
-            try:
-                livro_id = int(livro_id)
-            except (TypeError, ValueError):
-                messages.error(
-                    request,
-                    "O livro seleccionado é inválido.",
-                )
-                return redirect("reserva_criar")
-
-            livro = get_object_or_404(Livro, pk=livro_id)
-
-            if len(observacoes) > 255:
-                messages.error(
-                    request,
-                    "As observações não podem ultrapassar 255 caracteres.",
-                )
-                return redirect("reserva_criar")
-
-            if perfil_id == PERFIL_DOCENTE and not observacoes:
-                messages.error(
-                    request,
-                    "O docente deve indicar a bibliografia ou "
-                    "a finalidade académica desta solicitação.",
-                )
-                return redirect("reserva_criar")
-
-            try:
-                with transaction.atomic():
-                    from usuarios.models import Utilizador
-
-                    Utilizador.objects.select_for_update().get(
-                        pk=utilizador.pk
-                    )
-
-                    reserva_existente = Reserva.objects.filter(
-                        leitor=utilizador,
-                        livro=livro,
-                        estado="pendente",
-                    ).exists()
-
-                    if reserva_existente:
-                        messages.warning(
-                            request,
-                            "Já existe uma reserva pendente "
-                            "para este livro na sua conta.",
-                        )
-                        return redirect("reserva_lista")
-
-                    reserva = Reserva.objects.create(
-                        leitor=utilizador,
-                        livro=livro,
-                        estado="pendente",
-                        observacoes=observacoes or None,
-                    )
-
-                    # Notificação ao leitor.
-                    notificar_evento_reserva(
-                        reserva,
-                        "criada",
-                    )
-
-                    # Notificação ao administrador e bibliotecário.
-                    notificar_equipa_nova_reserva(reserva)
-
-                messages.success(
-                    request,
-                    "A sua reserva foi submetida com sucesso. "
-                    "Aguarde a confirmação da Biblioteca.",
-                )
-
-                return redirect("reserva_lista")
-
-            except IntegrityError:
-                messages.warning(
-                    request,
-                    "Não foi possível registar a reserva. "
-                    "Verifique se já existe uma solicitação "
-                    "pendente para este livro.",
-                )
-                return redirect("reserva_lista")
-
+    def apresentar_formulario(
+        observacoes="",
+        livro_seleccionado="",
+    ):
         return render(
             request,
             "reservas/reserva_form.html",
             {
                 "livros": livros,
-                "titulo_pagina": "Solicitar reserva",
+                "perfil_id": perfil_id,
                 "eh_estudante": perfil_id == PERFIL_ESTUDANTE,
                 "eh_docente": perfil_id == PERFIL_DOCENTE,
                 "pode_gerir_reservas": False,
+                "titulo_pagina": "Solicitar reserva",
+                "observacoes": observacoes,
+                "livro_seleccionado": str(livro_seleccionado),
             },
         )
 
-    # -----------------------------------------------------
-    # RESERVA CRIADA POR ADMINISTRADOR OU BIBLIOTECÁRIO
-    # -----------------------------------------------------
-
     if request.method == "POST":
-        form = ReservaForm(request.POST)
+        livro_id = request.POST.get("livro_id", "").strip()
+        observacoes = request.POST.get(
+            "observacoes",
+            "",
+        ).strip()
 
-        if form.is_valid():
-            try:
-                with transaction.atomic():
-                    reserva = form.save(commit=False)
-                    reserva.estado = "pendente"
-                    reserva.save()
+        if not livro_id:
+            messages.error(
+                request,
+                "Seleccione o livro que pretende reservar.",
+            )
+            return apresentar_formulario(observacoes)
 
-                    # Notificar o leitor associado à reserva.
-                    notificar_evento_reserva(
-                        reserva,
-                        "criada",
+        try:
+            livro_id = int(livro_id)
+        except (TypeError, ValueError):
+            messages.error(
+                request,
+                "O livro seleccionado é inválido.",
+            )
+            return apresentar_formulario(observacoes)
+
+        livro = get_object_or_404(
+            Livro,
+            pk=livro_id,
+        )
+
+        if len(observacoes) > 255:
+            messages.error(
+                request,
+                "As observações não podem ultrapassar 255 caracteres.",
+            )
+            return apresentar_formulario(
+                observacoes,
+                livro_id,
+            )
+
+        if perfil_id == PERFIL_DOCENTE and not observacoes:
+            messages.error(
+                request,
+                "O docente deve indicar a bibliografia ou "
+                "a finalidade académica desta solicitação.",
+            )
+            return apresentar_formulario(
+                observacoes,
+                livro_id,
+            )
+
+        try:
+            with transaction.atomic():
+                from usuarios.models import Utilizador
+
+                Utilizador.objects.select_for_update().get(
+                    pk=utilizador.pk
+                )
+
+                reserva_existente = Reserva.objects.filter(
+                    leitor=utilizador,
+                    livro=livro,
+                    estado="pendente",
+                ).exists()
+
+                if reserva_existente:
+                    messages.warning(
+                        request,
+                        "Já existe uma reserva pendente "
+                        "para este livro na sua conta.",
                     )
+                    return redirect("reserva_lista")
 
-                messages.success(
-                    request,
-                    "Reserva registada com sucesso.",
+                reserva = Reserva.objects.create(
+                    leitor=utilizador,
+                    livro=livro,
+                    estado="pendente",
+                    observacoes=observacoes or None,
                 )
 
-                return redirect(
-                    "reserva_detalhe",
-                    pk=reserva.pk,
+                # Notificação ao leitor.
+                notificar_evento_reserva(
+                    reserva,
+                    "criada",
                 )
 
-            except IntegrityError:
-                messages.error(
-                    request,
-                    "Não foi possível registar a reserva. "
-                    "Verifique se já existe uma reserva pendente "
-                    "deste leitor para o livro seleccionado.",
-                )
-    else:
-        form = ReservaForm()
+                # Notificação à equipa da biblioteca.
+                notificar_equipa_nova_reserva(reserva)
 
-    return render(
-        request,
-        "reservas/reserva_form.html",
-        {
-            "form": form,
-            "titulo_pagina": "Registar reserva",
-            "pode_gerir_reservas": True,
-        },
-    )
+            messages.success(
+                request,
+                "O seu pedido de reserva foi enviado com sucesso. "
+                "Aguarde a análise da Biblioteca.",
+            )
 
+            return redirect("reserva_lista")
 
+        except IntegrityError:
+            messages.warning(
+                request,
+                "Não foi possível registar o pedido. "
+                "Verifique se já existe uma solicitação pendente "
+                "para este livro.",
+            )
+            return redirect("reserva_lista")
+
+    return apresentar_formulario()
 # =========================================================
 # DETALHES DE UMA RESERVA
 # =========================================================
@@ -566,8 +528,8 @@ def reserva_atualizar_estado(request, pk):
     )
 
     mensagens_estado = {
-        "atendida": "Reserva marcada como atendida.",
-        "cancelada": "Reserva cancelada com sucesso.",
+        "atendida": "Pedido de reserva aprovado com sucesso.",
+        "cancelada": "Pedido de reserva rejeitado.",
         "expirada": "Reserva marcada como expirada.",
     }
 

@@ -1198,3 +1198,771 @@
 }
 
 /* ISPM-CATALOGO-MOBILE-COMPLETO-END */
+
+
+/* ==========================================================
+   ISPM-LIVRO-DETALHE-RESPONSIVO-INTEGRAL-220-20261228
+   Responsividade integral da ficha bibliográfica.
+   ========================================================== */
+
+html:has(.catalog-detail-page),
+body:has(.catalog-detail-page) {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+body:has(.catalog-detail-page) {
+    overflow-x: clip !important;
+}
+
+body:has(.catalog-detail-page) #conteudo,
+body:has(.catalog-detail-page) .catalog-detail-page {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+.catalog-detail-page,
+.catalog-detail-page *,
+.catalog-detail-page *::before,
+.catalog-detail-page *::after {
+    box-sizing: border-box;
+}
+
+.catalog-detail-page .catalog-container {
+    width: min(100% - 40px, 1180px);
+    max-width: 100%;
+    min-width: 0;
+    margin-inline: auto;
+}
+
+.catalog-detail-page .catalog-page-hero,
+.catalog-detail-page .catalog-page-hero-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.catalog-detail-page .catalog-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+}
+
+.catalog-detail-page .catalog-detail-grid > *,
+.catalog-detail-page .catalog-info-card,
+.catalog-detail-page .catalog-service-card,
+.catalog-detail-page .catalog-detail-hero,
+.catalog-detail-page .catalog-detail-hero-content {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.catalog-detail-page .catalog-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.catalog-detail-page .catalog-breadcrumb-trail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.catalog-detail-page .catalog-breadcrumb a,
+.catalog-detail-page .catalog-breadcrumb span {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.catalog-detail-page .catalog-detail-labels,
+.catalog-detail-page .catalog-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.catalog-detail-page .catalog-detail-title,
+.catalog-detail-page .catalog-detail-authors,
+.catalog-detail-page .catalog-card-heading h2,
+.catalog-detail-page .catalog-card-heading p,
+.catalog-detail-page .catalog-description-content,
+.catalog-detail-page .catalog-info-list dd,
+.catalog-detail-page .catalog-copy-information,
+.catalog-detail-page .catalog-detail-course-information {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-wrap: break-word;
+}
+
+.catalog-detail-page .catalog-info-list > div {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.catalog-detail-page .catalog-copy-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+}
+
+.catalog-detail-page .catalog-copy-item,
+.catalog-detail-page .catalog-detail-course-item {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.catalog-detail-page .catalog-copy-status,
+.catalog-detail-page .catalog-course-classification {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.catalog-detail-page .catalog-service-form,
+.catalog-detail-page .catalog-form-group {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.catalog-detail-page .catalog-form-group input,
+.catalog-detail-page .catalog-form-group select,
+.catalog-detail-page .catalog-form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.catalog-detail-page .catalog-service-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.catalog-detail-page .catalog-service-actions > * {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.catalog-detail-page img,
+.catalog-detail-page svg {
+    max-width: 100%;
+}
+
+/* Navbar: tablets e telemóveis */
+@media (max-width: 900px) {
+
+    body:has(.catalog-detail-page) > .site-header {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+
+    body:has(.catalog-detail-page) > .site-header .header-inner {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        width: calc(100% - 28px);
+        max-width: 100%;
+        min-width: 0;
+        gap: 8px;
+        margin-inline: auto;
+    }
+
+    body:has(.catalog-detail-page) > .site-header .brand {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 100%;
+        overflow: visible;
+    }
+
+    body:has(.catalog-detail-page) > .site-header .brand-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    body:has(.catalog-detail-page) > .site-header .brand-text strong,
+    body:has(.catalog-detail-page) > .site-header .brand-institution {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(.catalog-detail-page) > .site-header .header-actions {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: flex-end;
+        min-width: 0;
+        gap: 5px;
+        margin-left: auto;
+    }
+
+    body:has(.catalog-detail-page) > .site-header .menu-toggle,
+    body:has(.catalog-detail-page) > .site-header .header-notification-link,
+    body:has(.catalog-detail-page) > .site-header .header-user-trigger {
+        flex-shrink: 0;
+    }
+}
+
+/* Conteúdo em coluna única */
+@media (max-width: 768px) {
+
+    .catalog-detail-page .catalog-container {
+        width: calc(100% - 32px);
+        padding-inline: 0;
+    }
+
+    .catalog-detail-page .catalog-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .catalog-detail-page .catalog-info-card,
+    .catalog-detail-page .catalog-service-card {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .catalog-detail-page .catalog-page-hero-content {
+        width: 100%;
+        padding-inline: 16px;
+    }
+
+    .catalog-detail-page .catalog-page-hero h1 {
+        max-width: 100%;
+        font-size: clamp(1.4rem, 5vw, 2rem);
+        overflow-wrap: anywhere;
+    }
+
+    .catalog-detail-page .catalog-page-hero p {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .catalog-detail-page .catalog-service-actions {
+        width: 100%;
+    }
+}
+
+/* Telemóveis */
+@media (max-width: 480px) {
+
+    .catalog-detail-page .catalog-container {
+        width: calc(100% - 24px);
+    }
+
+    .catalog-detail-page .catalog-info-card,
+    .catalog-detail-page .catalog-service-card {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .catalog-detail-page .catalog-breadcrumb {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .catalog-detail-page .catalog-info-list > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+    }
+
+    .catalog-detail-page .catalog-copy-item,
+    .catalog-detail-page .catalog-detail-course-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .catalog-detail-page .catalog-service-actions {
+        flex-direction: column;
+    }
+
+    .catalog-detail-page .catalog-service-actions button,
+    .catalog-detail-page .catalog-service-actions a {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Ecrãs estreitos */
+@media (max-width: 360px) {
+
+    .catalog-detail-page .catalog-container {
+        width: calc(100% - 20px);
+    }
+
+    .catalog-detail-page .catalog-info-card,
+    .catalog-detail-page .catalog-service-card {
+        padding: 13px;
+    }
+
+    .catalog-detail-page .catalog-card-heading {
+        gap: 8px;
+    }
+
+    .catalog-detail-page .catalog-card-heading-icon {
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+    }
+
+    .catalog-detail-page .catalog-card-heading h2 {
+        font-size: 0.98rem;
+    }
+
+    .catalog-detail-page .catalog-copy-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .catalog-detail-page .catalog-detail-title {
+        font-size: clamp(1.2rem, 7vw, 1.7rem);
+    }
+
+    .catalog-detail-page .catalog-form-group input,
+    .catalog-detail-page .catalog-form-group select,
+    .catalog-detail-page .catalog-form-group textarea {
+        font-size: 16px;
+    }
+}
+
+/* Navbar e conteúdo até 240px */
+@media (max-width: 240px) {
+
+    body:has(.catalog-detail-page) > .site-header {
+        padding: 5px 0 !important;
+    }
+
+    body:has(.catalog-detail-page) > .site-header .header-inner {
+        width: calc(100% - 12px);
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    body:has(.catalog-detail-page) > .site-header .brand {
+        width: 100%;
+        flex: 0 1 auto;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    body:has(.catalog-detail-page) > .site-header .brand-logo-wrapper,
+    body:has(.catalog-detail-page) > .site-header .brand-logo,
+    body:has(.catalog-detail-page) > .site-header .brand-logo-wrapper img {
+        width: 30px !important;
+        height: 30px !important;
+        min-width: 30px !important;
+        min-height: 30px !important;
+        flex-basis: 30px;
+    }
+
+    body:has(.catalog-detail-page) > .site-header .brand-text strong {
+        font-size: 9px;
+        line-height: 1.15;
+    }
+
+    body:has(.catalog-detail-page) > .site-header .brand-institution {
+        font-size: 7px;
+        line-height: 1.15;
+    }
+
+    body:has(.catalog-detail-page) > .site-header .header-actions {
+        width: 100%;
+        justify-content: center;
+        margin: 0;
+        gap: 12px;
+    }
+
+    body:has(.catalog-detail-page) > .site-header .header-user-dropdown,
+    body:has(.catalog-detail-page) > .site-header .nav-dropdown-menu {
+        max-width: calc(100vw - 12px);
+        right: 0;
+        left: auto;
+    }
+
+    .catalog-detail-page .catalog-page-hero {
+        padding-top: 125px !important;
+        padding-bottom: 22px !important;
+    }
+
+    .catalog-detail-page .catalog-page-hero-content {
+        padding-inline: 8px;
+    }
+
+    .catalog-detail-page .catalog-page-hero h1 {
+        font-size: 1.15rem;
+        line-height: 1.2;
+    }
+
+    .catalog-detail-page .catalog-page-hero p {
+        font-size: 0.78rem;
+        line-height: 1.4;
+    }
+
+    .catalog-detail-page .catalog-container {
+        width: calc(100% - 12px);
+    }
+
+    .catalog-detail-page .catalog-info-card,
+    .catalog-detail-page .catalog-service-card {
+        padding: 10px;
+        border-radius: 11px;
+    }
+
+    .catalog-detail-page .catalog-detail-hero {
+        padding: 13px;
+    }
+
+    .catalog-detail-page .catalog-card-heading h2 {
+        font-size: 0.88rem;
+    }
+
+    .catalog-detail-page .catalog-card-heading p,
+    .catalog-detail-page .catalog-muted {
+        font-size: 0.75rem;
+    }
+
+    .catalog-detail-page .catalog-copy-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .catalog-detail-page .catalog-breadcrumb,
+    .catalog-detail-page .catalog-breadcrumb-trail {
+        gap: 5px;
+    }
+
+    .catalog-detail-page .catalog-breadcrumb a,
+    .catalog-detail-page .catalog-breadcrumb span,
+    .catalog-detail-page .catalog-back-link {
+        font-size: 0.72rem;
+    }
+
+    .catalog-detail-page .catalog-service-actions button,
+    .catalog-detail-page .catalog-service-actions a {
+        width: 100%;
+        padding: 10px 7px;
+        font-size: 0.78rem;
+    }
+
+    .catalog-detail-page .catalog-opac-footer {
+        padding-inline: 6px;
+    }
+}
+
+/* Largura mínima pretendida: 220px */
+@media (max-width: 220px) {
+
+    .catalog-detail-page .catalog-container {
+        width: calc(100% - 8px);
+    }
+
+    .catalog-detail-page .catalog-info-card,
+    .catalog-detail-page .catalog-service-card {
+        padding: 8px;
+        border-radius: 9px;
+    }
+
+    .catalog-detail-page .catalog-detail-hero {
+        padding: 10px;
+    }
+
+    .catalog-detail-page .catalog-page-hero h1 {
+        font-size: 1.05rem;
+    }
+
+    .catalog-detail-page .catalog-page-hero p {
+        font-size: 0.72rem;
+    }
+
+    .catalog-detail-page .catalog-detail-title {
+        font-size: 1.05rem;
+    }
+
+    .catalog-detail-page .catalog-card-heading-icon {
+        flex-basis: 28px;
+        width: 28px;
+        height: 28px;
+    }
+
+    .catalog-detail-page .catalog-card-heading h2 {
+        font-size: 0.82rem;
+    }
+
+    .catalog-detail-page .catalog-info-list dt,
+    .catalog-detail-page .catalog-info-list dd,
+    .catalog-detail-page .catalog-description-content,
+    .catalog-detail-page .catalog-copy-information span,
+    .catalog-detail-page .catalog-detail-course-information span {
+        font-size: 0.72rem;
+        overflow-wrap: anywhere;
+    }
+
+    .catalog-detail-page .catalog-service-actions button,
+    .catalog-detail-page .catalog-service-actions a {
+        font-size: 0.72rem;
+        padding-inline: 5px;
+    }
+}
+
+/* Fim ISPM-LIVRO-DETALHE-RESPONSIVO-INTEGRAL-220-20261228 */
+
+/* ==========================================================
+   ISPM-LIVRO-DETALHE-AJUSTE-HERO-NAVBAR-20261228
+   Ajuste visual mobile da ficha de detalhes
+   ========================================================== */
+
+@media (max-width: 768px) {
+
+    /* Descer a informação da hero em relação à navbar */
+    .catalog-detail-page .catalog-page-hero {
+        padding-top: clamp(118px, 28vw, 145px) !important;
+    }
+
+    .catalog-detail-page .catalog-page-hero-content {
+        padding-top: 12px !important;
+    }
+
+    /* Reduzir ligeiramente os textos da hero */
+    .catalog-detail-page .catalog-page-hero h1 {
+        font-size: clamp(1.25rem, 4.5vw, 1.75rem) !important;
+        line-height: 1.2 !important;
+    }
+
+    .catalog-detail-page .catalog-page-hero p {
+        font-size: clamp(0.78rem, 2.8vw, 0.92rem) !important;
+        line-height: 1.45 !important;
+    }
+
+    /* Reduzir o texto de selecção do exemplar */
+    .catalog-detail-page label[for="id_exemplar"],
+    .catalog-detail-page .catalog-form-group label {
+        font-size: 0.86rem !important;
+        line-height: 1.35 !important;
+    }
+
+    /* Aumentar ligeiramente a marca Biblioteca ISPM */
+    body:has(.catalog-detail-page) .site-header .brand-text strong {
+        font-size: 1rem !important;
+        line-height: 1.2 !important;
+    }
+}
+
+/* Ajustes para ecrãs muito estreitos */
+@media (max-width: 360px) {
+
+    .catalog-detail-page .catalog-page-hero {
+        padding-top: 132px !important;
+    }
+
+    .catalog-detail-page .catalog-page-hero-content {
+        padding-top: 10px !important;
+    }
+
+    .catalog-detail-page .catalog-page-hero h1 {
+        font-size: 1.18rem !important;
+    }
+
+    .catalog-detail-page .catalog-page-hero p {
+        font-size: 0.76rem !important;
+    }
+
+    .catalog-detail-page label[for="id_exemplar"],
+    .catalog-detail-page .catalog-form-group label {
+        font-size: 0.82rem !important;
+    }
+
+    body:has(.catalog-detail-page) .site-header .brand-text strong {
+        font-size: 0.94rem !important;
+    }
+}
+
+/* Ajuste específico até 240px */
+@media (max-width: 240px) {
+
+    .catalog-detail-page .catalog-page-hero {
+        padding-top: 138px !important;
+    }
+
+    .catalog-detail-page .catalog-page-hero-content {
+        padding-inline: 8px !important;
+    }
+
+    .catalog-detail-page .catalog-page-hero h1 {
+        font-size: 1.05rem !important;
+    }
+
+    .catalog-detail-page .catalog-page-hero p {
+        font-size: 0.70rem !important;
+    }
+
+    .catalog-detail-page label[for="id_exemplar"],
+    .catalog-detail-page .catalog-form-group label {
+        font-size: 0.76rem !important;
+    }
+
+    body:has(.catalog-detail-page) .site-header .brand-text strong {
+        font-size: 0.88rem !important;
+    }
+}
+
+/* Fim ISPM-LIVRO-DETALHE-AJUSTE-HERO-NAVBAR-20261228 */
+
+/* ==========================================================
+   ISPM-LIVRO-DETALHE-AJUSTE-FINAL-20261228
+   Ajuste visual da ficha bibliográfica em dispositivos móveis.
+   ========================================================== */
+
+@media (max-width: 768px) {
+
+    /* Afastar a informação da hero da navbar */
+    body:has(.catalog-detail-page) .catalog-page-hero {
+        padding-top: 112px !important;
+    }
+
+    body:has(.catalog-detail-page) .catalog-page-hero-content {
+        padding-top: 10px !important;
+    }
+
+    /* Título e descrição da hero */
+    body:has(.catalog-detail-page) .catalog-page-hero h1 {
+        font-size: clamp(18px, 4.5vw, 25px) !important;
+        line-height: 1.2 !important;
+    }
+
+    body:has(.catalog-detail-page) .catalog-page-hero p {
+        font-size: 12px !important;
+        line-height: 1.45 !important;
+    }
+
+    /* Texto do campo e opção de exemplar */
+    body:has(.catalog-detail-page) label[for="id_exemplar"] {
+        font-size: 12px !important;
+    }
+
+    body:has(.catalog-detail-page) #id_exemplar {
+        font-size: 12px !important;
+    }
+
+    body:has(.catalog-detail-page) #id_exemplar option {
+        font-size: 12px !important;
+    }
+
+    /* Identificação Biblioteca ISPM */
+    body:has(.catalog-detail-page) .site-header .brand-text strong {
+        font-size: 13px !important;
+        line-height: 1.25 !important;
+    }
+}
+
+@media (max-width: 360px) {
+
+    body:has(.catalog-detail-page) .catalog-page-hero {
+        padding-top: 120px !important;
+    }
+
+    body:has(.catalog-detail-page) .catalog-page-hero h1 {
+        font-size: 18px !important;
+    }
+
+    body:has(.catalog-detail-page) .catalog-page-hero p {
+        font-size: 11px !important;
+    }
+
+    body:has(.catalog-detail-page) label[for="id_exemplar"],
+    body:has(.catalog-detail-page) #id_exemplar {
+        font-size: 11px !important;
+    }
+
+    body:has(.catalog-detail-page) .site-header .brand-text strong {
+        font-size: 12px !important;
+    }
+}
+
+@media (max-width: 240px) {
+
+    body:has(.catalog-detail-page) .catalog-page-hero {
+        padding-top: 132px !important;
+    }
+
+    body:has(.catalog-detail-page) .catalog-page-hero h1 {
+        font-size: 16px !important;
+    }
+
+    body:has(.catalog-detail-page) .catalog-page-hero p {
+        font-size: 10px !important;
+    }
+
+    body:has(.catalog-detail-page) label[for="id_exemplar"],
+    body:has(.catalog-detail-page) #id_exemplar {
+        font-size: 10px !important;
+    }
+
+    body:has(.catalog-detail-page) .site-header .brand-text strong {
+        font-size: 11px !important;
+    }
+}
+
+/* Fim ISPM-LIVRO-DETALHE-AJUSTE-FINAL-20261228 */
+
+/* ==========================================================
+   ISPM-NAVBAR-DESKTOP-SUBTITULO-20261228
+   Reduzir apenas o subtítulo institucional na navbar desktop.
+   ========================================================== */
+
+@media (min-width: 769px) {
+
+    body:has(.catalog-detail-page) .site-header .brand-text > span,
+    body:has(.catalog-detail-page) .site-header .brand-text > small,
+    body:has(.catalog-detail-page) .site-header .brand-text > p {
+        font-size: 10px !important;
+        line-height: 1.2 !important;
+        letter-spacing: 0.15px !important;
+    }
+}
+
+/* Fim ISPM-NAVBAR-DESKTOP-SUBTITULO-20261228 */
+
+/* ==========================================================
+   ISPM-NAVBAR-DESKTOP-BRAND-INSTITUTION-20261228
+   Redução exata do subtítulo institucional no desktop.
+   ========================================================== */
+
+@media screen and (min-width: 769px) {
+
+    body:has(.catalog-page-hero--detail)
+    .site-header .brand .brand-text .brand-institution {
+        font-size: 8px !important;
+        line-height: 1.15 !important;
+        letter-spacing: 0 !important;
+        font-weight: 400 !important;
+    }
+}
+
+/* Fim ISPM-NAVBAR-DESKTOP-BRAND-INSTITUTION-20261228 */

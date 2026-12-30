@@ -1,0 +1,75 @@
+body:has(.circ-page) .site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    transform: none !important;
+    z-index: 1200 !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Manter a navbar transparente durante a interacção */
+body:has(.circ-page) .site-header:hover,
+body:has(.circ-page) .site-header:focus-within {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================================
+   ISPM — ESPAÇAMENTO ENTRE NAVBAR E CONTEÚDO
+   ========================================================== */
+
+body:has(.circ-page) .circ-page {
+    padding-top: 32px !important;
+}
+
+
+/* ISPM — AFASTAMENTO DO CONTEÚDO EM RELAÇÃO À NAVBAR */
+body:has(.circ-page) .circ-page {
+    padding-top: 80px !important;
+}
+
+
+/* ==========================================================
+   ISPM — NAVBAR FIXA DURANTE TODA A ROLAGEM
+   ========================================================== */
+
+body:has(.circ-page) .site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 9999 !important;
+
+    transform: none !important;
+    margin-top: 0 !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+
+/* ==========================================================
+   ISPM — NAVBAR NORMAL, DESAPARECE AO ROLAR
+   ========================================================== */
+
+body:has(.circ-page) .site-header {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1200 !important;
+    transform: none !important;
+    margin: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}

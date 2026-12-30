@@ -4,7 +4,7 @@
 {% block title %}Editar perfil | Biblioteca ISPM{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/usuarios.css' %}?v=20261217-5">
+<link rel="stylesheet" href="{% static 'css/usuarios.css' %}?v=20261230-33">
 {% endblock %}
 
 {% block content %}
@@ -13,7 +13,7 @@
 
   <div class="perfil-editor-container">
 
-    <!-- Estrutura técnica preservada para identificação da página e navbar fixa -->
+    <!-- Estrutura técnica preservada para identificaÃ§Ã£o da pÃ¡gina e navbar fixa -->
     <header class="perfil-profile-header perfil-editor-hero" aria-hidden="true"></header>
 
     <!-- FORMULÁRIO -->
@@ -59,7 +59,7 @@
             </label>
 
             <div class="perfil-editor-photo-info">
-              <h3>Imagem de identificação</h3>
+
 
               <p>
                 Escolha uma fotografia nítida para identificar
@@ -74,12 +74,7 @@
               <input type="file" name="foto_upload" id="fotoUpload" class="perfil-editor-file-input"
                 accept="image/jpeg,image/png,image/webp" aria-label="Seleccionar fotografia">
 
-              <small class="perfil-editor-file-help">
-                <i class="bi bi-file-earmark-image" aria-hidden="true"></i>
-                JPG, JPEG, PNG ou WEBP
-                <span aria-hidden="true">·</span>
-                Máximo de 5 MB
-              </small>
+              <small class="perfil-editor-file-help">JPG, JPEG, PNG ou WEBP</small>
 
               {% if form.foto_upload.errors %}
               <div class="perfil-editor-field-errors">
@@ -236,7 +231,7 @@
         <div class="perfil-editor-card-body">
           <div class="perfil-editor-fields">
 
-            <!-- ESTUDANTE: NÚMERO DE ESTUDANTE E CURSO -->
+            <!-- ESTUDANTE: NÃšMERO DE ESTUDANTE E CURSO -->
             {% if request.user.perfil_id == 4 %}
 
             <div class="perfil-editor-field">
@@ -287,7 +282,7 @@
 
             {% else %}
 
-            <!-- DOCENTES, ADMINISTRADORES E BIBLIOTECÁRIOS -->
+            <!-- DOCENTES, ADMINISTRADORES E BIBLIOTECÃRIOS -->
             <div class="perfil-editor-field">
               <label for="{{ form.numero_funcionario.id_for_label }}">
                 {{ form.numero_funcionario.label }}
@@ -329,7 +324,7 @@
             <strong>Os seus dados estão protegidos</strong>
             <p>
               As informações fornecidas são utilizadas na gestão
-              dos serviços da Biblioteca ISPM.
+              dos serviÃ§os da Biblioteca ISPM.
             </p>
           </div>
         </div>

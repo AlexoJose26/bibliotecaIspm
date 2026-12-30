@@ -40,6 +40,34 @@ def funcionario_required(view_func):
 # NOTIFICAÇÕES
 # ============================================================
 
+def utilizador_pode_gerir_aquisicoes(user):
+    """Só administradores e bibliotecários podem gerir pedidos."""
+
+    return (
+        user.is_authenticated
+        and user.is_staff
+        and user.perfil_id in (1, 2)
+    )
+
+
+def utilizador_pode_submeter_aquisicoes(user):
+    """Só docentes e estudantes podem submeter pedidos."""
+
+    return (
+        user.is_authenticated
+        and user.perfil_id in (3, 4)
+    )
+
+
+def utilizador_pode_aceder_a_aquisicoes(user):
+    """Acesso reservado à equipa e à comunidade académica."""
+
+    return (
+        utilizador_pode_gerir_aquisicoes(user)
+        or utilizador_pode_submeter_aquisicoes(user)
+    )
+
+
 def notificar_equipa_novo_pedido_aquisicao(pedido):
     utilizador = pedido.utilizador
 
@@ -140,9 +168,11 @@ def notificar_estado_pedido_aquisicao(pedido, evento):
 # ============================================================
 
 def pedidos_base(request):
+    """A equipa consulta todos; os restantes apenas os seus."""
+
     pedidos = PedidoAquisicao.objects.all()
 
-    if not request.user.is_staff:
+    if not utilizador_pode_gerir_aquisicoes(request.user):
         pedidos = pedidos.filter(
             utilizador=request.user
         )
@@ -166,12 +196,21 @@ def pedidos_estado(request, estado):
 
 @login_required
 def pedido_lista(request):
+    if not utilizador_pode_aceder_a_aquisicoes(request.user):
+        messages.error(
+            request,
+            "Não tem autorização para aceder aos pedidos de aquisição.",
+        )
+        return redirect("pagina_inicial")
+
+    pode_gerir = utilizador_pode_gerir_aquisicoes(request.user)
+
     pedidos = PedidoAquisicao.objects.select_related(
         "utilizador",
         "curso",
     )
 
-    if not request.user.is_staff:
+    if not pode_gerir:
         pedidos = pedidos.filter(
             utilizador=request.user
         )
@@ -230,10 +269,7 @@ def pedido_lista(request):
             "pesquisa": pesquisa,
             "filtro": filtro,
             "contadores": contadores,
-            "pode_gerir": (
-                request.user.is_staff
-                and request.user.perfil_id in (1, 2)
-            ),
+            "pode_gerir": pode_gerir,
         },
     )
 
@@ -244,6 +280,13 @@ def pedido_lista(request):
 
 @login_required
 def pedido_criar(request):
+
+    if not utilizador_pode_submeter_aquisicoes(request.user):
+        messages.error(
+            request,
+            "Apenas estudantes e docentes podem submeter pedidos de aquisição.",
+        )
+        return redirect("pedido_lista")
 
     if request.method == "POST":
         form = PedidoAquisicaoForm(
@@ -304,10 +347,14 @@ def pedido_detalhe(request, pk):
         pk=pk,
     )
 
-    pode_gerir = (
-        request.user.is_staff
-        and request.user.perfil_id in (1, 2)
-    )
+    pode_gerir = utilizador_pode_gerir_aquisicoes(request.user)
+
+    if not utilizador_pode_aceder_a_aquisicoes(request.user):
+        messages.error(
+            request,
+            "Não tem autorização para consultar pedidos de aquisição.",
+        )
+        return redirect("pagina_inicial")
 
     if (
         not pode_gerir

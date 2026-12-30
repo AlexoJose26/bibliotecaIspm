@@ -1,0 +1,5767 @@
+.circ-print-page {
+  --ficha-primary: #642d48;
+  --ficha-dark: #452034;
+  --ficha-light: #8c526d;
+  --ficha-soft: #f7f0f4;
+  --ficha-border: #ece4e9;
+  --ficha-text: #302832;
+  --ficha-muted: #77717a;
+  --ficha-white: #ffffff;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 30px 22px 55px;
+  color: var(--ficha-text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.circ-print-page *,
+.circ-print-page *::before,
+.circ-print-page *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   BARRA DE ACÃƒâ€¡Ãƒâ€¢ES
+   ========================================================= */
+
+.circ-print-page .circ-print-toolbar {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.circ-print-page .circ-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ficha-primary);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.circ-print-page .circ-back-link:hover {
+  color: var(--ficha-dark);
+}
+
+.circ-print-page .circ-back-link svg,
+.circ-print-page .circ-btn svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circ-print-page .circ-btn {
+  min-height: 43px;
+  padding: 11px 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ficha-primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.circ-print-page .circ-btn:hover {
+  background: var(--ficha-dark);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   FOLHA DA FICHA
+   ========================================================= */
+
+.circ-print-page .circ-receipt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 850px;
+  min-height: 1050px;
+  margin: 0 auto;
+  padding: 38px 43px 28px;
+  overflow: hidden;
+  background: var(--ficha-white);
+  border: 1px solid var(--ficha-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(69, 32, 52, .09);
+  color: var(--ficha-text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   CABEÃƒâ€¡ALHO INSTITUCIONAL
+   ========================================================= */
+
+.circ-print-page .circ-receipt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding-bottom: 21px;
+  flex-shrink: 0;
+}
+
+.circ-print-page .circ-receipt-brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.circ-print-page .circ-receipt-brand-symbol {
+  width: 61px;
+  height: 61px;
+  flex: 0 0 61px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--ficha-primary);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -.7px;
+}
+
+.circ-print-page .circ-receipt-brand-text {
+  min-width: 0;
+}
+
+.circ-print-page .circ-receipt-overline {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ficha-muted);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .9px;
+}
+
+.circ-print-page .circ-receipt-brand-text h1 {
+  margin: 0;
+  color: var(--ficha-dark);
+  font-size: 21px;
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: .2px;
+}
+
+.circ-print-page .circ-receipt-brand-text p {
+  margin: 5px 0 0;
+  color: var(--ficha-muted);
+  font-size: 10px;
+}
+
+.circ-print-page .circ-receipt-type {
+  max-width: 215px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  text-align: right;
+}
+
+.circ-print-page .circ-receipt-type-label {
+  color: var(--ficha-muted);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.circ-print-page .circ-receipt-type strong {
+  color: var(--ficha-primary);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.circ-print-page .circ-receipt-type small {
+  color: var(--ficha-muted);
+  font-size: 10px;
+}
+
+/* Linha institucional */
+
+.circ-print-page .circ-receipt-rule {
+  width: 100%;
+  height: 3px;
+  flex-shrink: 0;
+  margin: 0 0 17px;
+  border-radius: 3px;
+  background: var(--ficha-primary);
+}
+
+/* =========================================================
+   RESUMO DO EMPRÃƒâ€°STIMO
+   ========================================================= */
+
+.circ-print-page .circ-receipt-summary {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--ficha-border);
+  border-radius: 8px;
+  background: var(--ficha-soft);
+  flex-shrink: 0;
+}
+
+.circ-print-page .circ-summary-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.circ-print-page .circ-summary-item>span {
+  color: var(--ficha-muted);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .6px;
+}
+
+.circ-print-page .circ-summary-item>strong {
+  color: var(--ficha-dark);
+  font-size: 11px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.circ-print-page .circ-summary-item .circ-receipt-state {
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 9px;
+}
+
+.circ-print-page .receipt-state-done {
+  background: #e8f5ed;
+  color: #247345;
+}
+
+.circ-print-page .receipt-state-late {
+  background: #fff0ed;
+  color: #b43b30;
+}
+
+.circ-print-page .receipt-state-active {
+  background: #edf2fb;
+  color: #315b9a;
+}
+
+/* =========================================================
+   SECÃƒâ€¡Ãƒâ€¢ES
+   ========================================================= */
+
+.circ-print-page .circ-receipt-section {
+  margin: 0 0 17px;
+  flex-shrink: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.circ-print-page .circ-receipt-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ficha-border);
+  color: var(--ficha-dark);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.circ-print-page .circ-section-number {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--ficha-soft);
+  color: var(--ficha-primary);
+  font-size: 9px;
+  font-weight: 900;
+}
+
+/* =========================================================
+   IDENTIFICAÃƒâ€¡ÃƒÆ’O DO LEITOR
+   ========================================================= */
+
+.circ-print-page .circ-reader-panel {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 13px;
+  border: 1px solid var(--ficha-border);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.circ-print-page .circ-reader-photo {
+  width: 76px;
+  height: 82px;
+  flex: 0 0 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--ficha-border);
+  border-radius: 7px;
+  background: var(--ficha-soft);
+  color: var(--ficha-primary);
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.circ-print-page .circ-reader-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.circ-print-page .circ-reader-information {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 12px 20px;
+}
+
+.circ-print-page .circ-reader-information .circ-field-primary {
+  grid-column: 1 / -1;
+}
+
+/* =========================================================
+   CAMPOS DE INFORMAÃƒâ€¡ÃƒÆ’O
+   ========================================================= */
+
+.circ-print-page .circ-receipt-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.circ-print-page .circ-receipt-field>span {
+  color: var(--ficha-muted);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.circ-print-page .circ-receipt-field>strong {
+  color: var(--ficha-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.circ-print-page .circ-field-primary>strong {
+  color: var(--ficha-dark);
+  font-size: 13px;
+}
+
+/* =========================================================
+   GRELHAS
+   ========================================================= */
+
+.circ-print-page .circ-receipt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 22px;
+}
+
+.circ-print-page .circ-grid-full {
+  grid-column: 1 / -1;
+}
+
+.circ-print-page .circ-receipt-grid>.circ-receipt-field {
+  min-height: 36px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #f0ebef;
+}
+
+/* =========================================================
+   OBSERVAÃƒâ€¡Ãƒâ€¢ES
+   ========================================================= */
+
+.circ-print-page .circ-receipt-observations {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-left: 3px solid var(--ficha-light);
+  border-radius: 0 6px 6px 0;
+  background: var(--ficha-soft);
+}
+
+.circ-print-page .circ-receipt-observations>span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ficha-primary);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.circ-print-page .circ-receipt-observations p {
+  margin: 0;
+  color: var(--ficha-text);
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   MULTAS
+   ========================================================= */
+
+.circ-print-page .circ-receipt-fine {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px 18px;
+  padding: 13px;
+  border: 1px solid var(--ficha-border);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.circ-print-page .circ-receipt-no-fine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #dcebe1;
+  border-radius: 7px;
+  background: #f3faf5;
+  color: #286b43;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.circ-print-page .circ-no-fine-icon {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #dcefe2;
+  color: #286b43;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* =========================================================
+   DECLARAÃƒâ€¡ÃƒÆ’O
+   ========================================================= */
+
+.circ-print-page .circ-receipt-declaration {
+  flex-shrink: 0;
+  margin-top: 5px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--ficha-primary);
+  border-radius: 0 6px 6px 0;
+  background: #faf7f9;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.circ-print-page .circ-receipt-declaration p {
+  margin: 0;
+  color: #625963;
+  font-size: 9px;
+  line-height: 1.55;
+  text-align: justify;
+}
+
+/* =========================================================
+   ASSINATURAS
+   MantÃƒÂªm-se na parte inferior disponÃƒÂ­vel da folha.
+   ========================================================= */
+
+.circ-print-page .circ-receipt-signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 55px;
+  width: 100%;
+  margin: auto 0 0;
+  padding: 30px 12px 0;
+  flex-shrink: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.circ-print-page .circ-signature {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.circ-print-page .circ-signature-role {
+  display: block;
+  min-height: 16px;
+  margin-bottom: 25px;
+  color: var(--ficha-text);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.circ-print-page .circ-signature-line {
+  display: block;
+  width: 90%;
+  height: 1px;
+  margin: 0 0 8px;
+  background: #817680;
+}
+
+.circ-print-page .circ-signature>strong {
+  display: block;
+  max-width: 100%;
+  min-height: 16px;
+  color: var(--ficha-dark);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   RODAPÃƒâ€° INSTITUCIONAL
+   Separado das assinaturas.
+   ========================================================= */
+
+.circ-print-page .circ-receipt-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  margin-top: 30px;
+  padding: 16px 10px 0;
+  border-top: 2px solid var(--ficha-primary);
+  text-align: center;
+  flex-shrink: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.circ-print-page .circ-receipt-footer .circ-footer-brand {
+  color: var(--ficha-primary);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.circ-print-page .circ-receipt-footer .circ-footer-description {
+  color: var(--ficha-muted);
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.circ-print-page .circ-receipt-footer .circ-footer-reference {
+  margin-top: 2px;
+  color: var(--ficha-dark);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   RESPONSIVIDADE Ã¢â‚¬â€ TABLET E TELEMÃƒâ€œVEL
+   ========================================================= */
+
+@media screen and (max-width: 700px) {
+  .circ-print-page {
+    padding: 20px 12px 35px;
+  }
+
+  .circ-print-page .circ-receipt {
+    min-height: 0;
+    padding: 25px 19px;
+  }
+
+  .circ-print-page .circ-receipt-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .circ-print-page .circ-receipt-type {
+    max-width: none;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .circ-print-page .circ-receipt-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .circ-print-page .circ-summary-item:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .circ-print-page .circ-reader-information {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .circ-print-page .circ-reader-information .circ-field-primary {
+    grid-column: auto;
+  }
+
+  .circ-print-page .circ-receipt-fine {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .circ-print-page .circ-receipt-signatures {
+    gap: 22px;
+    padding: 28px 0 0;
+  }
+
+  .circ-print-page .circ-signature-role {
+    min-height: 28px;
+    margin-bottom: 17px;
+    font-size: 9px;
+  }
+
+  .circ-print-page .circ-signature-line {
+    width: 100%;
+  }
+
+  .circ-print-page .circ-signature>strong {
+    font-size: 9px;
+  }
+
+  .circ-print-page .circ-receipt-footer {
+    margin-top: 25px;
+  }
+}
+
+@media screen and (max-width: 460px) {
+  .circ-print-page .circ-print-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .circ-print-page .circ-print-toolbar .circ-btn {
+    width: 100%;
+  }
+
+  .circ-print-page .circ-receipt-summary,
+  .circ-print-page .circ-receipt-grid,
+  .circ-print-page .circ-receipt-fine {
+    grid-template-columns: 1fr;
+  }
+
+  .circ-print-page .circ-summary-item:last-child,
+  .circ-print-page .circ-grid-full {
+    grid-column: auto;
+  }
+
+  .circ-print-page .circ-reader-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .circ-print-page .circ-reader-photo {
+    width: 68px;
+    height: 72px;
+    flex-basis: 68px;
+  }
+
+  .circ-print-page .circ-receipt-signatures {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .circ-print-page .circ-receipt-footer {
+    margin-top: 25px;
+  }
+}
+
+/* =========================================================
+   IMPRESSÃƒÆ’O Ã¢â‚¬â€ FORMATO A4
+   ========================================================= */
+
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@media print {
+
+  html,
+  body {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .circ-print-page,
+  .circ-print-page * {
+    visibility: visible;
+  }
+
+  .circ-print-page {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .circ-print-page .circ-print-toolbar {
+    display: none !important;
+  }
+
+  .circ-print-page .circ-receipt {
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 281mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 5mm 6mm 4mm !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 9px !important;
+    line-height: 1.25 !important;
+  }
+
+  .circ-print-page .circ-receipt-header {
+    gap: 12px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .circ-print-page .circ-receipt-brand {
+    gap: 10px !important;
+  }
+
+  .circ-print-page .circ-receipt-brand-symbol {
+    width: 45px !important;
+    height: 45px !important;
+    flex-basis: 45px !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+  }
+
+  .circ-print-page .circ-receipt-overline {
+    margin-bottom: 3px !important;
+    font-size: 6px !important;
+  }
+
+  .circ-print-page .circ-receipt-brand-text h1 {
+    font-size: 16px !important;
+  }
+
+  .circ-print-page .circ-receipt-brand-text p {
+    margin-top: 3px !important;
+    font-size: 8px !important;
+  }
+
+  .circ-print-page .circ-receipt-type-label {
+    font-size: 6px !important;
+  }
+
+  .circ-print-page .circ-receipt-type strong {
+    font-size: 10px !important;
+  }
+
+  .circ-print-page .circ-receipt-type small {
+    font-size: 8px !important;
+  }
+
+  .circ-print-page .circ-receipt-rule {
+    height: 2px !important;
+    margin-bottom: 9px !important;
+  }
+
+  .circ-print-page .circ-receipt-summary {
+    gap: 8px !important;
+    margin-bottom: 11px !important;
+    padding: 8px 10px !important;
+  }
+
+  .circ-print-page .circ-summary-item {
+    gap: 3px !important;
+  }
+
+  .circ-print-page .circ-summary-item>span {
+    font-size: 6px !important;
+  }
+
+  .circ-print-page .circ-summary-item>strong {
+    font-size: 8px !important;
+  }
+
+  .circ-print-page .circ-summary-item .circ-receipt-state {
+    padding: 3px 7px !important;
+    font-size: 7px !important;
+  }
+
+  .circ-print-page .circ-receipt-section {
+    margin-bottom: 9px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .circ-print-page .circ-receipt-section h2 {
+    gap: 7px !important;
+    margin-bottom: 6px !important;
+    padding-bottom: 5px !important;
+    font-size: 9px !important;
+  }
+
+  .circ-print-page .circ-section-number {
+    width: 19px !important;
+    height: 19px !important;
+    flex-basis: 19px !important;
+    font-size: 7px !important;
+  }
+
+  .circ-print-page .circ-reader-panel {
+    gap: 10px !important;
+    padding: 7px !important;
+  }
+
+  .circ-print-page .circ-reader-photo {
+    width: 54px !important;
+    height: 58px !important;
+    flex-basis: 54px !important;
+    font-size: 20px !important;
+  }
+
+  .circ-print-page .circ-reader-information {
+    gap: 6px 12px !important;
+  }
+
+  .circ-print-page .circ-receipt-field {
+    gap: 2px !important;
+  }
+
+  .circ-print-page .circ-receipt-field>span {
+    font-size: 7px !important;
+  }
+
+  .circ-print-page .circ-receipt-field>strong {
+    font-size: 8px !important;
+  }
+
+  .circ-print-page .circ-field-primary>strong {
+    font-size: 10px !important;
+  }
+
+  .circ-print-page .circ-receipt-grid {
+    gap: 6px 13px !important;
+  }
+
+  .circ-print-page .circ-receipt-grid>.circ-receipt-field {
+    min-height: 0 !important;
+    padding-bottom: 4px !important;
+  }
+
+  .circ-print-page .circ-receipt-observations {
+    margin-top: 6px !important;
+    padding: 6px 8px !important;
+  }
+
+  .circ-print-page .circ-receipt-observations>span {
+    font-size: 7px !important;
+  }
+
+  .circ-print-page .circ-receipt-observations p {
+    font-size: 8px !important;
+    line-height: 1.3 !important;
+  }
+
+  .circ-print-page .circ-receipt-fine {
+    gap: 7px 12px !important;
+    padding: 7px !important;
+  }
+
+  .circ-print-page .circ-receipt-no-fine {
+    gap: 7px !important;
+    padding: 7px !important;
+    font-size: 8px !important;
+  }
+
+  .circ-print-page .circ-no-fine-icon {
+    width: 18px !important;
+    height: 18px !important;
+    flex-basis: 18px !important;
+    font-size: 10px !important;
+  }
+
+  .circ-print-page .circ-receipt-declaration {
+    margin-top: 7px !important;
+    padding: 7px 9px !important;
+  }
+
+  .circ-print-page .circ-receipt-declaration p {
+    font-size: 7px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Assinaturas posicionadas na parte inferior disponÃƒÂ­vel. */
+
+  .circ-print-page .circ-receipt-signatures {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    align-items: end !important;
+    gap: 35px !important;
+    flex-shrink: 0 !important;
+    margin: auto 0 0 !important;
+    padding: 12mm 5mm 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .circ-print-page .circ-signature-role {
+    min-height: 0 !important;
+    margin-bottom: 9mm !important;
+    font-size: 9px !important;
+  }
+
+  .circ-print-page .circ-signature-line {
+    width: 90% !important;
+    height: 1px !important;
+    margin: 0 0 6px !important;
+  }
+
+  .circ-print-page .circ-signature>strong {
+    min-height: 14px !important;
+    font-size: 9px !important;
+  }
+
+  /* RodapÃƒÂ© com espaÃƒÂ§o prÃƒÂ³prio depois das assinaturas. */
+
+  .circ-print-page .circ-receipt-footer {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+    margin-top: 9mm !important;
+    padding: 4mm 5px 0 !important;
+    border-top: 1.5px solid #642d48 !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .circ-print-page .circ-receipt-footer .circ-footer-brand {
+    font-size: 10px !important;
+  }
+
+  .circ-print-page .circ-receipt-footer .circ-footer-description {
+    font-size: 8px !important;
+  }
+
+  .circ-print-page .circ-receipt-footer .circ-footer-reference {
+    margin-top: 2px !important;
+    font-size: 9px !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
+
+.circ-modern .circ-detail-heading {
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.circ-modern .circ-detail-heading .circ-heading-content {
+  min-width: 0;
+}
+
+.circ-modern .circ-detail-heading .circ-back-link {
+  width: fit-content;
+  margin: 0 0 20px;
+  padding: 9px 14px;
+  color: #70243d;
+  background: #f8edf1;
+  border: 1px solid #ead4dd;
+  border-radius: 9px;
+  font-size: .82rem;
+  font-weight: 700;
+  transition: background .2s ease, color .2s ease;
+}
+
+.circ-modern .circ-detail-heading .circ-back-link:hover {
+  color: #fff;
+  background: #70243d;
+}
+
+.circ-modern .circ-detail-heading .circ-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #9a5369;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+.circ-modern .circ-detail-heading h1 {
+  margin: 0;
+  color: #351333;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 850;
+  letter-spacing: -.035em;
+}
+
+.circ-modern .circ-detail-heading>.circ-btn {
+  flex-shrink: 0;
+  margin-top: 42px;
+}
+
+/* Resumo do emprÃ©stimo â€” fundo neutro */
+.circ-modern .circ-detail-hero-modern {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+  align-items: center;
+  gap: 28px;
+  padding: 27px 30px;
+  margin-bottom: 26px;
+  color: #35232c;
+  background: #fff;
+  border: 1px solid #eadfe4;
+  border-left: 4px solid #70243d;
+  border-radius: 15px;
+  box-shadow: 0 7px 24px rgba(53, 19, 51, .055);
+}
+
+.circ-modern .circ-detail-hero-modern .circ-loan-user {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.circ-modern .circ-detail-hero-modern .circ-loan-user-avatar {
+  width: 76px;
+  height: 76px;
+  min-width: 76px;
+  max-width: 76px;
+  flex: 0 0 76px;
+  overflow: hidden;
+  border: 3px solid #f1e3e9;
+  background: #f8edf1;
+  color: #70243d;
+  box-shadow: 0 3px 10px rgba(53, 19, 51, .08);
+}
+
+.circ-modern .circ-detail-hero-modern .circ-loan-user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.circ-modern .circ-detail-hero-modern .circ-loan-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.circ-modern .circ-detail-hero-modern .circ-eyebrow {
+  color: #9a5369;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.circ-modern .circ-detail-hero-modern h2 {
+  margin: 0;
+  color: #351333;
+  font-size: 1.35rem;
+  font-weight: 850;
+}
+
+.circ-modern .circ-detail-hero-modern .circ-loan-reader-name {
+  color: #4b172d;
+  font-size: .96rem;
+  font-weight: 750;
+}
+
+.circ-modern .circ-detail-hero-modern .circ-loan-user-info>span:last-child {
+  color: #81717a;
+  font-size: .8rem;
+}
+
+/* ReferÃªncia, data e estado */
+.circ-modern .circ-loan-record-data {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  min-width: 0;
+}
+
+.circ-modern .circ-loan-record-data>div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  padding: 13px 15px;
+  background: #fcf8fa;
+  border: 1px solid #f0e5ea;
+  border-radius: 10px;
+}
+
+.circ-modern .circ-loan-record-data>div>span:first-child {
+  color: #897780;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.circ-modern .circ-loan-record-data>div>strong {
+  color: #351333;
+  font-size: .86rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.circ-modern .circ-loan-current-status {
+  grid-column: 1 / -1;
+}
+
+.circ-modern .circ-loan-refresh-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #8b7a83;
+  font-size: .72rem;
+}
+.circ-page.circ-modern .circ-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  align-items: start;
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.circ-page.circ-modern .circ-detail-main,
+.circ-page.circ-modern .circ-detail-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.circ-page.circ-modern .circ-detail-main>.circ-panel,
+.circ-page.circ-modern .circ-detail-sidebar>.circ-panel {
+  position: relative;
+  min-width: 0;
+  padding: 21px;
+  background: #fff;
+  border: 1px solid #eee6eb;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(53, 19, 51, .055);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.circ-page.circ-modern .circ-detail-main>.circ-panel:hover,
+.circ-page.circ-modern .circ-detail-sidebar>.circ-panel:hover {
+  border-color: #dfc5d1;
+  box-shadow: 0 8px 23px rgba(53, 19, 51, .085);
+}
+
+.circ-page.circ-modern .circ-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 19px;
+  padding: 0 0 15px;
+  border-bottom: 1px solid #f0e8ed;
+}
+
+.circ-page.circ-modern .circ-panel-header h2 {
+  margin: 0;
+  color: #351333;
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.circ-page.circ-modern .circ-panel-header p {
+  margin: 4px 0 0;
+  color: #827680;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.circ-page.circ-modern .circ-panel-header>i,
+.circ-page.circ-modern .circ-panel-header .circ-panel-icon {
+  display: flex;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: #70243d;
+  background: #f8edf2;
+  border: 1px solid #f0dce5;
+  border-radius: 12px;
+  font-size: 19px;
+}
+
+.circ-page.circ-modern .circ-section-number {
+  display: inline-flex;
+  flex: 0 0 29px;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  color: #70243d;
+  background: #f8edf2;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.circ-page.circ-modern .circ-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.circ-page.circ-modern .circ-info-item {
+  min-width: 0;
+  padding: 13px 14px;
+  background: #fcfafb;
+  border: 1px solid #f0e9ed;
+  border-radius: 11px;
+}
+
+.circ-page.circ-modern .circ-info-item label,
+.circ-page.circ-modern .circ-info-item .circ-info-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #887b84;
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+}
+
+.circ-page.circ-modern .circ-info-item strong,
+.circ-page.circ-modern .circ-info-item span,
+.circ-page.circ-modern .circ-info-item p {
+  overflow-wrap: anywhere;
+}
+
+.circ-page.circ-modern .circ-info-item strong {
+  display: block;
+  color: #35232c;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+
+.circ-page.circ-modern .circ-book-detail {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 17px;
+  background: linear-gradient(135deg, #fcf7fa, #fff);
+  border: 1px solid #f0e3e9;
+  border-radius: 13px;
+}
+
+.circ-page.circ-modern .circ-book-detail-icon {
+  display: flex;
+  flex: 0 0 56px;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  color: #70243d;
+  background: #f4e5ec;
+  border-radius: 14px;
+  font-size: 25px;
+}
+
+.circ-page.circ-modern .circ-book-detail>div {
+  min-width: 0;
+}
+
+.circ-page.circ-modern .circ-book-detail h3,
+.circ-page.circ-modern .circ-book-detail h4 {
+  margin: 0 0 6px;
+  color: #351333;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.circ-page.circ-modern .circ-book-detail p {
+  margin: 3px 0 0;
+  color: #786c75;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.circ-page.circ-modern .circ-fine-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.circ-page.circ-modern .circ-fine-main,
+.circ-page.circ-modern .circ-fine-status {
+  min-width: 0;
+  padding: 15px;
+  background: #fcf8fa;
+  border: 1px solid #f0e5eb;
+  border-radius: 12px;
+}
+
+.circ-page.circ-modern .circ-fine-main {
+  color: #70243d;
+}
+
+.circ-page.circ-modern .circ-fine-main strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.circ-page.circ-modern .circ-fine-status {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+}
+
+.circ-page.circ-modern .circ-fine-status strong {
+  color: #351333;
+  font-size: 13px;
+}
+
+.circ-page.circ-modern .circ-fine-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.circ-page.circ-modern .circ-fine-paid-notice,
+.circ-page.circ-modern .circ-payment-notice,
+.circ-page.circ-modern .circ-payment-help {
+  margin-top: 13px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.circ-page.circ-modern .circ-fine-paid-notice {
+  color: #286044;
+  background: #eff8f2;
+  border: 1px solid #d8eddf;
+}
+
+.circ-page.circ-modern .circ-payment-notice {
+  color: #76551d;
+  background: #fff8e9;
+  border: 1px solid #f2e4c4;
+}
+
+.circ-page.circ-modern .circ-payment-help {
+  color: #655762;
+  background: #faf7f9;
+  border: 1px solid #eee6eb;
+}
+
+.circ-page.circ-modern .circ-fine-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+/* Quando nÃ£o existe multa */
+
+.circ-page.circ-modern .circ-no-fine-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  color: #286044;
+  background: #f0f8f2;
+  border: 1px solid #dceee1;
+  border-radius: 12px;
+}
+
+.circ-page.circ-modern .circ-no-fine-icon {
+  display: flex;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: #28764c;
+  background: #dff1e5;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+.circ-page.circ-modern .circ-action-panel {
+  position: sticky;
+  top: 90px;
+}
+
+.circ-page.circ-modern .circ-action-panel .circ-panel-header {
+  align-items: center;
+}
+
+.circ-page.circ-modern .circ-action-notice,
+.circ-page.circ-modern .circ-notice-success,
+.circ-page.circ-modern .circ-notice-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 13px;
+  padding: 12px 13px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.circ-page.circ-modern .circ-notice-success {
+  color: #286044;
+  background: #eff8f2;
+  border: 1px solid #d8eddf;
+}
+
+.circ-page.circ-modern .circ-notice-warning {
+  color: #79551b;
+  background: #fff8e9;
+  border: 1px solid #f1e2c1;
+}
+
+.circ-page.circ-modern .circ-action-notice {
+  color: #62515d;
+  background: #faf6f8;
+  border: 1px solid #eee4ea;
+}
+
+.circ-page.circ-modern .circ-action-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.circ-page.circ-modern .circ-action-panel .circ-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.circ-page.circ-modern .circ-action-panel .circ-btn:hover {
+  transform: translateY(-1px);
+}
+
+.circ-page.circ-modern .circ-action-panel .circ-btn-primary {
+  color: #fff;
+  background: #70243d;
+  border: 1px solid #70243d;
+}
+
+.circ-page.circ-modern .circ-action-panel .circ-btn-secondary {
+  color: #70243d;
+  background: #fff;
+  border: 1px solid #dfc5d1;
+}
+
+.circ-page.circ-modern .circ-action-panel .circ-btn-danger {
+  color: #fff;
+  background: #9a3548;
+  border: 1px solid #9a3548;
+}
+
+/* ReferÃªncia do registo */
+
+.circ-page.circ-modern .circ-reference-panel .circ-info-item {
+  margin-bottom: 10px;
+}
+
+.circ-page.circ-modern .circ-reference-panel .circ-info-item:last-child {
+  margin-bottom: 0;
+}
+
+
+
+@media (max-width: 1000px) {
+  .circ-page.circ-modern .circ-detail-layout {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 16px;
+  }
+
+  .circ-page.circ-modern .circ-detail-main,
+  .circ-page.circ-modern .circ-detail-sidebar {
+    gap: 16px;
+  }
+}
+
+/* Ajustes para telemÃ³veis */
+
+@media (max-width: 760px) {
+  .circ-page.circ-modern .circ-detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .circ-page.circ-modern .circ-detail-sidebar {
+    order: -1;
+  }
+
+  .circ-page.circ-modern .circ-action-panel {
+    position: static;
+  }
+
+  .circ-page.circ-modern .circ-detail-main>.circ-panel,
+  .circ-page.circ-modern .circ-detail-sidebar>.circ-panel {
+    padding: 16px;
+    border-radius: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .circ-page.circ-modern .circ-info-grid,
+  .circ-page.circ-modern .circ-fine-info-grid,
+  .circ-page.circ-modern .circ-fine-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .circ-page.circ-modern .circ-panel-header {
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+  }
+
+  .circ-page.circ-modern .circ-panel-header h2 {
+    font-size: 14px;
+  }
+
+  .circ-page.circ-modern .circ-book-detail {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px;
+  }
+
+  .circ-page.circ-modern .circ-book-detail-icon {
+    flex-basis: 45px;
+    width: 45px;
+    height: 45px;
+    font-size: 21px;
+  }
+
+  .circ-page.circ-modern .circ-fine-actions {
+    flex-direction: column;
+  }
+}
+.circ-page.circ-modern>.circ-detail-heading {
+  margin-top: 32px !important;
+}
+
+@media (max-width: 760px) {
+  .circ-page.circ-modern>.circ-detail-heading {
+    margin-top: 24px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .circ-page.circ-modern>.circ-detail-heading {
+    margin-top: 18px !important;
+  }
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin: 0 0 17px;
+  padding: 17px 21px;
+  color: #fff;
+  background: linear-gradient(115deg, #351333 0%, #4b172d 55%, #70243d 100%);
+  border: 1px solid rgba(214, 180, 119, .38);
+  border-left: 4px solid #d6b477;
+  border-radius: 15px;
+  box-shadow: 0 8px 22px rgba(53, 19, 51, .15);
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user-avatar {
+  flex: 0 0 62px;
+  width: 62px;
+  height: 62px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #351333;
+  background: #f3e7ed;
+  border: 2px solid rgba(214, 180, 119, .85);
+  border-radius: 50%;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-eyebrow {
+  color: #e6c98e;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .11em;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user-info h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-reader-name {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user-info > span:last-child {
+  color: rgba(255, 255, 255, .78);
+  font-size: 11px;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-record-data {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px 13px;
+  color: rgba(255, 255, 255, .88);
+  font-size: 11px;
+  text-align: right;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-reference,
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-registration-date {
+  color: rgba(255, 255, 255, .88);
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-current-status {
+  padding: 6px 10px;
+  color: #351333;
+  background: #e8cc95;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-refresh-status {
+  flex-basis: 100%;
+  margin: 0;
+  color: rgba(255, 255, 255, .65);
+  font-size: 10px;
+  text-align: right;
+}
+.circ-page.circ-modern > .circ-detail-heading {
+  position: relative;
+  z-index: 0;
+  margin: 0 0 18px !important;
+  padding: 0;
+}
+
+.circ-page.circ-modern > .circ-detail-heading .circ-eyebrow {
+  color: #70243d;
+}
+
+.circ-page.circ-modern > .circ-detail-heading h1 {
+  color: #351333;
+}
+
+.circ-page.circ-modern > .circ-detail-heading p {
+  max-width: 760px;
+}
+.site-header {
+  z-index: 1000;
+}
+
+@media (max-width: 760px) {
+  .circ-page.circ-modern > .circ-detail-hero-modern {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+    padding: 15px;
+  }
+
+  .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-record-data {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-refresh-status {
+    text-align: left;
+  }
+
+  .circ-page.circ-modern > .circ-detail-heading {
+    margin-bottom: 15px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .circ-page.circ-modern > .circ-detail-hero-modern {
+    padding: 13px;
+    border-radius: 12px;
+  }
+
+  .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user-avatar {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+    font-size: 20px;
+  }
+
+  .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user-info h2 {
+    font-size: 15px;
+  }
+
+  .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-reader-name {
+    font-size: 13px;
+  }
+}
+.circ-page.circ-modern > .circ-detail-hero-modern {
+  position: relative;
+  z-index: 0;
+
+  width: 100vw;
+  max-width: 100vw;
+  margin-top: 0 !important;
+  margin-left: calc(50% - 50vw);
+  margin-right: 0;
+  margin-bottom: 25px;
+
+  min-height: 205px;
+  padding: 30px max(25px, calc((100vw - 1180px) / 2));
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+  align-items: center;
+  column-gap: 35px;
+  row-gap: 14px;
+
+  color: #fff;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(214,180,119,.18), transparent 30%),
+    linear-gradient(115deg, #351333 0%, #4b172d 55%, #70243d 100%);
+
+  border: 0;
+  border-bottom: 3px solid #d6b477;
+  border-radius: 0;
+  box-shadow: 0 9px 25px rgba(53,19,51,.16);
+  box-sizing: border-box;
+  overflow: visible;
+}
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user {
+  display: flex !important;
+  align-items: center;
+  gap: 19px;
+  min-width: 0;
+  width: 100%;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user-avatar {
+  display: flex !important;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  color: #351333 !important;
+  background: #f5eaf0 !important;
+  border: 3px solid #d6b477;
+  border-radius: 50%;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user-avatar img {
+  display: block !important;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user-info {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user-info > * {
+  display: block;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-eyebrow {
+  color: #e8ca91 !important;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user-info h2 {
+  margin: 0;
+  color: #fff !important;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-reader-name {
+  color: #fff !important;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user-info > span:last-child {
+  color: #f0dfe8 !important;
+  font-size: 12px;
+}
+
+/* ReferÃªncia, data e estado */
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-record-data {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 11px;
+  min-width: 0;
+  width: 100%;
+  color: #fff !important;
+  text-align: right;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-record-data > * {
+  display: block;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-reference,
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-registration-date {
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-current-status {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 7px 14px;
+  color: #351333 !important;
+  background: #e8ca91 !important;
+  border: 1px solid #f2dba9;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: normal;
+}
+
+/* Mensagem de atualizaÃ§Ã£o */
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-refresh-status {
+  display: block !important;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 10px;
+  color: #eadde5 !important;
+  border-top: 1px solid rgba(255,255,255,.18);
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: right;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.circ-page.circ-modern > .circ-detail-heading {
+  margin-top: 0 !important;
+  margin-bottom: 22px !important;
+}
+@media (max-width: 760px) {
+  .circ-page.circ-modern > .circ-detail-hero-modern {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    min-height: 0;
+    padding: 24px 20px;
+  }
+
+  .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-record-data {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-refresh-status {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .circ-page.circ-modern > .circ-detail-hero-modern {
+    padding: 20px 15px;
+  }
+
+  .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user {
+    gap: 12px;
+  }
+
+  .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user-avatar {
+    flex-basis: 58px;
+    width: 58px;
+    height: 58px;
+    font-size: 21px;
+  }
+
+  .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-user-info h2 {
+    font-size: 17px;
+  }
+
+  .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-reader-name {
+    font-size: 13px;
+  }
+}
+body:has(.circ-page.circ-modern) .site-header {
+    background: linear-gradient(
+        110deg,
+        #351333 0%,
+        #4b172d 55%,
+        #70243d 100%
+    ) !important;
+
+    background-color: #351333 !important;
+    background-image: linear-gradient(
+        110deg,
+        #351333 0%,
+        #4b172d 55%,
+        #70243d 100%
+    ) !important;
+
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1200 !important;
+}
+
+body:has(.circ-page.circ-modern) #conteudo {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+.circ-page.circ-modern {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 0 45px !important;
+}
+
+.circ-page.circ-modern > .circ-detail-hero-modern {
+    position: relative !important;
+    top: 0 !important;
+
+    width: 100vw !important;
+    max-width: 100vw !important;
+
+    margin-top: 0 !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: 0 !important;
+
+    box-sizing: border-box !important;
+
+    padding: 112px max(22px, calc((100vw - 1180px) / 2)) 35px !important;
+
+    min-height: 290px !important;
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(214, 180, 119, .22) 0%,
+            transparent 35%
+        ),
+        linear-gradient(
+            115deg,
+            #351333 0%,
+            #4b172d 55%,
+            #70243d 100%
+        ) !important;
+
+    border: 0 !important;
+    border-bottom: 3px solid #d6b477 !important;
+    border-radius: 0 !important;
+
+    color: #fff !important;
+    z-index: 1 !important;
+}
+
+
+.circ-page.circ-modern > .circ-detail-hero-modern,
+.circ-page.circ-modern > .circ-detail-hero-modern * {
+    visibility: visible;
+    opacity: 1;
+}
+
+body:has(.circ-page.circ-modern) .site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1200 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+.circ-page.circ-modern > .circ-detail-heading {
+    margin-top: 0 !important;
+}
+
+@media (max-width: 760px) {
+    .circ-page.circ-modern > .circ-detail-hero-modern {
+        padding: 100px 16px 28px !important;
+        min-height: 0 !important;
+    }
+
+    .circ-page.circ-modern {
+        padding-bottom: 30px !important;
+    }
+}
+
+
+body:has(.circ-page.circ-modern) .circ-page.circ-modern {
+    padding-top: 0 !important;
+    margin-top: -25px !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-page.circ-modern > .circ-detail-hero-modern {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin: 0 0 0 calc(50% - 50vw) !important;
+    padding: 104px max(22px, calc((100vw - 1180px) / 2)) 40px !important;
+    box-sizing: border-box !important;
+    border-radius: 0 !important;
+    min-height: 340px !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header .nav-link,
+body:has(.circ-page.circ-modern) .site-header .nav-link *,
+body:has(.circ-page.circ-modern) .site-header .header-datetime,
+body:has(.circ-page.circ-modern) .site-header .header-datetime *,
+body:has(.circ-page.circ-modern) .site-header .header-actions,
+body:has(.circ-page.circ-modern) .site-header .header-actions *,
+body:has(.circ-page.circ-modern) .site-header .header-user-trigger,
+body:has(.circ-page.circ-modern) .site-header .header-user-trigger * {
+    color: #fff !important;
+}
+
+
+body:has(.circ-page.circ-modern) .site-header .header-notification-link,
+body:has(.circ-page.circ-modern) .site-header .header-notification-link i {
+    color: #fff !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header .header-user-avatar {
+    color: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Menu mobile */
+body:has(.circ-page.circ-modern) .site-header .menu-toggle,
+body:has(.circ-page.circ-modern) .site-header .menu-toggle i,
+body:has(.circ-page.circ-modern) .site-header .menu-toggle svg {
+    color: #fff !important;
+    stroke: #fff !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header .nav-link:hover,
+body:has(.circ-page.circ-modern) .site-header .header-notification-link:hover,
+body:has(.circ-page.circ-modern) .site-header .header-user-trigger:hover,
+body:has(.circ-page.circ-modern) .site-header .menu-toggle:hover {
+    color: #fff !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header .nav-dropdown-menu {
+    background: #351333 !important;
+    border: 0 !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,.22) !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header .nav-dropdown-menu a,
+body:has(.circ-page.circ-modern) .site-header .nav-dropdown-menu a span,
+body:has(.circ-page.circ-modern) .site-header .nav-dropdown-menu a i {
+    color: #fff !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header .nav-dropdown-menu a:hover,
+body:has(.circ-page.circ-modern) .site-header .nav-dropdown-menu a:focus {
+    color: #fff !important;
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+
+body:has(.circ-page.circ-modern) .site-header .nav-link.active {
+    color: #fff !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+
+body:has(.circ-page.circ-modern) .site-header {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+
+body:has(.circ-page.circ-modern) .site-header .brand-text strong {
+    color: #fff !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header .brand-institution {
+    color: #bdb8bd !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header .nav-link,
+body:has(.circ-page.circ-modern) .site-header .nav-link i,
+body:has(.circ-page.circ-modern) .site-header .nav-link span,
+body:has(.circ-page.circ-modern) .site-header .header-datetime,
+body:has(.circ-page.circ-modern) .site-header .header-user-trigger,
+body:has(.circ-page.circ-modern) .site-header .header-user-trigger > *,
+body:has(.circ-page.circ-modern) .site-header .header-notification-link,
+body:has(.circ-page.circ-modern) .site-header .header-notification-link i,
+body:has(.circ-page.circ-modern) .site-header .menu-toggle,
+body:has(.circ-page.circ-modern) .site-header .menu-toggle i {
+    color: #fff !important;
+}
+
+
+body:has(.circ-page.circ-modern) .site-header .nav-link,
+body:has(.circ-page.circ-modern) .site-header .header-notification-link,
+body:has(.circ-page.circ-modern) .site-header .header-user-trigger,
+body:has(.circ-page.circ-modern) .site-header .menu-toggle {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header .nav-link:hover,
+body:has(.circ-page.circ-modern) .site-header .header-notification-link:hover,
+body:has(.circ-page.circ-modern) .site-header .header-user-trigger:hover,
+body:has(.circ-page.circ-modern) .site-header .menu-toggle:hover {
+    color: #fff !important;
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown {
+    background: #fff !important;
+    background-color: #fff !important;
+    color: #351333 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown a,
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown a span,
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown a strong,
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown a small,
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown a i,
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown .dropdown-section-label,
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown .header-logout-button,
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown .header-logout-button span,
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown .header-logout-button i {
+    color: #351333 !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown a:hover,
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown a:focus-visible,
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown .header-logout-button:hover {
+    color: #70243d !important;
+    background: #f8f1f4 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown a:hover i,
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown a:focus-visible i {
+    color: #70243d !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown .header-logout-button {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header .header-user-dropdown .header-user-divider {
+    border-color: rgba(53, 19, 51, .12) !important;
+}
+
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-reference,
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-registration-date,
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-current-status {
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-status {
+    box-shadow: none !important;
+}
+
+
+body:has(.circ-page.circ-modern) .site-header {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* FIM DOS AJUSTES */
+
+
+/* =========================================================
+   REFINAMENTO — REFERÊNCIA E DATA DO REGISTO
+   ========================================================= */
+
+body:has(.circ-page.circ-modern) .circ-loan-record-data {
+    padding-left: clamp(18px, 3.5vw, 52px) !important;
+    box-sizing: border-box;
+}
+
+body:has(.circ-page.circ-modern) .circ-loan-reference,
+body:has(.circ-page.circ-modern) .circ-loan-registration-date {
+    color: #fff !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    text-align: left;
+}
+
+body:has(.circ-page.circ-modern) .circ-loan-reference span,
+body:has(.circ-page.circ-modern) .circ-loan-reference strong,
+body:has(.circ-page.circ-modern) .circ-loan-registration-date span,
+body:has(.circ-page.circ-modern) .circ-loan-registration-date strong {
+    color: #fff !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-loan-reference span,
+body:has(.circ-page.circ-modern) .circ-loan-registration-date span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 600;
+}
+
+body:has(.circ-page.circ-modern) .circ-loan-reference span i,
+body:has(.circ-page.circ-modern) .circ-loan-registration-date span i {
+    color: #d6b477 !important;
+    font-size: 1.05rem;
+}
+
+body:has(.circ-page.circ-modern) .circ-loan-reference strong,
+body:has(.circ-page.circ-modern) .circ-loan-registration-date strong {
+    display: block;
+    margin-top: 6px;
+    font-weight: 700;
+}
+
+@media (max-width: 576px) {
+    body:has(.circ-page.circ-modern) .circ-loan-record-data {
+        padding-left: 14px !important;
+    }
+}
+
+/* =========================================================
+   ISPM — DETALHE DO EMPRÉSTIMO: REFINAMENTO FINAL
+   ========================================================= */
+
+/* Referência e data: alinhamento e cartões compactos */
+body:has(.circ-page.circ-modern) .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-record-data {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(180px, 1fr)) !important;
+    width: min(100%, 560px) !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    padding: 0 !important;
+    gap: 12px !important;
+    align-items: stretch !important;
+    justify-content: end !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-reference,
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-registration-date {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    padding: 13px 16px !important;
+    color: #fff !important;
+    background: rgba(255,255,255,.09) !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    text-align: left !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-reference span,
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-registration-date span {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    color: #fff !important;
+    font-size: .76rem !important;
+    font-weight: 650 !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-reference strong,
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-registration-date strong {
+    display: block !important;
+    margin-top: 7px !important;
+    color: #fff !important;
+    font-size: .91rem !important;
+    font-weight: 800 !important;
+    overflow-wrap: anywhere !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-reference i,
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-registration-date i {
+    color: #e3c17e !important;
+    font-size: 1.1rem !important;
+}
+
+/* Quatro cartões principais */
+body:has(.circ-page.circ-modern) .circ-page.circ-modern .circ-detail-main {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-page.circ-modern .circ-detail-main .circ-panel.circ-info-panel {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin-bottom: 22px !important;
+    padding: clamp(18px, 2.5vw, 28px) !important;
+    color: #35232c !important;
+    background: #fff !important;
+    border: 1px solid rgba(75,23,45,.12) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 26px rgba(53,19,51,.07) !important;
+    box-sizing: border-box !important;
+}
+
+/* Cabeçalho dos cartões */
+body:has(.circ-page.circ-modern) .circ-detail-main .circ-panel-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+    margin-bottom: 20px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1px solid rgba(112,36,61,.13) !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-main .circ-panel-header h2 {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 0 5px !important;
+    color: #351333 !important;
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-main .circ-panel-header h2 i {
+    color: #9a526b !important;
+    font-size: 1.15rem !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-main .circ-panel-header p {
+    margin: 0 !important;
+    color: #81717a !important;
+    font-size: .82rem !important;
+    line-height: 1.5 !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-main .circ-section-number {
+    flex: 0 0 34px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    color: #fff !important;
+    background: #70243d !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    font-size: .76rem !important;
+    font-weight: 800 !important;
+}
+
+/* Grelha dos dados */
+body:has(.circ-page.circ-modern) .circ-detail-main .circ-info-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-main .circ-info-item {
+    min-width: 0 !important;
+    padding: 13px 15px !important;
+    background: #faf7f8 !important;
+    border: 1px solid rgba(112,36,61,.09) !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-main .circ-info-item > span {
+    display: flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    margin-bottom: 7px !important;
+    color: #806b76 !important;
+    font-size: .76rem !important;
+    font-weight: 650 !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-main .circ-info-item > span i {
+    color: #9a526b !important;
+    font-size: .95rem !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-main .circ-info-item > strong {
+    display: block !important;
+    color: #351333 !important;
+    font-size: .91rem !important;
+    font-weight: 750 !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Livro e exemplar */
+body:has(.circ-page.circ-modern) .circ-detail-main .circ-book-detail {
+    padding: 16px !important;
+    background: #faf7f8 !important;
+    border: 1px solid rgba(112,36,61,.10) !important;
+    border-radius: 12px !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-main .circ-book-detail-icon {
+    color: #70243d !important;
+}
+
+/* Resumo da multa */
+body:has(.circ-page.circ-modern) .circ-detail-main .circ-fine-summary {
+    border-radius: 12px !important;
+}
+
+/* Adaptação a ecrãs pequenos */
+@media (max-width: 760px) {
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-record-data {
+        width: 100% !important;
+        margin: 0 !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main .circ-panel.circ-info-panel {
+        padding: 17px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-record-data,
+    body:has(.circ-page.circ-modern) .circ-detail-main .circ-info-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main .circ-panel-header h2 {
+        font-size: .96rem !important;
+    }
+}
+
+/* FIM — REFINAMENTO FINAL */
+
+/* ==========================================================
+   ISPM — ALINHAMENTO DA SESSÃO ABAIXO DA HERO
+   A hero não é alterada por este bloco.
+   ========================================================== */
+
+body:has(.circ-page.circ-modern) .circ-page.circ-modern > :not(.circ-detail-hero-modern) {
+    width: min(1180px, calc(100% - 48px));
+    max-width: 1180px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box;
+}
+
+/* Organização dos cartões e da barra lateral */
+body:has(.circ-page.circ-modern) .circ-detail-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    align-items: start;
+    gap: 24px;
+    width: 100%;
+    max-width: 1180px;
+    margin: 30px auto 60px !important;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Coluna principal */
+body:has(.circ-page.circ-modern) .circ-detail-main {
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+}
+
+/* Cartões de informação */
+body:has(.circ-page.circ-modern) .circ-detail-main > .circ-panel {
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 22px !important;
+    box-sizing: border-box;
+}
+
+/* Barra lateral */
+body:has(.circ-page.circ-modern) .circ-detail-sidebar {
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+}
+
+/* Grelha dos dados dentro dos cartões */
+body:has(.circ-page.circ-modern) .circ-detail-main .circ-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+    body:has(.circ-page.circ-modern) .circ-detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+/* Telemóveis */
+@media (max-width: 600px) {
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern > :not(.circ-detail-hero-modern) {
+        width: calc(100% - 28px);
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-layout {
+        margin-top: 22px !important;
+        margin-bottom: 35px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main .circ-info-grid,
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-reference,
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-registration-date {
+    transform: translateY(32px) !important;
+}
+
+
+body:has(.circ-page.circ-modern)
+.circ-page.circ-modern > .circ-detail-heading .circ-eyebrow {
+    transform: translateY(8px) !important;
+}
+
+/* Separar a área do estado dos cartões de referência e data */
+body:has(.circ-page.circ-modern)
+.circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-record-data {
+    row-gap: 38px !important;
+}
+
+/* Retirar fundo, borda e sombra apenas do estado Devolvido */
+body:has(.circ-page.circ-modern)
+.circ-detail-hero-modern .circ-status-returned-plain {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Manter o texto e o ícone brancos */
+body:has(.circ-page.circ-modern)
+.circ-detail-hero-modern .circ-status-returned-plain,
+body:has(.circ-page.circ-modern)
+.circ-detail-hero-modern .circ-status-returned-plain i {
+    color: #ffffff !important;
+}
+
+/* FIM — AJUSTES DO DETALHE DO EMPRÉSTIMO */
+
+/* ==========================================================
+   ISPM-NAVBAR-DETALHE-INTERACAO-LIMPA-20261224
+   Replica o comportamento visual da navbar da lista
+   Exclusivo da página de detalhes do empréstimo
+   ========================================================== */
+
+/* Remove sombras, bordas e contornos */
+body:has(.circ-page.circ-modern) .site-header a,
+body:has(.circ-page.circ-modern) .site-header button,
+body:has(.circ-page.circ-modern) .site-header .nav-link,
+body:has(.circ-page.circ-modern) .site-header .header-user-trigger,
+body:has(.circ-page.circ-modern) .site-header .header-notification-link,
+body:has(.circ-page.circ-modern) .site-header .menu-toggle {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    outline: none !important;
+    border-color: transparent !important;
+}
+
+/* Estados de passagem do cursor, foco e clique */
+body:has(.circ-page.circ-modern) .site-header a:hover,
+body:has(.circ-page.circ-modern) .site-header a:focus,
+body:has(.circ-page.circ-modern) .site-header a:focus-visible,
+body:has(.circ-page.circ-modern) .site-header a:active,
+body:has(.circ-page.circ-modern) .site-header button:hover,
+body:has(.circ-page.circ-modern) .site-header button:focus,
+body:has(.circ-page.circ-modern) .site-header button:focus-visible,
+body:has(.circ-page.circ-modern) .site-header button:active,
+body:has(.circ-page.circ-modern) .site-header .nav-link:hover,
+body:has(.circ-page.circ-modern) .site-header .header-user-trigger:hover,
+body:has(.circ-page.circ-modern) .site-header .header-notification-link:hover,
+body:has(.circ-page.circ-modern) .site-header .menu-toggle:hover {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    outline: none !important;
+    border-color: transparent !important;
+    filter: none !important;
+}
+
+/* Ícones e textos internos */
+body:has(.circ-page.circ-modern) .site-header a i,
+body:has(.circ-page.circ-modern) .site-header a span,
+body:has(.circ-page.circ-modern) .site-header button i,
+body:has(.circ-page.circ-modern) .site-header button span,
+body:has(.circ-page.circ-modern) .site-header .nav-link i,
+body:has(.circ-page.circ-modern) .site-header .nav-link span {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    outline: none !important;
+    border: 0 !important;
+}
+
+/* Links principais e menus */
+body:has(.circ-page.circ-modern) .site-header .nav-link,
+body:has(.circ-page.circ-modern) .site-header .nav-dropdown-trigger,
+body:has(.circ-page.circ-modern) .site-header .nav-link:hover,
+body:has(.circ-page.circ-modern) .site-header .nav-link:focus,
+body:has(.circ-page.circ-modern) .site-header .nav-link:active,
+body:has(.circ-page.circ-modern) .site-header .nav-link.active,
+body:has(.circ-page.circ-modern) .site-header .nav-dropdown-trigger:hover,
+body:has(.circ-page.circ-modern) .site-header .nav-dropdown-trigger:focus,
+body:has(.circ-page.circ-modern) .site-header .nav-dropdown-trigger:active,
+body:has(.circ-page.circ-modern) .site-header .nav-dropdown-trigger.active {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border: 0 !important;
+    outline: none !important;
+    filter: none !important;
+}
+
+/* Ícones, textos e setas dos menus */
+body:has(.circ-page.circ-modern) .site-header .nav-link i,
+body:has(.circ-page.circ-modern) .site-header .nav-link span,
+body:has(.circ-page.circ-modern) .site-header .nav-dropdown-trigger i,
+body:has(.circ-page.circ-modern) .site-header .nav-dropdown-trigger span {
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border: 0 !important;
+    outline: none !important;
+    filter: none !important;
+}
+
+/* Notificações, avatar e menu mobile */
+body:has(.circ-page.circ-modern) .site-header .header-notification-link,
+body:has(.circ-page.circ-modern) .site-header .header-user-trigger,
+body:has(.circ-page.circ-modern) .site-header .menu-toggle,
+body:has(.circ-page.circ-modern) .site-header .header-notification-link:hover,
+body:has(.circ-page.circ-modern) .site-header .header-user-trigger:hover,
+body:has(.circ-page.circ-modern) .site-header .menu-toggle:hover,
+body:has(.circ-page.circ-modern) .site-header .header-notification-link:focus,
+body:has(.circ-page.circ-modern) .site-header .header-user-trigger:focus,
+body:has(.circ-page.circ-modern) .site-header .menu-toggle:focus,
+body:has(.circ-page.circ-modern) .site-header .header-notification-link:active,
+body:has(.circ-page.circ-modern) .site-header .header-user-trigger:active,
+body:has(.circ-page.circ-modern) .site-header .menu-toggle:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    outline: none !important;
+    filter: none !important;
+}
+
+/* Remove efeitos dos elementos internos */
+body:has(.circ-page.circ-modern) .site-header .header-notification-link *,
+body:has(.circ-page.circ-modern) .site-header .header-user-trigger *,
+body:has(.circ-page.circ-modern) .site-header .menu-toggle * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+/* Preserva a cor branca dos links */
+body:has(.circ-page.circ-modern) .site-header .nav-link,
+body:has(.circ-page.circ-modern) .site-header .nav-link i,
+body:has(.circ-page.circ-modern) .site-header .nav-link span,
+body:has(.circ-page.circ-modern) .site-header .nav-dropdown-trigger {
+    color: #ffffff !important;
+}
+
+/* FIM — NAVBAR DETALHES DO EMPRÉSTIMO */
+
+/* ==========================================================
+   ISPM-SERVICOS-SUBMENU-BRANCO-20261224
+   Submenu Serviços com visual branco, como o avatar
+   ========================================================== */
+
+body:has(.circ-page.circ-modern)
+.site-header details.nav-dropdown--services > .nav-dropdown-menu {
+    background: #fff !important;
+    background-color: #fff !important;
+    border: 1px solid rgba(53, 19, 51, .10) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .12) !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header details.nav-dropdown--services > .nav-dropdown-menu a,
+body:has(.circ-page.circ-modern)
+.site-header details.nav-dropdown--services > .nav-dropdown-menu a span,
+body:has(.circ-page.circ-modern)
+.site-header details.nav-dropdown--services > .nav-dropdown-menu a i {
+    color: #351333 !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header details.nav-dropdown--services > .nav-dropdown-menu a:hover,
+body:has(.circ-page.circ-modern)
+.site-header details.nav-dropdown--services > .nav-dropdown-menu a:focus {
+    color: #70243d !important;
+    background: #f8f1f4 !important;
+    outline: none !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header details.nav-dropdown--services > .nav-dropdown-menu a:hover i,
+body:has(.circ-page.circ-modern)
+.site-header details.nav-dropdown--services > .nav-dropdown-menu a:focus i {
+    color: #70243d !important;
+}
+
+
+/* ==========================================================
+   ISPM-NOTIFICACOES-PAINEL-BRANCO-DETALHES-20261224
+   Painel de notificações exclusivo dos detalhes de empréstimo
+   ========================================================== */
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-popover {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #351333 !important;
+    border: 1px solid rgba(53, 19, 51, .12) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, .16) !important;
+}
+
+/* Cabeçalho */
+body:has(.circ-page.circ-modern)
+.site-header .notifications-popover-header {
+    background: #ffffff !important;
+    border-bottom: 1px solid rgba(53, 19, 51, .10) !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-popover-header h3 {
+    color: #351333 !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-popover-header p {
+    color: #786b76 !important;
+}
+
+/* Botão de fechar */
+body:has(.circ-page.circ-modern)
+.site-header .notifications-popover .notifications-close {
+    color: #70243d !important;
+    background: #f8f1f4 !important;
+    background-color: #f8f1f4 !important;
+    border: 1px solid rgba(112, 36, 61, .12) !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-popover .notifications-close i {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+    opacity: 1 !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-popover .notifications-close:hover {
+    color: #ffffff !important;
+    background: #70243d !important;
+    background-color: #70243d !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-popover .notifications-close:hover i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Barra de ferramentas */
+body:has(.circ-page.circ-modern)
+.site-header .notifications-toolbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid rgba(53, 19, 51, .08) !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-toolbar-label {
+    color: #70243d !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-mark-all {
+    color: #70243d !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-mark-all span,
+body:has(.circ-page.circ-modern)
+.site-header .notifications-mark-all i {
+    color: #70243d !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-mark-all:hover {
+    color: #351333 !important;
+    background: #f8f1f4 !important;
+}
+
+/* Lista e cartões */
+body:has(.circ-page.circ-modern)
+.site-header .notifications-list {
+    background: #ffffff !important;
+    color: #351333 !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notification-card {
+    position: relative;
+    background: #ffffff !important;
+    color: #351333 !important;
+    border-bottom: 1px solid rgba(53, 19, 51, .09) !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notification-card.is-unread {
+    background: #fbf6f8 !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notification-card-link {
+    color: #351333 !important;
+    background: transparent !important;
+    text-decoration: none !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notification-card-link:hover {
+    background: #f8f1f4 !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notification-card-title {
+    color: #351333 !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notification-card-message {
+    color: #685b66 !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notification-card-date,
+body:has(.circ-page.circ-modern)
+.site-header .notification-card-date span,
+body:has(.circ-page.circ-modern)
+.site-header .notification-card-date i {
+    color: #897c87 !important;
+}
+
+/* Ícones */
+body:has(.circ-page.circ-modern)
+.site-header .notification-card-icon {
+    opacity: 1 !important;
+    background: #f8f1f4 !important;
+    color: #70243d !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notification-card-icon i {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+    opacity: 1 !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notification-unread-indicator {
+    background: #b85b78 !important;
+    opacity: 1 !important;
+}
+
+/* Marcar notificação individual como lida */
+body:has(.circ-page.circ-modern)
+.site-header .notification-mark-button {
+    color: #70243d !important;
+    background: #f8f1f4 !important;
+    border: 1px solid rgba(112, 36, 61, .12) !important;
+    opacity: 1 !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notification-mark-button i {
+    color: #70243d !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notification-mark-button:hover {
+    color: #ffffff !important;
+    background: #70243d !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notification-mark-button:hover i {
+    color: #ffffff !important;
+}
+
+/* Estado vazio */
+body:has(.circ-page.circ-modern)
+.site-header .notifications-empty {
+    background: #ffffff !important;
+    color: #351333 !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-empty strong {
+    color: #351333 !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-empty p {
+    color: #786b76 !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-empty-icon {
+    color: #70243d !important;
+    background: #f8f1f4 !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-empty-icon i {
+    color: #70243d !important;
+}
+
+/* Rodapé */
+body:has(.circ-page.circ-modern)
+.site-header .notifications-popover-footer {
+    background: #ffffff !important;
+    border-top: 1px solid rgba(53, 19, 51, .10) !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-popover-footer a,
+body:has(.circ-page.circ-modern)
+.site-header .notifications-popover-footer a span,
+body:has(.circ-page.circ-modern)
+.site-header .notifications-popover-footer a i {
+    color: #70243d !important;
+    background: transparent !important;
+}
+
+body:has(.circ-page.circ-modern)
+.site-header .notifications-popover-footer a:hover {
+    color: #351333 !important;
+    background: #f8f1f4 !important;
+}
+
+/* Corrigir herança de texto branco dentro do painel */
+body:has(.circ-page.circ-modern)
+.site-header .notifications-popover * {
+    -webkit-text-fill-color: currentColor;
+}
+/* ISPM-DETALHE-EMPRESTIMO-MOBILE-180-20261228 */
+
+/* Ajustes exclusivos da página de detalhes */
+body:has(.circ-page.circ-modern) .circ-page.circ-modern,
+body:has(.circ-page.circ-modern) .circ-page.circ-modern * {
+    box-sizing: border-box;
+}
+
+body:has(.circ-page.circ-modern) .circ-page.circ-modern {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+}
+
+body:has(.circ-page.circ-modern) .circ-page.circ-modern
+:is(.circ-detail-hero-modern, .circ-detail-layout, .circ-detail-main,
+    .circ-detail-sidebar, .circ-panel, .circ-action-panel,
+    .circ-reference-panel, .circ-fine-panel) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+body:has(.circ-page.circ-modern) .circ-page.circ-modern
+:is(h1, h2, h3, p, span, strong, small, a, label, div) {
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+body:has(.circ-page.circ-modern) .circ-page.circ-modern
+:is(img, svg, input, select, textarea, button) {
+    max-width: 100%;
+}
+
+@media (max-width: 760px) {
+    body:has(.circ-page.circ-modern) .circ-detail-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        display: grid;
+        gap: 16px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main,
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        padding: 24px 18px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-loan-user {
+        flex-wrap: wrap;
+        min-width: 0;
+        gap: 12px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-loan-user-info,
+    body:has(.circ-page.circ-modern) .circ-loan-record-data {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-loan-record-data {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-heading {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-heading h1 {
+        max-width: 100%;
+        font-size: clamp(1.35rem, 4vw, 2rem);
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-grid,
+    body:has(.circ-page.circ-modern) .circ-fine-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel {
+        padding: 18px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-fine-summary,
+    body:has(.circ-page.circ-modern) .circ-fine-main {
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        padding: 20px 14px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel,
+    body:has(.circ-page.circ-modern) .circ-action-panel,
+    body:has(.circ-page.circ-modern) .circ-reference-panel,
+    body:has(.circ-page.circ-modern) .circ-fine-panel {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-grid,
+    body:has(.circ-page.circ-modern) .circ-fine-info-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail {
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-fine-actions,
+    body:has(.circ-page.circ-modern) .circ-payment-help {
+        flex-wrap: wrap;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern
+    :is(.circ-btn, button, input[type="submit"]) {
+        max-width: 100%;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 380px) {
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        padding: 16px 10px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern {
+        font-size: 14px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel,
+    body:has(.circ-page.circ-modern) .circ-action-panel,
+    body:has(.circ-page.circ-modern) .circ-reference-panel,
+    body:has(.circ-page.circ-modern) .circ-fine-panel {
+        padding: 11px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-loan-user-avatar {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-heading h1 {
+        font-size: 1.25rem;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-btn,
+    body:has(.circ-page.circ-modern) .circ-btn-block {
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+        padding: 9px 10px;
+        font-size: 13px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-loan-refresh-status {
+        max-width: 100%;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 240px) {
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        padding: 12px 7px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-layout {
+        gap: 9px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel,
+    body:has(.circ-page.circ-modern) .circ-action-panel,
+    body:has(.circ-page.circ-modern) .circ-reference-panel,
+    body:has(.circ-page.circ-modern) .circ-fine-panel {
+        padding: 8px;
+        border-radius: 9px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-loan-user {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-loan-record-data {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-heading {
+        gap: 7px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-heading h1 {
+        font-size: 1.05rem;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-btn,
+    body:has(.circ-page.circ-modern) .circ-btn-block {
+        padding: 8px 6px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 180px) {
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern {
+        width: 100%;
+        min-width: 0;
+        padding-left: 0;
+        padding-right: 0;
+        font-size: 12px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        padding: 9px 5px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-layout {
+        gap: 7px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel,
+    body:has(.circ-page.circ-modern) .circ-action-panel,
+    body:has(.circ-page.circ-modern) .circ-reference-panel,
+    body:has(.circ-page.circ-modern) .circ-fine-panel {
+        padding: 7px 5px;
+        border-radius: 7px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-loan-user {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-loan-user-avatar {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-heading {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-heading h1 {
+        font-size: 0.95rem;
+        line-height: 1.25;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-grid,
+    body:has(.circ-page.circ-modern) .circ-fine-info-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item {
+        min-width: 0;
+        padding: 7px 5px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header {
+        gap: 5px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-section-number {
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        font-size: 11px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-btn,
+    body:has(.circ-page.circ-modern) .circ-btn-block,
+    body:has(.circ-page.circ-modern) .circ-back-link {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+        align-items: center;
+        padding: 7px 4px;
+        font-size: 11px;
+        line-height: 1.3;
+        white-space: normal;
+        text-align: center;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern
+    :is(input, select, textarea) {
+        width: 100%;
+        min-width: 0;
+        font-size: 11px;
+        padding: 6px 4px;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern
+    :is(i, .bi) {
+        font-size: 0.9em;
+    }
+}
+
+/* ISPM-MOBILE-ESTRUTURA-DETALHE-20261228 */
+
+/* Corrigir deslocamentos indevidos na hero */
+@media (max-width: 760px) {
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern
+    .circ-loan-reference,
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern
+    .circ-loan-registration-date {
+        transform: none !important;
+    }
+
+    /* Estrutura principal: conteúdo primeiro, acções depois */
+    body:has(.circ-page.circ-modern) .circ-detail-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 16px !important;
+        width: calc(100% - 28px) !important;
+        max-width: 100% !important;
+        margin: 20px auto 35px !important;
+        padding: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main {
+        order: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 14px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar {
+        order: 2 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 14px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main > .circ-panel,
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar > .circ-panel {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 16px !important;
+    }
+
+    /* Hero */
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern
+    > .circ-detail-hero-modern {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 20px 16px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 12px !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info {
+        flex: 1 1 180px !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        width: 100% !important;
+        gap: 10px !important;
+        margin: 14px 0 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern
+    .circ-loan-record-data > * {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        transform: none !important;
+    }
+
+    /* Cabeçalho da página */
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern
+    > .circ-detail-heading {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+        width: calc(100% - 28px) !important;
+        max-width: 100% !important;
+        margin: 20px auto 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-heading .circ-heading-content {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-heading h1 {
+        font-size: clamp(1.25rem, 5vw, 1.7rem) !important;
+        line-height: 1.3 !important;
+    }
+
+    /* Cartões e informação */
+    body:has(.circ-page.circ-modern) .circ-detail-main .circ-info-grid,
+    body:has(.circ-page.circ-modern) .circ-detail-main .circ-fine-info-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        width: 100% !important;
+        gap: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail {
+        display: flex !important;
+        align-items: flex-start !important;
+        min-width: 0 !important;
+        gap: 12px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail > div {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-fine-summary {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-fine-main,
+    body:has(.circ-page.circ-modern) .circ-fine-status {
+        min-width: 0 !important;
+    }
+
+    /* Acções e formulários */
+    body:has(.circ-page.circ-modern) .circ-action-panel form {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-action-panel .circ-btn,
+    body:has(.circ-page.circ-modern) .circ-fine-actions .circ-btn {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        white-space: normal !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+}
+
+/* Telemóveis estreitos */
+@media (max-width: 480px) {
+    body:has(.circ-page.circ-modern) .circ-detail-layout,
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern
+    > .circ-detail-heading {
+        width: calc(100% - 20px) !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main .circ-info-grid,
+    body:has(.circ-page.circ-modern) .circ-detail-main .circ-fine-info-grid,
+    body:has(.circ-page.circ-modern) .circ-fine-summary,
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern
+    .circ-loan-record-data {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main > .circ-panel,
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar > .circ-panel {
+        padding: 13px !important;
+        border-radius: 12px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header {
+        align-items: flex-start !important;
+        gap: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header > div {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail {
+        padding: 11px !important;
+    }
+}
+
+/* Ecrãs muito estreitos */
+@media (max-width: 320px) {
+    body:has(.circ-page.circ-modern) .circ-detail-layout,
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern
+    > .circ-detail-heading {
+        width: calc(100% - 14px) !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern
+    > .circ-detail-hero-modern {
+        padding: 12px 8px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main > .circ-panel,
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar > .circ-panel {
+        padding: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-loan-user {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-heading h1 {
+        font-size: 1.1rem !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header h2 {
+        font-size: 13px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item {
+        padding: 9px !important;
+    }
+}
+
+@media (max-width: 220px) {
+    body:has(.circ-page.circ-modern) .circ-detail-layout,
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern
+    > .circ-detail-heading {
+        width: calc(100% - 8px) !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern
+    > .circ-detail-hero-modern {
+        padding: 9px 5px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main > .circ-panel,
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar > .circ-panel {
+        padding: 7px 5px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-heading h1 {
+        font-size: 14px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header h2 {
+        font-size: 12px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item {
+        padding: 6px 5px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item strong {
+        font-size: 11px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-btn,
+    body:has(.circ-page.circ-modern) .circ-back-link {
+        padding: 7px 4px !important;
+        font-size: 10px !important;
+    }
+}
+
+/* ISPM-HERO-REORGANIZADA-20261228 */
+
+/* Hero: estrutura compacta e alinhada */
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 440px) !important;
+    grid-template-areas:
+        "reader data"
+        "refresh refresh" !important;
+    align-items: center !important;
+    gap: 20px 28px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 30px clamp(20px, 4vw, 52px) !important;
+    box-sizing: border-box !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user {
+    grid-area: reader !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-avatar {
+    flex: 0 0 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info h2 {
+    margin: 3px 0 5px !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data {
+    grid-area: data !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 9px !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 12px 13px !important;
+    border: 1px solid rgba(255,255,255,.17) !important;
+    border-radius: 11px !important;
+    background: rgba(255,255,255,.08) !important;
+    box-shadow: none !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * > span:first-child {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    color: rgba(255,255,255,.82) !important;
+    font-size: .74rem !important;
+    line-height: 1.35 !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * > span:first-child i {
+    color: #d6b477 !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data strong {
+    display: block !important;
+    margin-top: 6px !important;
+    color: #fff !important;
+    font-size: .88rem !important;
+    line-height: 1.35 !important;
+    overflow-wrap: anywhere !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-current-status {
+    grid-column: 1 / -1 !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-current-status > .circ-status {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    max-width: 100% !important;
+    margin-top: 7px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-refresh-status {
+    grid-area: refresh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    text-align: right !important;
+    font-size: .72rem !important;
+    line-height: 1.4 !important;
+}
+
+/* Tablets e telemóveis */
+@media (max-width: 760px) {
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-areas:
+            "reader"
+            "data"
+            "refresh" !important;
+        gap: 17px !important;
+        padding: 22px 16px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-current-status {
+        grid-column: 1 / -1 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-refresh-status {
+        text-align: left !important;
+    }
+}
+
+@media (max-width: 480px) {
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        gap: 13px !important;
+        padding: 17px 12px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 7px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * {
+        padding: 10px 11px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-avatar {
+        flex-basis: 46px !important;
+        width: 46px !important;
+        height: 46px !important;
+    }
+}
+
+@media (max-width: 240px) {
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        gap: 10px !important;
+        padding: 11px 7px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user {
+        align-items: flex-start !important;
+        gap: 7px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-avatar {
+        flex-basis: 32px !important;
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * {
+        padding: 8px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * > span:first-child {
+        font-size: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data strong {
+        font-size: 11px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-refresh-status {
+        font-size: 9px !important;
+    }
+}
+
+@media (max-width: 180px) {
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        padding: 8px 5px !important;
+        gap: 8px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info h2 {
+        font-size: 12px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info strong,
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info > span {
+        font-size: 9px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * {
+        padding: 6px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data strong {
+        font-size: 10px !important;
+    }
+}
+
+/* ISPM-DETALHE-MOBILE-PRO-20261228 */
+
+/* Base: impedir que os conteúdos ultrapassem a página */
+body:has(.circ-page.circ-modern) .circ-page.circ-modern,
+body:has(.circ-page.circ-modern) .circ-page.circ-modern * {
+    box-sizing: border-box;
+}
+
+body:has(.circ-page.circ-modern) .circ-page.circ-modern {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-layout,
+body:has(.circ-page.circ-modern) .circ-detail-main,
+body:has(.circ-page.circ-modern) .circ-detail-sidebar,
+body:has(.circ-page.circ-modern) .circ-panel,
+body:has(.circ-page.circ-modern) .circ-panel-header,
+body:has(.circ-page.circ-modern) .circ-info-grid,
+body:has(.circ-page.circ-modern) .circ-info-item {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-page.circ-modern
+:is(p, span, strong, small, label, h1, h2, h3, h4, a) {
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* HERO: ocupar a largura disponível e adaptar toda a informação */
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+@media (max-width: 760px) {
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-areas:
+            "reader"
+            "data"
+            "refresh" !important;
+        align-items: stretch !important;
+        gap: 14px !important;
+        padding: 20px 15px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user {
+        grid-area: reader !important;
+        display: flex !important;
+        align-items: center !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 12px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data {
+        grid-area: data !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 8px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-current-status {
+        grid-column: 1 / -1 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-refresh-status {
+        grid-area: refresh !important;
+        text-align: left !important;
+    }
+}
+
+/* Secções: estrutura, cartões e cabeçalhos */
+@media (max-width: 760px) {
+    body:has(.circ-page.circ-modern) .circ-detail-layout {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 16px !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main,
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 13px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main > .circ-panel,
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar > .circ-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 17px !important;
+        border-radius: 13px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header {
+        display: flex !important;
+        align-items: flex-start !important;
+        flex-wrap: wrap !important;
+        gap: 9px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header > div {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header h2 {
+        max-width: 100% !important;
+        font-size: clamp(15px, 3vw, 19px) !important;
+        line-height: 1.3 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header p {
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-grid,
+    body:has(.circ-page.circ-modern) .circ-fine-info-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 9px !important;
+        width: 100% !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 11px !important;
+        border-radius: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item label,
+    body:has(.circ-page.circ-modern) .circ-info-item .circ-info-label,
+    body:has(.circ-page.circ-modern) .circ-info-item > span {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 5px !important;
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item strong {
+        display: block !important;
+        max-width: 100% !important;
+        font-size: 13px !important;
+        line-height: 1.45 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item p {
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 13px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail > div {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail h3,
+    body:has(.circ-page.circ-modern) .circ-book-detail h4 {
+        font-size: 14px !important;
+        line-height: 1.4 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail p {
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail-icon {
+        flex: 0 0 38px !important;
+        width: 38px !important;
+        height: 38px !important;
+        display: grid !important;
+        place-items: center !important;
+        font-size: 17px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-fine-summary {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-fine-main,
+    body:has(.circ-page.circ-modern) .circ-fine-status {
+        min-width: 0 !important;
+        width: 100% !important;
+        padding: 12px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-fine-main strong,
+    body:has(.circ-page.circ-modern) .circ-fine-status strong {
+        font-size: 15px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-fine-paid-notice,
+    body:has(.circ-page.circ-modern) .circ-payment-notice,
+    body:has(.circ-page.circ-modern) .circ-payment-help,
+    body:has(.circ-page.circ-modern) .circ-action-notice,
+    body:has(.circ-page.circ-modern) .circ-no-fine-box {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 11px !important;
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-fine-actions,
+    body:has(.circ-page.circ-modern) .circ-payment-help {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-action-panel form {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-action-panel input,
+    body:has(.circ-page.circ-modern) .circ-action-panel select,
+    body:has(.circ-page.circ-modern) .circ-action-panel textarea {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        font-size: 13px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-action-panel .circ-btn,
+    body:has(.circ-page.circ-modern) .circ-fine-actions .circ-btn,
+    body:has(.circ-page.circ-modern) .circ-payment-help .circ-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        gap: 7px !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        min-height: 38px !important;
+        padding: 9px 13px !important;
+        font-size: 12px !important;
+        line-height: 1.35 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-btn i,
+    body:has(.circ-page.circ-modern) .circ-panel-header i,
+    body:has(.circ-page.circ-modern) .circ-info-item i {
+        flex: 0 0 auto !important;
+        max-width: 100% !important;
+    }
+}
+
+/* Telemóveis estreitos */
+@media (max-width: 480px) {
+    body:has(.circ-page.circ-modern) .circ-detail-layout {
+        padding-left: 9px !important;
+        padding-right: 9px !important;
+        gap: 11px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main,
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar {
+        gap: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main > .circ-panel,
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar > .circ-panel {
+        padding: 13px !important;
+        border-radius: 11px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-grid,
+    body:has(.circ-page.circ-modern) .circ-fine-info-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 7px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item {
+        padding: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header h2 {
+        font-size: 15px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-section-number {
+        flex: 0 0 25px !important;
+        width: 25px !important;
+        height: 25px !important;
+        font-size: 11px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail {
+        gap: 8px !important;
+        padding: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail-icon {
+        flex-basis: 32px !important;
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 14px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-fine-actions,
+    body:has(.circ-page.circ-modern) .circ-payment-help {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-fine-actions .circ-btn,
+    body:has(.circ-page.circ-modern) .circ-payment-help .circ-btn,
+    body:has(.circ-page.circ-modern) .circ-action-panel .circ-btn {
+        width: 100% !important;
+    }
+}
+
+/* Ecrãs muito estreitos */
+@media (max-width: 320px) {
+    body:has(.circ-page.circ-modern) .circ-detail-layout {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+        gap: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        padding: 13px 9px !important;
+        gap: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-current-status {
+        grid-column: auto !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main > .circ-panel,
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar > .circ-panel {
+        padding: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header {
+        gap: 6px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header h2 {
+        font-size: 13px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header p {
+        font-size: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item {
+        padding: 8px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item strong {
+        font-size: 12px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item label,
+    body:has(.circ-page.circ-modern) .circ-info-item .circ-info-label,
+    body:has(.circ-page.circ-modern) .circ-info-item > span {
+        font-size: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail h3,
+    body:has(.circ-page.circ-modern) .circ-book-detail h4 {
+        font-size: 12px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail p {
+        font-size: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-action-panel .circ-btn,
+    body:has(.circ-page.circ-modern) .circ-fine-actions .circ-btn {
+        min-height: 34px !important;
+        padding: 7px 9px !important;
+        font-size: 11px !important;
+    }
+}
+
+/* Ecrãs até 240px */
+@media (max-width: 240px) {
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-layout {
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+        gap: 7px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        padding: 9px 6px !important;
+        gap: 8px !important;
+        border-radius: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user {
+        align-items: flex-start !important;
+        gap: 7px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-avatar {
+        flex-basis: 30px !important;
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info h2 {
+        font-size: 12px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info > * {
+        font-size: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * {
+        padding: 7px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main > .circ-panel,
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar > .circ-panel {
+        padding: 8px !important;
+        border-radius: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header h2 {
+        font-size: 12px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header p,
+    body:has(.circ-page.circ-modern) .circ-info-item label,
+    body:has(.circ-page.circ-modern) .circ-info-item .circ-info-label,
+    body:has(.circ-page.circ-modern) .circ-info-item > span {
+        font-size: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item {
+        padding: 7px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item strong {
+        font-size: 11px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail {
+        flex-direction: column !important;
+        gap: 6px !important;
+        padding: 8px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail-icon {
+        flex-basis: 25px !important;
+        width: 25px !important;
+        height: 25px !important;
+        font-size: 12px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-action-notice,
+    body:has(.circ-page.circ-modern) .circ-payment-notice,
+    body:has(.circ-page.circ-modern) .circ-fine-paid-notice,
+    body:has(.circ-page.circ-modern) .circ-no-fine-box {
+        padding: 7px !important;
+        font-size: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-btn,
+    body:has(.circ-page.circ-modern) .circ-back-link {
+        min-height: 30px !important;
+        padding: 6px 7px !important;
+        font-size: 9px !important;
+        gap: 4px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-btn i {
+        font-size: 10px !important;
+    }
+}
+
+/* Ecrãs de 180px: uma coluna e conteúdo sem cortes */
+@media (max-width: 180px) {
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 3px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-heading {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 8px 4px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-heading h1 {
+        font-size: 13px !important;
+        line-height: 1.3 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+        width: 100% !important;
+        padding: 8px 5px !important;
+        border-radius: 8px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user {
+        display: grid !important;
+        grid-template-columns: 25px minmax(0, 1fr) !important;
+        align-items: start !important;
+        gap: 6px !important;
+        width: 100% !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-avatar {
+        width: 25px !important;
+        height: 25px !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info h2 {
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info > * {
+        font-size: 8px !important;
+        line-height: 1.35 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 5px !important;
+        width: 100% !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * {
+        width: 100% !important;
+        padding: 6px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * > span:first-child {
+        font-size: 8px !important;
+        line-height: 1.3 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data strong {
+        font-size: 9px !important;
+        line-height: 1.3 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-status {
+        max-width: 100% !important;
+        font-size: 8px !important;
+        white-space: normal !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-refresh-status {
+        font-size: 8px !important;
+        line-height: 1.3 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 7px !important;
+        width: 100% !important;
+        padding: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main,
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 7px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-main > .circ-panel,
+    body:has(.circ-page.circ-modern) .circ-detail-sidebar > .circ-panel {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 7px !important;
+        border-radius: 8px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header {
+        align-items: flex-start !important;
+        gap: 5px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header h2 {
+        font-size: 10px !important;
+        line-height: 1.3 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-panel-header p {
+        font-size: 8px !important;
+        line-height: 1.35 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-section-number {
+        flex-basis: 19px !important;
+        width: 19px !important;
+        height: 19px !important;
+        font-size: 8px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-grid,
+    body:has(.circ-page.circ-modern) .circ-fine-info-grid,
+    body:has(.circ-page.circ-modern) .circ-fine-summary {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 5px !important;
+        width: 100% !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item,
+    body:has(.circ-page.circ-modern) .circ-fine-main,
+    body:has(.circ-page.circ-modern) .circ-fine-status {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 6px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item label,
+    body:has(.circ-page.circ-modern) .circ-info-item .circ-info-label,
+    body:has(.circ-page.circ-modern) .circ-info-item > span {
+        font-size: 8px !important;
+        line-height: 1.3 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item strong,
+    body:has(.circ-page.circ-modern) .circ-fine-main strong,
+    body:has(.circ-page.circ-modern) .circ-fine-status strong {
+        font-size: 9px !important;
+        line-height: 1.35 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-info-item p,
+    body:has(.circ-page.circ-modern) .circ-book-detail p {
+        font-size: 8px !important;
+        line-height: 1.4 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 5px !important;
+        width: 100% !important;
+        padding: 6px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail > div {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail h3,
+    body:has(.circ-page.circ-modern) .circ-book-detail h4 {
+        font-size: 9px !important;
+        line-height: 1.35 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-book-detail-icon {
+        width: 22px !important;
+        height: 22px !important;
+        flex-basis: 22px !important;
+        font-size: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-fine-paid-notice,
+    body:has(.circ-page.circ-modern) .circ-payment-notice,
+    body:has(.circ-page.circ-modern) .circ-payment-help,
+    body:has(.circ-page.circ-modern) .circ-action-notice,
+    body:has(.circ-page.circ-modern) .circ-no-fine-box {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 6px !important;
+        font-size: 8px !important;
+        line-height: 1.4 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-fine-actions,
+    body:has(.circ-page.circ-modern) .circ-payment-help,
+    body:has(.circ-page.circ-modern) .circ-action-panel form {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 5px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-action-panel input,
+    body:has(.circ-page.circ-modern) .circ-action-panel select,
+    body:has(.circ-page.circ-modern) .circ-action-panel textarea {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 5px !important;
+        font-size: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-btn,
+    body:has(.circ-page.circ-modern) .circ-btn-block,
+    body:has(.circ-page.circ-modern) .circ-back-link {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 27px !important;
+        padding: 5px !important;
+        font-size: 8px !important;
+        line-height: 1.3 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-btn i,
+    body:has(.circ-page.circ-modern) .circ-panel-header i,
+    body:has(.circ-page.circ-modern) .circ-info-item i {
+        font-size: 9px !important;
+    }
+}
+
+/* ISPM-HERO-COMPACTA-180PX-20261228 */
+/* Ajustes exclusivos da hero de detalhe do empréstimo */
+
+@media (max-width: 480px) {
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 16px 12px !important;
+        gap: 12px !important;
+        box-sizing: border-box !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user {
+        min-width: 0 !important;
+        gap: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-avatar {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        max-width: 44px !important;
+        font-size: 17px !important;
+        flex-shrink: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info {
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info h2 {
+        font-size: 16px !important;
+        line-height: 1.2 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info strong,
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info > span {
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 7px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * {
+        min-width: 0 !important;
+        width: 100% !important;
+        padding: 9px 10px !important;
+        box-sizing: border-box !important;
+        border-radius: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data strong {
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data span,
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data small {
+        font-size: 10px !important;
+        line-height: 1.3 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-detail-heading h1 {
+        font-size: 19px !important;
+        line-height: 1.2 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-heading-content {
+        min-width: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-refresh-status {
+        max-width: 100% !important;
+        font-size: 11px !important;
+        padding: 7px 9px !important;
+    }
+}
+
+@media (max-width: 320px) {
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        padding: 12px 8px !important;
+        gap: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-avatar {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        max-width: 36px !important;
+        font-size: 14px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info h2 {
+        font-size: 14px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info strong,
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info > span {
+        font-size: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * {
+        padding: 7px 8px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data strong {
+        font-size: 11px !important;
+    }
+}
+
+@media (max-width: 180px) {
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        padding: 9px 5px !important;
+        gap: 7px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user {
+        gap: 6px !important;
+        align-items: center !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-avatar {
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        max-width: 28px !important;
+        font-size: 11px !important;
+        border-radius: 50% !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info h2 {
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+        margin: 0 0 3px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info strong,
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info > span {
+        font-size: 8px !important;
+        line-height: 1.3 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data {
+        gap: 5px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * {
+        padding: 6px 7px !important;
+        border-radius: 6px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data strong {
+        font-size: 9px !important;
+        line-height: 1.2 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data span,
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data small {
+        font-size: 8px !important;
+        line-height: 1.25 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-detail-heading h1 {
+        font-size: 13px !important;
+        line-height: 1.2 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-refresh-status {
+        font-size: 8px !important;
+        padding: 5px 6px !important;
+    }
+}
+
+/* ISPM-HERO-ABAIXO-NAVBAR-MOBILE-20261228 */
+/* Navbar em fluxo normal e hero compacta no mobile */
+
+@media (max-width: 760px) {
+
+    body:has(.circ-page.circ-modern) .site-header {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        z-index: 1200 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern > .circ-detail-hero-modern {
+        position: relative !important;
+        top: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 18px 14px !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 13px !important;
+        overflow: hidden !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-avatar {
+        flex: 0 0 44px !important;
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        max-width: 44px !important;
+        font-size: 15px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info {
+        flex: 1 1 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        gap: 3px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-eyebrow {
+        font-size: 8px !important;
+        letter-spacing: .06em !important;
+        line-height: 1.25 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info h2 {
+        font-size: 14px !important;
+        line-height: 1.2 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-reader-name {
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info > span:last-child {
+        font-size: 9px !important;
+        line-height: 1.3 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 6px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 8px 9px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        border-radius: 7px !important;
+        font-size: 10px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data strong {
+        font-size: 11px !important;
+        line-height: 1.25 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-reference,
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-registration-date {
+        font-size: 10px !important;
+        line-height: 1.3 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-current-status {
+        display: inline-flex !important;
+        width: fit-content !important;
+        max-width: 100% !important;
+        min-height: 0 !important;
+        padding: 5px 8px !important;
+        font-size: 9px !important;
+        white-space: normal !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-refresh-status {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 9px !important;
+        line-height: 1.3 !important;
+        text-align: left !important;
+        overflow-wrap: anywhere !important;
+    }
+}
+
+@media (max-width: 320px) {
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern > .circ-detail-hero-modern {
+        padding: 12px 8px !important;
+        gap: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-avatar {
+        flex-basis: 34px !important;
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        max-width: 34px !important;
+        font-size: 12px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user {
+        gap: 7px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info h2 {
+        font-size: 12px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-reader-name {
+        font-size: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * {
+        padding: 6px 7px !important;
+    }
+}
+
+@media (max-width: 180px) {
+    body:has(.circ-page.circ-modern) .circ-page.circ-modern > .circ-detail-hero-modern {
+        padding: 8px 5px !important;
+        gap: 7px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user {
+        gap: 5px !important;
+        align-items: flex-start !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-avatar {
+        flex: 0 0 25px !important;
+        width: 25px !important;
+        height: 25px !important;
+        min-width: 25px !important;
+        max-width: 25px !important;
+        font-size: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info {
+        gap: 2px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-eyebrow {
+        font-size: 6px !important;
+        letter-spacing: .02em !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info h2 {
+        font-size: 9px !important;
+        line-height: 1.2 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-reader-name {
+        font-size: 8px !important;
+        line-height: 1.2 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info > span:last-child {
+        font-size: 7px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data {
+        gap: 4px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > * {
+        padding: 5px !important;
+        border-radius: 5px !important;
+        font-size: 8px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data strong {
+        font-size: 8px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-current-status {
+        padding: 4px 5px !important;
+        font-size: 7px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-refresh-status {
+        font-size: 7px !important;
+    }
+}
+
+/* ISPM-REMOVER-SOMBRA-SOBREPOSTA-NAVBAR-HERO-20261228 */
+body:has(.circ-page.circ-modern) .site-header {
+    box-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+body:has(.circ-page.circ-modern) .site-header::before,
+body:has(.circ-page.circ-modern) .site-header::after {
+    box-shadow: none !important;
+    filter: none !important;
+    opacity: 0 !important;
+    background: transparent !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+    box-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern::before,
+body:has(.circ-page.circ-modern) .circ-detail-hero-modern::after {
+    box-shadow: none !important;
+    filter: none !important;
+    opacity: 0 !important;
+    background: transparent !important;
+}
+/* FIM ISPM-REMOVER-SOMBRA-SOBREPOSTA-NAVBAR-HERO-20261228 */
+
+
+/* ISPM-REMOVER-SOMBRA-MOBILE-NAVBAR-HERO-20261228 */
+@media (max-width: 768px) {
+
+    body:has(.circ-page.circ-modern) .site-header,
+    body:has(.circ-page.circ-modern) .site-header.is-compact,
+    body:has(.circ-page.circ-modern) .site-header .header-inner,
+    body:has(.circ-page.circ-modern) .site-header .header-content,
+    body:has(.circ-page.circ-modern) .site-header .navbar-container {
+        box-shadow: none !important;
+        filter: none !important;
+        -webkit-filter: none !important;
+        border-bottom: 0 !important;
+        outline: 0 !important;
+    }
+
+    body:has(.circ-page.circ-modern) .site-header::before,
+    body:has(.circ-page.circ-modern) .site-header::after,
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern,
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern::before,
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern::after {
+        box-shadow: none !important;
+        filter: none !important;
+        -webkit-filter: none !important;
+        text-shadow: none !important;
+    }
+}
+/* FIM-ISPM-REMOVER-SOMBRA-MOBILE-NAVBAR-HERO-20261228 */
+
+
+/* ISPM-NAVBAR-TRANSPARENTE-DETALHE-EMPRESTIMO-MOBILE-20261228 */
+@media (max-width: 768px) {
+
+    body:has(.circ-page.circ-modern) .site-header,
+    body:has(.circ-page.circ-modern) .site-header.is-compact {
+        position: relative !important;
+        top: auto !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 1200 !important;
+
+        background: transparent !important;
+        background-color: transparent !important;
+        background-image: none !important;
+
+        border: 0 !important;
+        border-bottom: 0 !important;
+        box-shadow: none !important;
+
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        filter: none !important;
+    }
+
+    body:has(.circ-page.circ-modern) .site-header .header-inner {
+        background: transparent !important;
+        background-color: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    body:has(.circ-page.circ-modern) .site-header::before,
+    body:has(.circ-page.circ-modern) .site-header::after {
+        content: none !important;
+        display: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+}
+/* FIM-ISPM-NAVBAR-TRANSPARENTE-DETALHE-EMPRESTIMO-MOBILE-20261228 */
+
+
+
+/* ISPM-HERO-EMPRESTIMO-MOBILE-CONSOLIDADA-20261228 */
+
+/* Ajustes exclusivos para a versão mobile */
+@media (max-width: 768px) {
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 7px !important;
+
+        width: 100vw !important;
+        max-width: 100vw !important;
+        min-height: 0 !important;
+
+        margin: 0 0 14px calc(50% - 50vw) !important;
+        padding: 16px 12px !important;
+
+        box-sizing: border-box !important;
+        overflow: visible !important;
+    }
+
+    /* Informações do leitor abaixo da navbar */
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+
+        width: min(100%, 390px) !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+
+        margin: 4px auto !important;
+        padding: 7px 9px !important;
+        gap: 8px !important;
+
+        box-sizing: border-box !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-avatar {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        max-width: 34px !important;
+        flex: 0 0 34px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 2px !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info .circ-eyebrow {
+        font-size: 8px !important;
+        line-height: 1.2 !important;
+        letter-spacing: .08em !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info h2 {
+        margin: 0 !important;
+        font-size: 13px !important;
+        line-height: 1.2 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-reader-name {
+        font-size: 10px !important;
+        line-height: 1.2 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info > span:last-child {
+        font-size: 9px !important;
+        line-height: 1.2 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    /* Três cartões de informação */
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+
+        width: min(100%, 390px) !important;
+        min-width: 0 !important;
+
+        margin: 5px auto !important;
+        padding: 0 !important;
+        gap: 6px !important;
+
+        box-sizing: border-box !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > div {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+
+        min-width: 0 !important;
+        min-height: 0 !important;
+
+        margin: 0 !important;
+        padding: 7px 6px !important;
+
+        border-radius: 7px !important;
+        box-sizing: border-box !important;
+
+        text-align: left !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > div span {
+        max-width: 100% !important;
+        font-size: 8px !important;
+        line-height: 1.2 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > div strong {
+        max-width: 100% !important;
+        font-size: 9px !important;
+        line-height: 1.2 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-current-status {
+        min-width: 0 !important;
+        min-height: 0 !important;
+        padding: 6px !important;
+        font-size: 8px !important;
+        line-height: 1.2 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-refresh-status {
+        width: 100% !important;
+        max-width: 390px !important;
+        margin: 3px auto 0 !important;
+        padding-top: 5px !important;
+        font-size: 8px !important;
+        line-height: 1.3 !important;
+        text-align: center !important;
+        overflow-wrap: anywhere !important;
+    }
+}
+
+/* Telemóveis estreitos */
+@media (max-width: 420px) {
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        padding-right: 9px !important;
+        padding-left: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user {
+        width: 100% !important;
+        padding: 6px 7px !important;
+        gap: 7px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-avatar {
+        width: 30px !important;
+        height: 30px !important;
+        min-width: 30px !important;
+        flex-basis: 30px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data {
+        width: 100% !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 5px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-current-status {
+        grid-column: 1 / -1 !important;
+    }
+}
+
+/* Ecrãs muito pequenos: 180px a 240px */
+@media (max-width: 240px) {
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern {
+        padding: 10px 6px 12px !important;
+        gap: 5px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user {
+        align-items: center !important;
+        width: 100% !important;
+        padding: 5px !important;
+        gap: 5px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-avatar {
+        width: 24px !important;
+        height: 24px !important;
+        min-width: 24px !important;
+        flex-basis: 24px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info .circ-eyebrow {
+        font-size: 7px !important;
+        letter-spacing: .03em !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info h2 {
+        font-size: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-reader-name,
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-user-info > span:last-child {
+        font-size: 8px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 4px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > div {
+        padding: 5px 6px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > div span {
+        font-size: 8px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-record-data > div strong {
+        font-size: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern) .circ-detail-hero-modern .circ-loan-refresh-status {
+        font-size: 7px !important;
+    }
+}
+
+/* FIM-ISPM-HERO-EMPRESTIMO-MOBILE-CONSOLIDADA-20261228 */
+
+/* ISPM-CORRECAO-FINAL-DETALHE-EMPRESTIMO-MOBILE-20261228 */
+
+@media (max-width: 760px) {
+
+    /* Navbar transparente por cima da hero */
+    body:has(.circ-page.circ-modern) .site-header,
+    body:has(.circ-page.circ-modern) .site-header.is-compact {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        z-index: 1200 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        filter: none !important;
+    }
+
+    /* Remover fundos e faixas sobrepostas */
+    body:has(.circ-page.circ-modern) .site-header::before,
+    body:has(.circ-page.circ-modern) .site-header::after,
+    body:has(.circ-page.circ-modern) .site-header .header-inner,
+    body:has(.circ-page.circ-modern) .site-header .header-content,
+    body:has(.circ-page.circ-modern) .site-header .navbar-container {
+        background: transparent !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        filter: none !important;
+    }
+
+    body:has(.circ-page.circ-modern) .site-header::before,
+    body:has(.circ-page.circ-modern) .site-header::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* Hero: espaço reservado para a navbar */
+    body:has(.circ-page.circ-modern)
+    .circ-page.circ-modern > .circ-detail-hero-modern {
+        position: relative !important;
+        z-index: 1 !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 108px 12px 16px !important;
+        gap: 10px !important;
+        overflow: hidden !important;
+    }
+
+    /* Informações do utilizador */
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-user {
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-user-avatar {
+        flex: 0 0 42px !important;
+        width: 42px !important;
+        height: 42px !important;
+        min-width: 42px !important;
+    }
+
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-user-info {
+        min-width: 0 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    /* Dois cartões compactos */
+    body:has(.circ-page.circ-modern)
+    .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-record-data {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 5px !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+    }
+
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-record-data > div {
+        box-sizing: border-box !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        padding: 6px 5px !important;
+        border-radius: 6px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-record-data span,
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-record-data strong {
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+    }
+
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-record-data span {
+        font-size: 10px !important;
+        gap: 4px !important;
+    }
+
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-record-data strong {
+        font-size: 11px !important;
+        margin-top: 4px !important;
+    }
+
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-current-status {
+        max-width: 100% !important;
+        padding: 4px 6px !important;
+        font-size: 9px !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+}
+
+/* Adaptação a ecrãs extremamente estreitos */
+@media (max-width: 360px) {
+
+    body:has(.circ-page.circ-modern)
+    .circ-page.circ-modern > .circ-detail-hero-modern {
+        padding: 100px 7px 12px !important;
+        gap: 8px !important;
+        border-radius: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-user {
+        gap: 6px !important;
+    }
+
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-user-avatar {
+        flex-basis: 34px !important;
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+    }
+
+    body:has(.circ-page.circ-modern)
+    .circ-page.circ-modern > .circ-detail-hero-modern .circ-loan-record-data {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 4px !important;
+    }
+
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-record-data > div {
+        padding: 5px 3px !important;
+        border-radius: 5px !important;
+    }
+
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-record-data span {
+        font-size: 9px !important;
+    }
+
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-record-data strong {
+        font-size: 10px !important;
+    }
+
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-user-info h2 {
+        font-size: 13px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body:has(.circ-page.circ-modern)
+    .circ-detail-hero-modern .circ-loan-reader-name {
+        font-size: 11px !important;
+    }
+}

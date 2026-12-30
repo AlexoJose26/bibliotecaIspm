@@ -1,4 +1,4 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load static %}
 
 {% block title %}Empréstimo n.º {{ emprestimo.id_emprestimo }} | Biblioteca ISPM{% endblock %}
@@ -10,39 +10,6 @@ Detalhes do empréstimo, identificação do leitor, dados do exemplar e situaç�
 {% block content %}
 <main class="circ-page circ-modern">
 
-  <!-- CABEÇALHO -->
-  <header class="circ-heading circ-detail-heading">
-    <div class="circ-heading-content">
-
-      <a href="{% url 'emprestimo_lista' %}" class="circ-back-link">
-        <i class="bi bi-arrow-left" aria-hidden="true"></i>
-        <span>Voltar aos empréstimos</span>
-      </a>
-
-      <span class="circ-eyebrow">
-        BIBLIOTECA ISPM / CIRCULAÇÃO
-      </span>
-
-      <h1>
-        <i class="bi bi-journal-bookmark" aria-hidden="true"></i>
-        Detalhes do empréstimo
-      </h1>
-
-      <p>
-        Consulte os dados do empréstimo, do leitor, do exemplar
-        e de eventuais multas associadas.
-      </p>
-    </div>
-
-    {% if emprestimo.data_devolucao %}
-    <a href="{% url 'emprestimo_ficha' emprestimo.pk %}" class="circ-btn circ-btn-primary">
-      <i class="bi bi-printer" aria-hidden="true"></i>
-      Ficha para impressão
-    </a>
-    {% endif %}
-  </header>
-
-  <!-- RESUMO DO EMPRÉSTIMO -->
   <section class="circ-detail-hero circ-detail-hero-modern">
 
     <div class="circ-loan-user">
@@ -79,11 +46,12 @@ Detalhes do empréstimo, identificação do leitor, dados do exemplar e situaç�
     <div class="circ-loan-record-data">
 
       <div class="circ-loan-reference">
-        <span>
-          Referência
-        </span>
-        <strong>EMP-{{ emprestimo.id_emprestimo }}</strong>
-      </div>
+  <span>
+    <i class="bi bi-upc-scan" aria-hidden="true"></i>
+    Referência
+  </span>
+  <strong>EMP-{{ emprestimo.id_emprestimo }}</strong>
+</div>
 
       <div class="circ-loan-registration-date">
         <span>
@@ -104,7 +72,7 @@ Detalhes do empréstimo, identificação do leitor, dados do exemplar e situaç�
         </span>
 
         {% if emprestimo.data_devolucao %}
-        <span class="circ-status circ-status-returned">
+        <span class="circ-status circ-status-returned circ-status-returned-plain">
           <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
           Devolvido
         </span>
@@ -136,6 +104,37 @@ Detalhes do empréstimo, identificação do leitor, dados do exemplar e situaç�
     </p>
 
   </section>
+
+  <header class="circ-heading circ-detail-heading">
+    <div class="circ-heading-content">
+
+
+      <span class="circ-eyebrow">
+        BIBLIOTECA ISPM / CIRCULAÇÃO
+      </span>
+
+      <h1>
+        <i class="bi bi-journal-bookmark" aria-hidden="true"></i>
+        Detalhes do empréstimo
+      </h1>
+
+      <p>
+        Consulte os dados do empréstimo, do leitor, do exemplar
+        e de eventuais multas associadas.
+      </p>
+      <a href="{% url 'emprestimo_lista' %}" class="circ-back-link">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        <span>Voltar aos empréstimos</span>
+      </a>
+    </div>
+
+    {% if emprestimo.data_devolucao %}
+    <a href="{% url 'emprestimo_ficha' emprestimo.pk %}" class="circ-btn circ-btn-primary">
+      <i class="bi bi-printer" aria-hidden="true"></i>
+      Ficha para impressão
+    </a>
+    {% endif %}
+  </header>
 
   <!-- CONTEÚDO PRINCIPAL -->
   <div class="circ-detail-layout">

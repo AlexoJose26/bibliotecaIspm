@@ -1,4 +1,9 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pedidos-aquisicao.css' %}?v=20261230-1">
+{% endblock %}
 
 {% block title %}Novo Pedido de Aquisição | Biblioteca ISPM{% endblock %}
 
@@ -7,40 +12,35 @@ Submeta um pedido de aquisição de livro à Biblioteca ISPM.
 {% endblock %}
 
 {% block content %}
-<section class="circ-page aquisicao-page aquisicao-ui">
+<main class="circ-page aquisicao-page aquisicao-ui aquisicao-form-page">
 
-  <header class="circ-heading aquisicao-heading">
-    <div>
+  <section class="aquisicao-page-hero">
+    <div class="aquisicao-page-hero-copy">
       <span class="circ-eyebrow">
         <i class="bi bi-house-door"></i>
-        ACERVO / AQUISIÇÕES / NOVO PEDIDO
+        BIBLIOTECA / AQUISIÇÕES / NOVO PEDIDO
       </span>
 
       <h1 class="circ-title">Novo pedido de aquisição</h1>
 
       <p class="circ-description">
-        Seleccione um livro do catálogo que gostaria de ver
-        integrado no acervo da biblioteca.
+        Sugira uma obra para integrar os recursos bibliográficos
+        da biblioteca e apoiar as actividades académicas.
       </p>
     </div>
-  </header>
+  </section>
 
-  <div class="aquisicao-form-layout">
+  <div class="aquisicao-form-layout-modern">
 
     <section class="circ-panel aquisicao-form-panel">
 
-      <div class="aquisicao-section-heading">
+      <header class="aquisicao-panel-heading">
+        <span class="aquisicao-panel-number">01</span>
         <div>
-          <span class="aquisicao-section-icon">
-            <i class="bi bi-journal-plus"></i>
-          </span>
-
-          <div>
-            <h2>Informações do pedido</h2>
-            <p>Seleccione o livro e indique os motivos da sua sugestão.</p>
-          </div>
+          <h2>Informações do pedido</h2>
+          <p>Seleccione o livro e indique os motivos da sua sugestão.</p>
         </div>
-      </div>
+      </header>
 
       <form method="post" novalidate>
         {% csrf_token %}
@@ -89,8 +89,7 @@ Submeta um pedido de aquisição de livro à Biblioteca ISPM.
 
           {% if is_docente %}
           <small>
-            O preenchimento do curso não é necessário
-            para docentes.
+            O preenchimento do curso não é necessário para docentes.
           </small>
           {% endif %}
         </div>
@@ -113,7 +112,6 @@ Submeta um pedido de aquisição de livro à Biblioteca ISPM.
 
         <div class="aquisicao-form-notice">
           <i class="bi bi-info-circle"></i>
-
           <p>
             Após a submissão, o pedido ficará com o estado
             <strong>Pendente</strong> até ser analisado pelos
@@ -138,55 +136,76 @@ Submeta um pedido de aquisição de livro à Biblioteca ISPM.
 
     <aside class="aquisicao-form-aside">
 
-      <div class="aquisicao-aside-card">
+      <section class="circ-panel aquisicao-aside-card">
+        <header class="aquisicao-panel-heading">
+          <span class="aquisicao-panel-number">02</span>
+          <div>
+            <h2>Como funciona?</h2>
+            <p>Etapas de tratamento da sugestão.</p>
+          </div>
+        </header>
+
+        <ol class="aquisicao-process-list">
+
+          <li>
+            <span class="aquisicao-process-number">1</span>
+            <div>
+              <strong>Selecção</strong>
+              <p>Escolha um livro disponível no catálogo.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="aquisicao-process-number">2</span>
+            <div>
+              <strong>Submissão</strong>
+              <p>Apresente os motivos da sua sugestão, se desejar.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="aquisicao-process-number">3</span>
+            <div>
+              <strong>Análise</strong>
+              <p>A administração ou a biblioteca avalia o pedido.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="aquisicao-process-number">4</span>
+            <div>
+              <strong>Decisão</strong>
+              <p>O pedido poderá ser aprovado ou recusado.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="aquisicao-process-number">5</span>
+            <div>
+              <strong>Aquisição</strong>
+              <p>Os pedidos aprovados poderão ser marcados como adquiridos.</p>
+            </div>
+          </li>
+
+        </ol>
+      </section>
+
+      <section class="circ-panel aquisicao-aside-card aquisicao-aside-secondary">
         <span class="aquisicao-aside-icon">
-          <i class="bi bi-lightbulb"></i>
+          <i class="bi bi-book-half"></i>
         </span>
 
-        <h3>Como funciona?</h3>
-
-        <ol>
-          <li>
-            <strong>Selecção</strong>
-            <span>Escolha um livro disponível no catálogo.</span>
-          </li>
-
-          <li>
-            <strong>Submissão</strong>
-            <span>Apresente os motivos da sua sugestão, se desejar.</span>
-          </li>
-
-          <li>
-            <strong>Análise</strong>
-            <span>A biblioteca avalia a pertinência do pedido.</span>
-          </li>
-
-          <li>
-            <strong>Decisão</strong>
-            <span>O pedido poderá ser aprovado ou recusado.</span>
-          </li>
-
-          <li>
-            <strong>Aquisição</strong>
-            <span>Os pedidos aprovados poderão ser marcados como adquiridos.</span>
-          </li>
-        </ol>
-      </div>
-
-      <div class="aquisicao-aside-card aquisicao-aside-secondary">
-        <i class="bi bi-book-half"></i>
-
-        <h3>Contribua para o acervo</h3>
+        <h3>Contribua para a biblioteca</h3>
 
         <p>
-          As sugestões dos leitores ajudam a biblioteca a identificar
-          obras relevantes para o ensino, a investigação e a aprendizagem.
+          As sugestões dos leitores ajudam a identificar obras relevantes
+          para o ensino, a investigação e a aprendizagem.
         </p>
-      </div>
+      </section>
 
     </aside>
 
   </div>
 
-</section>
+</main>
 {% endblock %}

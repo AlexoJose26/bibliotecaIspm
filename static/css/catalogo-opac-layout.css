@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --opac-wine: #70243d;
   --opac-burgundy: #4b172d;
   --opac-plum: #351333;
@@ -19,7 +19,7 @@
 html:has(.catalog-page),
 body:has(.catalog-page) {
   width: 100%;
-  min-width: 320px;
+  min-width: 0;
   margin: 0 !important;
   padding: 0 !important;
 }
@@ -1137,4 +1137,613 @@ body:has(.catalog-opac) .catalog-page .catalog-page-hero--listing p {
   body:has(.catalog-opac) .catalog-page .catalog-page-hero--listing .catalog-page-hero-content {
     width: calc(100% - 28px);
   }
+}
+
+/* =========================================================
+   ISPM-DETAIL-NAVBAR-WHITE-20261224
+   Navbar do catálogo: textos e ícones brancos
+   ========================================================= */
+
+body:has(.catalog-page) > .site-header,
+body:has(.catalog-page) > .site-header .navbar-brand,
+body:has(.catalog-page) > .site-header .site-brand,
+body:has(.catalog-page) > .site-header .nav-link,
+body:has(.catalog-page) > .site-header .nav-link *,
+body:has(.catalog-page) > .site-header .header-actions,
+body:has(.catalog-page) > .site-header .header-actions *,
+body:has(.catalog-page) > .site-header .menu-toggle,
+body:has(.catalog-page) > .site-header .menu-toggle *,
+body:has(.catalog-page) > .site-header #menuToggle,
+body:has(.catalog-page) > .site-header #menuToggle *,
+body:has(.catalog-page) > .site-header .header-notification-link,
+body:has(.catalog-page) > .site-header .header-notification-link *,
+body:has(.catalog-page) > .site-header .header-user-avatar,
+body:has(.catalog-page) > .site-header .header-user-avatar *,
+body:has(.catalog-page) > .site-header .navbar-toggler,
+body:has(.catalog-page) > .site-header .navbar-toggler *,
+body:has(.catalog-page) > .site-header .bi {
+    color: #ffffff !important;
+}
+
+body:has(.catalog-page) > .site-header .nav-link:hover,
+body:has(.catalog-page) > .site-header .nav-link:focus,
+body:has(.catalog-page) > .site-header .nav-link:active {
+    color: #ffffff !important;
+}
+
+body:has(.catalog-page) > .site-header svg {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+}
+
+body:has(.catalog-page) > .site-header .header-user-avatar {
+    border-color: #ffffff !important;
+}
+
+/* Os menus suspensos mantêm contraste e legibilidade. */
+body:has(.catalog-page) > .site-header .dropdown-menu,
+body:has(.catalog-page) > .site-header .dropdown-menu * {
+    color: #351333 !important;
+}
+
+body:has(.catalog-page) > .site-header .dropdown-menu .dropdown-item:hover,
+body:has(.catalog-page) > .site-header .dropdown-menu .dropdown-item:focus {
+    color: #70243d !important;
+}
+
+/* =========================================================
+   ISPM-DETAIL-NAVBAR-ICONS-WHITE-20261224
+   Textos, ícones e pseudo-elementos da navbar em branco
+   ========================================================= */
+
+body:has(.catalog-page) .site-header .navbar-brand,
+body:has(.catalog-page) .site-header .navbar-brand *,
+body:has(.catalog-page) .site-header .site-brand,
+body:has(.catalog-page) .site-header .site-brand *,
+body:has(.catalog-page) .site-header .nav-link,
+body:has(.catalog-page) .site-header .nav-link i,
+body:has(.catalog-page) .site-header .nav-link span,
+body:has(.catalog-page) .site-header .nav-link svg,
+body:has(.catalog-page) .site-header .header-actions i,
+body:has(.catalog-page) .site-header .header-actions svg,
+body:has(.catalog-page) .site-header .menu-toggle i,
+body:has(.catalog-page) .site-header .menu-toggle svg,
+body:has(.catalog-page) .site-header #menuToggle i,
+body:has(.catalog-page) .site-header #menuToggle svg,
+body:has(.catalog-page) .site-header .header-notification-link i,
+body:has(.catalog-page) .site-header .header-notification-link svg,
+body:has(.catalog-page) .site-header .navbar-toggler i,
+body:has(.catalog-page) .site-header .navbar-toggler svg,
+body:has(.catalog-page) .site-header [class*="icon"],
+body:has(.catalog-page) .site-header [class*="icon"]::before,
+body:has(.catalog-page) .site-header [class*="icon"]::after {
+    color: #ffffff !important;
+}
+
+/* Ícones Bootstrap e outros ícones baseados em fontes. */
+body:has(.catalog-page) .site-header i::before,
+body:has(.catalog-page) .site-header i::after,
+body:has(.catalog-page) .site-header .bi::before,
+body:has(.catalog-page) .site-header .fa::before,
+body:has(.catalog-page) .site-header .fas::before,
+body:has(.catalog-page) .site-header .far::before,
+body:has(.catalog-page) .site-header .fab::before {
+    color: #ffffff !important;
+}
+
+/* Ícones SVG: aplicar a cor aos elementos internos. */
+body:has(.catalog-page) .site-header svg,
+body:has(.catalog-page) .site-header svg *,
+body:has(.catalog-page) .site-header svg path,
+body:has(.catalog-page) .site-header svg circle,
+body:has(.catalog-page) .site-header svg rect,
+body:has(.catalog-page) .site-header svg line,
+body:has(.catalog-page) .site-header svg polyline,
+body:has(.catalog-page) .site-header svg polygon {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+    fill: currentColor !important;
+}
+
+/* Marca institucional: texto branco, sem alterar a imagem do logótipo. */
+body:has(.catalog-page) .site-header .navbar-brand,
+body:has(.catalog-page) .site-header .navbar-brand .brand-text,
+body:has(.catalog-page) .site-header .navbar-brand .brand-title,
+body:has(.catalog-page) .site-header .navbar-brand .brand-subtitle,
+body:has(.catalog-page) .site-header .site-brand,
+body:has(.catalog-page) .site-header .site-brand .brand-text,
+body:has(.catalog-page) .site-header .site-brand .brand-title,
+body:has(.catalog-page) .site-header .site-brand .brand-subtitle {
+    color: #ffffff !important;
+}
+
+/* Estados interactivos dos ícones. */
+body:has(.catalog-page) .site-header a:hover i,
+body:has(.catalog-page) .site-header a:hover i::before,
+body:has(.catalog-page) .site-header button:hover i,
+body:has(.catalog-page) .site-header button:hover i::before,
+body:has(.catalog-page) .site-header a:focus svg,
+body:has(.catalog-page) .site-header button:focus svg {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+}
+
+/* =========================================================
+   ISPM-INSTITUTION-NAME-WHITE-20261224
+   Nome da instituição integralmente branco
+   ========================================================= */
+
+/* Aplicar branco a todos os elementos textuais da marca. */
+body:has(.catalog-page) .site-header .navbar-brand,
+body:has(.catalog-page) .site-header .navbar-brand *,
+body:has(.catalog-page) .site-header .site-brand,
+body:has(.catalog-page) .site-header .site-brand *,
+body:has(.catalog-page) .site-header .brand,
+body:has(.catalog-page) .site-header .brand *,
+body:has(.catalog-page) .site-header .brand-copy,
+body:has(.catalog-page) .site-header .brand-copy *,
+body:has(.catalog-page) .site-header .brand-info,
+body:has(.catalog-page) .site-header .brand-info *,
+body:has(.catalog-page) .site-header .brand-name,
+body:has(.catalog-page) .site-header .brand-name *,
+body:has(.catalog-page) .site-header .brand-title,
+body:has(.catalog-page) .site-header .brand-title *,
+body:has(.catalog-page) .site-header .brand-subtitle,
+body:has(.catalog-page) .site-header .brand-subtitle *,
+body:has(.catalog-page) .site-header .institution-name,
+body:has(.catalog-page) .site-header .institution-name *,
+body:has(.catalog-page) .site-header .institution-title,
+body:has(.catalog-page) .site-header .institution-title *,
+body:has(.catalog-page) .site-header .institution-subtitle,
+body:has(.catalog-page) .site-header .institution-subtitle * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-decoration-color: #ffffff !important;
+    background-image: none !important;
+    text-shadow: none !important;
+}
+
+/* Corrigir também texto produzido por pseudo-elementos. */
+body:has(.catalog-page) .site-header .navbar-brand::before,
+body:has(.catalog-page) .site-header .navbar-brand::after,
+body:has(.catalog-page) .site-header .navbar-brand *::before,
+body:has(.catalog-page) .site-header .navbar-brand *::after,
+body:has(.catalog-page) .site-header .site-brand::before,
+body:has(.catalog-page) .site-header .site-brand::after,
+body:has(.catalog-page) .site-header .brand-copy::before,
+body:has(.catalog-page) .site-header .brand-copy::after,
+body:has(.catalog-page) .site-header .brand-subtitle::before,
+body:has(.catalog-page) .site-header .brand-subtitle::after {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background-image: none !important;
+}
+
+/* Preservar as cores dos menus suspensos. */
+body:has(.catalog-page) .site-header .dropdown-menu,
+body:has(.catalog-page) .site-header .dropdown-menu * {
+    color: #351333 !important;
+    -webkit-text-fill-color: #351333 !important;
+}
+
+/* =========================================================
+   ISPM-CATALOGO-NAVBAR-BRANCA-LISTA-DETALHES-20261224
+   Navbar branca nas páginas de lista e detalhes do catálogo
+   ========================================================= */
+
+.site-header .navbar-brand,
+.site-header .navbar-brand *,
+.site-header .site-brand,
+.site-header .site-brand *,
+.site-header .brand,
+.site-header .brand *,
+.site-header .brand-copy,
+.site-header .brand-copy *,
+.site-header .brand-info,
+.site-header .brand-info *,
+.site-header .brand-name,
+.site-header .brand-name *,
+.site-header .brand-title,
+.site-header .brand-title *,
+.site-header .brand-subtitle,
+.site-header .brand-subtitle *,
+.site-header .institution-name,
+.site-header .institution-name *,
+.site-header .institution-title,
+.site-header .institution-title *,
+.site-header .institution-subtitle,
+.site-header .institution-subtitle *,
+.site-header .nav-link,
+.site-header .nav-link *,
+.site-header .header-actions,
+.site-header .header-actions *,
+.site-header .header-notification-link,
+.site-header .header-notification-link *,
+.site-header .header-user-avatar,
+.site-header .header-user-avatar *,
+.site-header .menu-toggle,
+.site-header .menu-toggle *,
+.site-header #menuToggle,
+.site-header #menuToggle *,
+.site-header .navbar-toggler,
+.site-header .navbar-toggler *,
+.site-header .bi,
+.site-header [class*="icon"] {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Remover gradientes e preenchimentos dourados do texto institucional. */
+.site-header .navbar-brand *,
+.site-header .site-brand *,
+.site-header .brand-copy *,
+.site-header .brand-info *,
+.site-header .brand-title *,
+.site-header .brand-subtitle *,
+.site-header .institution-name *,
+.site-header .institution-title *,
+.site-header .institution-subtitle * {
+    background-image: none !important;
+    text-shadow: none !important;
+}
+
+/* Ícones de fontes e pseudo-elementos. */
+.site-header i::before,
+.site-header i::after,
+.site-header .bi::before,
+.site-header [class*="icon"]::before,
+.site-header [class*="icon"]::after {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Ícones SVG. */
+.site-header svg,
+.site-header svg * {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+}
+
+/* Estados dos links e botões. */
+.site-header a:hover,
+.site-header a:hover *,
+.site-header a:focus,
+.site-header a:focus *,
+.site-header button:hover,
+.site-header button:hover *,
+.site-header button:focus,
+.site-header button:focus * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Preservar contraste dos menus suspensos. */
+.site-header .dropdown-menu,
+.site-header .dropdown-menu *,
+.site-header .dropdown-menu .dropdown-item {
+    color: #351333 !important;
+    -webkit-text-fill-color: #351333 !important;
+}
+
+.site-header .dropdown-menu .dropdown-item:hover,
+.site-header .dropdown-menu .dropdown-item:focus {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+}
+
+/* =========================================================
+   ISPM-CATALOGO-DROPDOWNS-NOTIFICACOES-20261224
+   Submenus, avatar e notificações do catálogo
+   ========================================================= */
+
+/* Painéis dos menus suspensos. */
+body:has(.catalog-page) .site-header .dropdown-menu,
+body:has(.catalog-page) .site-header .nav-dropdown-menu,
+body:has(.catalog-page) .site-header .header-dropdown,
+body:has(.catalog-page) .site-header .notification-dropdown,
+body:has(.catalog-page) .site-header .user-dropdown,
+body:has(.catalog-page) .site-header .profile-dropdown {
+    background: #351333 !important;
+    background-color: #351333 !important;
+    border: 1px solid rgba(214, 180, 119, .35) !important;
+    color: #ffffff !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .28) !important;
+}
+
+/* Textos e ícones dentro dos submenus. */
+body:has(.catalog-page) .site-header .dropdown-menu a,
+body:has(.catalog-page) .site-header .dropdown-menu button,
+body:has(.catalog-page) .site-header .dropdown-menu span,
+body:has(.catalog-page) .site-header .dropdown-menu i,
+body:has(.catalog-page) .site-header .dropdown-menu svg,
+body:has(.catalog-page) .site-header .dropdown-menu strong,
+body:has(.catalog-page) .site-header .dropdown-menu small,
+body:has(.catalog-page) .site-header .nav-dropdown-menu *,
+body:has(.catalog-page) .site-header .header-dropdown *,
+body:has(.catalog-page) .site-header .notification-dropdown *,
+body:has(.catalog-page) .site-header .user-dropdown *,
+body:has(.catalog-page) .site-header .profile-dropdown * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Ícones dos submenus. */
+body:has(.catalog-page) .site-header .dropdown-menu i::before,
+body:has(.catalog-page) .site-header .dropdown-menu svg,
+body:has(.catalog-page) .site-header .dropdown-menu svg * {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+}
+
+/* Realce ao passar o cursor. */
+body:has(.catalog-page) .site-header .dropdown-menu a:hover,
+body:has(.catalog-page) .site-header .dropdown-menu a:focus,
+body:has(.catalog-page) .site-header .dropdown-menu button:hover,
+body:has(.catalog-page) .site-header .dropdown-menu button:focus,
+body:has(.catalog-page) .site-header .nav-dropdown-menu a:hover,
+body:has(.catalog-page) .site-header .nav-dropdown-menu a:focus {
+    background: #70243d !important;
+    background-color: #70243d !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Separadores dos menus. */
+body:has(.catalog-page) .site-header .dropdown-divider,
+body:has(.catalog-page) .site-header .dropdown-menu hr {
+    border-color: rgba(255, 255, 255, .2) !important;
+}
+
+/* Botão principal de notificações: sem fundo branco. */
+body:has(.catalog-page) .site-header .header-notification-link,
+body:has(.catalog-page) .site-header .header-notification-link:hover,
+body:has(.catalog-page) .site-header .header-notification-link:focus {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Ícone principal de notificações. */
+body:has(.catalog-page) .site-header .header-notification-link i,
+body:has(.catalog-page) .site-header .header-notification-link i::before,
+body:has(.catalog-page) .site-header .header-notification-link svg,
+body:has(.catalog-page) .site-header .header-notification-link svg * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    stroke: #ffffff !important;
+}
+
+/* Botão do avatar e do menu principal. */
+body:has(.catalog-page) .site-header .header-user-avatar,
+body:has(.catalog-page) .site-header .header-user-avatar:hover,
+body:has(.catalog-page) .site-header .header-user-avatar:focus {
+    background-color: transparent !important;
+}
+
+/* Não alterar a cor de fundo das imagens dos avatares. */
+body:has(.catalog-page) .site-header .header-user-avatar img {
+    background: transparent !important;
+}
+
+/* =========================================================
+   ISPM-CATALOGO-MENUS-BRANCOS-ICONES-VISIVEIS-20261224
+   Submenus brancos e ícones principais visíveis
+   ========================================================= */
+
+/* Submenus: fundo branco e conteúdo em vinho escuro. */
+body:has(.catalog-page) .site-header .dropdown-menu,
+body:has(.catalog-page) .site-header .nav-dropdown-menu,
+body:has(.catalog-page) .site-header .header-dropdown,
+body:has(.catalog-page) .site-header .notification-dropdown,
+body:has(.catalog-page) .site-header .user-dropdown,
+body:has(.catalog-page) .site-header .profile-dropdown {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #351333 !important;
+    border: 1px solid rgba(53, 19, 51, .12) !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .14) !important;
+}
+
+/* Textos e ícones dentro dos submenus. */
+body:has(.catalog-page) .site-header .dropdown-menu a,
+body:has(.catalog-page) .site-header .dropdown-menu button,
+body:has(.catalog-page) .site-header .dropdown-menu span,
+body:has(.catalog-page) .site-header .dropdown-menu strong,
+body:has(.catalog-page) .site-header .dropdown-menu small,
+body:has(.catalog-page) .site-header .dropdown-menu i,
+body:has(.catalog-page) .site-header .nav-dropdown-menu *,
+body:has(.catalog-page) .site-header .header-dropdown *,
+body:has(.catalog-page) .site-header .notification-dropdown *,
+body:has(.catalog-page) .site-header .user-dropdown *,
+body:has(.catalog-page) .site-header .profile-dropdown * {
+    color: #351333 !important;
+    -webkit-text-fill-color: #351333 !important;
+}
+
+/* Ícones de fonte e respectivos pseudo-elementos. */
+body:has(.catalog-page) .site-header .dropdown-menu i::before,
+body:has(.catalog-page) .site-header .dropdown-menu i::after,
+body:has(.catalog-page) .site-header .nav-dropdown-menu i::before,
+body:has(.catalog-page) .site-header .header-dropdown i::before,
+body:has(.catalog-page) .site-header .notification-dropdown i::before {
+    color: #351333 !important;
+    -webkit-text-fill-color: #351333 !important;
+}
+
+/* SVG dentro dos submenus. */
+body:has(.catalog-page) .site-header .dropdown-menu svg,
+body:has(.catalog-page) .site-header .dropdown-menu svg *,
+body:has(.catalog-page) .site-header .nav-dropdown-menu svg,
+body:has(.catalog-page) .site-header .nav-dropdown-menu svg * {
+    color: #351333 !important;
+    stroke: #351333 !important;
+    fill: none !important;
+}
+
+/* Hover discreto, mantendo fundo claro e conteúdo legível. */
+body:has(.catalog-page) .site-header .dropdown-menu a:hover,
+body:has(.catalog-page) .site-header .dropdown-menu a:focus,
+body:has(.catalog-page) .site-header .dropdown-menu button:hover,
+body:has(.catalog-page) .site-header .dropdown-menu button:focus,
+body:has(.catalog-page) .site-header .nav-dropdown-menu a:hover,
+body:has(.catalog-page) .site-header .nav-dropdown-menu a:focus {
+    background: #f5edf1 !important;
+    background-color: #f5edf1 !important;
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+}
+
+/* Ícones no hover. */
+body:has(.catalog-page) .site-header .dropdown-menu a:hover i,
+body:has(.catalog-page) .site-header .dropdown-menu a:hover i::before,
+body:has(.catalog-page) .site-header .dropdown-menu a:focus i,
+body:has(.catalog-page) .site-header .dropdown-menu a:focus i::before {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+}
+
+/* Separadores dos submenus. */
+body:has(.catalog-page) .site-header .dropdown-divider,
+body:has(.catalog-page) .site-header .dropdown-menu hr {
+    border-color: rgba(53, 19, 51, .14) !important;
+}
+
+/* Botão principal de notificações: ícone branco na navbar. */
+body:has(.catalog-page) .site-header .header-notification-link,
+body:has(.catalog-page) .site-header .header-notification-link:hover,
+body:has(.catalog-page) .site-header .header-notification-link:focus {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body:has(.catalog-page) .site-header .header-notification-link i,
+body:has(.catalog-page) .site-header .header-notification-link i::before,
+body:has(.catalog-page) .site-header .header-notification-link svg {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    stroke: #ffffff !important;
+}
+
+/* Avatar: preservar fotografia e manter o ícone branco. */
+body:has(.catalog-page) .site-header .header-user-avatar {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #ffffff !important;
+}
+
+body:has(.catalog-page) .site-header .header-user-avatar i,
+body:has(.catalog-page) .site-header .header-user-avatar i::before,
+body:has(.catalog-page) .site-header .header-user-avatar svg {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    stroke: #ffffff !important;
+}
+
+body:has(.catalog-page) .site-header .header-user-avatar img {
+    object-fit: cover;
+}
+
+
+/* ==========================================================
+   ISPM-CATALOGO-AVATAR-NOTIFICACOES-FUNDO-BRANCO-20261224
+   Submenus do avatar e notificações:
+   fundo branco, textos e ícones em vinho.
+   ========================================================== */
+
+body:has(.catalog-page) .site-header .notification-dropdown,
+body:has(.catalog-page) .site-header .user-dropdown,
+body:has(.catalog-page) .site-header .profile-dropdown,
+body:has(.catalog-page) .site-header .header-dropdown,
+body:has(.catalog-detail-page) .site-header .notification-dropdown,
+body:has(.catalog-detail-page) .site-header .user-dropdown,
+body:has(.catalog-detail-page) .site-header .profile-dropdown,
+body:has(.catalog-detail-page) .site-header .header-dropdown {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #351333 !important;
+    border: 1px solid rgba(53, 19, 51, 0.12) !important;
+}
+
+/* Textos e elementos internos dos submenus */
+body:has(.catalog-page) .site-header .notification-dropdown *,
+body:has(.catalog-page) .site-header .user-dropdown *,
+body:has(.catalog-page) .site-header .profile-dropdown *,
+body:has(.catalog-page) .site-header .header-dropdown *,
+body:has(.catalog-detail-page) .site-header .notification-dropdown *,
+body:has(.catalog-detail-page) .site-header .user-dropdown *,
+body:has(.catalog-detail-page) .site-header .profile-dropdown *,
+body:has(.catalog-detail-page) .site-header .header-dropdown * {
+    color: #351333 !important;
+}
+
+/* Ícones dos submenus */
+body:has(.catalog-page) .site-header .notification-dropdown i,
+body:has(.catalog-page) .site-header .user-dropdown i,
+body:has(.catalog-page) .site-header .profile-dropdown i,
+body:has(.catalog-page) .site-header .header-dropdown i,
+body:has(.catalog-detail-page) .site-header .notification-dropdown i,
+body:has(.catalog-detail-page) .site-header .user-dropdown i,
+body:has(.catalog-detail-page) .site-header .profile-dropdown i,
+body:has(.catalog-detail-page) .site-header .header-dropdown i {
+    color: #70243d !important;
+    -webkit-text-fill-color: #70243d !important;
+}
+
+/* Links e botões dos submenus */
+body:has(.catalog-page) .site-header .notification-dropdown a,
+body:has(.catalog-page) .site-header .user-dropdown a,
+body:has(.catalog-page) .site-header .profile-dropdown a,
+body:has(.catalog-page) .site-header .header-dropdown a,
+body:has(.catalog-detail-page) .site-header .notification-dropdown a,
+body:has(.catalog-detail-page) .site-header .user-dropdown a,
+body:has(.catalog-detail-page) .site-header .profile-dropdown a,
+body:has(.catalog-detail-page) .site-header .header-dropdown a {
+    color: #351333 !important;
+    background-color: transparent !important;
+}
+
+body:has(.catalog-page) .site-header .notification-dropdown a:hover,
+body:has(.catalog-page) .site-header .user-dropdown a:hover,
+body:has(.catalog-page) .site-header .profile-dropdown a:hover,
+body:has(.catalog-page) .site-header .header-dropdown a:hover,
+body:has(.catalog-detail-page) .site-header .notification-dropdown a:hover,
+body:has(.catalog-detail-page) .site-header .user-dropdown a:hover,
+body:has(.catalog-detail-page) .site-header .profile-dropdown a:hover,
+body:has(.catalog-detail-page) .site-header .header-dropdown a:hover {
+    background-color: #f5edf1 !important;
+    color: #70243d !important;
+}
+
+/* Ícones principais da navbar continuam brancos */
+body:has(.catalog-page) .site-header .header-notification-link,
+body:has(.catalog-page) .site-header .header-user-avatar,
+body:has(.catalog-detail-page) .site-header .header-notification-link,
+body:has(.catalog-detail-page) .site-header .header-user-avatar {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body:has(.catalog-page) .site-header .header-notification-link i,
+body:has(.catalog-page) .site-header .header-user-avatar i,
+body:has(.catalog-detail-page) .site-header .header-notification-link i,
+body:has(.catalog-detail-page) .site-header .header-user-avatar i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ISPM-LIVRO-LISTA-BRAND-INSTITUTION-DESKTOP-FINAL-20261228 */
+@media screen and (min-width: 769px) {
+    body:has(.catalog-page-hero--listing)
+    .site-header .brand .brand-text .brand-institution {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        font-size: 8px !important;
+        line-height: 1.15 !important;
+        letter-spacing: 0 !important;
+        font-weight: 400 !important;
+    }
 }

@@ -1,8 +1,10 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 
+{% load static %}
 {% block title %}Novo empréstimo | Biblioteca ISPM{% endblock %}
 
 {% block content %}
+<link rel="stylesheet" href="{% static 'css/emprestimo-criar.css' %}?v=20261223-1">
 <section class="circ-page">
   <div class="circ-form-container">
 
