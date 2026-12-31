@@ -1,0 +1,478 @@
+/* ISPM-MULTA-REGISTAR-RESPONSIVE-180PX-20261231 */
+
+body:has(.multa-ui) .multa-ui {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0 20px 35px;
+    box-sizing: border-box;
+    overflow-x: clip;
+}
+
+body:has(.multa-ui) .multa-ui *,
+body:has(.multa-ui) .multa-ui *::before,
+body:has(.multa-ui) .multa-ui *::after {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+body:has(.multa-ui) .multa-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, .9fr);
+    align-items: start;
+    gap: 24px;
+    width: 100%;
+    max-width: 1180px;
+    margin: 18px auto 0;
+}
+
+body:has(.multa-ui) .multa-ui-messages {
+    width: 100%;
+    max-width: 1180px;
+    margin: 16px auto;
+    overflow-wrap: anywhere;
+}
+
+body:has(.multa-ui) .multa-ui-form-panel,
+body:has(.multa-ui) .multa-ui-aside {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    border: 1px solid #eadfe5;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(53,19,51,.07);
+}
+
+body:has(.multa-ui) .multa-ui-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 20px;
+    border-bottom: 1px solid #eee5ea;
+    background: #fcf9fb;
+}
+
+body:has(.multa-ui) .multa-ui-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+body:has(.multa-ui) .multa-ui-section-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    color: #fff;
+    background: #70243d;
+}
+
+body:has(.multa-ui) .multa-ui-header-symbol {
+    flex: 0 0 auto;
+}
+
+body:has(.multa-ui) .multa-ui-panel-header h2 {
+    margin: 0 0 5px;
+    color: #351333;
+    font-size: 1.05rem;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+body:has(.multa-ui) .multa-ui-panel-header p {
+    margin: 0;
+    color: #81717b;
+    font-size: .86rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+body:has(.multa-ui) .multa-ui-form-panel .circ-panel-body,
+body:has(.multa-ui) .multa-ui-aside .circ-panel-body {
+    min-width: 0;
+    padding: 22px;
+}
+
+body:has(.multa-ui) .multa-ui-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+body:has(.multa-ui) .multa-ui-field {
+    min-width: 0;
+    max-width: 100%;
+}
+
+body:has(.multa-ui) .multa-ui-field.circ-field-full {
+    grid-column: 1 / -1;
+}
+
+body:has(.multa-ui) .multa-ui-field label {
+    display: block;
+    max-width: 100%;
+    margin-bottom: 7px;
+    font-size: .9rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+body:has(.multa-ui) .multa-ui-field label i {
+    margin-right: 4px;
+}
+
+body:has(.multa-ui) .multa-ui-field input,
+body:has(.multa-ui) .multa-ui-field select,
+body:has(.multa-ui) .multa-ui-field textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: .9rem;
+}
+
+body:has(.multa-ui) .multa-ui-field select,
+body:has(.multa-ui) .multa-ui-field input {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body:has(.multa-ui) .multa-value-field {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+}
+
+body:has(.multa-ui) .multa-value-field input {
+    flex: 1 1 auto;
+    width: 1%;
+    min-width: 0;
+}
+
+body:has(.multa-ui) .multa-currency {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    padding: 10px 13px;
+    color: #70243d;
+    background: #f7eff3;
+    border: 1px solid #ded0d8;
+    border-left: 0;
+    border-radius: 0 8px 8px 0;
+    white-space: nowrap;
+}
+
+body:has(.multa-ui) .multa-ui-error,
+body:has(.multa-ui) .multa-ui-field .invalid-feedback,
+body:has(.multa-ui) .multa-ui-field .text-danger {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+body:has(.multa-ui) .multa-ui-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    margin-top: 20px;
+    padding: 16px;
+    color: #452034;
+    background: #f8f1f5;
+    border: 1px solid #ead9e2;
+    border-radius: 11px;
+}
+
+body:has(.multa-ui) .multa-ui-notice-icon {
+    flex: 0 0 auto;
+}
+
+body:has(.multa-ui) .multa-ui-notice p {
+    min-width: 0;
+    margin: 6px 0 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+body:has(.multa-ui) .multa-ui-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #eee5ea;
+}
+
+body:has(.multa-ui) .multa-ui-form-footer .circ-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+body:has(.multa-ui) .multa-ui-guidelines {
+    display: grid;
+    gap: 19px;
+    min-width: 0;
+}
+
+body:has(.multa-ui) .multa-ui-guideline {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+body:has(.multa-ui) .multa-guideline-icon {
+    flex: 0 0 auto;
+}
+
+body:has(.multa-ui) .multa-ui-guideline > div,
+body:has(.multa-ui) .multa-ui-guideline p {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+body:has(.multa-ui) .multa-ui-guideline p {
+    margin: 5px 0 0;
+    color: #766873;
+    line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+    body:has(.multa-ui) .multa-form-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    body:has(.multa-ui) .multa-ui {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+    body:has(.multa-ui) .multa-ui-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    body:has(.multa-ui) .multa-ui-field.circ-field-full {
+        grid-column: auto;
+    }
+
+    body:has(.multa-ui) .multa-ui-form-panel .circ-panel-body,
+    body:has(.multa-ui) .multa-ui-aside .circ-panel-body {
+        padding: 16px;
+    }
+
+    body:has(.multa-ui) .multa-ui-panel-header {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+    body:has(.multa-ui) .multa-ui {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    body:has(.multa-ui) .multa-ui-panel-header {
+        align-items: flex-start;
+        padding: 12px;
+    }
+
+    body:has(.multa-ui) .multa-ui-form-panel .circ-panel-body,
+    body:has(.multa-ui) .multa-ui-aside .circ-panel-body {
+        padding: 12px;
+    }
+
+    body:has(.multa-ui) .multa-ui-form-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    body:has(.multa-ui) .multa-ui-form-footer .circ-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 220px) {
+    body:has(.multa-ui) .multa-ui {
+        padding-right: 6px;
+        padding-left: 6px;
+    }
+
+    body:has(.multa-ui) .multa-form-layout {
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    body:has(.multa-ui) .multa-ui-form-panel,
+    body:has(.multa-ui) .multa-ui-aside {
+        border-radius: 9px;
+    }
+
+    body:has(.multa-ui) .multa-ui-panel-header {
+        padding: 8px;
+    }
+
+    body:has(.multa-ui) .multa-ui-section-icon {
+        display: none;
+    }
+
+    body:has(.multa-ui) .multa-ui-form-panel .circ-panel-body,
+    body:has(.multa-ui) .multa-ui-aside .circ-panel-body {
+        padding: 8px;
+    }
+
+    body:has(.multa-ui) .multa-ui-fields {
+        gap: 11px;
+    }
+
+    body:has(.multa-ui) .multa-ui-field label {
+        font-size: 11px;
+    }
+
+    body:has(.multa-ui) .multa-ui-field input,
+    body:has(.multa-ui) .multa-ui-field select,
+    body:has(.multa-ui) .multa-ui-field textarea {
+        font-size: 11px;
+        padding: 7px 5px;
+    }
+
+    body:has(.multa-ui) .multa-ui-notice {
+        gap: 5px;
+        padding: 7px;
+    }
+
+    body:has(.multa-ui) .multa-ui-guideline {
+        gap: 6px;
+    }
+
+    body:has(.multa-ui) .multa-ui-form-footer .circ-btn {
+        padding: 7px 5px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 180px) {
+    body:has(.multa-ui) .multa-ui {
+        padding-right: 4px;
+        padding-left: 4px;
+    }
+
+    body:has(.multa-ui) .multa-form-layout {
+        gap: 7px;
+        margin-top: 8px;
+    }
+
+    body:has(.multa-ui) .multa-ui-form-panel,
+    body:has(.multa-ui) .multa-ui-aside {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 7px;
+    }
+
+    body:has(.multa-ui) .multa-ui-panel-header {
+        padding: 6px;
+    }
+
+    body:has(.multa-ui) .multa-ui-panel-header h2 {
+        font-size: 11px;
+        line-height: 1.3;
+    }
+
+    body:has(.multa-ui) .multa-ui-panel-header p {
+        font-size: 9px;
+        line-height: 1.35;
+    }
+
+    body:has(.multa-ui) .multa-ui-form-panel .circ-panel-body,
+    body:has(.multa-ui) .multa-ui-aside .circ-panel-body {
+        padding: 6px;
+    }
+
+    body:has(.multa-ui) .multa-ui-fields {
+        gap: 9px;
+    }
+
+    body:has(.multa-ui) .multa-ui-field label {
+        margin-bottom: 4px;
+        font-size: 9px;
+        line-height: 1.3;
+    }
+
+    body:has(.multa-ui) .multa-ui-field input,
+    body:has(.multa-ui) .multa-ui-field select,
+    body:has(.multa-ui) .multa-ui-field textarea {
+        min-height: 27px;
+        padding: 5px 4px;
+        font-size: 9px;
+    }
+
+    body:has(.multa-ui) .multa-currency {
+        padding: 4px;
+        font-size: 9px;
+    }
+
+    body:has(.multa-ui) .multa-ui-notice {
+        gap: 4px;
+        margin-top: 9px;
+        padding: 6px;
+        font-size: 9px;
+    }
+
+    body:has(.multa-ui) .multa-ui-notice p,
+    body:has(.multa-ui) .multa-ui-guideline p {
+        font-size: 9px;
+        line-height: 1.35;
+    }
+
+    body:has(.multa-ui) .multa-ui-guidelines {
+        gap: 10px;
+    }
+
+    body:has(.multa-ui) .multa-ui-guideline {
+        gap: 4px;
+    }
+
+    body:has(.multa-ui) .multa-ui-form-footer {
+        gap: 6px;
+        margin-top: 10px;
+        padding-top: 8px;
+    }
+
+    body:has(.multa-ui) .multa-ui-form-footer .circ-btn {
+        width: 100%;
+        min-height: 27px;
+        padding: 5px 3px;
+        gap: 3px;
+        font-size: 9px;
+        line-height: 1.25;
+        white-space: normal;
+    }
+
+    body:has(.multa-ui) .multa-ui-messages,
+    body:has(.multa-ui) .multa-ui-error {
+        font-size: 9px;
+        overflow-wrap: anywhere;
+    }
+}

@@ -4,37 +4,28 @@
 {% block title %}Registar Multa | Biblioteca ISPM{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/multas.css' %}?v=20261219-2">
+<link rel="stylesheet" href="{% static 'css/multas.css' %}?v=20261231-3">
+<link rel="stylesheet" href="{% static 'css/reserva-lista.css' %}?v=20261231-1">
+<link rel="stylesheet" href="{% static 'css/multa-registar.css' %}?v=20261231-2">
 {% endblock %}
-
 
 {% block description %}
 Registo de uma nova multa associada a um empréstimo da Biblioteca ISPM.
 {% endblock %}
 
 {% block content %}
-<section class="circ-page multa-page multa-ui">
+<section class="circ-page multa-page multa-ui multa-detail-page">
 
-  <!-- CABEÇALHO -->
-  <header class="circ-heading multa-ui-heading">
-    <div class="multa-ui-heading-content">
-      <span class="circ-eyebrow">
-        <i class="bi bi-house-door"></i>
-        CIRCULAÇÃO / MULTAS / NOVO REGISTO
-      </span>
-
-      <h1 class="circ-title">Registar multa</h1>
-
-      <p class="circ-description">
-        Preencha os dados necessários para associar uma multa
-        a um empréstimo da biblioteca.
-      </p>
+  <header class="reservation-history-hero multa-detail-hero">
+    <div class="reservation-history-hero-inner multa-detail-hero-inner">
+      <div class="reservation-history-hero-copy multa-detail-hero-copy">
+        <h1>Registar multa</h1>
+        <p>
+          Preencha os dados necessários para registar uma multa
+          associada a um empréstimo da biblioteca.
+        </p>
+      </div>
     </div>
-
-    <a href="{% url 'multa_lista' %}" class="circ-btn circ-btn-outline">
-      <i class="bi bi-arrow-left"></i>
-      Voltar às multas
-    </a>
   </header>
 
   <!-- MENSAGENS -->
@@ -45,8 +36,7 @@ Registo de uma nova multa associada a um empréstimo da Biblioteca ISPM.
       <i class="bi bi-info-circle"></i>
       <span>{{ message }}</span>
 
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar">
-      </button>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
     </div>
     {% endfor %}
   </div>
@@ -65,7 +55,7 @@ Registo de uma nova multa associada a um empréstimo da Biblioteca ISPM.
 
           <div>
             <h2>Dados da multa</h2>
-            <p>Preencha os campos assinalados como obrigatórios.</p>
+            <p>Preencha todos os campos obrigatórios para efetuar o registo.</p>
           </div>
         </div>
 
@@ -105,8 +95,8 @@ Registo de uma nova multa associada a um empréstimo da Biblioteca ISPM.
               {{ form.emprestimo }}
 
               <small class="circ-help">
-                Seleccione o empréstimo ao qual pretende
-                associar esta multa.
+                Selecione o empréstimo ao qual pretende associar
+                a multa.
               </small>
 
               {% for error in form.emprestimo.errors %}
@@ -133,7 +123,7 @@ Registo de uma nova multa associada a um empréstimo da Biblioteca ISPM.
               </div>
 
               <small class="circ-help">
-                Introduza o montante em kwanzas.
+                Indique o valor da multa em kwanzas.
               </small>
 
               {% for error in form.valor.errors %}
@@ -148,41 +138,47 @@ Registo de uma nova multa associada a um empréstimo da Biblioteca ISPM.
           </div>
 
           <!-- ESTADO INICIAL -->
-          <div class="multa-form-notice multa-ui-notice">
+<div class="multa-form-notice multa-ui-notice">
 
-            <span class="multa-ui-notice-icon">
-              <i class="bi bi-clock-history"></i>
-            </span>
+  <span class="multa-ui-notice-icon">
+    <i class="bi bi-clock-history"></i>
+  </span>
 
-            <div>
-              <strong>Estado inicial: Pendente</strong>
+  <div>
+    <strong>Estado inicial da multa</strong>
 
-              <p>
-                A multa será registada como pendente.
-                O pagamento será efectuado por transferência
-                bancária, mediante os dados institucionais
-                configurados no sistema.
-              </p>
-            </div>
+    <p>
+      A multa será registada com o estado
+      <strong>Pendente</strong>. O leitor deverá efetuar
+      o pagamento através dos dados bancários
+      institucionais disponibilizados pela biblioteca.
+    </p>
+  </div>
 
-          </div>
+</div>
 
-          <!-- PROCESSO DE PAGAMENTO -->
-          <div class="alert alert-info mt-3">
-            <i class="bi bi-shield-check"></i>
+<!-- PAGAMENTO E VALIDAÇÃO -->
+<div class="alert alert-info mt-3 multa-ui-validation">
 
-            <strong>Procedimento de validação</strong>
+  <span class="multa-ui-notice-icon">
+    <i class="bi bi-shield-check"></i>
+  </span>
 
-            <p class="mb-0">
-              Depois de criada a multa, o leitor poderá
-              submeter o comprovativo da transferência.
-              A multa só será considerada paga depois de
-              um funcionário autorizado verificar o
-              recebimento na conta bancária institucional.
-            </p>
-          </div>
+  <div>
+    <strong>Pagamento e validação</strong>
 
-          <!-- BOTÕES -->
+    <p class="mb-0">
+      Após realizar a transferência, o leitor deverá
+      submeter o respetivo comprovativo. Um funcionário
+      autorizado verificará o recebimento na conta
+      bancária institucional antes de confirmar o
+      pagamento no sistema.
+    </p>
+  </div>
+
+</div>
+
+<!-- BOTÕES -->
           <div class="circ-form-footer multa-ui-form-footer">
 
             <a href="{% url 'multa_lista' %}" class="circ-btn circ-btn-outline">
@@ -214,7 +210,7 @@ Registo de uma nova multa associada a um empréstimo da Biblioteca ISPM.
 
           <div>
             <h2>Informações úteis</h2>
-            <p>Orientações para o registo.</p>
+            <p>Conheça as regras e etapas do processo.</p>
           </div>
         </div>
 
@@ -233,8 +229,8 @@ Registo de uma nova multa associada a um empréstimo da Biblioteca ISPM.
             <strong>Associação ao empréstimo</strong>
 
             <p>
-              Cada empréstimo só pode possuir uma multa
-              registada.
+              Cada empréstimo só pode ter uma multa associada,
+              evitando registos duplicados.
             </p>
           </div>
 
@@ -252,7 +248,7 @@ Registo de uma nova multa associada a um empréstimo da Biblioteca ISPM.
 
             <p>
               O montante deve ser igual ou superior a zero
-              e é indicado em kwanzas.
+              e deve ser indicado em kwanzas (Kz).
             </p>
           </div>
 
@@ -270,7 +266,7 @@ Registo de uma nova multa associada a um empréstimo da Biblioteca ISPM.
 
             <p>
               O sistema verifica se o empréstimo já possui
-              uma multa associada, evitando duplicações.
+              uma multa associada antes de concluir o registo.
             </p>
           </div>
 
@@ -287,8 +283,9 @@ Registo de uma nova multa associada a um empréstimo da Biblioteca ISPM.
             <strong>Pagamento bancário</strong>
 
             <p>
-              O leitor recebe os dados bancários institucionais,
-              efectua a transferência e envia o comprovativo.
+              O leitor utiliza os dados bancários institucionais
+              para efetuar a transferência e, posteriormente,
+              submete o respetivo comprovativo.
             </p>
           </div>
 
@@ -305,8 +302,9 @@ Registo de uma nova multa associada a um empréstimo da Biblioteca ISPM.
             <strong>Confirmação do pagamento</strong>
 
             <p>
-              O funcionário verifica o recebimento efectivo
-              antes de confirmar o pagamento no sistema.
+              Um funcionário autorizado verifica o recebimento
+              na conta bancária institucional antes de atualizar
+              o estado da multa para paga.
             </p>
           </div>
 
